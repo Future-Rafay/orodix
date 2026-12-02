@@ -53,6 +53,8 @@ Open http://localhost:3000. After registering, the onboarding screen creates you
 
 `.env*` files are git-ignored except `.env.example`.
 
+Resend only sends from domains verified in your Resend account. For a quick test, `MARKETING_EMAIL_FROM=onboarding@resend.dev` delivers only to the Resend account owner's inbox; for real customers, verify a domain (ideally a subdomain such as `news.<your-domain>`) and use an address on it.
+
 ## Database
 
 - Migrations are plain SQL in [`sql/`](sql), numbered and written to be idempotent (`if not exists`, `drop ... if exists`). Apply new files in numeric order with the Supabase SQL editor, pgAdmin or `psql`.
@@ -60,7 +62,8 @@ Open http://localhost:3000. After registering, the onboarding screen creates you
 - Do not change tables by hand in the Supabase dashboard. Put every change in a new numbered file so the database never drifts from the code.
 - Storage paths are tenant-scoped, for example `tenant-assets/{tenant_id}/logos/{file}`.
 - **`.env.local` points at the production Supabase project.** Anything created locally is real data.
-- Production was created from an older schema, so some early migrations never applied fully. `sql/029`–`035` (applied 2026-12-02) add the missing columns and tables, re-point legacy foreign keys, lock privileged functions to the service role and fix the POS role checks. See [the audit report](docs/reports/2026-12-02-platform-report.md).
+- Production was created from an older schema, so some early migrations never applied fully. `sql/029`–`039` (applied 2026-12-02/03) add the missing columns and tables, re-point legacy foreign keys, lock privileged functions to the service role, fix the POS role checks, use Swiss local dates (`036`), stop guest checkout overwriting customers (`037`), re-apply the current invoice functions (`038`) and ignore deactivated members (`039`). See [the audit report](docs/reports/2026-12-02-platform-report.md).
+- Some live function bodies differ from the repo files; migrations that change them edit the live body in place (see `035`–`037`).
 - Apply a new migration in one transaction with smoke tests inside a savepoint, and commit only if they pass (`psql -f`, `begin; ... commit;`). Prefer additive changes.
 - SECURITY DEFINER functions that the server calls with the service-role client must be revoked from `public, anon, authenticated` (see `sql/032`).
 
@@ -73,11 +76,12 @@ app/[locale]/store/         public storefront
 app/[locale]/               public site, pricing, help
 features/<module>/          domain logic: actions/, server/, components/, schemas.ts, types.ts
 features/email-marketing/   campaigns: content.ts (render, sanitize, tokens), server/engine.ts (batch sending), actions.ts
-features/_shared/server/    action logger, requireTenantRole() tenant/role guard
+features/_shared/server/    action logger (logActionError, makeDebug), requireTenantRole() tenant/role guard
 components/layout/          page shells, data table, headers
 components/ui/              Button, Card, Input, Modal, Select, Table, ...
 lib/                        Supabase clients, env parsing, routes, navigation, email,
-                            postgrest.ts (search quoting, paging past 1,000 rows), dates.ts (Swiss local dates)
+                            postgrest.ts (search quoting, paging past 1,000 rows), dates.ts (Swiss local dates),
+                            utils.ts (cn, takeSingle)
 messages/                   translations (en, de, fr), one file per module, deep-merged in i18n/request.ts
 sql/                        migrations and RLS policies
 docs/                       product specs, domain model, Supabase architecture, screens

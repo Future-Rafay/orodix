@@ -107,8 +107,18 @@ Every implemented feature must include:
 - "Today" means Swiss local time: use `todayIn()` from `lib/dates.ts`, not `toISOString().slice(0, 10)`.
 - Translations live in per-module files (`messages/<module>.{en,de,fr}.json`) registered in `i18n/request.ts`. Add every key in all three locales. Never put `{{` in a message: next-intl reads `{` as a placeholder.
 - Email campaigns go only to customers with `marketing_consent_at` set and `marketing_opt_out_at` empty. Staff can never re-subscribe a customer who unsubscribed.
+- Membership checks must filter `is_active = true`; prefer `requireTenantRole()` over a new copy of the query.
+- Shared helpers exist, do not copy them: `takeSingle()` (`lib/utils.ts`), `makeDebug()` (`features/_shared/server/action-logger.ts`), `requireTenantRole()`, `ilikeValue()` / `fetchAllRows()` / `chunk()`, `todayIn()`.
+- POS: the till shows and charges the server's price from `previewPosCartAction` (customer/group prices, discount rules). Never let a payable total come only from the client estimate.
+- Storefront: sellability uses `getStorefrontAvailability()` + `hasSellableStock()` (stock on hand minus reservations); checkout re-checks stock at order time.
+- Invoices: a typed unit price sets `manualUnitPrice`; issuing pins the saved draft prices and discounts instead of recalculating them. Invoice-level discount is disabled (only 0 accepted) until VAT is applied after it.
+- Vitest does not typecheck: run `npx.cmd tsc --noEmit -p .` as well before calling work done.
 
 ## Production Database
 - Local `.env.local` uses the production Supabase project: test data created locally is real.
-- Production schema drifted from `sql/`; `029`-`035` align it. Check the live schema before assuming a `sql/` file was applied.
+- Production schema drifted from `sql/`; `029`-`039` align it (applied 2026-12-02/03). Check the live schema before assuming a `sql/` file was applied.
+- Some live function bodies differ from the repo files. To change one, edit the live body in place (`pg_get_functiondef` + `replace`, raise an exception if the expected text is missing), as in `035`-`037`.
+- Keep function signatures identical when replacing: same signature keeps the `032` grants, a new signature creates an overload with default PUBLIC execute.
+- SECURITY DEFINER functions called with the service-role client must check the server-passed `p_actor_id`, never `auth.uid()` (it is null there).
+- Dates inside SQL use `public.tenant_today(p_tenant_id)` (tenant time zone, default `Europe/Zurich`), not `timezone('utc', now())::date`.
 - Run new migrations as a single transaction with smoke tests in a savepoint, commit only when they pass, and keep them additive unless the owner approves a structural change.

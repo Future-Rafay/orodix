@@ -76,13 +76,12 @@ Every change was dry-run in a transaction with smoke tests and committed only wh
 | `035` | POS functions check the server-verified user |
 
 ## 4. Remaining issues
-Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dashboard stopping at 1,000 rows, the invoice editor and the saved invoice showing different totals, guest checkout overwriting existing customers (`sql/037`), the POS price mismatch, the missing storefront stock check, and the stale invoice function bodies (`sql/038`). All are live and pushed.
+Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dashboard stopping at 1,000 rows, the invoice editor and the saved invoice showing different totals, guest checkout overwriting existing customers (`sql/037`), the POS price mismatch, the missing storefront stock check, the stale invoice function bodies (`sql/038`), deactivated members still passing access checks (`sql/039`), and the Ponytail cleanup (7 unused POS actions removed, duplicated helpers shared, invoice-level discount blocked until VAT is correct). All are live and pushed.
 
 Still open:
 1. **Walk-in POS sales are booked to the oldest customer.** This needs a product decision (a "Walk-in" customer).
 2. **The POS preview price differs from the server price for customers with special pricing.**
 3. **Storefront stock is never checked.**
-5. **Lean items:** the tenant membership check is copied in about 17 places, plus duplicate helpers and 7 unused POS wrapper actions.
 
 ## 5. Manual steps
 - **Real email sending:** add `RESEND_API_KEY` and `MARKETING_EMAIL_FROM` to the environment, and verify the sending domain in Resend.
