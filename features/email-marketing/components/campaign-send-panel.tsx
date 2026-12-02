@@ -26,7 +26,8 @@ export function CampaignSendPanel({ tenantId, campaignId, mode, audienceCount = 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-  const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t("errors.generic"));
+  // Unknown codes are provider messages (e.g. "API key is invalid"): show them so the cause is visible.
+  const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : `${t("errors.generic")} (${code})`);
   const showCounts = (counts?: { sent: number; failed: number; cancelled: number }) =>
     setMessage({ tone: "success", text: t("send.result", counts ?? { sent: 0, failed: 0, cancelled: 0 }) });
 
