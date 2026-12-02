@@ -76,13 +76,12 @@ Every change was dry-run in a transaction with smoke tests and committed only wh
 | `035` | POS functions check the server-verified user |
 
 ## 4. Remaining issues
-Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dashboard stopping at 1,000 rows, the invoice editor and the saved invoice showing different totals, and guest checkout overwriting existing customers (`sql/037`). All are live and pushed.
+Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dashboard stopping at 1,000 rows, the invoice editor and the saved invoice showing different totals, guest checkout overwriting existing customers (`sql/037`), the POS price mismatch, the missing storefront stock check, and the stale invoice function bodies (`sql/038`). All are live and pushed.
 
 Still open:
 1. **Walk-in POS sales are booked to the oldest customer.** This needs a product decision (a "Walk-in" customer).
 2. **The POS preview price differs from the server price for customers with special pricing.**
 3. **Storefront stock is never checked.**
-4. **Some older function bodies in production are stale:** `apply_invoice_payment`, `log_invoice_reminder` and `finalize_invoice_issue`. They are safe now because only the server can call them.
 5. **Lean items:** the tenant membership check is copied in about 17 places, plus duplicate helpers and 7 unused POS wrapper actions.
 
 ## 5. Manual steps
