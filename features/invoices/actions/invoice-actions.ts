@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 
 import {
   invoiceDraftSchema,
@@ -181,6 +181,7 @@ export async function saveInvoiceDraftAction(params: {
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
     redirect(buildLocalePath(params.locale, `/sales/invoices/${created.id}`));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
@@ -200,6 +201,7 @@ export async function issueInvoiceAction(params: {
     revalidatePath(buildLocalePath(params.locale, "/settings/subscription"));
     redirect(buildLocalePath(params.locale, `/sales/invoices/${params.invoiceId}`));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
@@ -248,6 +250,7 @@ export async function recordInvoicePaymentAction(params: {
     revalidatePath(buildLocalePath(params.locale, "/sales/payments"));
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
@@ -284,6 +287,7 @@ export async function saveReminderSettingsAction(params: {
     revalidatePath(buildLocalePath(params.locale, "/sales/reminders/settings"));
     redirect(buildLocalePath(params.locale, "/sales/reminders/settings"));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
@@ -380,6 +384,7 @@ export async function sendReminderAction(params: {
     revalidatePath(buildLocalePath(params.locale, `/sales/invoices/${params.invoiceId}`));
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
@@ -506,6 +511,7 @@ export async function duplicateInvoiceAction(params: {
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
     redirect(buildLocalePath(params.locale, `/sales/invoices/${created.id}`));
   } catch (error) {
+    unstable_rethrow(error);
     if (error instanceof Error) {
       return { status: "error", message: error.message } satisfies ActionError;
     }
