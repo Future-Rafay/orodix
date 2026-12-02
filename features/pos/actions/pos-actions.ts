@@ -2755,48 +2755,6 @@ export async function completePosReturnAction(params: {
   }
 }
 
-export async function holdPosSale(
-  params: Parameters<typeof holdPosSaleAction>[0],
-) {
-  return holdPosSaleAction(params);
-}
-
-export async function resumeHeldPosSale(
-  params: Parameters<typeof resumeHeldPosSaleAction>[0],
-) {
-  return resumeHeldPosSaleAction(params);
-}
-
-export async function cancelHeldPosSale(
-  params: Parameters<typeof cancelHeldPosSaleAction>[0],
-) {
-  return cancelHeldPosSaleAction(params);
-}
-
-export async function listHeldPosSales(
-  params: Parameters<typeof listHeldPosSalesAction>[0],
-) {
-  return listHeldPosSalesAction(params);
-}
-
-export async function lookupPosReceipt(
-  params: Parameters<typeof lookupPosReturnSaleAction>[0],
-) {
-  return lookupPosReturnSaleAction(params);
-}
-
-export async function createPosReturn(
-  params: Parameters<typeof completePosReturnAction>[0],
-) {
-  return completePosReturnAction(params);
-}
-
-export async function createRefund(
-  params: Parameters<typeof completePosReturnAction>[0],
-) {
-  return completePosReturnAction(params);
-}
-
 export async function savePosDashboardLayoutAction(params: {
   locale: Locale;
   tenantId: string;

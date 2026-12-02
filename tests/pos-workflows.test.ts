@@ -569,7 +569,7 @@ describe("POS workflow rules", () => {
     expect(sql).toContain("create table if not exists public.pos_held_sales");
     expect(source).toContain("holdPosSaleAction");
     expect(source).toContain("listHeldPosSalesAction");
-    expect(source).toContain("export async function holdPosSale");
+    expect(source).toContain("export async function holdPosSaleAction");
     expect(source).toContain("validateOpenTerminalSession");
     expect(source).toContain("pos_sale_held");
     expect(source).not.toContain("pos_sale_held_completed");
@@ -582,11 +582,11 @@ describe("POS workflow rules", () => {
     );
 
     expect(source).toContain("resumeHeldPosSaleAction");
-    expect(source).toContain("export async function resumeHeldPosSale");
+    expect(source).toContain("export async function resumeHeldPosSaleAction");
     expect(source).toContain("cartPayload");
     expect(source).toContain("status: \"resumed\"");
     expect(source).toContain("cancelHeldPosSaleAction");
-    expect(source).toContain("export async function cancelHeldPosSale");
+    expect(source).toContain("export async function cancelHeldPosSaleAction");
     expect(source).toContain("status: \"canceled\"");
     expect(source).toContain("heldSale.held_by !== actor.user.id");
   });
@@ -597,9 +597,8 @@ describe("POS workflow rules", () => {
       "utf8",
     );
 
-    expect(source).toContain("export async function lookupPosReceipt");
-    expect(source).toContain("export async function createPosReturn");
-    expect(source).toContain("export async function createRefund");
+    expect(source).toContain("export async function lookupPosReturnSaleAction");
+    expect(source).toContain("export async function completePosReturnAction");
     // Not exported: a "use server" file may only export async functions, or the production build fails.
     expect(source).toContain("function buildReturnReceiptPayload");
     expect(source).not.toContain("export function buildReturnReceiptPayload");
