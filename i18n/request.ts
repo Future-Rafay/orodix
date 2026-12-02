@@ -2,6 +2,24 @@ import { getRequestConfig } from "next-intl/server";
 
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
 
+type Messages = Record<string, unknown>;
+
+const isObject = (value: unknown): value is Messages => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/**
+ * Later files win on the same key, as before, but nested namespaces are merged instead of replaced:
+ * a shallow spread let the base file drop whole sections (e.g. Navigation.operations in de/fr).
+ */
+export function mergeMessages(...sources: Messages[]): Messages {
+  const result: Messages = {};
+  for (const source of sources) {
+    for (const [key, value] of Object.entries(source)) {
+      result[key] = isObject(value) && isObject(result[key]) ? mergeMessages(result[key] as Messages, value) : value;
+    }
+  }
+  return result;
+}
+
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   let locale: Locale = defaultLocale;
@@ -10,18 +28,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = requested;
   }
 
-  const [
-    commonMessages,
-    navigationMessages,
-    authMessages,
-    itemsMessages,
-    customersMessages,
-    invoicesMessages,
-    baseMessages,
-    catalogMessages,
-    salesMessages,
-    operationsMessages,
-  ] = await Promise.all([
+  const sources = await Promise.all([
     import(`../messages/common.${locale}.json`),
     import(`../messages/navigation.${locale}.json`),
     import(`../messages/auth.${locale}.json`),
@@ -32,21 +39,11 @@ export default getRequestConfig(async ({ requestLocale }) => {
     import(`../messages/catalog.${locale}.json`),
     import(`../messages/sales.${locale}.json`),
     import(`../messages/operations.${locale}.json`),
+    import(`../messages/email-marketing.${locale}.json`),
   ]);
 
   return {
     locale,
-    messages: {
-      ...commonMessages.default,
-      ...navigationMessages.default,
-      ...authMessages.default,
-      ...itemsMessages.default,
-      ...customersMessages.default,
-      ...invoicesMessages.default,
-      ...baseMessages.default,
-      ...catalogMessages.default,
-      ...salesMessages.default,
-      ...operationsMessages.default,
-    },
+    messages: mergeMessages(...sources.map((source) => source.default as Messages)),
   };
 });
