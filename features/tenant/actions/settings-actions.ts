@@ -47,10 +47,14 @@ export async function saveCompanySettingsAction(params: {
     logo_path: parsed.data.logoPath || null,
   };
 
-  const { error } = await supabase.from("tenants").update(payload).eq("id", params.tenantId);
+  const { data: updated, error } = await supabase.from("tenants").update(payload).eq("id", params.tenantId).select("id");
 
   if (error) {
     return { status: "error", message: "save-failed" } satisfies SettingsActionResult;
+  }
+  // RLS lets only owners/admins update the tenant; for anyone else the update silently changes 0 rows.
+  if (!updated?.length) {
+    return { status: "error", message: "forbidden" } satisfies SettingsActionResult;
   }
 
   revalidatePath(buildLocalePath(params.locale, appRoutePaths.company));
