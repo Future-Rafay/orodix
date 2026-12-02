@@ -22,6 +22,7 @@ import {
   validateTransferReceipt,
 } from "@/features/operations/server/engine";
 import { listNotificationTemplates } from "@/features/operations/server/repository";
+import { managerRoles, memberRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Locale } from "@/lib/i18n";
@@ -63,6 +64,7 @@ export async function createReservationAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/reservations"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data } = await admin
     .from("inventory_reservations")
@@ -114,6 +116,7 @@ export async function releaseReservationAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/reservations"));
   }
 
+  await requireTenantRole(tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: reservation } = await admin
     .from("inventory_reservations")
@@ -171,6 +174,7 @@ export async function createTransferAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/transfers"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: transfer } = await admin
     .from("inventory_transfers")
@@ -222,6 +226,7 @@ export async function sendTransferAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/transfers"));
   }
 
+  await requireTenantRole(tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: transfer } = await admin
     .from("inventory_transfers")
@@ -304,6 +309,7 @@ export async function receiveTransferAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/transfers"));
   }
 
+  await requireTenantRole(tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: transfer } = await admin
     .from("inventory_transfers")
@@ -403,6 +409,7 @@ export async function createReturnAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/returns"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: returnRow } = await admin
     .from("returns")
@@ -462,6 +469,7 @@ export async function completeReturnAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/returns"));
   }
 
+  await requireTenantRole(tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const { data: returnRow } = await admin
     .from("returns")
@@ -583,6 +591,7 @@ export async function createPromotionAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/promotions"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, managerRoles);
   const admin = createSupabaseAdminClient();
   const { data } = await admin
     .from("promotions")
@@ -634,6 +643,7 @@ export async function createCouponCodeAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/promotions"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, managerRoles);
   const admin = createSupabaseAdminClient();
   await admin.from("coupon_codes").insert({
     tenant_id: parsed.data.tenantId,
@@ -663,6 +673,7 @@ export async function createNotificationTemplateAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/notifications"));
   }
 
+  await requireTenantRole(parsed.data.tenantId, managerRoles);
   const admin = createSupabaseAdminClient();
   await admin.from("notification_templates").insert({
     tenant_id: parsed.data.tenantId,
@@ -688,6 +699,7 @@ export async function triggerNotificationEventAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/operations/notifications"));
   }
 
+  await requireTenantRole(tenantId, memberRoles);
   const admin = createSupabaseAdminClient();
   const templates = await listNotificationTemplates(tenantId);
   const { data: event } = await admin
