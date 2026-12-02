@@ -1,0 +1,221 @@
+{
+  "Ecommerce": {
+    "admin": {
+      "storefronts": {
+        "title": "Storefronts",
+        "description": "Verwalten Sie die Onlineshops, die Ihren Katalog mit gemeinsamem Bestand, gemeinsamen Preisen und gemeinsamer Fakturierung verkaufen.",
+        "summary": "{count, plural, =0 {Keine Storefronts} one {# Storefront} other {# Storefronts}}",
+        "existingTitle": "Ihre Storefronts",
+        "existingDescription": "Öffnen Sie eine Storefront, um Produkte, Navigation, Theme und Bestellungen zu verwalten.",
+        "emptyTitle": "Noch keine Storefronts",
+        "emptyDescription": "Erstellen Sie mit dem Formular auf dieser Seite Ihre erste Storefront, um online zu verkaufen.",
+        "open": "Verwalten",
+        "visit": "Shop ansehen",
+        "createTitle": "Storefront erstellen",
+        "createDescription": "Legen Sie Name, URL-Code, Sprache und Währung fest. Produkte können Sie danach veröffentlichen.",
+        "fields": {
+          "name": "Name der Storefront",
+          "code": "URL-Code",
+          "defaultLocale": "Standardsprache",
+          "currency": "Währung",
+          "stockPolicy": "Bestandsanzeige"
+        },
+        "stockPolicies": {
+          "availableOnly": "Nur Produkte an Lager anzeigen",
+          "showAll": "Alle Produkte mit Bestand anzeigen",
+          "hideNumbers": "Alle Produkte ohne Bestandszahlen anzeigen"
+        },
+        "createAction": "Storefront erstellen"
+      },
+      "storefrontDetail": {
+        "description": "Einstellungen und Verknüpfungen für die Storefront {code}.",
+        "visit": "Shop ansehen",
+        "theme": "Theme bearbeiten",
+        "cards": {
+          "locales": "Sprachen",
+          "localesDescription": "Sprachen, in denen Kunden einkaufen können.",
+          "currency": "Währung",
+          "currencyDescription": "Währung für Preise und Bestellungen.",
+          "stockPolicy": "Bestandsanzeige",
+          "stockPolicyDescription": "Wie die Verfügbarkeit den Kunden angezeigt wird.",
+          "checkoutMode": "Gastbestellung",
+          "checkoutModeDescription": "Ob Kunden ohne Konto bestellen können."
+        },
+        "links": {
+          "products": "Produkte",
+          "navigation": "Navigation",
+          "orders": "Bestellungen"
+        }
+      },
+      "navigation": {
+        "title": "Navigation",
+        "description": "Menülinks, die Kunden in {name} sehen.",
+        "existingTitle": "Menülinks",
+        "existingDescription": "Links, die aktuell im Menü der Storefront angezeigt werden, in Anzeigereihenfolge.",
+        "createTitle": "Menülink hinzufügen",
+        "createDescription": "Wählen Sie Linktyp und Ziel und erfassen Sie die Bezeichnung in jeder Sprache.",
+        "fields": {
+          "type": "Linktyp",
+          "targetRef": "Ziel (Slug oder URL)",
+          "labelEn": "Bezeichnung (Englisch)",
+          "labelDe": "Bezeichnung (Deutsch)",
+          "labelFr": "Bezeichnung (Französisch)"
+        },
+        "types": {
+          "category": "Kategorie",
+          "collection": "Kollektion",
+          "customPage": "Eigene Seite",
+          "searchPreset": "Gespeicherte Suche",
+          "externalLink": "Externer Link"
+        },
+        "save": "Link speichern"
+      },
+      "orders": {
+        "title": "Onlinebestellungen",
+        "description": "Bestellungen aus {name}.",
+        "columns": {
+          "order": "Bestellung",
+          "customer": "Kunde",
+          "financialStatus": "Zahlungsstatus",
+          "fulfillmentStatus": "Versandstatus",
+          "total": "Total"
+        }
+      },
+      "orderDetail": {
+        "description": "Details der Onlinebestellung mit Kunde, Zahlungs- und Versandstatus.",
+        "cards": {
+          "customer": "Kunde",
+          "financial": "Zahlungsstatus",
+          "fulfillment": "Versandstatus"
+        },
+        "columns": {
+          "description": "Beschreibung",
+          "quantity": "Menge",
+          "unitPrice": "Einzelpreis",
+          "tax": "MWST",
+          "total": "Total"
+        }
+      },
+      "products": {
+        "title": "Produkte",
+        "description": "Legen Sie fest, welche Katalogartikel in {name} veröffentlicht werden, und bestimmen Sie URL-Slug und Kategorie.",
+        "searchPlaceholder": "Nach Name oder SKU suchen",
+        "apply": "Suchen",
+        "columns": {
+          "item": "Artikel",
+          "status": "Status",
+          "price": "Preis",
+          "slug": "URL-Slug",
+          "action": "Veröffentlichung"
+        },
+        "draft": "Nicht veröffentlicht",
+        "publish": "Veröffentlichen",
+        "unpublish": "Zurückziehen"
+      },
+      "theme": {
+        "title": "Theme",
+        "description": "Passen Sie das Erscheinungsbild von {name} an.",
+        "formTitle": "Theme-Einstellungen",
+        "formDescription": "Farben als Hex-Wert angeben, z. B. #14532d. Änderungen gelten nach dem Speichern für die öffentliche Storefront.",
+        "fields": {
+          "primaryColor": "Primärfarbe",
+          "secondaryColor": "Sekundärfarbe",
+          "surfaceStyle": "Flächenstil",
+          "typography": "Schrift"
+        },
+        "save": "Theme speichern"
+      }
+    },
+    "storefront": {
+      "intro": "Durchsuchen Sie die Produkte dieser Storefront und grenzen Sie den Katalog mit Suche, Sortierung und Bestandsfiltern ein.",
+      "cart": "Warenkorb",
+      "search": "Suche",
+      "searchPlaceholder": "Produkte oder SKU suchen",
+      "apply": "Suchen",
+      "productFallback": "Öffnen Sie das Produkt, um Verfügbarkeit, Preise und Bestelloptionen zu prüfen.",
+      "viewProduct": "Produkt ansehen",
+      "viewProductNamed": "Produkt {title} ansehen",
+      "featuredBadge": "Empfohlen",
+      "pageSize": "Pro Seite",
+      "resultSummary": "{count} von {total} Produkten. Seite {page} von {totalPages}.",
+      "currentSort": "Sortierung: {sort}",
+      "emptyTitle": "Keine Produkte gefunden",
+      "emptyDescription": "Passen Sie Suche oder Filter an und versuchen Sie es erneut.",
+      "paginationLabel": "Seitennavigation des Katalogs",
+      "pageIndicator": "Seite {page} / {totalPages}",
+      "sort": {
+        "featured": "Empfohlene zuerst",
+        "priceAsc": "Preis aufsteigend",
+        "priceDesc": "Preis absteigend"
+      },
+      "stock": {
+        "all": "Alle Produkte",
+        "inStock": "An Lager"
+      },
+      "pagination": {
+        "first": "Erste",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "last": "Letzte"
+      }
+    },
+    "cart": {
+      "title": "Ihr Warenkorb",
+      "description": "Prüfen Sie Artikel und Mengen vor dem Bestellen.",
+      "continueShopping": "Weiter einkaufen",
+      "emptyTitle": "Ihr Warenkorb ist leer",
+      "emptyDescription": "Stöbern Sie im Shop und legen Sie Produkte in den Warenkorb.",
+      "linesTitle": "Artikel",
+      "updateCart": "Warenkorb aktualisieren",
+      "summaryTitle": "Bestellübersicht",
+      "subtotal": "Zwischentotal",
+      "tax": "MWST",
+      "total": "Total",
+      "checkout": "Zur Kasse"
+    },
+    "checkout": {
+      "title": "Kasse",
+      "description": "Erfassen Sie Ihre Kontakt- und Adressangaben und bestätigen Sie anschliessend Ihre Bestellung.",
+      "successTitle": "Vielen Dank für Ihre Bestellung",
+      "successDescription": "Ihre Bestellung {order} ist bei uns eingegangen.",
+      "customerTitle": "Ihre Angaben",
+      "customerDescription": "Für die Bearbeitung der Bestellung benötigen wir Ihre Kontakt- und Rechnungsangaben. Lassen Sie die Lieferadresse leer, wenn sie der Rechnungsadresse entspricht.",
+      "fields": {
+        "fullName": "Vor- und Nachname",
+        "companyName": "Firma (optional)",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "billingLine1": "Rechnungsadresse",
+        "billingLine2": "Adresszusatz (optional)",
+        "billingPostalCode": "PLZ",
+        "billingCity": "Ort",
+        "billingCountry": "Land",
+        "shippingLine1": "Lieferadresse (falls abweichend)",
+        "shippingLine2": "Adresszusatz Lieferadresse",
+        "shippingPostalCode": "PLZ Lieferadresse",
+        "shippingCity": "Ort Lieferadresse",
+        "shippingCountry": "Land Lieferadresse",
+        "paymentOption": "Zahlungsart",
+        "orderNote": "Bemerkung zur Bestellung (optional)",
+        "providerReference": "Zahlungsreferenz (optional)"
+      },
+      "createSession": "Weiter zur Bestellübersicht",
+      "summaryTitle": "Bestellübersicht",
+      "summaryDescription": "Die Beträge werden mit den aktuellen Preisen und Steuern berechnet.",
+      "subtotal": "Zwischentotal",
+      "tax": "MWST",
+      "total": "Total",
+      "placeOrder": "Bestellung absenden",
+      "sessionHint": "Speichern Sie zuerst Ihre Angaben. Danach können Sie hier Ihre Bestellung absenden."
+    },
+    "product": {
+      "back": "Zurück zum Shop",
+      "fallbackDescription": "Für dieses Produkt ist noch keine Beschreibung verfügbar.",
+      "quantity": "Menge",
+      "addToCart": "In den Warenkorb",
+      "details": "Produktdetails",
+      "sku": "SKU",
+      "taxNote": "MWST-Satz: {rate} %"
+    }
+  }
+}

@@ -649,7 +649,8 @@
       "openRegister": "Demarrer la session"
     },
     "terminal": {
-      "description": "Vente tactile, lecture scanner et finalisation cote serveur."
+      "description": "Vente tactile, lecture scanner et finalisation cote serveur.",
+      "closeSession": "Fermer la session"
     },
     "session": {
       "openTitle": "Ouvrir la session de caisse",
@@ -1130,41 +1131,6 @@
       "emptyTitle": "Aucun detail de facturation",
       "emptyDescription": "Les details de facturation apparaitront ici quand l'abonnement sera relie.",
       "search": "Rechercher dans la facturation"
-    }
-  },
-  "Ecommerce": {
-    "storefront": {
-      "intro": "Parcourez les produits de cette vitrine et affinez le catalogue avec la recherche, le tri et les filtres de stock.",
-      "cart": "Panier",
-      "search": "Recherche",
-      "searchPlaceholder": "Rechercher produits ou SKU",
-      "apply": "Rechercher",
-      "productFallback": "Ouvrez le produit pour consulter la disponibilite, le prix et les options de commande.",
-      "viewProduct": "Voir le produit",
-      "viewProductNamed": "Voir le produit {title}",
-      "featuredBadge": "Mis en avant",
-      "pageSize": "Par page",
-      "resultSummary": "{count} sur {total} produits. Page {page} sur {totalPages}.",
-      "currentSort": "Tri : {sort}",
-      "emptyTitle": "Aucun produit trouve",
-      "emptyDescription": "Ajustez la recherche ou les filtres puis reessayez.",
-      "paginationLabel": "Pagination du catalogue",
-      "pageIndicator": "Page {page} / {totalPages}",
-      "sort": {
-        "featured": "Mis en avant d'abord",
-        "priceAsc": "Prix croissant",
-        "priceDesc": "Prix decroissant"
-      },
-      "stock": {
-        "all": "Tout le stock",
-        "inStock": "En stock"
-      },
-      "pagination": {
-        "first": "Premiere",
-        "previous": "Precedente",
-        "next": "Suivante",
-        "last": "Derniere"
-      }
     }
   },
   "Settings": {

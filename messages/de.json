@@ -649,7 +649,8 @@
       "openRegister": "Sitzung starten"
     },
     "terminal": {
-      "description": "Touch-orientierter Verkauf mit Scanner-Eingabe und serverseitigem Abschluss."
+      "description": "Touch-orientierter Verkauf mit Scanner-Eingabe und serverseitigem Abschluss.",
+      "closeSession": "Sitzung schliessen"
     },
     "session": {
       "openTitle": "Kassensitzung oeffnen",
@@ -1130,41 +1131,6 @@
       "emptyTitle": "Noch keine Abrechnungsdetails",
       "emptyDescription": "Abrechnungsdetails erscheinen hier, sobald die Aboabrechnung verbunden ist.",
       "search": "Abrechnungsdetails suchen"
-    }
-  },
-  "Ecommerce": {
-    "storefront": {
-      "intro": "Durchsuchen Sie Produkte dieser Storefront und grenzen Sie den Katalog mit Suche, Sortierung und Bestandfiltern ein.",
-      "cart": "Warenkorb",
-      "search": "Suche",
-      "searchPlaceholder": "Produkte oder SKU suchen",
-      "apply": "Suchen",
-      "productFallback": "Oeffnen Sie das Produkt, um Verfuegbarkeit, Preise und Checkout-Optionen zu pruefen.",
-      "viewProduct": "Produkt ansehen",
-      "viewProductNamed": "Produkt {title} ansehen",
-      "featuredBadge": "Empfohlen",
-      "pageSize": "Pro Seite",
-      "resultSummary": "{count} von {total} Produkten. Seite {page} von {totalPages}.",
-      "currentSort": "Sortierung: {sort}",
-      "emptyTitle": "Keine Produkte gefunden",
-      "emptyDescription": "Passen Sie Suche oder Filter an und versuchen Sie es erneut.",
-      "paginationLabel": "Katalog-Paginierung",
-      "pageIndicator": "Seite {page} / {totalPages}",
-      "sort": {
-        "featured": "Empfohlen zuerst",
-        "priceAsc": "Preis aufsteigend",
-        "priceDesc": "Preis absteigend"
-      },
-      "stock": {
-        "all": "Alle Bestaende",
-        "inStock": "Auf Lager"
-      },
-      "pagination": {
-        "first": "Erste",
-        "previous": "Zurueck",
-        "next": "Weiter",
-        "last": "Letzte"
-      }
     }
   },
   "Settings": {

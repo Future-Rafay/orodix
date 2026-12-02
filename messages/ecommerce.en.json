@@ -1,0 +1,221 @@
+{
+  "Ecommerce": {
+    "admin": {
+      "storefronts": {
+        "title": "Storefronts",
+        "description": "Manage the online shops that sell your catalog with shared stock, pricing, and invoicing.",
+        "summary": "{count, plural, =0 {No storefronts} one {# storefront} other {# storefronts}}",
+        "existingTitle": "Your storefronts",
+        "existingDescription": "Open a storefront to manage products, navigation, theme, and orders.",
+        "emptyTitle": "No storefronts yet",
+        "emptyDescription": "Create your first storefront with the form on this page to start selling online.",
+        "open": "Manage",
+        "visit": "View shop",
+        "createTitle": "Create storefront",
+        "createDescription": "Set the name, URL code, language, and currency. You can publish products afterwards.",
+        "fields": {
+          "name": "Storefront name",
+          "code": "URL code",
+          "defaultLocale": "Default language",
+          "currency": "Currency",
+          "stockPolicy": "Stock display"
+        },
+        "stockPolicies": {
+          "availableOnly": "Show only products in stock",
+          "showAll": "Show all products with stock levels",
+          "hideNumbers": "Show all products without stock numbers"
+        },
+        "createAction": "Create storefront"
+      },
+      "storefrontDetail": {
+        "description": "Storefront settings and shortcuts for {code}.",
+        "visit": "View shop",
+        "theme": "Edit theme",
+        "cards": {
+          "locales": "Languages",
+          "localesDescription": "Languages customers can shop in.",
+          "currency": "Currency",
+          "currencyDescription": "Currency used for prices and orders.",
+          "stockPolicy": "Stock display",
+          "stockPolicyDescription": "How availability is shown to customers.",
+          "checkoutMode": "Guest checkout",
+          "checkoutModeDescription": "Whether customers can order without an account."
+        },
+        "links": {
+          "products": "Products",
+          "navigation": "Navigation",
+          "orders": "Orders"
+        }
+      },
+      "navigation": {
+        "title": "Navigation",
+        "description": "Menu links shown to customers in {name}.",
+        "existingTitle": "Menu links",
+        "existingDescription": "Links currently shown in the storefront menu, in display order.",
+        "createTitle": "Add menu link",
+        "createDescription": "Choose the link type and target, then enter the label in each language.",
+        "fields": {
+          "type": "Link type",
+          "targetRef": "Target (slug or URL)",
+          "labelEn": "Label (English)",
+          "labelDe": "Label (German)",
+          "labelFr": "Label (French)"
+        },
+        "types": {
+          "category": "Category",
+          "collection": "Collection",
+          "customPage": "Custom page",
+          "searchPreset": "Saved search",
+          "externalLink": "External link"
+        },
+        "save": "Save link"
+      },
+      "orders": {
+        "title": "Online orders",
+        "description": "Orders placed in {name}.",
+        "columns": {
+          "order": "Order",
+          "customer": "Customer",
+          "financialStatus": "Payment status",
+          "fulfillmentStatus": "Fulfillment status",
+          "total": "Total"
+        }
+      },
+      "orderDetail": {
+        "description": "Online order details with customer, payment, and fulfillment status.",
+        "cards": {
+          "customer": "Customer",
+          "financial": "Payment status",
+          "fulfillment": "Fulfillment status"
+        },
+        "columns": {
+          "description": "Description",
+          "quantity": "Quantity",
+          "unitPrice": "Unit price",
+          "tax": "Tax",
+          "total": "Total"
+        }
+      },
+      "products": {
+        "title": "Products",
+        "description": "Choose which catalog items are published in {name} and set their URL slug and category.",
+        "searchPlaceholder": "Search by name or SKU",
+        "apply": "Search",
+        "columns": {
+          "item": "Item",
+          "status": "Status",
+          "price": "Price",
+          "slug": "URL slug",
+          "action": "Publishing"
+        },
+        "draft": "Not published",
+        "publish": "Publish",
+        "unpublish": "Unpublish"
+      },
+      "theme": {
+        "title": "Theme",
+        "description": "Adjust the look of {name}.",
+        "formTitle": "Theme settings",
+        "formDescription": "Colors use hex values such as #14532d. Changes apply to the public storefront after saving.",
+        "fields": {
+          "primaryColor": "Primary color",
+          "secondaryColor": "Secondary color",
+          "surfaceStyle": "Surface style",
+          "typography": "Font"
+        },
+        "save": "Save theme"
+      }
+    },
+    "storefront": {
+      "intro": "Browse products from this storefront and use search, sorting, and stock filters to narrow the catalog.",
+      "cart": "Cart",
+      "search": "Search",
+      "searchPlaceholder": "Search products or SKU",
+      "apply": "Search",
+      "productFallback": "Open the product to review availability, pricing, and checkout options.",
+      "viewProduct": "View product",
+      "viewProductNamed": "View product {title}",
+      "featuredBadge": "Featured",
+      "pageSize": "Per page",
+      "resultSummary": "Showing {count} of {total} products. Page {page} of {totalPages}.",
+      "currentSort": "Sort: {sort}",
+      "emptyTitle": "No products found",
+      "emptyDescription": "Adjust the search or filters and try again.",
+      "paginationLabel": "Catalog pagination",
+      "pageIndicator": "Page {page} / {totalPages}",
+      "sort": {
+        "featured": "Featured first",
+        "priceAsc": "Price low-high",
+        "priceDesc": "Price high-low"
+      },
+      "stock": {
+        "all": "All stock",
+        "inStock": "In stock"
+      },
+      "pagination": {
+        "first": "First",
+        "previous": "Previous",
+        "next": "Next",
+        "last": "Last"
+      }
+    },
+    "cart": {
+      "title": "Your cart",
+      "description": "Review your items and quantities before checkout.",
+      "continueShopping": "Continue shopping",
+      "emptyTitle": "Your cart is empty",
+      "emptyDescription": "Browse the shop and add products to your cart to get started.",
+      "linesTitle": "Items",
+      "updateCart": "Update cart",
+      "summaryTitle": "Order summary",
+      "subtotal": "Subtotal",
+      "tax": "VAT",
+      "total": "Total",
+      "checkout": "Proceed to checkout"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "description": "Enter your contact and address details, then confirm your order.",
+      "successTitle": "Thank you for your order",
+      "successDescription": "Your order {order} has been received.",
+      "customerTitle": "Your details",
+      "customerDescription": "We need your contact and billing details to process the order. Leave the shipping address empty if it matches the billing address.",
+      "fields": {
+        "fullName": "Full name",
+        "companyName": "Company (optional)",
+        "email": "Email",
+        "phone": "Phone",
+        "billingLine1": "Billing address",
+        "billingLine2": "Address line 2 (optional)",
+        "billingPostalCode": "Postal code",
+        "billingCity": "City",
+        "billingCountry": "Country",
+        "shippingLine1": "Shipping address (if different)",
+        "shippingLine2": "Shipping address line 2",
+        "shippingPostalCode": "Shipping postal code",
+        "shippingCity": "Shipping city",
+        "shippingCountry": "Shipping country",
+        "paymentOption": "Payment method",
+        "orderNote": "Note for your order (optional)",
+        "providerReference": "Payment reference (optional)"
+      },
+      "createSession": "Continue to order review",
+      "summaryTitle": "Order summary",
+      "summaryDescription": "Totals are calculated from current prices and taxes.",
+      "subtotal": "Subtotal",
+      "tax": "VAT",
+      "total": "Total",
+      "placeOrder": "Place order",
+      "sessionHint": "Save your details first. You can then place your order here."
+    },
+    "product": {
+      "back": "Back to shop",
+      "fallbackDescription": "No description is available for this product yet.",
+      "quantity": "Quantity",
+      "addToCart": "Add to cart",
+      "details": "Product details",
+      "sku": "SKU",
+      "taxNote": "VAT rate: {rate}%"
+    }
+  }
+}

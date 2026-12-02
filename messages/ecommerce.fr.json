@@ -1,0 +1,221 @@
+{
+  "Ecommerce": {
+    "admin": {
+      "storefronts": {
+        "title": "Vitrines en ligne",
+        "description": "Gérez les boutiques en ligne qui vendent votre catalogue avec un stock, des prix et une facturation partagés.",
+        "summary": "{count, plural, =0 {Aucune vitrine} one {# vitrine} other {# vitrines}}",
+        "existingTitle": "Vos vitrines",
+        "existingDescription": "Ouvrez une vitrine pour gérer les produits, la navigation, le thème et les commandes.",
+        "emptyTitle": "Aucune vitrine pour l’instant",
+        "emptyDescription": "Créez votre première vitrine avec le formulaire de cette page pour commencer à vendre en ligne.",
+        "open": "Gérer",
+        "visit": "Voir la boutique",
+        "createTitle": "Créer une vitrine",
+        "createDescription": "Définissez le nom, le code d’URL, la langue et la devise. Vous pourrez ensuite publier des produits.",
+        "fields": {
+          "name": "Nom de la vitrine",
+          "code": "Code d’URL",
+          "defaultLocale": "Langue par défaut",
+          "currency": "Devise",
+          "stockPolicy": "Affichage du stock"
+        },
+        "stockPolicies": {
+          "availableOnly": "Afficher uniquement les produits en stock",
+          "showAll": "Afficher tous les produits avec le niveau de stock",
+          "hideNumbers": "Afficher tous les produits sans les quantités en stock"
+        },
+        "createAction": "Créer la vitrine"
+      },
+      "storefrontDetail": {
+        "description": "Paramètres et raccourcis de la vitrine {code}.",
+        "visit": "Voir la boutique",
+        "theme": "Modifier le thème",
+        "cards": {
+          "locales": "Langues",
+          "localesDescription": "Langues dans lesquelles les clients peuvent faire leurs achats.",
+          "currency": "Devise",
+          "currencyDescription": "Devise utilisée pour les prix et les commandes.",
+          "stockPolicy": "Affichage du stock",
+          "stockPolicyDescription": "Manière dont la disponibilité est présentée aux clients.",
+          "checkoutMode": "Commande sans compte",
+          "checkoutModeDescription": "Indique si les clients peuvent commander sans créer de compte."
+        },
+        "links": {
+          "products": "Produits",
+          "navigation": "Navigation",
+          "orders": "Commandes"
+        }
+      },
+      "navigation": {
+        "title": "Navigation",
+        "description": "Liens de menu affichés aux clients dans {name}.",
+        "existingTitle": "Liens de menu",
+        "existingDescription": "Liens actuellement affichés dans le menu de la vitrine, dans l’ordre d’affichage.",
+        "createTitle": "Ajouter un lien de menu",
+        "createDescription": "Choisissez le type de lien et la cible, puis saisissez le libellé dans chaque langue.",
+        "fields": {
+          "type": "Type de lien",
+          "targetRef": "Cible (slug ou URL)",
+          "labelEn": "Libellé (anglais)",
+          "labelDe": "Libellé (allemand)",
+          "labelFr": "Libellé (français)"
+        },
+        "types": {
+          "category": "Catégorie",
+          "collection": "Collection",
+          "customPage": "Page personnalisée",
+          "searchPreset": "Recherche enregistrée",
+          "externalLink": "Lien externe"
+        },
+        "save": "Enregistrer le lien"
+      },
+      "orders": {
+        "title": "Commandes en ligne",
+        "description": "Commandes passées dans {name}.",
+        "columns": {
+          "order": "Commande",
+          "customer": "Client",
+          "financialStatus": "Statut du paiement",
+          "fulfillmentStatus": "Statut de l’expédition",
+          "total": "Total"
+        }
+      },
+      "orderDetail": {
+        "description": "Détails de la commande en ligne avec le client, le paiement et l’expédition.",
+        "cards": {
+          "customer": "Client",
+          "financial": "Statut du paiement",
+          "fulfillment": "Statut de l’expédition"
+        },
+        "columns": {
+          "description": "Description",
+          "quantity": "Quantité",
+          "unitPrice": "Prix unitaire",
+          "tax": "TVA",
+          "total": "Total"
+        }
+      },
+      "products": {
+        "title": "Produits",
+        "description": "Choisissez les articles du catalogue publiés dans {name} et définissez leur slug d’URL et leur catégorie.",
+        "searchPlaceholder": "Rechercher par nom ou SKU",
+        "apply": "Rechercher",
+        "columns": {
+          "item": "Article",
+          "status": "Statut",
+          "price": "Prix",
+          "slug": "Slug d’URL",
+          "action": "Publication"
+        },
+        "draft": "Non publié",
+        "publish": "Publier",
+        "unpublish": "Dépublier"
+      },
+      "theme": {
+        "title": "Thème",
+        "description": "Personnalisez l’apparence de {name}.",
+        "formTitle": "Paramètres du thème",
+        "formDescription": "Les couleurs s’indiquent en valeur hexadécimale, par exemple #14532d. Les modifications s’appliquent à la vitrine publique après l’enregistrement.",
+        "fields": {
+          "primaryColor": "Couleur principale",
+          "secondaryColor": "Couleur secondaire",
+          "surfaceStyle": "Style des surfaces",
+          "typography": "Police"
+        },
+        "save": "Enregistrer le thème"
+      }
+    },
+    "storefront": {
+      "intro": "Parcourez les produits de cette vitrine et affinez le catalogue avec la recherche, le tri et les filtres de stock.",
+      "cart": "Panier",
+      "search": "Recherche",
+      "searchPlaceholder": "Rechercher un produit ou un SKU",
+      "apply": "Rechercher",
+      "productFallback": "Ouvrez le produit pour consulter la disponibilité, le prix et les options de commande.",
+      "viewProduct": "Voir le produit",
+      "viewProductNamed": "Voir le produit {title}",
+      "featuredBadge": "Mis en avant",
+      "pageSize": "Par page",
+      "resultSummary": "{count} sur {total} produits. Page {page} sur {totalPages}.",
+      "currentSort": "Tri : {sort}",
+      "emptyTitle": "Aucun produit trouvé",
+      "emptyDescription": "Modifiez la recherche ou les filtres, puis réessayez.",
+      "paginationLabel": "Pagination du catalogue",
+      "pageIndicator": "Page {page} / {totalPages}",
+      "sort": {
+        "featured": "Mis en avant d’abord",
+        "priceAsc": "Prix croissant",
+        "priceDesc": "Prix décroissant"
+      },
+      "stock": {
+        "all": "Tous les produits",
+        "inStock": "En stock"
+      },
+      "pagination": {
+        "first": "Première",
+        "previous": "Précédente",
+        "next": "Suivante",
+        "last": "Dernière"
+      }
+    },
+    "cart": {
+      "title": "Votre panier",
+      "description": "Vérifiez vos articles et les quantités avant de passer commande.",
+      "continueShopping": "Continuer mes achats",
+      "emptyTitle": "Votre panier est vide",
+      "emptyDescription": "Parcourez la boutique et ajoutez des produits à votre panier.",
+      "linesTitle": "Articles",
+      "updateCart": "Mettre à jour le panier",
+      "summaryTitle": "Récapitulatif de la commande",
+      "subtotal": "Sous-total",
+      "tax": "TVA",
+      "total": "Total",
+      "checkout": "Passer la commande"
+    },
+    "checkout": {
+      "title": "Commande",
+      "description": "Saisissez vos coordonnées et votre adresse, puis confirmez votre commande.",
+      "successTitle": "Merci pour votre commande",
+      "successDescription": "Votre commande {order} a bien été reçue.",
+      "customerTitle": "Vos coordonnées",
+      "customerDescription": "Vos coordonnées et votre adresse de facturation sont nécessaires pour traiter la commande. Laissez l’adresse de livraison vide si elle est identique à l’adresse de facturation.",
+      "fields": {
+        "fullName": "Nom complet",
+        "companyName": "Entreprise (facultatif)",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "billingLine1": "Adresse de facturation",
+        "billingLine2": "Complément d’adresse (facultatif)",
+        "billingPostalCode": "NPA",
+        "billingCity": "Localité",
+        "billingCountry": "Pays",
+        "shippingLine1": "Adresse de livraison (si différente)",
+        "shippingLine2": "Complément d’adresse de livraison",
+        "shippingPostalCode": "NPA de livraison",
+        "shippingCity": "Localité de livraison",
+        "shippingCountry": "Pays de livraison",
+        "paymentOption": "Moyen de paiement",
+        "orderNote": "Remarque sur la commande (facultatif)",
+        "providerReference": "Référence de paiement (facultatif)"
+      },
+      "createSession": "Continuer vers le récapitulatif",
+      "summaryTitle": "Récapitulatif de la commande",
+      "summaryDescription": "Les montants sont calculés avec les prix et les taxes en vigueur.",
+      "subtotal": "Sous-total",
+      "tax": "TVA",
+      "total": "Total",
+      "placeOrder": "Confirmer la commande",
+      "sessionHint": "Enregistrez d’abord vos coordonnées. Vous pourrez ensuite confirmer votre commande ici."
+    },
+    "product": {
+      "back": "Retour à la boutique",
+      "fallbackDescription": "Aucune description n’est encore disponible pour ce produit.",
+      "quantity": "Quantité",
+      "addToCart": "Ajouter au panier",
+      "details": "Détails du produit",
+      "sku": "SKU",
+      "taxNote": "Taux de TVA : {rate} %"
+    }
+  }
+}

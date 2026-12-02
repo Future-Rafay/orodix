@@ -711,7 +711,8 @@
       "openRegister": "Open register"
     },
     "terminal": {
-      "description": "Touch-first selling, scanner-friendly lookup, and server-side sale completion."
+      "description": "Touch-first selling, scanner-friendly lookup, and server-side sale completion.",
+      "closeSession": "Close session"
     },
     "session": {
       "openTitle": "Open register session",
@@ -1193,41 +1194,6 @@
       "emptyTitle": "No billing details yet",
       "emptyDescription": "Billing details will appear here once subscription billing is connected.",
       "search": "Search billing details"
-    }
-  },
-  "Ecommerce": {
-    "storefront": {
-      "intro": "Browse products from this storefront and use search, sorting, and stock filters to narrow the catalog.",
-      "cart": "Cart",
-      "search": "Search",
-      "searchPlaceholder": "Search products or SKU",
-      "apply": "Search",
-      "productFallback": "Open the product to review availability, pricing, and checkout options.",
-      "viewProduct": "View product",
-      "viewProductNamed": "View product {title}",
-      "featuredBadge": "Featured",
-      "pageSize": "Per page",
-      "resultSummary": "Showing {count} of {total} products. Page {page} of {totalPages}.",
-      "currentSort": "Sort: {sort}",
-      "emptyTitle": "No products found",
-      "emptyDescription": "Adjust the search or filters and try again.",
-      "paginationLabel": "Catalog pagination",
-      "pageIndicator": "Page {page} / {totalPages}",
-      "sort": {
-        "featured": "Featured first",
-        "priceAsc": "Price low-high",
-        "priceDesc": "Price high-low"
-      },
-      "stock": {
-        "all": "All stock",
-        "inStock": "In stock"
-      },
-      "pagination": {
-        "first": "First",
-        "previous": "Previous",
-        "next": "Next",
-        "last": "Last"
-      }
     }
   },
   "Settings": {
