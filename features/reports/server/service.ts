@@ -2,6 +2,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/i18n";
 import type { BusinessReportKey } from "@/features/reports/content";
 import { todayIn } from "@/lib/dates";
+import { chunk, fetchAllRows } from "@/lib/postgrest";
 
 export type BusinessReportFilters = {
   branchId?: string;
@@ -989,32 +990,36 @@ export async function getBusinessReport(params: {
     params.key === "daily-sales" ||
     params.key === "monthly-sales-summary" ||
     params.key === "payments-received";
-  let invoiceQuery = supabase
-    .from("invoices")
-    .select(
-      "id, branch_id, customer_id, issue_date, due_date, status, sales_channel, document_number, subtotal_amount, discount_amount, total_amount, paid_amount, balance_amount, tax_amount, customer:customers(display_name, email, customer_group_id), branch:branches(name)",
-    )
-    .eq("tenant_id", params.tenantId)
-    .order("issue_date", { ascending: false });
+  const buildInvoiceQuery = () => {
+    let invoiceQuery = supabase
+      .from("invoices")
+      .select(
+        "id, branch_id, customer_id, issue_date, due_date, status, sales_channel, document_number, subtotal_amount, discount_amount, total_amount, paid_amount, balance_amount, tax_amount, customer:customers(display_name, email, customer_group_id), branch:branches(name)",
+      )
+      .eq("tenant_id", params.tenantId)
+      .order("issue_date", { ascending: false })
+      .order("id");
 
-  if (params.filters.branchId)
-    invoiceQuery = invoiceQuery.eq("branch_id", params.filters.branchId);
-  if (params.filters.customerId)
-    invoiceQuery = invoiceQuery.eq("customer_id", params.filters.customerId);
-  if (params.filters.channel)
-    invoiceQuery = invoiceQuery.eq("sales_channel", params.filters.channel);
-  if (params.filters.status)
-    invoiceQuery = invoiceQuery.eq("status", params.filters.status);
-  if (dateFrom) invoiceQuery = invoiceQuery.gte("issue_date", dateFrom);
-  if (dateTo) invoiceQuery = invoiceQuery.lte("issue_date", dateTo);
-  if (params.filters.overdueOnly)
-    invoiceQuery = invoiceQuery
-      .gt("balance_amount", 0)
-      .lt("due_date", currentDate);
+    if (params.filters.branchId)
+      invoiceQuery = invoiceQuery.eq("branch_id", params.filters.branchId);
+    if (params.filters.customerId)
+      invoiceQuery = invoiceQuery.eq("customer_id", params.filters.customerId);
+    if (params.filters.channel)
+      invoiceQuery = invoiceQuery.eq("sales_channel", params.filters.channel);
+    if (params.filters.status)
+      invoiceQuery = invoiceQuery.eq("status", params.filters.status);
+    if (dateFrom) invoiceQuery = invoiceQuery.gte("issue_date", dateFrom);
+    if (dateTo) invoiceQuery = invoiceQuery.lte("issue_date", dateTo);
+    if (params.filters.overdueOnly)
+      invoiceQuery = invoiceQuery
+        .gt("balance_amount", 0)
+        .lt("due_date", currentDate);
+    return invoiceQuery;
+  };
 
-  const { data: rawInvoices, error } = await invoiceQuery;
-
-  if (error) throw error;
+  const rawInvoices = await fetchAllRows((from, to) =>
+    buildInvoiceQuery().range(from, to),
+  );
 
   const invoiceDataset = (rawInvoices ?? []).map((invoice) => ({
     ...invoice,
@@ -1036,31 +1041,35 @@ export async function getBusinessReport(params: {
     const paymentInvoiceFilters = buildPaymentScopedInvoiceFilters(
       params.filters,
     );
-    let paymentInvoiceQuery = supabase
-      .from("invoices")
-      .select("id, customer:customers(customer_group_id)")
-      .eq("tenant_id", params.tenantId);
+    const buildPaymentInvoiceQuery = () => {
+      let paymentInvoiceQuery = supabase
+        .from("invoices")
+        .select("id, customer:customers(customer_group_id)")
+        .eq("tenant_id", params.tenantId)
+        .order("id");
 
-    if (paymentInvoiceFilters.branchId)
-      paymentInvoiceQuery = paymentInvoiceQuery.eq(
-        "branch_id",
-        paymentInvoiceFilters.branchId,
-      );
-    if (paymentInvoiceFilters.customerId)
-      paymentInvoiceQuery = paymentInvoiceQuery.eq(
-        "customer_id",
-        paymentInvoiceFilters.customerId,
-      );
-    if (paymentInvoiceFilters.channel)
-      paymentInvoiceQuery = paymentInvoiceQuery.eq(
-        "sales_channel",
-        paymentInvoiceFilters.channel,
-      );
+      if (paymentInvoiceFilters.branchId)
+        paymentInvoiceQuery = paymentInvoiceQuery.eq(
+          "branch_id",
+          paymentInvoiceFilters.branchId,
+        );
+      if (paymentInvoiceFilters.customerId)
+        paymentInvoiceQuery = paymentInvoiceQuery.eq(
+          "customer_id",
+          paymentInvoiceFilters.customerId,
+        );
+      if (paymentInvoiceFilters.channel)
+        paymentInvoiceQuery = paymentInvoiceQuery.eq(
+          "sales_channel",
+          paymentInvoiceFilters.channel,
+        );
 
-    const { data: paymentScopedInvoices, error: paymentScopedInvoiceError } =
-      await paymentInvoiceQuery;
-    if (paymentScopedInvoiceError) throw paymentScopedInvoiceError;
-    paymentScopedInvoiceIds = (paymentScopedInvoices ?? [])
+      return paymentInvoiceQuery;
+    };
+    const paymentScopedInvoices = await fetchAllRows((from, to) =>
+      buildPaymentInvoiceQuery().range(from, to),
+    );
+    paymentScopedInvoiceIds = paymentScopedInvoices
       .filter((invoice) => {
         const customer = Array.isArray(invoice.customer)
           ? invoice.customer[0]
@@ -1073,47 +1082,58 @@ export async function getBusinessReport(params: {
       .map((invoice) => invoice.id);
   }
 
-  const paymentQuery =
-    reportNeedsPayments && paymentScopedInvoiceIds.length > 0
-      ? (() => {
-          let query = supabase
-            .from("invoice_payments")
-            .select(
-              "id, invoice_id, payment_date, payment_method, amount, reference, invoice:invoices(document_number, sales_channel, customer:customers(display_name), branch:branches(name))",
-            )
-            .eq("tenant_id", params.tenantId)
-            .in("invoice_id", paymentScopedInvoiceIds)
-            .order("payment_date", { ascending: false });
-          if (params.filters.paymentMethod)
-            query = query.eq("payment_method", params.filters.paymentMethod);
-          if (dateFrom) query = query.gte("payment_date", dateFrom);
-          if (dateTo) query = query.lte("payment_date", dateTo);
-          return query;
-        })()
-      : null;
-
-  if (invoiceIds.length > 0 || paymentQuery) {
-    const [
-      { data: rawPayments, error: paymentError },
-      { data: rawLines, error: lineError },
-    ] = await Promise.all([
-      paymentQuery ?? Promise.resolve({ data: [], error: null }),
-      supabase
-        .from("invoice_lines")
-        .select(
-          "invoice_id, item_id, tax_profile_id, description, quantity, line_total, line_tax_amount, tax_rate, item:catalog_items(sku, name_translations, category_id, subcategory_id), taxProfile:tax_profiles(code, name)",
-        )
-        .eq("tenant_id", params.tenantId)
-        .in(
-          "invoice_id",
-          invoiceIds.length > 0
-            ? invoiceIds
-            : ["00000000-0000-0000-0000-000000000000"],
+  const buildPaymentQuery = (ids: string[]) => {
+    let query = supabase
+      .from("invoice_payments")
+      .select(
+        "id, invoice_id, payment_date, payment_method, amount, reference, invoice:invoices(document_number, sales_channel, customer:customers(display_name), branch:branches(name))",
+      )
+      .eq("tenant_id", params.tenantId)
+      .in("invoice_id", ids)
+      .order("payment_date", { ascending: false })
+      .order("id");
+    if (params.filters.paymentMethod)
+      query = query.eq("payment_method", params.filters.paymentMethod);
+    if (dateFrom) query = query.gte("payment_date", dateFrom);
+    if (dateTo) query = query.lte("payment_date", dateTo);
+    return query;
+  };
+  const buildLineQuery = (ids: string[]) =>
+    supabase
+      .from("invoice_lines")
+      .select(
+        "invoice_id, item_id, tax_profile_id, description, quantity, line_total, line_tax_amount, tax_rate, item:catalog_items(sku, name_translations, category_id, subcategory_id), taxProfile:tax_profiles(code, name)",
+      )
+      .eq("tenant_id", params.tenantId)
+      .in("invoice_id", ids)
+      .order("id");
+  const readByIds = async <T>(
+    ids: string[],
+    build: (ids: string[]) => {
+      range: (
+        from: number,
+        to: number,
+      ) => PromiseLike<{ data: T[] | null; error: unknown }>;
+    },
+  ) =>
+    (
+      await Promise.all(
+        chunk(ids).map((batch) =>
+          fetchAllRows((from, to) => build(batch).range(from, to)),
         ),
-    ]);
+      )
+    ).flat();
 
-    if (paymentError) throw paymentError;
-    if (lineError) throw lineError;
+  if (
+    invoiceIds.length > 0 ||
+    (reportNeedsPayments && paymentScopedInvoiceIds.length > 0)
+  ) {
+    const [rawPayments, rawLines] = await Promise.all([
+      reportNeedsPayments
+        ? readByIds(paymentScopedInvoiceIds, buildPaymentQuery)
+        : Promise.resolve([]),
+      readByIds(invoiceIds, buildLineQuery),
+    ]);
 
     payments = filterReportPayments(
       (rawPayments ?? []).map((payment) => ({

@@ -4,6 +4,7 @@ import { countLowStock, summarizeInvoices, type DashboardInvoiceRow } from "@/fe
 import { getStockOnHand } from "@/features/inventory/server/repository";
 import type { InvoiceStatus } from "@/features/invoices/types";
 import { todayIn } from "@/lib/dates";
+import { fetchAllRows } from "@/lib/postgrest";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type RecentInvoice = {
@@ -21,11 +22,13 @@ export async function getDashboardSummary(tenantId: string) {
   const supabase = await createSupabaseServerClient();
   const monthStart = todayIn().slice(0, 8) + "01";
 
-  // shortcut: pulls every invoice's 4 summary columns and sums in Node; move to a SQL aggregate RPC once a tenant has tens of thousands of invoices.
+  // shortcut: reads every invoice's 4 summary columns (in 1,000-row pages) and sums in Node; move to a SQL aggregate RPC once a tenant has tens of thousands of invoices.
+  const allRows = <T,>(build: () => { range: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }> }) =>
+    fetchAllRows((from, to) => build().range(from, to)).then((data) => ({ data, error: null }));
   const [tenant, invoices, payments, recent, stock] = await Promise.all([
     supabase.from("tenants").select("default_currency").eq("id", tenantId).maybeSingle(),
-    supabase.from("invoices").select("status, total_amount, balance_amount, due_date").eq("tenant_id", tenantId),
-    supabase.from("invoice_payments").select("amount").eq("tenant_id", tenantId).gte("payment_date", monthStart),
+    allRows(() => supabase.from("invoices").select("status, total_amount, balance_amount, due_date").eq("tenant_id", tenantId).order("id")),
+    allRows(() => supabase.from("invoice_payments").select("amount").eq("tenant_id", tenantId).gte("payment_date", monthStart).order("id")),
     supabase
       .from("invoices")
       .select("id, document_number, status, total_amount, balance_amount, due_date, created_at, customer:customers(display_name)")
