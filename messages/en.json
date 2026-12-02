@@ -126,22 +126,29 @@
       "awaiting": "Awaiting payment",
       "overdue": "Overdue"
     },
-    "activity": {
-      "title": "Recent activity",
-      "description": "Latest events across branches and finance."
+    "recentInvoices": {
+      "title": "Recent invoices",
+      "description": "The latest invoices created in this workspace.",
+      "emptyTitle": "No invoices yet",
+      "emptyDescription": "Create your first invoice to start tracking revenue and payments here.",
+      "create": "Create invoice"
     },
     "metrics": {
       "draftRevenue": {
-        "label": "Draft revenue"
+        "label": "Draft revenue",
+        "hint": "{count, plural, =0 {No drafts} one {# draft to issue} other {# drafts to issue}}"
       },
       "paymentsReceived": {
-        "label": "Payments received"
+        "label": "Payments received",
+        "hint": "This month"
       },
       "openInvoices": {
-        "label": "Open invoices"
+        "label": "Open invoices",
+        "hint": "{count, plural, =0 {None overdue} one {# overdue} other {# overdue}}"
       },
       "inventoryAlerts": {
-        "label": "Inventory alerts"
+        "label": "Inventory alerts",
+        "hint": "Items at or below reorder level"
       }
     }
   },

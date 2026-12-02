@@ -126,22 +126,29 @@
       "awaiting": "En attente de paiement",
       "overdue": "En retard"
     },
-    "activity": {
-      "title": "ActivitÃ© rÃ©cente",
-      "description": "Derniers Ã©vÃ©nements des succursales et de la finance."
+    "recentInvoices": {
+      "title": "Factures récentes",
+      "description": "Les dernières factures créées dans cet espace.",
+      "emptyTitle": "Aucune facture pour l’instant",
+      "emptyDescription": "Créez votre première facture pour suivre ici le chiffre d’affaires et les paiements.",
+      "create": "Créer une facture"
     },
     "metrics": {
       "draftRevenue": {
-        "label": "Revenus en brouillons"
+        "label": "Revenus en brouillons",
+        "hint": "{count, plural, =0 {Aucun brouillon} one {# brouillon à émettre} other {# brouillons à émettre}}"
       },
       "paymentsReceived": {
-        "label": "Paiements reÃ§us"
+        "label": "Paiements reçus",
+        "hint": "Ce mois-ci"
       },
       "openInvoices": {
-        "label": "Factures ouvertes"
+        "label": "Factures ouvertes",
+        "hint": "{count, plural, =0 {Aucune en retard} one {# en retard} other {# en retard}}"
       },
       "inventoryAlerts": {
-        "label": "Alertes de stock"
+        "label": "Alertes de stock",
+        "hint": "Articles au niveau de réapprovisionnement ou en dessous"
       }
     }
   },

@@ -126,22 +126,29 @@
       "awaiting": "Warten auf Zahlung",
       "overdue": "Überfällig"
     },
-    "activity": {
-      "title": "Letzte Aktivitäten",
-      "description": "Neueste Ereignisse aus Filialen und Finanzbereich."
+    "recentInvoices": {
+      "title": "Neueste Rechnungen",
+      "description": "Die zuletzt erstellten Rechnungen in diesem Arbeitsbereich.",
+      "emptyTitle": "Noch keine Rechnungen",
+      "emptyDescription": "Erstellen Sie Ihre erste Rechnung, um Umsatz und Zahlungen hier zu verfolgen.",
+      "create": "Rechnung erstellen"
     },
     "metrics": {
       "draftRevenue": {
-        "label": "Umsatz in Entwürfen"
+        "label": "Umsatz in Entwürfen",
+        "hint": "{count, plural, =0 {Keine Entwürfe} one {# Entwurf auszustellen} other {# Entwürfe auszustellen}}"
       },
       "paymentsReceived": {
-        "label": "Erhaltene Zahlungen"
+        "label": "Erhaltene Zahlungen",
+        "hint": "Dieser Monat"
       },
       "openInvoices": {
-        "label": "Offene Rechnungen"
+        "label": "Offene Rechnungen",
+        "hint": "{count, plural, =0 {Keine überfällig} other {# überfällig}}"
       },
       "inventoryAlerts": {
-        "label": "Lagerhinweise"
+        "label": "Lagerhinweise",
+        "hint": "Artikel auf oder unter Meldebestand"
       }
     }
   },
