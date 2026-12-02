@@ -2459,7 +2459,7 @@ export async function lookupPosReturnSaleAction(params: {
   }
 }
 
-export function buildReturnReceiptPayload(params: {
+function buildReturnReceiptPayload(params: {
   returnId: string;
   originalReceiptNumber: string | null;
   createdAt: string;

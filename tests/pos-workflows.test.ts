@@ -600,7 +600,9 @@ describe("POS workflow rules", () => {
     expect(source).toContain("export async function lookupPosReceipt");
     expect(source).toContain("export async function createPosReturn");
     expect(source).toContain("export async function createRefund");
-    expect(source).toContain("export function buildReturnReceiptPayload");
+    // Not exported: a "use server" file may only export async functions, or the production build fails.
+    expect(source).toContain("function buildReturnReceiptPayload");
+    expect(source).not.toContain("export function buildReturnReceiptPayload");
     expect(source).toContain("export async function requireManagerPermission");
   });
 
