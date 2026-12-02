@@ -2602,7 +2602,7 @@ export async function completePosReturnAction(params: {
       return { status: "error", message: "return-failed" } satisfies MutationError;
     }
 
-    await admin.from("return_lines").insert(
+    const { error: returnLinesError } = await admin.from("return_lines").insert(
       lines.map((line) => ({
         tenant_id: params.tenantId,
         return_id: returnRow.id,
@@ -2621,6 +2621,12 @@ export async function completePosReturnAction(params: {
         reason_code: parsed.data.reason || null,
       })),
     );
+    if (returnLinesError) {
+      // The return has no lines yet, so removing it leaves nothing half-recorded.
+      await admin.from("returns").delete().eq("tenant_id", params.tenantId).eq("id", returnRow.id);
+      logActionError({ action: "completePosReturn", tenantId: params.tenantId, error: returnLinesError.message });
+      return { status: "error", message: "return-failed" } satisfies MutationError;
+    }
 
     const itemIds = lines.map((line) => line.itemId);
     const { data: items } = await admin
@@ -2651,7 +2657,10 @@ export async function completePosReturnAction(params: {
         created_by: actor.user.id,
       }));
     if (inventoryRows.length) {
-      await admin.from("inventory_movements").insert(inventoryRows);
+      const { error: movementError } = await admin.from("inventory_movements").insert(inventoryRows);
+      if (movementError) {
+        logActionError({ action: "completePosReturn:restock", tenantId: params.tenantId, error: movementError.message });
+      }
     }
 
     const { data: refundRow, error: refundError } = await admin
@@ -2678,7 +2687,7 @@ export async function completePosReturnAction(params: {
     }
 
     if (parsed.data.refundMethod === "cash" && refundAmount > 0) {
-      await admin.from("pos_cash_movements").insert({
+      const { error: cashError } = await admin.from("pos_cash_movements").insert({
         tenant_id: params.tenantId,
         branch_id: terminal.branch_id,
         terminal_id: terminal.id,
@@ -2690,6 +2699,9 @@ export async function completePosReturnAction(params: {
         reason: parsed.data.reason || "POS return refund",
         source_document_id: parsed.data.sourceSalesDocumentId,
       });
+      if (cashError) {
+        logActionError({ action: "completePosReturn:cash", tenantId: params.tenantId, error: cashError.message });
+      }
     }
 
     await admin.from("activity_log").insert({
