@@ -1,0 +1,24 @@
+{
+  "Sales": {
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Uberwachen Sie Planstatus und Rechnungskontingent des aktiven Tenants.",
+      "cards": {
+        "plan": "Aktueller Plan",
+        "invoiceUsage": "Rechnungsnutzung diesen Monat",
+        "users": "Benutzeranzahl",
+        "items": "Artikelanzahl"
+      },
+      "plans": {
+        "active": "Aktiv",
+        "past_due": "Uberfallig",
+        "cancelled": "Gekundigt"
+      },
+      "notices": {
+        "quota80": "Warnung zum Rechnungskontingent: {issued} von {quota} ausgestellten Rechnungen wurden diesen Monat verbraucht.",
+        "quota90": "Hohe Warnung zum Rechnungskontingent: {issued} von {quota} ausgestellten Rechnungen wurden diesen Monat verbraucht.",
+        "quota100": "Rechnungskontingent erreicht: {issued} von {quota} ausgestellten Rechnungen wurden diesen Monat verbraucht."
+      }
+    }
+  }
+}

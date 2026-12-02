@@ -1,0 +1,184 @@
+{
+  "Operations": {
+    "overview": {
+      "title": "Omnichannel-Operationen",
+      "description": "Koordiniere Fulfillment, Reservierungen, Transfers, Retouren, Aktionen und Benachrichtigungen ueber alle Commerce-Kanaele.",
+      "open": "Oeffnen",
+      "cards": {
+        "fulfillment": {
+          "title": "Fulfillment-Warteschlange",
+          "description": "Verfolge Verkaufsdokumente als Uebergabe-, Abhol-, Versand- oder Lieferarbeit."
+        },
+        "reservations": {
+          "title": "Reservierungen",
+          "description": "Reserviere Bestand fuer Auftraege, ohne Lagerbestand vor Fulfillment abzuziehen."
+        },
+        "transfers": {
+          "title": "Transfers",
+          "description": "Bewege Bestand zwischen Filialen oder Standorten mit auditierbaren Bewegungen."
+        },
+        "returns": {
+          "title": "Retouren",
+          "description": "Bearbeite Rueckfluesse ueber Rechnung, POS und Ecommerce."
+        },
+        "promotions": {
+          "title": "Aktionen",
+          "description": "Verwalte nachvollziehbare Rabatt- und Couponregeln fuer gemeinsame Kanaele."
+        },
+        "notifications": {
+          "title": "Benachrichtigungen",
+          "description": "Pflege Ereignisvorlagen und pruefe generierte Zustellungen."
+        }
+      }
+    },
+    "fulfillment": {
+      "title": "Fulfillment-Warteschlange",
+      "description": "Ueberwache operatives Fulfillment getrennt vom Finanzstatus.",
+      "detailTitle": "Fulfillment-Detail",
+      "detailDescription": "Operativer Datensatz {id}.",
+      "emptyTitle": "Noch kein Fulfillment",
+      "emptyDescription": "Fulfillment-Datensaetze erscheinen hier, sobald Verkaufsdokumente operativ bearbeitet werden.",
+      "open": "Oeffnen",
+      "columns": {
+        "document": "Dokument",
+        "channel": "Kanal",
+        "method": "Methode",
+        "status": "Status",
+        "open": "Oeffnen"
+      }
+    },
+    "reservations": {
+      "title": "Bestandsreservierungen",
+      "description": "Beanspruche verfuegbaren Bestand fuer spaeteres Fulfillment ohne Lagerbewegung.",
+      "createTitle": "Reservierung erstellen",
+      "createDescription": "Reserviere einen verfolgten Artikel fuer ein Quelldokument oder einen operativen Hold.",
+      "emptyTitle": "Keine Reservierungen",
+      "emptyDescription": "Reservierungen erscheinen hier, wenn Bestand vor Fulfillment beansprucht wird.",
+      "unassigned": "Nicht zugewiesen",
+      "reservedQuantity": "Reservierte Menge",
+      "sourceType": "Quelltyp",
+      "notes": "Notizen",
+      "createAction": "Reservierung erstellen",
+      "releaseAction": "Freigeben",
+      "columns": {
+        "item": "Artikel",
+        "branch": "Filiale",
+        "source": "Quelle",
+        "quantity": "Menge",
+        "status": "Status",
+        "release": "Freigabe"
+      }
+    },
+    "transfers": {
+      "title": "Bestandstransfers",
+      "description": "Fordere Bestandstransfers an, versende und empfange sie ueber Bewegungsereignisse.",
+      "createTitle": "Transfer erstellen",
+      "createDescription": "Oeffne eine Transferanfrage fuer einen verfolgten Artikel.",
+      "detailTitle": "Transfer-Detail",
+      "detailDescription": "Transferworkflow {id}.",
+      "emptyTitle": "Keine Transfers",
+      "emptyDescription": "Transfers erscheinen hier, sobald Bestand zwischen Filialen angefordert wird.",
+      "unassigned": "Nicht zugewiesen",
+      "quantityRequested": "Angeforderte Menge",
+      "quantitySent": "Gesendete Menge",
+      "quantityReceived": "Empfangene Menge",
+      "notes": "Notizen",
+      "createAction": "Transfer erstellen",
+      "sendTitle": "Bestand senden",
+      "sendAction": "Senden",
+      "receiveTitle": "Bestand empfangen",
+      "receiveAction": "Empfangen",
+      "open": "Oeffnen",
+      "columns": {
+        "from": "Von",
+        "to": "Nach",
+        "status": "Status",
+        "open": "Oeffnen",
+        "item": "Artikel"
+      }
+    },
+    "returns": {
+      "title": "Retouren",
+      "description": "Erstelle und schliesse Retouren ab, wobei Bestand und Rueckerstattung auditierbar bleiben.",
+      "createTitle": "Retoure erstellen",
+      "createDescription": "Verknuepfe eine Retoure wenn moeglich mit dem urspruenglichen Verkaufsdokument.",
+      "detailTitle": "Retouren-Detail",
+      "detailDescription": "Rueckfluss {id}.",
+      "emptyTitle": "Keine Retouren",
+      "emptyDescription": "Retouren erscheinen hier, nachdem Filiale, Kunde oder Kanal einen Rueckfluss startet.",
+      "unassigned": "Nicht zugewiesen",
+      "quantityReturned": "Retournierte Menge",
+      "quantityRestocked": "Wiedereingelagerte Menge",
+      "refundAmount": "Rueckerstattung",
+      "restockCondition": "Bestandszustand",
+      "reasonCode": "Grundcode",
+      "notes": "Notizen",
+      "createAction": "Retoure erstellen",
+      "completeTitle": "Retoure abschliessen",
+      "completeAction": "Retoure abschliessen",
+      "open": "Oeffnen",
+      "columns": {
+        "sourceDocument": "Quelldokument",
+        "channel": "Kanal",
+        "method": "Methode",
+        "status": "Status",
+        "open": "Oeffnen",
+        "item": "Artikel"
+      }
+    },
+    "promotions": {
+      "title": "Aktionen und Coupons",
+      "description": "Definiere wiederverwendbare Rabatte mit Kanalumfang, Prioritaet und Exklusivitaet.",
+      "createTitle": "Aktion erstellen",
+      "createDescription": "Fuege eine nachvollziehbare Aktionsregel fuer Ecommerce, POS oder Rechnungen hinzu.",
+      "couponTitle": "Coupon erstellen",
+      "couponDescription": "Haenge einen Couponcode an eine bestehende Aktion.",
+      "couponListTitle": "Couponcodes",
+      "couponEmpty": "Noch keine Couponcodes.",
+      "emptyTitle": "Keine Aktionen",
+      "emptyDescription": "Aktionen erscheinen hier, sobald Regeln konfiguriert sind.",
+      "name": "Aktionsname",
+      "code": "Interner Code",
+      "discountValue": "Rabattwert",
+      "minSubtotal": "Mindestbetrag",
+      "couponCode": "Couponcode",
+      "usageLimit": "Nutzungslimit",
+      "perCustomerLimit": "Limit je Kunde",
+      "createAction": "Aktion erstellen",
+      "couponAction": "Coupon erstellen",
+      "columns": {
+        "name": "Name",
+        "scope": "Umfang",
+        "priority": "Prioritaet",
+        "mode": "Modus"
+      }
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "description": "Verwalte Ereignisvorlagen und erzeuge ausstehende Zustellungen fuer operative Workflows.",
+      "templateTitle": "Vorlage erstellen",
+      "templateDescription": "Vorlagen werden nach Ereignisschluessel, Sprache und Kanal abgeglichen.",
+      "eventTitle": "Ereignis ausloesen",
+      "eventDescription": "Erzeuge ein Ereignis und ausstehende Zustellungen fuer passende aktive Vorlagen.",
+      "logTitle": "Zustellprotokoll",
+      "templatesTitle": "Vorlagen",
+      "emptyTemplates": "Noch keine Vorlagen konfiguriert.",
+      "emptyDeliveries": "Noch keine Benachrichtigungen erzeugt.",
+      "eventKey": "Ereignisschluessel",
+      "subject": "Betreff",
+      "body": "Inhalt",
+      "recipient": "Empfaenger",
+      "createTemplateAction": "Vorlage erstellen",
+      "triggerAction": "Ereignis ausloesen",
+      "columns": {
+        "event": "Ereignis",
+        "locale": "Sprache",
+        "channel": "Kanal",
+        "subject": "Betreff",
+        "recipient": "Empfaenger",
+        "status": "Status",
+        "created": "Erstellt"
+      }
+    }
+  }
+}

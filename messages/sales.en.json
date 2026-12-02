@@ -1,0 +1,24 @@
+{
+  "Sales": {
+    "subscription": {
+      "title": "Subscription",
+      "description": "Monitor current plan usage and invoice quota consumption for the active tenant.",
+      "cards": {
+        "plan": "Current plan",
+        "invoiceUsage": "Invoice usage this month",
+        "users": "User count",
+        "items": "Item count"
+      },
+      "plans": {
+        "active": "Active",
+        "past_due": "Past due",
+        "cancelled": "Cancelled"
+      },
+      "notices": {
+        "quota80": "Invoice quota warning: {issued} of {quota} issued invoices used this month.",
+        "quota90": "Invoice quota high warning: {issued} of {quota} issued invoices used this month.",
+        "quota100": "Invoice quota reached: {issued} of {quota} issued invoices used this month."
+      }
+    }
+  }
+}

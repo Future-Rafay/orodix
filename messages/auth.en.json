@@ -1,0 +1,59 @@
+{
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "One platform for invoicing, inventory, POS, and commerce operations.",
+    "description": "Multilingual workflows, branch-aware operations, and tenant-safe access control are built into the foundation from the start."
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "Please review the highlighted fields and try again.",
+        "missing-user": "The account could not be initialized. Please try again.",
+        "confirmation-required": "Your account was created. Confirm your email if your Supabase project requires email verification.",
+        "recovery-sent": "Password recovery instructions have been sent to your email address.",
+        "forbidden": "Sign in to continue.",
+        "already-onboarded": "This user already has an active tenant membership.",
+        "onboarding-failed": "The workspace could not be created. Please try again."
+      }
+    }
+  },
+  "AuthRegistration": {
+    "form": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Alex Morgan",
+      "fullNameError": "Enter your full name.",
+      "email": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "emailError": "Enter a valid work email address.",
+      "password": "Password",
+      "passwordPlaceholder": "Create a password",
+      "passwordError": "Password must be at least 8 characters.",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Repeat the password",
+      "confirmPasswordError": "Passwords must match.",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "footer": "Already have an account?",
+      "loginLink": "Log in"
+    }
+  },
+  "Onboarding": {
+    "eyebrow": "First-run setup",
+    "title": "Create your first workspace",
+    "description": "Complete tenant setup before entering the operational dashboard.",
+    "form": {
+      "companyName": "Company name",
+      "branchName": "First branch name",
+      "country": "Country",
+      "defaultCurrency": "Default currency",
+      "defaultLocale": "Default locale",
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "submit": "Create workspace",
+      "submitting": "Creating workspace..."
+    }
+  }
+}

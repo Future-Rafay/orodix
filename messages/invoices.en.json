@@ -1,0 +1,311 @@
+{
+  "Invoices": {
+    "common": {
+      "messages": {
+        "validation": "Review the required fields and try again.",
+        "save-failed": "The invoice could not be saved.",
+        "issued-readonly": "Issued invoices are read-only.",
+        "issue-failed": "The invoice could not be issued.",
+        "payment-failed": "The payment could not be recorded.",
+        "reminder-failed": "The reminder could not be sent.",
+        "invoice-quota-exceeded": "The monthly invoice quota has been reached.",
+        "invoice-already-issued": "This invoice has already been issued.",
+        "forbidden": "You do not have permission to perform this action.",
+        "subscription-inactive": "The subscription is not active.",
+        "customer-not-found": "The selected customer could not be found.",
+        "invoice-not-found": "The invoice could not be found.",
+        "document-sequence-failed": "The document number could not be allocated.",
+        "tax-profile-not-found": "A required tax profile is missing.",
+        "email-sent": "The invoice email was sent.",
+        "missing-customer-email": "The customer does not have an email address.",
+        "invalid-recipient-email": "Enter a valid recipient email address.",
+        "missing-email-configuration": "Invoice email delivery is missing required sender or Resend configuration.",
+        "missing-email-from": "Invoice email delivery is missing the sender configuration.",
+        "missing-resend-api-key": "Invoice email delivery is not configured.",
+        "resend-send-failed": "The invoice email provider rejected the delivery.",
+        "email-send-failed": "The invoice email could not be sent."
+      }
+    },
+    "list": {
+      "title": "Invoices",
+      "description": "Create, issue, and monitor branch-aware invoices with payment and reminder tracking.",
+      "create": "Create invoice",
+      "searchPlaceholder": "Search by document number or reference",
+      "applyFilters": "Apply filters",
+      "summary": "{count} invoices",
+      "draftNumber": "Draft invoice",
+      "emptyTitle": "No invoices created",
+      "emptyDescription": "Create the first draft invoice to start the transactional workflow.",
+      "columns": {
+        "number": "Document",
+        "customer": "Customer",
+        "branch": "Branch",
+        "issueDate": "Issue date",
+        "dueDate": "Due date",
+          "channel": "Channel",
+          "locale": "Locale",
+        "paid": "Paid",
+        "total": "Total",
+        "balance": "Balance",
+        "lastReminder": "Last reminder",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allStatuses": "All statuses",
+        "allAges": "All due dates",
+        "overdueOnly": "Overdue only",
+        "allBranches": "All branches",
+        "allCustomers": "All customers",
+          "allChannels": "All channels",
+          "reset": "Reset"
+      },
+      "channels": {
+        "invoice": "Invoice"
+      },
+      "actions": {
+        "open": "Open",
+        "duplicate": "Duplicate",
+        "duplicating": "Duplicating...",
+        "send": "Send",
+        "recordPayment": "Record payment",
+        "print": "Print",
+        "downloadPdf": "Download PDF",
+        "sendEmail": "Send email",
+        "resendEmail": "Resend email"
+      },
+      "reminderSent": "Sent",
+      "statuses": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "partially_paid": "Partially paid",
+        "paid": "Paid",
+        "overdue": "Overdue"
+      }
+    },
+    "new": {
+      "title": "Create invoice",
+      "description": "Prepare a draft invoice before issuing the final commercial snapshot."
+    },
+    "detail": {
+      "draftTitle": "Draft invoice",
+      "description": "Review commercial totals, payment history, reminders, and status history.",
+      "linesTitle": "Issued lines",
+      "paymentsTitle": "Payments",
+      "remindersTitle": "Reminders",
+      "historyTitle": "Status history",
+      "activityTitle": "Activity log",
+      "deliveryTitle": "Document delivery",
+      "emptyPayments": "No payments have been recorded yet.",
+      "emptyReminders": "No reminders have been sent yet.",
+      "emptyActivity": "No activity has been logged yet.",
+      "emptyDeliveries": "No document delivery actions have been logged yet.",
+      "reminderLabel": "Reminder {level}",
+      "activity": {
+        "invoice_issued": "Invoice issued",
+        "payment_recorded": "Payment recorded",
+        "reminder_sent": "Reminder sent"
+      },
+      "columns": {
+        "description": "Description",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "unitPrice": "Unit price",
+        "total": "Line total"
+      },
+      "summary": {
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "tax": "Tax",
+        "fees": "Fees",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance"
+      },
+      "statuses": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "partially_paid": "Partially paid",
+        "paid": "Paid",
+        "overdue": "Overdue"
+      }
+    },
+    "editor": {
+      "dirtyState": {
+        "dirty": "Unsaved changes are present in this draft.",
+        "pristine": "No unsaved draft changes."
+      },
+      "paymentTermsApplied": "{name} applied · {days} days due",
+      "provisionalTotals": "Provisional totals are for guidance only. Final values are recalculated on the server when saving or issuing.",
+      "submitHint": "Final totals are recalculated server-side before the draft is stored or issued.",
+      "statuses": {
+        "draft": "Draft"
+      },
+      "sections": {
+        "header": {
+          "title": "Document header",
+          "description": "Select the branch, customer, locale, and document dates."
+        },
+        "lines": {
+          "description": "Search items by SKU, barcode, or translated name and build the draft line set."
+        },
+        "notes": {
+          "title": "Notes and terms",
+          "description": "Store customer-facing notes and internal drafting context."
+        }
+      },
+      "entitySearch": {
+        "placeholder": "Search item",
+        "typeToSearch": "Type to search items by SKU, barcode, or translated name.",
+        "empty": "No matching items found."
+      },
+      "sidebar": {
+        "paymentSummaryTitle": "Payment summary",
+        "metadataTitle": "Metadata",
+        "localeTitle": "Locale and reminder context",
+        "createdLabel": "Created",
+        "updatedLabel": "Updated",
+        "issueStatusLabel": "Issued",
+        "notCreated": "Not saved yet",
+        "notUpdated": "Not saved yet",
+        "notIssued": "Not issued yet",
+        "documentLocaleLabel": "Document locale",
+        "customerLocaleLabel": "Customer locale",
+        "paymentTermLabel": "Payment terms",
+        "snapshotNote": "Issued invoices become immutable snapshots and remain server-calculated."
+      },
+      "branch": "Branch",
+      "customer": "Customer",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "paymentTerms": "Payment terms",
+      "locale": "Document locale",
+      "referenceNumber": "Reference number",
+      "customerNote": "Customer note",
+      "internalNote": "Internal note",
+      "linesTitle": "Invoice lines",
+      "addLine": "Add line",
+      "removeLine": "Remove line",
+      "summaryTitle": "Summary",
+      "save": "Save draft",
+      "saving": "Saving draft...",
+      "selectPlaceholder": "Select an option",
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "line": {
+        "item": "Item",
+        "description": "Description",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "unitPrice": "Unit price",
+        "discountType": "Discount type",
+        "discountValue": "Discount value",
+        "taxProfile": "Tax profile",
+        "lineTotal": "Line total"
+      },
+      "discountTypes": {
+        "percent": "Percent",
+        "fixed": "Fixed amount"
+      },
+      "summary": {
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "tax": "Tax",
+        "fees": "Fees",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance"
+      }
+    },
+    "issue": {
+      "submit": "Issue invoice",
+      "submitting": "Issuing invoice..."
+    },
+    "paymentForm": {
+      "title": "Record payment",
+      "paymentDate": "Payment date",
+      "method": "Method",
+      "amount": "Amount",
+      "reference": "Reference",
+      "notes": "Notes",
+      "submit": "Record payment",
+      "submitting": "Recording payment..."
+    },
+    "deliveryDialog": {
+      "sendTitle": "Send invoice email",
+      "resendTitle": "Resend invoice email",
+      "sendDescription": "Review the recipient and email preview before sending the invoice PDF.",
+      "resendDescription": "Send the invoice PDF again and capture the new delivery attempt in the history.",
+      "recipientLabel": "Recipient email",
+      "recipientPlaceholder": "customer@example.com",
+      "recipientHint": "You can override the customer email for this delivery.",
+      "recipientRequired": "Enter a recipient email address.",
+      "recipientInvalid": "Enter a valid email address.",
+      "localeLabel": "Invoice locale",
+      "subjectLabel": "Subject preview",
+      "messageLabel": "Message preview",
+      "lastSentLabel": "Last emailed",
+      "neverSent": "Never sent",
+      "cancel": "Cancel",
+      "sendAction": "Send invoice",
+      "resendAction": "Resend invoice"
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Payments",
+      "description": "Review invoice payments recorded against issued documents.",
+      "emptyTitle": "No payments recorded",
+      "emptyDescription": "Payments will appear here after they are posted against issued invoices.",
+      "openInvoices": "Open invoices",
+      "unissued": "Draft invoice",
+      "columns": {
+        "date": "Payment date",
+        "invoice": "Invoice",
+        "method": "Method",
+        "amount": "Amount"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Reminders",
+      "description": "Track overdue invoices and send manual reminders with tenant rules applied.",
+      "settings": "Reminder settings",
+      "emptyTitle": "No overdue invoices",
+      "emptyDescription": "Reminder candidates will appear here once issued invoices become overdue.",
+      "openInvoices": "Open invoices",
+      "draftNumber": "Draft invoice",
+      "view": "View invoice",
+      "columns": {
+        "invoice": "Invoice",
+        "customer": "Customer",
+        "dueDate": "Due date",
+        "balance": "Balance",
+        "open": "Open"
+      }
+    },
+    "settings": {
+      "title": "Reminder settings",
+      "description": "Configure default reminder fees, intervals, and sender details."
+    },
+    "settingsForm": {
+      "title": "Default reminder policy",
+      "defaultFee": "Default fee",
+      "intervalDays": "Interval days",
+      "senderName": "Sender name",
+      "senderEmail": "Sender email",
+      "submit": "Save settings",
+      "submitting": "Saving settings..."
+    },
+    "sendForm": {
+      "title": "Send reminder",
+      "notes": "Reminder notes",
+      "submit": "Send reminder",
+      "submitting": "Sending reminder..."
+    }
+  }
+}

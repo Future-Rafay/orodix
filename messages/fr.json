@@ -1,0 +1,1248 @@
+{
+  "Shell": {
+    "sidebarDescription": "GÃ©rez la facturation, le catalogue, la clientÃ¨le et les opÃ©rations de succursale depuis un espace unifiÃ©.",
+    "workspace": "Espace actif",
+    "workspaceName": "Alpine Retail Group",
+    "branch": "Succursale",
+    "user": "Utilisateur",
+    "tenant": "Tenant",
+    "logout": "Se deconnecter"
+  },
+  "LocaleSwitcher": {
+    "label": "Choisir la langue",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "FranÃ§ais"
+    }
+  },
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "Une plateforme pour la facturation, le stock, le POS et les opÃ©rations commerciales.",
+    "description": "Les flux multilingues, les opÃ©rations par succursale et le contrÃ´le dâ€™accÃ¨s sÃ»r pour chaque tenant sont intÃ©grÃ©s dÃ¨s la base.",
+    "panelOne": "Les documents Ã©mis restent historiquement exacts grÃ¢ce au rendu par instantanÃ©.",
+    "panelTwo": "Le stock reste fondÃ© sur un ledger afin que chaque mouvement soit traÃ§able.",
+    "links": {
+      "login": "Connexion",
+      "register": "Inscription"
+    }
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "VÃ©rifiez les champs mis en Ã©vidence puis rÃ©essayez.",
+        "missing-user": "Le compte nâ€™a pas pu Ãªtre initialisÃ©. Veuillez rÃ©essayer.",
+        "confirmation-required": "Votre compte a Ã©tÃ© crÃ©Ã©. Confirmez votre e-mail si votre projet Supabase exige une vÃ©rification.",
+        "recovery-sent": "Les instructions de rÃ©cupÃ©ration du mot de passe ont Ã©tÃ© envoyÃ©es Ã  votre adresse e-mail.",
+        "invalid-credentials": "L'e-mail ou le mot de passe est incorrect.",
+        "email-not-confirmed": "Confirmez votre adresse e-mail avant de vous connecter.",
+        "email-in-use": "Un compte existe d?j? pour cette adresse e-mail.",
+        "forbidden": "Connectez-vous pour continuer.",
+        "already-onboarded": "Cet utilisateur a d?j? une adh?sion tenant active.",
+        "onboarding-failed": "L'espace de travail n'a pas pu ?tre cr??. Veuillez r?essayer."
+      }
+    },
+    "login": {
+      "eyebrow": "AccÃ¨s",
+      "title": "Se connecter Ã  lâ€™espace de travail",
+      "description": "Utilisez votre compte dâ€™entreprise pour accÃ©der au tableau de bord opÃ©rationnel multilingue.",
+      "form": {
+        "email": "E-mail professionnel",
+        "emailPlaceholder": "nom@entreprise.ch",
+        "emailError": "Saisissez une adresse e-mail professionnelle valide.",
+        "password": "Mot de passe",
+        "passwordPlaceholder": "Saisissez votre mot de passe",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
+        "forgotLink": "Mot de passe oubliÃ© ?",
+        "submit": "Se connecter",
+        "submitting": "Connexion en cours...",
+        "footer": "Pas encore de compte ?",
+        "registerLink": "CrÃ©er un espace"
+      }
+    },
+    "register": {
+      "eyebrow": "Onboarding",
+      "title": "CrÃ©er lâ€™espace tenant",
+      "description": "Enregistrez le compte de votre sociÃ©tÃ© et provisionnez le tenant initial, lâ€™adhÃ©sion et la succursale par dÃ©faut.",
+      "form": {
+        "fullName": "Nom complet",
+        "fullNamePlaceholder": "Alex Morgan",
+        "fullNameError": "Saisissez votre nom complet.",
+        "companyName": "Nom de la sociÃ©tÃ©",
+        "companyNamePlaceholder": "Alpine Retail Group",
+        "companyNameError": "Saisissez un nom de sociÃ©tÃ©.",
+        "email": "E-mail professionnel",
+        "emailPlaceholder": "nom@entreprise.ch",
+        "emailError": "Saisissez une adresse e-mail professionnelle valide.",
+        "password": "Mot de passe",
+        "passwordPlaceholder": "CrÃ©ez un mot de passe",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
+        "confirmPassword": "Confirmer le mot de passe",
+        "confirmPasswordPlaceholder": "RÃ©pÃ©tez le mot de passe",
+        "confirmPasswordError": "Les mots de passe doivent correspondre.",
+        "submit": "CrÃ©er lâ€™espace",
+        "submitting": "CrÃ©ation de lâ€™espace...",
+        "footer": "Vous avez dÃ©jÃ  un compte ?",
+        "loginLink": "Se connecter"
+      }
+    },
+    "forgotPassword": {
+      "eyebrow": "RÃ©cupÃ©ration",
+      "title": "RÃ©initialiser le mot de passe",
+      "description": "Demandez un lien sÃ©curisÃ© de rÃ©cupÃ©ration pour votre compte dâ€™espace de travail.",
+      "form": {
+        "email": "E-mail professionnel",
+        "emailPlaceholder": "nom@entreprise.ch",
+        "emailError": "Saisissez une adresse e-mail professionnelle valide.",
+        "submit": "Envoyer le lien",
+        "submitting": "Envoi du lien...",
+        "backToLogin": "Retour Ã  la connexion"
+      }
+    },
+    "resetPassword": {
+      "eyebrow": "SÃ©curitÃ©",
+      "title": "Choisir un nouveau mot de passe",
+      "description": "DÃ©finissez un nouveau mot de passe aprÃ¨s la vÃ©rification de rÃ©cupÃ©ration.",
+      "form": {
+        "password": "Nouveau mot de passe",
+        "passwordPlaceholder": "Saisissez un nouveau mot de passe",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
+        "confirmPassword": "Confirmer le nouveau mot de passe",
+        "confirmPasswordPlaceholder": "RÃ©pÃ©tez le nouveau mot de passe",
+        "confirmPasswordError": "Les mots de passe doivent correspondre.",
+        "submit": "Mettre Ã  jour le mot de passe",
+        "submitting": "Mise Ã  jour du mot de passe..."
+      }
+    }
+  },
+  "Dashboard": {
+    "title": "Vue opÃ©rationnelle",
+    "description": "Suivez le pipeline de revenus, les relances en retard et lâ€™activitÃ© des succursales.",
+    "status": "Espace actif",
+    "pipeline": {
+      "title": "Pipeline des factures",
+      "description": "Volume actuel par Ã©tape opÃ©rationnelle.",
+      "drafts": "Brouillons",
+      "awaiting": "En attente de paiement",
+      "overdue": "En retard"
+    },
+    "activity": {
+      "title": "ActivitÃ© rÃ©cente",
+      "description": "Derniers Ã©vÃ©nements des succursales et de la finance."
+    },
+    "metrics": {
+      "draftRevenue": {
+        "label": "Revenus en brouillons"
+      },
+      "paymentsReceived": {
+        "label": "Paiements reÃ§us"
+      },
+      "openInvoices": {
+        "label": "Factures ouvertes"
+      },
+      "inventoryAlerts": {
+        "label": "Alertes de stock"
+      }
+    }
+  },
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Ventes",
+      "catalog": "Catalogue",
+      "customers": "Clients",
+      "inventory": "Stock",
+      "reports": "Rapports",
+      "settings": "ParamÃ¨tres",
+      "subscription": "Abonnement"
+    },
+    "dashboard": {
+      "overview": "Vue d'ensemble"
+    },
+    "sales": {
+      "pos": "POS",
+      "invoices": "Factures",
+      "payments": "Paiements",
+      "reminders": "Relances"
+    },
+    "catalog": {
+      "items": "Articles",
+      "categories": "Categories",
+      "taxProfiles": "Profils fiscaux",
+      "productGrouping": "Groupement produit"
+    },
+    "customers": {
+      "customers": "Clients",
+      "customerGroups": "Groupes clients",
+      "paymentTerms": "Conditions de paiement",
+      "pricingRules": "Regles tarifaires"
+    },
+    "inventory": {
+      "stockOverview": "Vue du stock",
+      "adjustments": "Ajustements",
+      "locations": "Emplacements"
+    },
+    "reports": {
+      "sales": "Ventes",
+      "receivables": "Creances",
+      "stock": "Stock",
+      "tax": "Taxes"
+    },
+    "settings": {
+      "company": "SociÃ©tÃ©",
+      "branches": "Succursales",
+      "taxes": "Taxes",
+      "paymentTerms": "Conditions de paiement",
+      "templates": "ModÃ¨les",
+      "usersRoles": "Utilisateurs & roles",
+      "languages": "Langues",
+      "emailSettings": "Parametres e-mail",
+      "helpEditor": "Editeur d'aide",
+      "pos": "POS"
+    },
+    "subscription": {
+      "plan": "Plan",
+      "usage": "Usage",
+      "billing": "Facturation"
+    }
+  },
+  "Status": {
+    "active": "Actif",
+    "draft": "Brouillon",
+    "paid": "PayÃ©",
+    "warning": "Attention requise",
+    "info": "Information",
+    "error": "ProblÃ¨me"
+  },
+  "Invoices": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs de la facture puis reessayez.",
+        "save-failed": "La facture n'a pas pu etre enregistree.",
+        "issued-readonly": "Les factures emises sont en lecture seule.",
+        "issue-failed": "La facture n'a pas pu etre emise.",
+        "invoice-not-found": "La facture est introuvable.",
+        "invoice-already-issued": "Cette facture a deja ete emise.",
+        "invoice-quota-exceeded": "Le quota mensuel de factures est atteint.",
+        "subscription-inactive": "L'abonnement n'est pas actif.",
+        "payment-failed": "Le paiement n'a pas pu etre enregistre.",
+        "payment-exceeds-balance": "Le paiement depasse le solde restant.",
+        "reminder-failed": "La relance n'a pas pu etre envoyee.",
+        "reminders-disabled": "Les relances sont desactivees pour ce client.",
+        "invalid-status": "Cette action n'est pas autorisee dans le statut actuel.",
+        "not-overdue": "Seules les factures en retard peuvent recevoir une relance.",
+        "no-balance": "Les factures soldees ne peuvent pas recevoir cette action.",
+        "interval-not-reached": "L'intervalle de relance n'est pas encore atteint.",
+        "document-sequence-failed": "Le prochain numero de facture n'a pas pu etre attribue.",
+        "forbidden": "Vous n'avez pas l'autorisation pour cette action."
+      }
+    },
+    "list": {
+      "title": "Factures",
+      "description": "Filtrez les brouillons et les factures emises puis lancez rapidement paiement, relance et impression.",
+      "create": "Nouvelle facture",
+      "searchPlaceholder": "Rechercher numero ou reference",
+      "applyFilters": "Appliquer les filtres",
+      "emptyTitle": "Aucune facture trouvee",
+      "emptyDescription": "Creez un brouillon de facture ou elargissez les filtres.",
+      "draftNumber": "Brouillon",
+      "reminderSent": "Relance envoyee",
+      "columns": {
+        "number": "Numero",
+        "customer": "Client",
+        "branch": "Succursale",
+        "issueDate": "Date d'emission",
+        "dueDate": "Echeance",
+        "channel": "Canal",
+        "paid": "Paye",
+        "total": "Total",
+        "balance": "Solde",
+        "lastReminder": "Derniere relance",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allStatuses": "Tous les statuts",
+        "allAges": "Toutes les echeances",
+        "overdueOnly": "En retard uniquement",
+        "allBranches": "Toutes les succursales",
+        "allCustomers": "Tous les clients",
+        "allChannels": "Tous les canaux"
+      },
+      "statuses": {
+        "draft": "Brouillon",
+        "issued": "Emise",
+        "partially_paid": "Partiellement payee",
+        "paid": "Payee",
+        "overdue": "En retard"
+      },
+      "channels": {
+        "invoice": "Facture"
+      },
+      "actions": {
+        "open": "Ouvrir",
+        "duplicate": "Dupliquer",
+        "duplicating": "Duplication...",
+        "recordPayment": "Enregistrer un paiement",
+        "send": "Envoyer une relance",
+        "print": "Imprimer"
+      }
+    },
+    "editor": {
+      "branch": "Succursale",
+      "customer": "Client",
+      "issueDate": "Date d'emission",
+      "dueDate": "Date d'echeance",
+      "locale": "Langue du document",
+      "referenceNumber": "Numero de reference",
+      "customerNote": "Note client",
+      "internalNote": "Note interne",
+      "linesTitle": "Lignes",
+      "addLine": "Ajouter une ligne",
+      "selectPlaceholder": "Selectionner",
+      "summaryTitle": "Totaux",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement...",
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      },
+      "discountTypes": {
+        "percent": "Pourcentage",
+        "fixed": "Fixe"
+      },
+      "line": {
+        "item": "Article",
+        "description": "Description",
+        "quantity": "Qte",
+        "unit": "Unite",
+        "unitPrice": "Prix unitaire",
+        "discountType": "Type de remise",
+        "discountValue": "Remise",
+        "taxProfile": "Taxe",
+        "lineTotal": "Total ligne"
+      },
+      "summary": {
+        "subtotal": "Sous-total",
+        "discount": "Remise",
+        "tax": "Taxe",
+        "fees": "Frais",
+        "total": "Total",
+        "paid": "Paye",
+        "balance": "Solde"
+      },
+      "removeLine": "Supprimer la ligne"
+    },
+    "issue": {
+      "submit": "Emettre la facture",
+      "submitting": "Emission..."
+    },
+    "paymentForm": {
+      "title": "Enregistrer un paiement",
+      "paymentDate": "Date du paiement",
+      "method": "Methode",
+      "amount": "Montant",
+      "reference": "Reference",
+      "notes": "Notes",
+      "submit": "Enregistrer",
+      "submitting": "Enregistrement..."
+    },
+    "detail": {
+      "draftTitle": "Brouillon de facture",
+      "description": "Consultez les totaux, paiements, relances et activite d'audit de cette facture.",
+      "linesTitle": "Lignes emises",
+      "paymentsTitle": "Paiements",
+      "remindersTitle": "Relances",
+      "historyTitle": "Historique des statuts",
+      "activityTitle": "Activite",
+      "emptyPayments": "Aucun paiement enregistre pour le moment.",
+      "emptyReminders": "Aucune relance envoyee pour le moment.",
+      "emptyActivity": "Aucune activite enregistree pour le moment.",
+      "reminderLabel": "Relance {level}",
+      "columns": {
+        "description": "Description",
+        "quantity": "Qte",
+        "unit": "Unite",
+        "unitPrice": "Prix unitaire",
+        "total": "Total"
+      },
+      "summary": {
+        "subtotal": "Sous-total",
+        "discount": "Remise",
+        "tax": "Taxe",
+        "fees": "Frais",
+        "total": "Total",
+        "paid": "Paye",
+        "balance": "Solde"
+      },
+      "statuses": {
+        "draft": "Brouillon",
+        "issued": "Emise",
+        "partially_paid": "Partiellement payee",
+        "paid": "Payee",
+        "overdue": "En retard"
+      },
+      "activity": {
+        "invoice_issued": "Facture emise",
+        "payment_recorded": "Paiement enregistre",
+        "reminder_sent": "Relance envoyee"
+      }
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Paiements",
+      "description": "Consultez les paiements de facture enregistres et leur affectation.",
+      "emptyTitle": "Aucun paiement enregistre",
+      "emptyDescription": "Les paiements apparaitront ici apres affectation sur des factures emises.",
+      "openInvoices": "Ouvrir les factures",
+      "unissued": "Facture non emise",
+      "columns": {
+        "date": "Date",
+        "invoice": "Facture",
+        "method": "Methode",
+        "amount": "Montant"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Relances",
+      "description": "Suivez les factures en retard pretes pour la prochaine relance.",
+      "settings": "Parametres de relance",
+      "emptyTitle": "Aucune relance en retard",
+      "emptyDescription": "Les factures apparaitront ici lorsqu'elles seront en retard et non soldees.",
+      "openInvoices": "Ouvrir les factures",
+      "draftNumber": "Brouillon",
+      "view": "Voir la facture",
+      "columns": {
+        "invoice": "Facture",
+        "customer": "Client",
+        "dueDate": "Echeance",
+        "balance": "Solde",
+        "open": "Ouvrir"
+      }
+    },
+    "settings": {
+      "title": "Parametres de relance",
+      "description": "Definissez les frais et l'intervalle par defaut des relances."
+    },
+    "settingsForm": {
+      "title": "Regles de relance par defaut",
+      "defaultFee": "Frais par defaut",
+      "intervalDays": "Intervalle en jours",
+      "senderName": "Nom de l'expediteur",
+      "senderEmail": "E-mail de l'expediteur",
+      "submit": "Enregistrer les parametres",
+      "submitting": "Enregistrement..."
+    },
+    "sendForm": {
+      "title": "Envoyer une relance",
+      "notes": "Notes internes",
+      "submit": "Envoyer la relance",
+      "submitting": "Envoi..."
+    }
+  },
+  "Sales": {
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Surveillez le quota de factures emises et l'usage de l'espace de travail.",
+      "cards": {
+        "plan": "Plan actuel",
+        "invoiceUsage": "Usage des factures ce mois-ci",
+        "users": "Utilisateurs",
+        "items": "Articles"
+      },
+      "plans": {
+        "active": "Actif",
+        "past_due": "En retard",
+        "cancelled": "Annule"
+      },
+      "notices": {
+        "quota80": "{issued} factures emises sur {quota} utilisees ce mois-ci.",
+        "quota90": "{issued} factures emises sur {quota}. Une mise a niveau est recommandee.",
+        "quota100": "{issued} factures emises sur {quota}. Les nouvelles emissions sont bloquees."
+      }
+    }
+  },
+  "Inventory": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs de stock puis reessayez.",
+        "save-failed": "La modification de stock n'a pas pu etre enregistree.",
+        "forbidden": "Vous n'avez pas les droits pour cette action de stock.",
+        "item-not-found": "L'article suivi selectionne est introuvable."
+      }
+    },
+    "locations": {
+      "title": "Emplacements de stock",
+      "description": "Definissez des emplacements par succursale pour les mouvements de stock.",
+      "summary": "{count} emplacements",
+      "searchPlaceholder": "Rechercher code, nom ou description",
+      "emptyTitle": "Aucun emplacement",
+      "emptyDescription": "Creez le premier emplacement pour preparer la gestion du stock par succursale.",
+      "filters": {
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales",
+        "allStates": "Tous les statuts"
+      },
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "defaults": {
+        "default": "Par defaut",
+        "secondary": "Secondaire"
+      },
+      "form": {
+        "title": "Ajouter un emplacement",
+        "description": "Creez un emplacement pour une succursale et marquez-le eventuellement comme emplacement par defaut.",
+        "branch": "Succursale",
+        "selectBranch": "Choisir une succursale",
+        "code": "Code",
+        "name": "Nom",
+        "descriptionLabel": "Description",
+        "active": "Actif",
+        "default": "Utiliser par defaut",
+        "submit": "Enregistrer l'emplacement",
+        "submitting": "Enregistrement..."
+      },
+      "columns": {
+        "location": "Emplacement",
+        "branch": "Succursale",
+        "description": "Description",
+        "default": "Par defaut",
+        "state": "Statut",
+        "updatedAt": "Mis a jour"
+      }
+    },
+    "adjustments": {
+      "title": "Ajustements de stock",
+      "description": "Enregistrez des corrections manuelles dans le ledger et consultez l'historique.",
+      "summary": "{count} ajustements",
+      "searchPlaceholder": "Rechercher motif ou notes",
+      "emptyTitle": "Aucun ajustement",
+      "emptyDescription": "Utilisez le formulaire pour creer le premier mouvement manuel de stock.",
+      "filters": {
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales",
+        "allLocations": "Tous les emplacements"
+      },
+      "form": {
+        "title": "Poster un ajustement",
+        "description": "Creez un mouvement de ledger positif ou negatif pour un article suivi.",
+        "branch": "Succursale",
+        "selectBranch": "Choisir une succursale",
+        "location": "Emplacement",
+        "unassigned": "Non assigne",
+        "item": "Article",
+        "selectItem": "Choisir un article",
+        "quantityDelta": "Variation de quantite",
+        "reason": "Motif",
+        "notes": "Notes",
+        "submit": "Poster l'ajustement",
+        "submitting": "Publication..."
+      },
+      "columns": {
+        "item": "Article",
+        "branch": "Succursale",
+        "location": "Emplacement",
+        "reason": "Motif",
+        "quantity": "Quantite",
+        "postedAt": "Date"
+      }
+    },
+    "stock": {
+      "title": "Stock disponible",
+      "description": "Consultez les positions de stock derivees du ledger par succursale et emplacement.",
+      "summary": "{count} lignes de stock",
+      "searchPlaceholder": "Rechercher SKU ou nom d'article",
+      "emptyTitle": "Aucune position de stock",
+      "emptyDescription": "Les lignes de stock apparaitront apres les factures emises ou les ajustements manuels.",
+      "filters": {
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales"
+      },
+      "cards": {
+        "rows": "Lignes de stock",
+        "quantity": "Quantite disponible",
+        "lowStock": "Lignes en stock bas",
+        "locations": "Emplacements"
+      },
+      "statuses": {
+        "inStock": "En stock",
+        "lowStock": "Stock bas"
+      },
+      "columns": {
+        "item": "Article",
+        "branch": "Succursale",
+        "location": "Emplacement",
+        "quantity": "Quantite",
+        "reorderLevel": "Seuil de reappro",
+        "status": "Statut",
+        "lastMovement": "Dernier mouvement"
+      }
+    }
+  },
+  "SubscriptionUsage": {
+    "title": "Usage",
+    "description": "Suivez le quota de factures calcule uniquement depuis les factures emises et l'utilisation par succursale.",
+    "statuses": {
+      "active": "Actif",
+      "past_due": "En retard",
+      "cancelled": "Annule"
+    },
+    "notice": {
+      "healthy": "{issued} factures emises sur {quota} ont ete utilisees sur cette periode.",
+      "warning": "{issued} factures emises sur {quota} ont ete utilisees sur cette periode. Surveillez la capacite.",
+      "limit": "{issued} factures emises sur {quota} ont ete utilisees sur cette periode. Les nouvelles emissions sont bloquees."
+    },
+    "cards": {
+      "issuedInvoices": "Factures emises",
+      "invoiceLimit": "Limite de factures",
+      "users": "Utilisateurs utilises",
+      "items": "Articles utilises",
+      "currentPlan": "Plan actuel",
+      "usageSummary": "Resume d'usage"
+    },
+    "labels": {
+      "planStatus": "Statut du plan",
+      "periodStart": "Debut de periode",
+      "usageMonth": "Mois d'usage",
+      "remainingInvoices": "Factures restantes"
+    },
+    "branchBreakdown": {
+      "title": "Repartition par succursale",
+      "columns": {
+        "branch": "Succursale",
+        "issued": "Emises",
+        "total": "Total",
+        "paid": "Paye",
+        "balance": "Solde"
+      }
+    }
+  },
+  "POS": {
+    "launch": {
+      "title": "Point de vente",
+      "description": "Choisissez un terminal, ouvrez la session de caisse et commencez a vendre.",
+      "settings": "Parametres POS",
+      "layouts": "Layouts POS",
+      "unknownBranch": "Succursale inconnue",
+      "sessionOpen": "Session ouverte",
+      "sessionClosed": "Session fermee",
+      "openSessionRequired": "Ce terminal exige une session de caisse ouverte.",
+      "openSessionOptional": "Ce terminal peut vendre sans session ouverte.",
+      "enterRegister": "Ouvrir la caisse",
+      "openRegister": "Demarrer la session"
+    },
+    "terminal": {
+      "description": "Vente tactile, lecture scanner et finalisation cote serveur."
+    },
+    "session": {
+      "openTitle": "Ouvrir la session de caisse",
+      "openDescription": "Confirmez le fond de caisse pour {terminal}.",
+      "openingCashAmount": "Fond de caisse",
+      "note": "Note",
+      "openAction": "Ouvrir la session",
+      "opening": "Ouverture...",
+      "closeTitle": "Fermer la session de caisse",
+      "closeDescription": "Saisissez le cash compte et fermez la session active.",
+      "countedCashAmount": "Cash compte",
+      "closeAction": "Fermer la session",
+      "closing": "Fermeture...",
+      "openedAt": "Ouverte le",
+      "openedBy": "Ouverte par",
+      "cashSales": "Ventes en especes",
+      "manualCashIn": "Entree cash manuelle",
+      "manualCashOut": "Sortie cash manuelle",
+      "expectedCash": "Cash attendu",
+      "cardTotal": "Total carte",
+      "mobilePaymentTotal": "Total mobile",
+      "otherPaymentTotal": "Autres paiements",
+      "totalSales": "Ventes totales",
+      "salesCount": "Nombre de ventes",
+      "variance": "Ecart"
+    },
+    "register": {
+      "browseTitle": "Vente",
+      "sessionOpen": "Session de caisse ouverte",
+      "sessionOptional": "Session optionnelle",
+      "branch": "Succursale",
+      "terminal": "Terminal",
+      "cashier": "Caissier",
+      "openedAt": "Ouverte le",
+      "noSessionRequired": "Aucune session requise",
+      "closeRegister": "Fermer la caisse",
+      "managerMenu": "Menu manager",
+      "managerMenuReady": "Les actions manager sont disponibles dans les controles de caisse.",
+      "enterFullscreen": "Plein ecran",
+      "exitFullscreen": "Quitter le plein ecran",
+      "fullscreenUnavailable": "Le plein ecran n'est pas disponible dans ce contexte navigateur.",
+      "searchPlaceholder": "Rechercher par nom ou SKU",
+      "barcodePlaceholder": "Scanner le code-barres",
+      "scanNotFound": "Aucun article correspondant n'a ete trouve.",
+      "drawerOpened": "Evenement du tiroir-caisse journalise.",
+      "openDrawer": "Ouvrir le tiroir",
+      "cartTitle": "Panier",
+      "customer": "Client",
+      "walkInCustomer": "Client comptoir",
+      "emptyCart": "Ajoutez des produits par tuile, recherche ou code-barres.",
+      "fixedDiscount": "Remise fixe",
+      "percentDiscount": "Remise en pourcentage",
+      "defaultLocation": "Emplacement par defaut",
+      "totalsTitle": "Paiement",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "tax": "Taxe",
+      "total": "Total",
+      "paymentMethod": "Mode de paiement",
+      "paymentAmount": "Montant a payer",
+      "tenderedAmount": "Montant remis",
+      "amountTendered": "Montant remis",
+      "changeDue": "Monnaie",
+      "clearSale": "Vider la vente",
+      "confirmClearSale": "Vider le panier actuel ?",
+      "holdSale": "Mettre en attente",
+      "holdNote": "Note d'attente",
+      "saleHeld": "Vente mise en attente.",
+      "heldSales": "Ventes en attente",
+      "heldSale": "Vente en attente",
+      "noHeldSales": "Aucune vente en attente.",
+      "heldSaleResumed": "Vente en attente reprise.",
+      "heldSaleCanceled": "Vente en attente annulee.",
+      "resume": "Reprendre",
+      "cancel": "Annuler",
+      "items": "articles",
+      "completeSale": "Finaliser la vente",
+      "completing": "Finalisation...",
+      "saleCompleted": "Vente finalisee avec succes.",
+      "drawerRequested": "Demande d'ouverture du tiroir journalisee.",
+      "openReceipt": "Ouvrir le ticket",
+      "reprintReceipt": "Reimprimer",
+      "receiptReprintLogged": "Reimpression du ticket journalisee. Le ticket s'est ouvert dans un onglet imprimable.",
+      "salesHistory": "Historique des ventes",
+      "noSalesHistory": "Aucune vente dans cette session.",
+      "viewReceipt": "Voir le ticket",
+      "returnItems": "Retour",
+      "payments": {
+        "cash": "Especes",
+        "card": "Carte",
+        "mobile_payment": "Paiement mobile",
+        "other": "Autre"
+      }
+    },
+    "settings": {
+      "title": "Parametres POS",
+      "description": "Consultez la configuration des terminaux, des appareils et du ticket.",
+      "openDesigner": "Ouvrir le designer",
+      "requireSession": "Session ouverte requise",
+      "defaultLocation": "Emplacement par defaut",
+      "unassigned": "Non assigne",
+      "noDevices": "Aucune configuration d'appareil enregistree.",
+      "receiptConfig": "Configuration du ticket",
+      "receiptDescription": "Le rendu thermique du ticket utilise la configuration de schema stockee.",
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "designer": {
+      "title": "Designer de layout POS",
+      "description": "Maintenez une disposition de tuiles pilotee par schema pour la caisse.",
+      "layoutName": "Nom du layout",
+      "terminalScope": "Portee du terminal",
+      "allTerminals": "Tous les terminaux",
+      "addProductTile": "Ajouter une tuile produit",
+      "selectItem": "Selectionner un article",
+      "previewTitle": "Apercu",
+      "previewDescription": "Cet apercu reflete l'ordre enregistre du schema.",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "save": "Enregistrer le layout",
+      "saving": "Enregistrement...",
+      "saved": "Layout enregistre."
+    },
+    "receipt": {
+      "title": "Ticket",
+      "description": "Reimpression a partir du snapshot de ticket POS stocke.",
+      "reprint": "Reimprimer",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "tax": "Taxe",
+      "payment": "Paiement",
+      "amountTendered": "Montant remis",
+      "changeDue": "Monnaie",
+      "total": "Total"
+    },
+    "returns": {
+      "title": "Retours POS",
+      "description": "Rechercher un ticket POS, retourner des articles et saisir un remboursement compensatoire."
+    }
+  },
+  "Reports": {
+    "sales": {
+      "title": "Rapport des ventes",
+      "description": "Analysez le volume et la valeur des factures emises par succursale.",
+      "summary": "{count} lignes de succursale",
+      "emptyTitle": "Aucune donnee de vente",
+      "emptyDescription": "Les factures emises apparaitront ici lorsque la periode selectionnee contient de l'activite.",
+      "cards": {
+        "invoices": "Factures",
+        "grossTotal": "Total brut",
+        "paidTotal": "Total paye",
+        "outstanding": "A encaisser"
+      },
+      "filters": {
+        "searchPlaceholder": "Filtrer le rapport des ventes",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales"
+      },
+      "columns": {
+        "branch": "Succursale",
+        "invoices": "Factures",
+        "paid": "Payees",
+        "overdue": "En retard",
+        "gross": "Brut",
+        "collected": "Encaisse",
+        "outstanding": "A encaisser"
+      }
+    },
+    "receivables": {
+      "title": "Rapport des creances",
+      "description": "Suivez les soldes ouverts et les retards par facture et par succursale.",
+      "summary": "{count} factures ouvertes",
+      "emptyTitle": "Aucune donnee de creance",
+      "emptyDescription": "Les factures emises non reglees apparaitront ici lorsqu'un solde reste ouvert.",
+      "cards": {
+        "openInvoices": "Factures ouvertes",
+        "overdueInvoices": "Factures en retard",
+        "balance": "Solde ouvert"
+      },
+      "filters": {
+        "searchPlaceholder": "Filtrer le rapport des creances",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales"
+      },
+      "statuses": {
+        "open": "Ouverte",
+        "overdue": "En retard"
+      },
+      "columns": {
+        "invoice": "Facture",
+        "customer": "Client",
+        "branch": "Succursale",
+        "dueDate": "Echeance",
+        "status": "Statut",
+        "balance": "Solde",
+        "daysOverdue": "Jours de retard"
+      }
+    },
+    "stock": {
+      "title": "Rapport de stock",
+      "description": "Surveillez l'exposition du stock et les niveaux faibles depuis le ledger.",
+      "summary": "{count} positions de stock",
+      "searchPlaceholder": "Rechercher SKU ou nom d'article",
+      "emptyTitle": "Aucune donnee de stock",
+      "emptyDescription": "Les lignes de stock apparaitront ici apres la publication de mouvements.",
+      "cards": {
+        "positions": "Positions",
+        "quantity": "Quantite totale",
+        "lowStock": "Stocks bas"
+      },
+      "filters": {
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales"
+      },
+      "statuses": {
+        "healthy": "Sain",
+        "lowStock": "Stock bas"
+      },
+      "columns": {
+        "item": "Article",
+        "branch": "Succursale",
+        "location": "Emplacement",
+        "quantity": "Quantite",
+        "reorderLevel": "Seuil",
+        "status": "Statut"
+      }
+    },
+    "tax": {
+      "title": "Rapport fiscal",
+      "description": "Resumez la base taxable et la taxe collectee par profil sur la periode choisie.",
+      "summary": "{count} profils fiscaux",
+      "emptyTitle": "Aucune donnee fiscale",
+      "emptyDescription": "Les factures emises avec lignes taxeables apparaitront ici des qu'il y a de l'activite.",
+      "cards": {
+        "taxProfiles": "Profils fiscaux",
+        "taxableBase": "Base taxable",
+        "taxAmount": "Montant de taxe"
+      },
+      "filters": {
+        "searchPlaceholder": "Filtrer le rapport fiscal",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser",
+        "allBranches": "Toutes les succursales"
+      },
+      "columns": {
+        "taxProfile": "Profil fiscal",
+        "rate": "Taux",
+        "taxableBase": "Base taxable",
+        "taxAmount": "Montant de taxe",
+        "invoices": "Factures"
+      }
+    }
+  },
+  "Stub": {
+    "invoices": {
+      "description": "CrÃ©er des brouillons, Ã©mettre des factures et prÃ©parer des flux de paiement multilingues.",
+      "action": "CrÃ©er une facture",
+      "emptyTitle": "Aucune facture",
+      "emptyDescription": "CrÃ©ez le premier brouillon de facture pour ce tenant et dÃ©marrez le flux dâ€™Ã©mission.",
+      "search": "Rechercher des factures"
+    },
+    "payments": {
+      "description": "ContrÃ´lez les paiements entrants, les affectations et les synthÃ¨ses par succursale.",
+      "action": "Enregistrer un paiement",
+      "emptyTitle": "Aucun paiement enregistrÃ©",
+      "emptyDescription": "Les paiements apparaÃ®tront ici dÃ¨s que les affectations et les imports seront connectÃ©s.",
+      "search": "Rechercher des paiements"
+    },
+    "reminders": {
+      "description": "PrÃ©parez les relances et surveillez les soldes en retard avant lâ€™automatisation.",
+      "action": "CrÃ©er une campagne de relance",
+      "emptyTitle": "Aucune relance gÃ©nÃ©rÃ©e",
+      "emptyDescription": "Les dossiers en retard apparaÃ®tront ici une fois les politiques configurÃ©es.",
+      "search": "Rechercher des relances"
+    },
+    "items": {
+      "description": "GÃ©rez les articles, traductions, prix et comportements liÃ©s au stock.",
+      "action": "Ajouter un article",
+      "emptyTitle": "Aucun article",
+      "emptyDescription": "Ajoutez le premier article vendable pour la facturation, le POS et lâ€™eCommerce.",
+      "search": "Rechercher des articles"
+    },
+    "categories": {
+      "description": "Structurez le catalogue pour les factures, le POS et la vitrine en ligne.",
+      "action": "Ajouter une catÃ©gorie",
+      "emptyTitle": "Aucune catÃ©gorie configurÃ©e",
+      "emptyDescription": "CrÃ©ez des catÃ©gories pour organiser le catalogue multilingue.",
+      "search": "Rechercher des catÃ©gories"
+    },
+    "customers": {
+      "description": "Conservez les profils de facturation, les prÃ©fÃ©rences de langue et les modalitÃ©s client.",
+      "action": "Ajouter un client",
+      "emptyTitle": "Aucun client",
+      "emptyDescription": "Les fiches client alimenteront la livraison des factures et les relances.",
+      "search": "Rechercher des clients"
+    },
+    "inventory": {
+      "description": "Examinez les mouvements de stock, les signaux dâ€™alerte et lâ€™attribution par canal.",
+      "action": "Enregistrer un mouvement",
+      "emptyTitle": "Aucun mouvement de stock",
+      "emptyDescription": "Les mouvements basÃ©s sur un ledger apparaÃ®tront ici lorsque les flux seront connectÃ©s.",
+      "search": "Rechercher dans le stock"
+    },
+    "reports": {
+      "description": "Suivez les ventes, lâ€™encaissement et la performance des succursales avec une base localisÃ©e.",
+      "action": "CrÃ©er un rapport",
+      "emptyTitle": "Aucun rapport crÃ©Ã©",
+      "emptyDescription": "Les rapports opÃ©rationnels enregistrÃ©s apparaÃ®tront ici quand lâ€™analytique sera reliÃ©e.",
+      "search": "Rechercher des rapports"
+    },
+    "company": {
+      "description": "GÃ©rez le profil central du tenant, les paramÃ¨tres de facturation et lâ€™identitÃ© documentaire.",
+      "action": "Mettre Ã  jour la sociÃ©tÃ©",
+      "emptyTitle": "ParamÃ¨tres sociÃ©tÃ© en attente",
+      "emptyDescription": "ComplÃ©tez les informations sociÃ©tÃ© pour activer une facturation conforme.",
+      "search": "Rechercher dans les paramÃ¨tres sociÃ©tÃ©"
+    },
+    "branches": {
+      "description": "Configurez les succursales pour le POS, la facturation, le stock et les rapports.",
+      "action": "Ajouter une succursale",
+      "emptyTitle": "Aucune succursale configurÃ©e",
+      "emptyDescription": "CrÃ©ez des succursales pour sÃ©parer les opÃ©rations et conserver lâ€™attribution des sources.",
+      "search": "Rechercher des succursales"
+    },
+    "taxes": {
+      "description": "GÃ©rez les profils et taux de taxes pour les documents multilingues et les futurs canaux.",
+      "action": "Ajouter un profil fiscal",
+      "emptyTitle": "Aucun profil fiscal configurÃ©",
+      "emptyDescription": "Ajoutez les rÃ¨gles fiscales avant dâ€™Ã©mettre des documents commerciaux.",
+      "search": "Rechercher des taxes"
+    },
+    "paymentTerms": {
+      "description": "DÃ©finissez les Ã©chÃ©ances de paiement et le calendrier des relances.",
+      "action": "Ajouter une condition de paiement",
+      "emptyTitle": "Aucune condition de paiement",
+      "emptyDescription": "CrÃ©ez des conditions rÃ©utilisables pour standardiser les flux de facturation.",
+      "search": "Rechercher des conditions de paiement"
+    },
+    "templates": {
+      "description": "Choisissez des modÃ¨les guidÃ©s par schÃ©ma pour les factures et futures relances.",
+      "action": "CrÃ©er un modÃ¨le",
+      "emptyTitle": "Aucun modÃ¨le configurÃ©",
+      "emptyDescription": "Les modÃ¨les documentaires apparaÃ®tront ici lorsque les modules de mise en page seront branchÃ©s.",
+      "search": "Rechercher des modÃ¨les"
+    },
+    "subscription": {
+      "description": "Suivez les limites du plan, les droits par succursale et la consommation fonctionnelle.",
+      "action": "Consulter le plan",
+      "emptyTitle": "Vue abonnement indisponible",
+      "emptyDescription": "Les dÃ©tails de plan et dâ€™usage apparaÃ®tront ici une fois la facturation intÃ©grÃ©e.",
+      "search": "Rechercher dans lâ€™abonnement"
+    },
+    "taxProfiles": {
+      "description": "Gerez les profils fiscaux reutilisables pour les documents et rapports.",
+      "action": "Ajouter un profil fiscal",
+      "emptyTitle": "Aucun profil fiscal",
+      "emptyDescription": "Les profils fiscaux apparaitront ici quand la configuration fiscale sera reliee.",
+      "search": "Rechercher des profils fiscaux"
+    },
+    "productGrouping": {
+      "description": "Regroupez les produits pour le merchandising et le reporting.",
+      "action": "Ajouter un groupe produit",
+      "emptyTitle": "Aucun groupe produit",
+      "emptyDescription": "Les groupes produit apparaitront ici quand la structure merchandising sera reliee.",
+      "search": "Rechercher des groupes produit"
+    },
+    "customerGroups": {
+      "description": "Segmentez les clients pour les prix, la communication et les rapports.",
+      "action": "Ajouter un groupe client",
+      "emptyTitle": "Aucun groupe client",
+      "emptyDescription": "Les groupes client apparaitront ici quand la segmentation sera connectee.",
+      "search": "Rechercher des groupes client"
+    },
+    "customerPaymentTerms": {
+      "description": "Preparez les conditions de paiement orientees client.",
+      "action": "Ajouter une condition",
+      "emptyTitle": "Aucune condition client",
+      "emptyDescription": "Les conditions client apparaitront ici quand la politique de facturation sera reliee.",
+      "search": "Rechercher des conditions client"
+    },
+    "pricingRules": {
+      "description": "Preparez les regles tarifaires par client et par groupe.",
+      "action": "Ajouter une regle tarifaire",
+      "emptyTitle": "Aucune regle tarifaire",
+      "emptyDescription": "Les regles tarifaires apparaitront ici quand la logique commerciale sera reliee.",
+      "search": "Rechercher des regles tarifaires"
+    },
+    "stockOverview": {
+      "description": "Consultez les positions de stock par succursale et emplacement.",
+      "action": "Ouvrir le stock",
+      "emptyTitle": "Aucune vue de stock",
+      "emptyDescription": "Les donnees de stock apparaitront ici quand les ledgers seront connectes.",
+      "search": "Rechercher dans le stock"
+    },
+    "adjustments": {
+      "description": "Preparez les ajustements manuels de stock avec une structure auditable.",
+      "action": "Creer un ajustement",
+      "emptyTitle": "Aucun ajustement",
+      "emptyDescription": "Les ajustements apparaitront ici quand les flux de stock seront actives.",
+      "search": "Rechercher des ajustements"
+    },
+    "locations": {
+      "description": "Definissez les emplacements de stockage et d'operation.",
+      "action": "Ajouter un emplacement",
+      "emptyTitle": "Aucun emplacement",
+      "emptyDescription": "Les emplacements apparaitront ici quand la structure logistique sera configuree.",
+      "search": "Rechercher des emplacements"
+    },
+    "salesReports": {
+      "description": "Preparez les pages de rapport de ventes avec une structure commune.",
+      "action": "Creer un rapport ventes",
+      "emptyTitle": "Aucun rapport ventes",
+      "emptyDescription": "Les rapports ventes apparaitront ici quand les jeux de donnees seront relies.",
+      "search": "Rechercher des rapports ventes"
+    },
+    "receivables": {
+      "description": "Preparez le reporting des creances pour les soldes ouverts et en retard.",
+      "action": "Ouvrir les creances",
+      "emptyTitle": "Aucun rapport creances",
+      "emptyDescription": "Les rapports creances apparaitront ici quand la finance sera reliee.",
+      "search": "Rechercher des creances"
+    },
+    "stockReports": {
+      "description": "Preparez les rapports de stock pour la valorisation et les mouvements.",
+      "action": "Creer un rapport stock",
+      "emptyTitle": "Aucun rapport stock",
+      "emptyDescription": "Les rapports stock apparaitront ici quand le reporting stock sera relie.",
+      "search": "Rechercher des rapports stock"
+    },
+    "taxReports": {
+      "description": "Preparez les rapports fiscaux pour les futurs flux de conformite.",
+      "action": "Creer un rapport fiscal",
+      "emptyTitle": "Aucun rapport fiscal",
+      "emptyDescription": "Les rapports fiscaux apparaitront ici quand la conformite sera reliee.",
+      "search": "Rechercher des rapports fiscaux"
+    },
+    "usersRoles": {
+      "description": "Preparez la structure d'acces pour les equipes et les roles.",
+      "action": "Inviter un utilisateur",
+      "emptyTitle": "Aucun utilisateur configure",
+      "emptyDescription": "Les utilisateurs et roles apparaitront ici quand la gestion d'acces sera reliee.",
+      "search": "Rechercher des utilisateurs"
+    },
+    "languages": {
+      "description": "Configurez les langues actives et le comportement de traduction.",
+      "action": "Mettre a jour les langues",
+      "emptyTitle": "Aucun parametre de langue",
+      "emptyDescription": "Les parametres de langue apparaitront ici quand la configuration sera reliee.",
+      "search": "Rechercher des langues"
+    },
+    "emailSettings": {
+      "description": "Preparez les identites d'envoi et le comportement e-mail transactionnel.",
+      "action": "Mettre a jour l'e-mail",
+      "emptyTitle": "Aucun parametre e-mail",
+      "emptyDescription": "Les parametres e-mail apparaitront ici quand la livraison sera reliee.",
+      "search": "Rechercher des parametres e-mail"
+    },
+    "subscriptionPlan": {
+      "description": "Consultez la structure du plan actuel et les capacites incluses.",
+      "action": "Consulter le plan",
+      "emptyTitle": "Aucun detail de plan",
+      "emptyDescription": "Les details de plan apparaitront ici quand la facturation sera reliee.",
+      "search": "Rechercher dans le plan"
+    },
+    "subscriptionUsage": {
+      "description": "Surveillez les espaces reserves pour quotas et limites.",
+      "action": "Consulter l'usage",
+      "emptyTitle": "Aucun detail d'usage",
+      "emptyDescription": "Les details d'usage apparaitront ici quand la facturation sera reliee.",
+      "search": "Rechercher dans l'usage"
+    },
+    "subscriptionBilling": {
+      "description": "Preparez l'historique de facturation et les moyens de paiement.",
+      "action": "Ouvrir la facturation",
+      "emptyTitle": "Aucun detail de facturation",
+      "emptyDescription": "Les details de facturation apparaitront ici quand l'abonnement sera relie.",
+      "search": "Rechercher dans la facturation"
+    }
+  },
+  "Ecommerce": {
+    "storefront": {
+      "intro": "Parcourez les produits de cette vitrine et affinez le catalogue avec la recherche, le tri et les filtres de stock.",
+      "cart": "Panier",
+      "search": "Recherche",
+      "searchPlaceholder": "Rechercher produits ou SKU",
+      "apply": "Rechercher",
+      "productFallback": "Ouvrez le produit pour consulter la disponibilite, le prix et les options de commande.",
+      "viewProduct": "Voir le produit",
+      "viewProductNamed": "Voir le produit {title}",
+      "featuredBadge": "Mis en avant",
+      "pageSize": "Par page",
+      "resultSummary": "{count} sur {total} produits. Page {page} sur {totalPages}.",
+      "currentSort": "Tri : {sort}",
+      "emptyTitle": "Aucun produit trouve",
+      "emptyDescription": "Ajustez la recherche ou les filtres puis reessayez.",
+      "paginationLabel": "Pagination du catalogue",
+      "pageIndicator": "Page {page} / {totalPages}",
+      "sort": {
+        "featured": "Mis en avant d'abord",
+        "priceAsc": "Prix croissant",
+        "priceDesc": "Prix decroissant"
+      },
+      "stock": {
+        "all": "Tout le stock",
+        "inStock": "En stock"
+      },
+      "pagination": {
+        "first": "Premiere",
+        "previous": "Precedente",
+        "next": "Suivante",
+        "last": "Derniere"
+      }
+    }
+  },
+  "Settings": {
+    "company": {
+      "title": "Profil de l'entreprise",
+      "description": "Gerez l'identite du tenant, l'adresse, la localisation, les parametres de facture et le branding depuis les reglages d'entreprise relies a la base de donnees.",
+      "identity": {
+        "title": "Identite de l'entreprise",
+        "description": "Identite commerciale utilisee dans le tableau de bord, les factures et la livraison."
+      },
+      "address": {
+        "title": "Adresse",
+        "description": "Adresse legale utilisee sur les documents commerciaux."
+      },
+      "localization": {
+        "title": "Localisation",
+        "description": "Valeurs par defaut pour la devise, le fuseau horaire et la langue des documents."
+      },
+      "invoiceDefaults": {
+        "title": "Parametres de facture",
+        "description": "Condition de paiement par defaut et instructions de paiement reutilisables."
+      },
+      "branding": {
+        "title": "Branding",
+        "description": "Telechargez un logo d'entreprise pour le rendu des documents du tenant.",
+        "action": "Telecharger le logo",
+        "uploading": "Telechargement du logo...",
+        "uploaded": "Logo envoye dans le stockage du tenant.",
+        "helper": "Telechargez un logo dans le bucket tenant-assets.",
+        "previewAlt": "Apercu du logo",
+        "tenantMissing": "Un contexte tenant est requis avant l'envoi."
+      },
+      "fields": {
+        "displayName": "Nom d'affichage de l'entreprise",
+        "legalName": "Raison sociale",
+        "taxNumber": "Numero fiscal / TVA",
+        "registrationNumber": "Numero d'enregistrement",
+        "email": "E-mail de l'entreprise",
+        "phone": "Telephone",
+        "website": "Site web",
+        "defaultCurrency": "Devise par defaut",
+        "timezone": "Fuseau horaire",
+        "defaultLocale": "Langue par defaut",
+        "addressLine1": "Adresse ligne 1",
+        "addressLine2": "Adresse ligne 2",
+        "city": "Ville",
+        "postalCode": "Code postal",
+        "country": "Pays",
+        "defaultPaymentTerm": "Condition de paiement par defaut",
+        "defaultPaymentTermPlaceholder": "Selectionner une condition",
+        "invoiceTermsDefault": "Conditions de facture par defaut",
+        "paymentInstructions": "Instructions de paiement"
+      },
+      "actions": {
+        "save": "Enregistrer les reglages",
+        "saving": "Enregistrement..."
+      },
+      "messages": {
+        "validation": "Verifiez les champs obligatoires de l'entreprise puis reessayez.",
+        "save-failed": "Les reglages de l'entreprise n'ont pas pu etre enregistres.",
+        "saved": "Reglages de l'entreprise enregistres."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "La route demandÃ©e nâ€™existe pas dans lâ€™espace de travail actuel.",
+    "action": "Retour au dashboard"
+  },
+  "Onboarding": {
+    "eyebrow": "Configuration initiale",
+    "title": "Cr?er votre premier espace",
+    "description": "Terminez la configuration du tenant avant d'ouvrir le tableau de bord.",
+    "form": {
+      "companyName": "Raison sociale",
+      "branchName": "Nom de la premi?re succursale",
+      "country": "Pays",
+      "defaultCurrency": "Devise par d?faut",
+      "defaultLocale": "Langue par d?faut",
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Fran?ais"
+      },
+      "submit": "Cr?er l'espace",
+      "submitting": "Cr?ation de l'espace..."
+    }
+  }
+}

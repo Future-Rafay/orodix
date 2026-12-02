@@ -1,0 +1,31 @@
+{
+  "Shell": {
+    "sidebarDescription": "Gerez la facturation, le catalogue, la clientele et les operations de succursale depuis un espace unifie.",
+    "workspace": "Espace actif",
+    "workspaceName": "Alpine Retail Group",
+    "tenant": "Tenant",
+    "branch": "Succursale",
+    "user": "Utilisateur"
+  },
+  "LocaleSwitcher": {
+    "label": "Choisir la langue",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "Francais"
+    }
+  },
+  "Status": {
+    "active": "Actif",
+    "draft": "Brouillon",
+    "paid": "Paye",
+    "warning": "Attention requise",
+    "info": "Information",
+    "error": "Probleme"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "La route demandee n'existe pas dans l'espace de travail actuel.",
+    "action": "Retour au dashboard"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Sales": {
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Suivez le plan actuel et la consommation du quota de factures pour le tenant actif.",
+      "cards": {
+        "plan": "Plan actuel",
+        "invoiceUsage": "Utilisation des factures ce mois-ci",
+        "users": "Nombre d'utilisateurs",
+        "items": "Nombre d'articles"
+      },
+      "plans": {
+        "active": "Actif",
+        "past_due": "En retard",
+        "cancelled": "Resilie"
+      },
+      "notices": {
+        "quota80": "Alerte quota factures : {issued} factures emises sur {quota} ce mois-ci.",
+        "quota90": "Alerte elevee quota factures : {issued} factures emises sur {quota} ce mois-ci.",
+        "quota100": "Quota de factures atteint : {issued} factures emises sur {quota} ce mois-ci."
+      }
+    }
+  }
+}

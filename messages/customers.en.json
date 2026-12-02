@@ -1,0 +1,316 @@
+{
+  "Customers": {
+    "common": {
+      "messages": {
+        "validation": "Review the required fields and try again.",
+        "save-failed": "The customer record could not be saved."
+      }
+    },
+    "list": {
+      "title": "Customers",
+      "description": "Manage billing defaults, contact information, reminder settings, and addresses.",
+      "create": "Create customer",
+      "searchPlaceholder": "Search customers",
+      "emptyTitle": "No customers created",
+      "emptyDescription": "Create the first customer record for invoicing and reminder workflows.",
+      "columns": {
+        "customer": "Customer",
+        "code": "Code",
+        "email": "Email",
+        "phone": "Phone",
+        "group": "Group",
+        "locale": "Locale",
+        "terms": "Terms",
+        "discount": "Discount",
+        "active": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allGroups": "All groups",
+        "allLocales": "All locales",
+        "allStates": "All states",
+        "allReminderStates": "All reminder states",
+        "remindersDisabled": "Reminders disabled",
+        "remindersEnabled": "Reminders enabled",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "summary": "{count} customers",
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "actions": {
+        "view": "View",
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "updating": "Updating..."
+      },
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      }
+    },
+    "new": {
+      "title": "Create customer",
+      "description": "Add a customer with billing defaults, reminders, and address information."
+    },
+    "edit": {
+      "title": "Edit customer",
+      "description": "Update customer defaults, addresses, and communication settings."
+    },
+    "detail": {
+      "edit": "Edit customer",
+      "tabs": {
+        "overview": "Overview",
+        "addresses": "Addresses",
+        "pricingOverrides": "Pricing overrides",
+        "invoices": "Invoices",
+        "payments": "Payments",
+        "settings": "Settings"
+      },
+      "overviewDescription": "Commercial defaults currently stored on the customer profile.",
+      "addressDescription": "Billing and shipping destinations used for customer documents.",
+      "pricingOverridesDescription": "Customer and customer-group price overrides that affect resolution priority.",
+      "invoicesDescription": "Recent invoices issued for this customer.",
+      "paymentsDescription": "Recent payments recorded against this customer's invoices.",
+      "settingsDescription": "Reminder and profile settings used in downstream workflows.",
+      "emptyInvoices": "No invoices have been created for this customer yet.",
+      "emptyPayments": "No payments have been recorded for this customer yet.",
+      "yes": "Yes",
+      "no": "No",
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "fields": {
+        "code": "Customer code",
+        "email": "Email",
+        "phone": "Phone",
+        "group": "Customer group",
+        "paymentTerm": "Payment term",
+        "locale": "Preferred locale",
+        "discount": "Default discount",
+        "reminderFee": "Reminder fee override",
+        "billingAddress": "Billing address",
+        "shippingAddress": "Shipping address",
+        "status": "Status",
+        "taxNumber": "Tax number",
+        "legalName": "Legal name",
+        "remindersDisabled": "Reminders disabled",
+        "customerItemPrices": "Customer item prices",
+        "customerGroupPrices": "Group item prices",
+        "discountRules": "Discount rules",
+        "balance": "Balance"
+      },
+      "pricingManager": {
+        "listTitle": "Customer-specific item pricing",
+        "listDescription": "Override base prices or apply a direct discount for this customer.",
+        "empty": "No customer-specific item pricing overrides are configured.",
+        "fixedPriceLabel": "Fixed price: {value}",
+        "discountPercentLabel": "Discount: {value}%",
+        "fields": {
+          "item": "Item",
+          "fixedPrice": "Fixed price",
+          "discountPercent": "Discount percent"
+        },
+        "actions": {
+          "create": "Create override",
+          "saveChanges": "Save changes",
+          "saving": "Saving...",
+          "edit": "Edit",
+          "remove": "Remove",
+          "cancel": "Cancel"
+        },
+        "editor": {
+          "createTitle": "Create customer item override",
+          "createDescription": "Add a customer-specific price or discount for a catalog item.",
+          "editTitle": "Edit customer item override",
+          "editDescription": "Update the price or discount resolved before group pricing."
+        }
+      }
+    },
+    "form": {
+      "dirtyState": {
+        "dirty": "Unsaved changes are present in this editor.",
+        "pristine": "No unsaved changes."
+      },
+      "sections": {
+        "profile": {
+          "title": "Customer profile",
+          "description": "Maintain identifiers, legal data, and the primary contact details."
+        },
+        "defaults": {
+          "title": "Commercial defaults",
+          "description": "Configure locale, payment, discounts, and reminder behavior."
+        }
+      },
+      "customerCode": "Customer code",
+      "displayName": "Display name",
+      "legalName": "Legal name",
+      "email": "Email",
+      "phone": "Phone",
+      "taxNumber": "Tax number",
+      "customerGroup": "Customer group",
+      "defaultPaymentTerm": "Default payment term",
+      "defaultDiscountPercent": "Default discount percent",
+      "reminderFeeOverride": "Reminder fee override",
+      "preferredLocale": "Preferred locale",
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "remindersDisabled": "Disable reminders for this customer",
+      "isActive": "Customer is active",
+      "selectPlaceholder": "Select an option",
+      "billingAddress": {
+        "title": "Billing address",
+        "description": "This address is used on billing documents by default."
+      },
+      "shippingAddress": {
+        "title": "Shipping address",
+        "description": "Use this address for fulfillment-related communication."
+      },
+      "addressFields": {
+        "company": "Company",
+        "contactName": "Contact name",
+        "line1": "Address line 1",
+        "line2": "Address line 2",
+        "postalCode": "Postal code",
+        "city": "City",
+        "region": "Region",
+        "country": "Country"
+      },
+      "submit": "Save customer",
+      "submitting": "Saving customer...",
+      "submitHint": "Validation is enforced server-side before the customer is stored."
+    },
+    "groups": {
+      "title": "Customer groups",
+      "description": "Segment customers for default pricing, reporting, and communication rules.",
+      "searchPlaceholder": "Search customer groups",
+      "summary": "{count} customer groups",
+      "tableTitle": "Configured customer groups",
+      "tableDescription": "Manage active and inactive customer group records for the tenant.",
+      "empty": "No customer groups match the current filters.",
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allStates": "All states",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "fields": {
+        "name": "Group name",
+        "defaultDiscountPercent": "Default discount percent",
+        "isActive": "Customer group is active"
+      },
+      "defaultDiscountLabel": "Default discount: {percent}%",
+      "actions": {
+        "create": "Create customer group",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "cancel": "Cancel"
+      },
+      "editor": {
+        "createTitle": "Create customer group",
+        "createDescription": "Add a reusable segmentation label for billing and pricing.",
+        "editTitle": "Edit customer group",
+        "editDescription": "Update the group label or availability."
+      }
+    },
+    "paymentTerms": {
+      "title": "Payment terms",
+      "description": "Maintain reusable payment windows for customer defaults and invoices.",
+      "searchPlaceholder": "Search payment terms",
+      "summary": "{count} payment terms",
+      "tableTitle": "Configured payment terms",
+      "tableDescription": "Keep tenant-scoped payment terms available for customer setup.",
+      "empty": "No payment terms match the current filters.",
+      "daysDueLabel": "{days} days due",
+      "states": {
+        "default": "Default",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allStates": "All states",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "fields": {
+        "name": "Term name",
+        "daysDue": "Days due",
+        "description": "Description",
+        "isDefault": "Use as default payment term",
+        "isActive": "Payment term is active"
+      },
+      "actions": {
+        "create": "Create payment term",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "cancel": "Cancel"
+      },
+      "editor": {
+        "createTitle": "Create payment term",
+        "createDescription": "Add a reusable due-date rule for customers and invoices.",
+        "editTitle": "Edit payment term",
+        "editDescription": "Update the term label, due interval, or availability."
+      }
+    },
+    "pricingRules": {
+      "title": "Pricing rules",
+      "description": "Maintain customer-group item pricing rules and review default discount behavior before invoice selection.",
+      "searchPlaceholder": "Search pricing rules by group or item",
+      "summary": "{count} pricing rules",
+      "tableTitle": "Customer-group item pricing rules",
+      "tableDescription": "Group-level rules resolve when no customer-specific price exists.",
+      "empty": "No customer-group pricing rules match the current filters.",
+      "fixedPriceLabel": "Fixed price: {value}",
+      "discountPercentLabel": "Discount: {value}%",
+      "groupDefaultDiscountLabel": "Default group discount: {percent}%",
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allStates": "All states",
+        "selectGroup": "All groups",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "fields": {
+        "customerGroup": "Customer group",
+        "groupDefaultDiscount": "Group default discount",
+        "item": "Item",
+        "fixedPrice": "Fixed price",
+        "discountPercent": "Discount percent"
+      },
+      "actions": {
+        "create": "Create pricing rule",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "edit": "Edit",
+        "remove": "Remove",
+        "cancel": "Cancel"
+      },
+      "editor": {
+        "createTitle": "Create group pricing rule",
+        "createDescription": "Add a group-level fixed price or discount for a catalog item.",
+        "editTitle": "Edit group pricing rule",
+        "editDescription": "Update the rule resolved after customer-specific overrides."
+      }
+    }
+  }
+}

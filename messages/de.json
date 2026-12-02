@@ -1,0 +1,1248 @@
+{
+  "Shell": {
+    "sidebarDescription": "Verwalten Sie Rechnungen, Katalog, Kundschaft und Filialbetrieb in einem gemeinsamen Arbeitsbereich.",
+    "workspace": "Aktueller Arbeitsbereich",
+    "workspaceName": "Alpine Retail Group",
+    "tenant": "Mandant",
+    "branch": "Filiale",
+    "user": "Benutzer",
+    "logout": "Abmelden"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache wählen",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "Français"
+    }
+  },
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "Eine Plattform für Rechnungen, Lager, POS und Commerce-Abläufe.",
+    "description": "Mehrsprachige Abläufe, filialbezogene Prozesse und mandantensichere Zugriffe sind von Anfang an im Fundament verankert.",
+    "panelOne": "Ausgestellte Dokumente bleiben durch Snapshot-Rendering historisch korrekt.",
+    "panelTwo": "Der Lagerbestand bleibt ledger-basiert, damit jede Bewegung revisionssicher nachvollziehbar ist.",
+    "links": {
+      "login": "Anmelden",
+      "register": "Registrieren"
+    }
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "Bitte prüfen Sie die markierten Felder und versuchen Sie es erneut.",
+        "missing-user": "Das Konto konnte nicht initialisiert werden. Bitte versuchen Sie es erneut.",
+        "confirmation-required": "Ihr Konto wurde erstellt. Bestätigen Sie Ihre E-Mail, falls Ihr Supabase-Projekt eine Verifizierung verlangt.",
+        "recovery-sent": "Anweisungen zur Passwortwiederherstellung wurden an Ihre E-Mail-Adresse gesendet.",
+        "invalid-credentials": "E-Mail oder Passwort sind nicht korrekt.",
+        "email-not-confirmed": "Best?tigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
+        "email-in-use": "F?r diese E-Mail-Adresse existiert bereits ein Konto.",
+        "forbidden": "Melden Sie sich an, um fortzufahren.",
+        "already-onboarded": "Dieser Benutzer hat bereits eine aktive Mandantenmitgliedschaft.",
+        "onboarding-failed": "Der Arbeitsbereich konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+      }
+    },
+    "login": {
+      "eyebrow": "Zugang",
+      "title": "Im Arbeitsbereich anmelden",
+      "description": "Verwenden Sie Ihr Firmenkonto, um das mehrsprachige Betriebsdashboard zu öffnen.",
+      "form": {
+        "email": "Geschäftliche E-Mail",
+        "emailPlaceholder": "name@unternehmen.ch",
+        "emailError": "Geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+        "password": "Passwort",
+        "passwordPlaceholder": "Passwort eingeben",
+        "passwordError": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+        "forgotLink": "Passwort vergessen?",
+        "submit": "Anmelden",
+        "submitting": "Anmeldung läuft...",
+        "footer": "Noch kein Konto?",
+        "registerLink": "Jetzt erstellen"
+      }
+    },
+    "register": {
+      "eyebrow": "Onboarding",
+      "title": "Mandanten-Arbeitsbereich anlegen",
+      "description": "Registrieren Sie Ihr Firmenkonto und richten Sie den ersten Mandanten, die Mitgliedschaft und die Standardfiliale ein.",
+      "form": {
+        "fullName": "Vollst?ndiger Name",
+        "fullNamePlaceholder": "Alex Morgan",
+        "fullNameError": "Geben Sie Ihren vollst?ndigen Namen ein.",
+        "companyName": "Firmenname",
+        "companyNamePlaceholder": "Alpine Retail Group",
+        "companyNameError": "Geben Sie einen Firmennamen ein.",
+        "email": "Geschäftliche E-Mail",
+        "emailPlaceholder": "name@unternehmen.ch",
+        "emailError": "Geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+        "password": "Passwort",
+        "passwordPlaceholder": "Passwort erstellen",
+        "passwordError": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+        "confirmPassword": "Passwort bestätigen",
+        "confirmPasswordPlaceholder": "Passwort wiederholen",
+        "confirmPasswordError": "Die Passwörter müssen übereinstimmen.",
+        "submit": "Arbeitsbereich erstellen",
+        "submitting": "Arbeitsbereich wird erstellt...",
+        "footer": "Bereits registriert?",
+        "loginLink": "Anmelden"
+      }
+    },
+    "forgotPassword": {
+      "eyebrow": "Wiederherstellung",
+      "title": "Passwort zurücksetzen",
+      "description": "Fordern Sie einen sicheren Wiederherstellungslink für Ihr Arbeitsbereichskonto an.",
+      "form": {
+        "email": "Geschäftliche E-Mail",
+        "emailPlaceholder": "name@unternehmen.ch",
+        "emailError": "Geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+        "submit": "Wiederherstellungslink senden",
+        "submitting": "Link wird gesendet...",
+        "backToLogin": "Zurück zur Anmeldung"
+      }
+    },
+    "resetPassword": {
+      "eyebrow": "Sicherheit",
+      "title": "Neues Passwort festlegen",
+      "description": "Legen Sie nach der Wiederherstellungsprüfung ein neues Passwort für Ihr Konto fest.",
+      "form": {
+        "password": "Neues Passwort",
+        "passwordPlaceholder": "Neues Passwort eingeben",
+        "passwordError": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+        "confirmPassword": "Neues Passwort bestätigen",
+        "confirmPasswordPlaceholder": "Neues Passwort wiederholen",
+        "confirmPasswordError": "Die Passwörter müssen übereinstimmen.",
+        "submit": "Passwort aktualisieren",
+        "submitting": "Passwort wird aktualisiert..."
+      }
+    }
+  },
+  "Dashboard": {
+    "title": "Betrieblicher Überblick",
+    "description": "Verfolgen Sie Umsatzpipeline, überfällige Vorgänge und Filialaktivitäten für Rechnungen und Lager.",
+    "status": "Aktiver Arbeitsbereich",
+    "pipeline": {
+      "title": "Rechnungspipeline",
+      "description": "Aktuelles Volumen nach Bearbeitungsstand.",
+      "drafts": "Entwürfe",
+      "awaiting": "Warten auf Zahlung",
+      "overdue": "Überfällig"
+    },
+    "activity": {
+      "title": "Letzte Aktivitäten",
+      "description": "Neueste Ereignisse aus Filialen und Finanzbereich."
+    },
+    "metrics": {
+      "draftRevenue": {
+        "label": "Umsatz in Entwürfen"
+      },
+      "paymentsReceived": {
+        "label": "Erhaltene Zahlungen"
+      },
+      "openInvoices": {
+        "label": "Offene Rechnungen"
+      },
+      "inventoryAlerts": {
+        "label": "Lagerhinweise"
+      }
+    }
+  },
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Verkauf",
+      "catalog": "Katalog",
+      "customers": "Kundschaft",
+      "inventory": "Lager",
+      "reports": "Berichte",
+      "settings": "Einstellungen",
+      "subscription": "Abonnement"
+    },
+    "dashboard": {
+      "overview": "Übersicht"
+    },
+    "sales": {
+      "pos": "POS",
+      "invoices": "Rechnungen",
+      "payments": "Zahlungen",
+      "reminders": "Mahnungen"
+    },
+    "catalog": {
+      "items": "Artikel",
+      "categories": "Kategorien",
+      "taxProfiles": "Steuerprofile",
+      "productGrouping": "Produktgruppierung"
+    },
+    "customers": {
+      "customers": "Kundschaft",
+      "customerGroups": "Kundengruppen",
+      "paymentTerms": "Zahlungsbedingungen",
+      "pricingRules": "Preisregeln"
+    },
+    "inventory": {
+      "stockOverview": "Bestandsübersicht",
+      "adjustments": "Anpassungen",
+      "locations": "Standorte"
+    },
+    "reports": {
+      "sales": "Verkauf",
+      "receivables": "Forderungen",
+      "stock": "Bestand",
+      "tax": "Steuern"
+    },
+    "settings": {
+      "company": "Unternehmen",
+      "branches": "Filialen",
+      "taxes": "Steuern",
+      "paymentTerms": "Zahlungsbedingungen",
+      "templates": "Vorlagen",
+      "usersRoles": "Benutzer & Rollen",
+      "languages": "Sprachen",
+      "emailSettings": "E-Mail-Einstellungen",
+      "helpEditor": "Hilfe-Editor",
+      "pos": "POS"
+    },
+    "subscription": {
+      "plan": "Plan",
+      "usage": "Nutzung",
+      "billing": "Abrechnung"
+    }
+  },
+  "Status": {
+    "active": "Aktiv",
+    "draft": "Entwurf",
+    "paid": "Bezahlt",
+    "warning": "Handlungsbedarf",
+    "info": "Information",
+    "error": "Problem"
+  },
+  "Invoices": {
+    "common": {
+      "messages": {
+        "validation": "Bitte prüfen Sie die Rechnungsfelder und versuchen Sie es erneut.",
+        "save-failed": "Die Rechnung konnte nicht gespeichert werden.",
+        "issued-readonly": "Ausgestellte Rechnungen sind schreibgeschützt.",
+        "issue-failed": "Die Rechnung konnte nicht ausgestellt werden.",
+        "invoice-not-found": "Die Rechnung wurde nicht gefunden.",
+        "invoice-already-issued": "Diese Rechnung wurde bereits ausgestellt.",
+        "invoice-quota-exceeded": "Das monatliche Rechnungskontingent ist erreicht.",
+        "subscription-inactive": "Das Abonnement ist nicht aktiv.",
+        "payment-failed": "Die Zahlung konnte nicht erfasst werden.",
+        "payment-exceeds-balance": "Die Zahlung übersteigt den offenen Saldo.",
+        "reminder-failed": "Die Mahnung konnte nicht gesendet werden.",
+        "reminders-disabled": "Für diese Kundschaft sind Mahnungen deaktiviert.",
+        "invalid-status": "Diese Aktion ist im aktuellen Status nicht möglich.",
+        "not-overdue": "Nur überfällige Rechnungen können gemahnt werden.",
+        "no-balance": "Bezahlte Rechnungen erlauben diese Aktion nicht.",
+        "interval-not-reached": "Das Mahnintervall ist noch nicht erreicht.",
+        "document-sequence-failed": "Die nächste Rechnungsnummer konnte nicht vergeben werden.",
+        "forbidden": "Für diese Aktion fehlen die Berechtigungen."
+      }
+    },
+    "list": {
+      "title": "Rechnungen",
+      "description": "Entwürfe und ausgestellte Rechnungen filtern und direkte Aktionen für Zahlung, Mahnung und Druck nutzen.",
+      "create": "Neue Rechnung",
+      "searchPlaceholder": "Nummer oder Referenz suchen",
+      "applyFilters": "Filter anwenden",
+      "emptyTitle": "Keine Rechnungen gefunden",
+      "emptyDescription": "Erstellen Sie einen Rechnungsentwurf oder erweitern Sie die Filter.",
+      "draftNumber": "Entwurf",
+      "reminderSent": "Mahnung gesendet",
+      "columns": {
+        "number": "Nummer",
+        "customer": "Kundschaft",
+        "branch": "Filiale",
+        "issueDate": "Rechnungsdatum",
+        "dueDate": "Fällig am",
+        "channel": "Kanal",
+        "paid": "Bezahlt",
+        "total": "Total",
+        "balance": "Saldo",
+        "lastReminder": "Letzte Mahnung",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "filters": {
+        "allStatuses": "Alle Status",
+        "allAges": "Alle Fälligkeiten",
+        "overdueOnly": "Nur überfällig",
+        "allBranches": "Alle Filialen",
+        "allCustomers": "Alle Kundschaft",
+        "allChannels": "Alle Kanäle"
+      },
+      "statuses": {
+        "draft": "Entwurf",
+        "issued": "Ausgestellt",
+        "partially_paid": "Teilbezahlt",
+        "paid": "Bezahlt",
+        "overdue": "Überfällig"
+      },
+      "channels": {
+        "invoice": "Rechnung"
+      },
+      "actions": {
+        "open": "Öffnen",
+        "duplicate": "Duplizieren",
+        "duplicating": "Dupliziert...",
+        "recordPayment": "Zahlung erfassen",
+        "send": "Mahnung senden",
+        "print": "Drucken"
+      }
+    },
+    "editor": {
+      "branch": "Filiale",
+      "customer": "Kundschaft",
+      "issueDate": "Rechnungsdatum",
+      "dueDate": "Fällig am",
+      "locale": "Dokumentsprache",
+      "referenceNumber": "Referenznummer",
+      "customerNote": "Hinweis für Kundschaft",
+      "internalNote": "Interne Notiz",
+      "linesTitle": "Positionen",
+      "addLine": "Position hinzufügen",
+      "selectPlaceholder": "Bitte wählen",
+      "summaryTitle": "Summen",
+      "save": "Entwurf speichern",
+      "saving": "Speichert...",
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Französisch"
+      },
+      "discountTypes": {
+        "percent": "Prozent",
+        "fixed": "Fix"
+      },
+      "line": {
+        "item": "Artikel",
+        "description": "Beschreibung",
+        "quantity": "Menge",
+        "unit": "Einheit",
+        "unitPrice": "Einzelpreis",
+        "discountType": "Rabattart",
+        "discountValue": "Rabatt",
+        "taxProfile": "Steuer",
+        "lineTotal": "Positionssumme"
+      },
+      "summary": {
+        "subtotal": "Zwischensumme",
+        "discount": "Rabatt",
+        "tax": "Steuer",
+        "fees": "Gebühren",
+        "total": "Total",
+        "paid": "Bezahlt",
+        "balance": "Saldo"
+      },
+      "removeLine": "Position entfernen"
+    },
+    "issue": {
+      "submit": "Rechnung ausstellen",
+      "submitting": "Stellt aus..."
+    },
+    "paymentForm": {
+      "title": "Zahlung erfassen",
+      "paymentDate": "Zahlungsdatum",
+      "method": "Methode",
+      "amount": "Betrag",
+      "reference": "Referenz",
+      "notes": "Notizen",
+      "submit": "Zahlung speichern",
+      "submitting": "Speichert..."
+    },
+    "detail": {
+      "draftTitle": "Rechnungsentwurf",
+      "description": "Prüfen Sie Summen, Zahlungen, Mahnungen und Aktivitätsprotokoll dieser Rechnung.",
+      "linesTitle": "Ausgestellte Positionen",
+      "paymentsTitle": "Zahlungen",
+      "remindersTitle": "Mahnungen",
+      "historyTitle": "Statusverlauf",
+      "activityTitle": "Aktivität",
+      "emptyPayments": "Noch keine Zahlungen erfasst.",
+      "emptyReminders": "Noch keine Mahnungen gesendet.",
+      "emptyActivity": "Noch keine Aktivität protokolliert.",
+      "reminderLabel": "Mahnung {level}",
+      "columns": {
+        "description": "Beschreibung",
+        "quantity": "Menge",
+        "unit": "Einheit",
+        "unitPrice": "Einzelpreis",
+        "total": "Total"
+      },
+      "summary": {
+        "subtotal": "Zwischensumme",
+        "discount": "Rabatt",
+        "tax": "Steuer",
+        "fees": "Gebühren",
+        "total": "Total",
+        "paid": "Bezahlt",
+        "balance": "Saldo"
+      },
+      "statuses": {
+        "draft": "Entwurf",
+        "issued": "Ausgestellt",
+        "partially_paid": "Teilbezahlt",
+        "paid": "Bezahlt",
+        "overdue": "Überfällig"
+      },
+      "activity": {
+        "invoice_issued": "Rechnung ausgestellt",
+        "payment_recorded": "Zahlung erfasst",
+        "reminder_sent": "Mahnung gesendet"
+      }
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Zahlungen",
+      "description": "Erfasste Rechnungszahlungen und Zuordnungen prüfen.",
+      "emptyTitle": "Keine Zahlungen erfasst",
+      "emptyDescription": "Zahlungen erscheinen hier, sobald ausgestellte Rechnungen verbucht werden.",
+      "openInvoices": "Rechnungen öffnen",
+      "unissued": "Nicht ausgestellte Rechnung",
+      "columns": {
+        "date": "Datum",
+        "invoice": "Rechnung",
+        "method": "Methode",
+        "amount": "Betrag"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Mahnungen",
+      "description": "Überfällige Rechnungen mit nächster Mahnaktion überwachen.",
+      "settings": "Mahneinstellungen",
+      "emptyTitle": "Keine überfälligen Mahnungen",
+      "emptyDescription": "Rechnungen erscheinen hier, sobald sie überfällig und unbezahlt sind.",
+      "openInvoices": "Rechnungen öffnen",
+      "draftNumber": "Entwurf",
+      "view": "Rechnung öffnen",
+      "columns": {
+        "invoice": "Rechnung",
+        "customer": "Kundschaft",
+        "dueDate": "Fällig am",
+        "balance": "Saldo",
+        "open": "Öffnen"
+      }
+    },
+    "settings": {
+      "title": "Mahneinstellungen",
+      "description": "Standardgebühren und Intervalle für Mahnungen festlegen."
+    },
+    "settingsForm": {
+      "title": "Standardregeln für Mahnungen",
+      "defaultFee": "Standardgebühr",
+      "intervalDays": "Intervall in Tagen",
+      "senderName": "Absendername",
+      "senderEmail": "Absender-E-Mail",
+      "submit": "Einstellungen speichern",
+      "submitting": "Speichert..."
+    },
+    "sendForm": {
+      "title": "Mahnung senden",
+      "notes": "Interne Notizen",
+      "submit": "Mahnung senden",
+      "submitting": "Sendet..."
+    }
+  },
+  "Sales": {
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Nutzung des Rechnungskontingents und Ressourcen im Arbeitsbereich überwachen.",
+      "cards": {
+        "plan": "Aktueller Plan",
+        "invoiceUsage": "Rechnungsnutzung im Monat",
+        "users": "Benutzer",
+        "items": "Artikel"
+      },
+      "plans": {
+        "active": "Aktiv",
+        "past_due": "Überfällig",
+        "cancelled": "Gekündigt"
+      },
+      "notices": {
+        "quota80": "{issued} von {quota} ausgestellten Rechnungen in diesem Monat verbraucht.",
+        "quota90": "{issued} von {quota} ausgestellten Rechnungen verbraucht. Planen Sie ein Upgrade ein.",
+        "quota100": "{issued} von {quota} ausgestellten Rechnungen verbraucht. Neue Ausstellungen sind blockiert."
+      }
+    }
+  },
+  "Inventory": {
+    "common": {
+      "messages": {
+        "validation": "Prüfen Sie die markierten Lagerfelder und versuchen Sie es erneut.",
+        "save-failed": "Die Lageränderung konnte nicht gespeichert werden.",
+        "forbidden": "Sie haben keine Berechtigung für diese Lageraktion.",
+        "item-not-found": "Der gewählte Lagerartikel wurde nicht gefunden."
+      }
+    },
+    "locations": {
+      "title": "Lagerorte",
+      "description": "Definieren Sie lagerbezogene Orte pro Filiale für Bestandsbuchungen.",
+      "summary": "{count} Lagerorte",
+      "searchPlaceholder": "Code, Name oder Beschreibung suchen",
+      "emptyTitle": "Noch keine Lagerorte",
+      "emptyDescription": "Erstellen Sie den ersten Lagerort, um filialbezogene Bestände vorzubereiten.",
+      "filters": {
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen",
+        "allStates": "Alle Status"
+      },
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "defaults": {
+        "default": "Standard",
+        "secondary": "Sekundär"
+      },
+      "form": {
+        "title": "Lagerort hinzufügen",
+        "description": "Erstellen Sie einen Lagerort für eine Filiale und markieren Sie ihn optional als Standard.",
+        "branch": "Filiale",
+        "selectBranch": "Filiale wählen",
+        "code": "Code",
+        "name": "Name",
+        "descriptionLabel": "Beschreibung",
+        "active": "Aktiv",
+        "default": "Als Standard verwenden",
+        "submit": "Lagerort speichern",
+        "submitting": "Wird gespeichert..."
+      },
+      "columns": {
+        "location": "Lagerort",
+        "branch": "Filiale",
+        "description": "Beschreibung",
+        "default": "Standard",
+        "state": "Status",
+        "updatedAt": "Aktualisiert"
+      }
+    },
+    "adjustments": {
+      "title": "Bestandskorrekturen",
+      "description": "Buchen Sie manuelle Bestandskorrekturen im Ledger und prüfen Sie die Historie.",
+      "summary": "{count} Korrekturen",
+      "searchPlaceholder": "Grund oder Notizen suchen",
+      "emptyTitle": "Keine Korrekturen gebucht",
+      "emptyDescription": "Verwenden Sie das Formular, um die erste manuelle Bestandsbewegung zu erfassen.",
+      "filters": {
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen",
+        "allLocations": "Alle Lagerorte"
+      },
+      "form": {
+        "title": "Korrektur buchen",
+        "description": "Erstellen Sie eine positive oder negative Ledger-Bewegung für einen lagergeführten Artikel.",
+        "branch": "Filiale",
+        "selectBranch": "Filiale wählen",
+        "location": "Lagerort",
+        "unassigned": "Nicht zugewiesen",
+        "item": "Artikel",
+        "selectItem": "Artikel wählen",
+        "quantityDelta": "Mengenänderung",
+        "reason": "Grund",
+        "notes": "Notizen",
+        "submit": "Korrektur buchen",
+        "submitting": "Wird gebucht..."
+      },
+      "columns": {
+        "item": "Artikel",
+        "branch": "Filiale",
+        "location": "Lagerort",
+        "reason": "Grund",
+        "quantity": "Menge",
+        "postedAt": "Gebucht"
+      }
+    },
+    "stock": {
+      "title": "Bestand verfügbar",
+      "description": "Prüfen Sie ledgerbasierte Bestände nach Filiale und Lagerort.",
+      "summary": "{count} Bestandszeilen",
+      "searchPlaceholder": "SKU oder Artikelname suchen",
+      "emptyTitle": "Noch keine Bestände",
+      "emptyDescription": "Bestandszeilen erscheinen nach gebuchten Rechnungen oder manuellen Korrekturen.",
+      "filters": {
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen"
+      },
+      "cards": {
+        "rows": "Bestandszeilen",
+        "quantity": "Verfügbarer Bestand",
+        "lowStock": "Zeilen mit niedrigem Bestand",
+        "locations": "Lagerorte"
+      },
+      "statuses": {
+        "inStock": "Auf Lager",
+        "lowStock": "Niedriger Bestand"
+      },
+      "columns": {
+        "item": "Artikel",
+        "branch": "Filiale",
+        "location": "Lagerort",
+        "quantity": "Menge",
+        "reorderLevel": "Meldebestand",
+        "status": "Status",
+        "lastMovement": "Letzte Bewegung"
+      }
+    }
+  },
+  "SubscriptionUsage": {
+    "title": "Nutzung",
+    "description": "Verfolgen Sie die Rechnungsquote nur aus ausgestellten Rechnungen sowie die Nutzung pro Filiale.",
+    "statuses": {
+      "active": "Aktiv",
+      "past_due": "Überfällig",
+      "cancelled": "Gekündigt"
+    },
+    "notice": {
+      "healthy": "{issued} von {quota} ausgestellten Rechnungen wurden in diesem Zeitraum verwendet.",
+      "warning": "{issued} von {quota} ausgestellten Rechnungen wurden in diesem Zeitraum verwendet. Kapazität beobachten.",
+      "limit": "{issued} von {quota} ausgestellten Rechnungen wurden in diesem Zeitraum verwendet. Neue Ausstellung ist blockiert."
+    },
+    "cards": {
+      "issuedInvoices": "Ausgestellte Rechnungen",
+      "invoiceLimit": "Rechnungslimit",
+      "users": "Genutzte Benutzer",
+      "items": "Genutzte Artikel",
+      "currentPlan": "Aktueller Plan",
+      "usageSummary": "Nutzungsübersicht"
+    },
+    "labels": {
+      "planStatus": "Planstatus",
+      "periodStart": "Periodenbeginn",
+      "usageMonth": "Nutzungsmonat",
+      "remainingInvoices": "Verbleibende Rechnungen"
+    },
+    "branchBreakdown": {
+      "title": "Aufteilung nach Filiale",
+      "columns": {
+        "branch": "Filiale",
+        "issued": "Ausgestellt",
+        "total": "Gesamt",
+        "paid": "Bezahlt",
+        "balance": "Offen"
+      }
+    }
+  },
+  "POS": {
+    "launch": {
+      "title": "Point of Sale",
+      "description": "Waehlen Sie ein Terminal, oeffnen Sie die Kassensitzung und starten Sie den Verkauf.",
+      "settings": "POS-Einstellungen",
+      "layouts": "POS-Layouts",
+      "unknownBranch": "Unbekannte Filiale",
+      "sessionOpen": "Sitzung offen",
+      "sessionClosed": "Sitzung geschlossen",
+      "openSessionRequired": "Dieses Terminal benoetigt eine offene Kassensitzung.",
+      "openSessionOptional": "Dieses Terminal kann ohne offene Sitzung verkaufen.",
+      "enterRegister": "Kasse oeffnen",
+      "openRegister": "Sitzung starten"
+    },
+    "terminal": {
+      "description": "Touch-orientierter Verkauf mit Scanner-Eingabe und serverseitigem Abschluss."
+    },
+    "session": {
+      "openTitle": "Kassensitzung oeffnen",
+      "openDescription": "Bestaetigen Sie den Anfangsbestand fuer {terminal}.",
+      "openingCashAmount": "Anfangsbestand",
+      "note": "Notiz",
+      "openAction": "Sitzung oeffnen",
+      "opening": "Oeffnet...",
+      "closeTitle": "Kassensitzung schliessen",
+      "closeDescription": "Erfassen Sie den gezaehlten Bargeldbestand und schliessen Sie die Schicht.",
+      "countedCashAmount": "Gezahlter Bargeldbestand",
+      "closeAction": "Sitzung schliessen",
+      "closing": "Schliesst...",
+      "openedAt": "Geoeffnet am",
+      "openedBy": "Geoeffnet von",
+      "cashSales": "Barverkaeufe",
+      "manualCashIn": "Manuelle Bareinlage",
+      "manualCashOut": "Manuelle Barentnahme",
+      "expectedCash": "Erwarteter Kassenbestand",
+      "cardTotal": "Kartensumme",
+      "mobilePaymentTotal": "Mobile-Zahlungen",
+      "otherPaymentTotal": "Andere Zahlungen",
+      "totalSales": "Umsatz gesamt",
+      "salesCount": "Anzahl Verkaeufe",
+      "variance": "Differenz"
+    },
+    "register": {
+      "browseTitle": "Verkauf",
+      "sessionOpen": "Kassensitzung offen",
+      "sessionOptional": "Sitzung optional",
+      "branch": "Filiale",
+      "terminal": "Terminal",
+      "cashier": "Kassierer",
+      "openedAt": "Geoeffnet am",
+      "noSessionRequired": "Keine Sitzung erforderlich",
+      "closeRegister": "Kasse schliessen",
+      "managerMenu": "Manager-Menue",
+      "managerMenuReady": "Manager-Aktionen sind in den Kassensteuerungen verfuegbar.",
+      "enterFullscreen": "Vollbild oeffnen",
+      "exitFullscreen": "Vollbild verlassen",
+      "fullscreenUnavailable": "Vollbild ist in diesem Browser-Kontext nicht verfuegbar.",
+      "searchPlaceholder": "Nach Name oder SKU suchen",
+      "barcodePlaceholder": "Barcode scannen",
+      "scanNotFound": "Kein passender Artikel fuer den Scan gefunden.",
+      "drawerOpened": "Kassenschubladen-Ereignis protokolliert.",
+      "openDrawer": "Schublade oeffnen",
+      "cartTitle": "Warenkorb",
+      "customer": "Kunde",
+      "walkInCustomer": "Laufkunde",
+      "emptyCart": "Produkte per Kachel, Suche oder Barcode hinzufuegen.",
+      "fixedDiscount": "Fester Rabatt",
+      "percentDiscount": "Prozentrabatt",
+      "defaultLocation": "Standardlagerort",
+      "totalsTitle": "Zahlung",
+      "subtotal": "Zwischensumme",
+      "discount": "Rabatt",
+      "tax": "Steuer",
+      "total": "Gesamt",
+      "paymentMethod": "Zahlungsart",
+      "paymentAmount": "Zahlbetrag",
+      "tenderedAmount": "Gegebenes Bargeld",
+      "amountTendered": "Gegebener Betrag",
+      "changeDue": "Rueckgeld",
+      "clearSale": "Verkauf leeren",
+      "confirmClearSale": "Aktuellen Warenkorb leeren?",
+      "holdSale": "Verkauf parken",
+      "holdNote": "Notiz zum Parken",
+      "saleHeld": "Verkauf geparkt.",
+      "heldSales": "Geparkte Verkaeufe",
+      "heldSale": "Geparkter Verkauf",
+      "noHeldSales": "Keine geparkten Verkaeufe.",
+      "heldSaleResumed": "Geparkter Verkauf fortgesetzt.",
+      "heldSaleCanceled": "Geparkter Verkauf storniert.",
+      "resume": "Fortsetzen",
+      "cancel": "Stornieren",
+      "items": "Artikel",
+      "completeSale": "Verkauf abschliessen",
+      "completing": "Schliesst ab...",
+      "saleCompleted": "Verkauf erfolgreich abgeschlossen.",
+      "drawerRequested": "Kassenschubladen-Anfrage protokolliert.",
+      "openReceipt": "Beleg oeffnen",
+      "reprintReceipt": "Erneut drucken",
+      "receiptReprintLogged": "Beleg-Neudruck protokolliert. Der Beleg wurde in einem druckfreundlichen Tab geoeffnet.",
+      "salesHistory": "Verkaufsverlauf",
+      "noSalesHistory": "Noch keine Verkaeufe in dieser Sitzung.",
+      "viewReceipt": "Beleg anzeigen",
+      "returnItems": "Retoure",
+      "payments": {
+        "cash": "Bar",
+        "card": "Karte",
+        "mobile_payment": "Mobile Zahlung",
+        "other": "Andere"
+      }
+    },
+    "settings": {
+      "title": "POS-Einstellungen",
+      "description": "Pruefen Sie Terminalkonfiguration, Geraete und Belegverhalten.",
+      "openDesigner": "Layout-Designer",
+      "requireSession": "Offene Sitzung erforderlich",
+      "defaultLocation": "Standardlagerort",
+      "unassigned": "Nicht zugewiesen",
+      "noDevices": "Noch keine Geraetekonfiguration gespeichert.",
+      "receiptConfig": "Belegkonfiguration",
+      "receiptDescription": "Das Thermobeleg-Rendering nutzt die gespeicherte Schema-Konfiguration.",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "designer": {
+      "title": "POS-Layout-Designer",
+      "description": "Pflegen Sie ein schema-gesteuertes Kachel-Layout fuer die Kasse.",
+      "layoutName": "Layoutname",
+      "terminalScope": "Terminalbereich",
+      "allTerminals": "Alle Terminals",
+      "addProductTile": "Produktkachel hinzufuegen",
+      "selectItem": "Artikel auswaehlen",
+      "previewTitle": "Vorschau",
+      "previewDescription": "Diese Vorschau zeigt die gespeicherte Reihenfolge des Layout-Schemas.",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "save": "Layout speichern",
+      "saving": "Speichert...",
+      "saved": "Layout gespeichert."
+    },
+    "receipt": {
+      "title": "Beleg",
+      "description": "Erneuter Druck aus dem gespeicherten POS-Beleg-Snapshot.",
+      "reprint": "Erneut drucken",
+      "subtotal": "Zwischensumme",
+      "discount": "Rabatt",
+      "tax": "Steuer",
+      "payment": "Zahlung",
+      "amountTendered": "Gegebener Betrag",
+      "changeDue": "Rueckgeld",
+      "total": "Gesamt"
+    },
+    "returns": {
+      "title": "POS-Retouren",
+      "description": "POS-Beleg suchen, Artikel retournieren und eine ausgleichende Erstattung erfassen."
+    }
+  },
+  "Reports": {
+    "sales": {
+      "title": "Umsatzbericht",
+      "description": "Prüfen Sie Anzahl und Wert ausgestellter Rechnungen nach Filiale.",
+      "summary": "{count} Filialzeilen",
+      "emptyTitle": "Keine Umsatzdaten",
+      "emptyDescription": "Ausgestellte Rechnungen erscheinen hier, sobald der Zeitraum Aktivität enthält.",
+      "cards": {
+        "invoices": "Rechnungen",
+        "grossTotal": "Bruttosumme",
+        "paidTotal": "Bezahlt",
+        "outstanding": "Offen"
+      },
+      "filters": {
+        "searchPlaceholder": "Umsatzbericht filtern",
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen"
+      },
+      "columns": {
+        "branch": "Filiale",
+        "invoices": "Rechnungen",
+        "paid": "Bezahlt",
+        "overdue": "Überfällig",
+        "gross": "Brutto",
+        "collected": "Eingezogen",
+        "outstanding": "Offen"
+      }
+    },
+    "receivables": {
+      "title": "Forderungsbericht",
+      "description": "Verfolgen Sie offene Salden und überfällige Forderungen nach Rechnung und Filiale.",
+      "summary": "{count} offene Rechnungen",
+      "emptyTitle": "Keine Forderungsdaten",
+      "emptyDescription": "Offene ausgestellte Rechnungen erscheinen hier, sobald Restbeträge vorhanden sind.",
+      "cards": {
+        "openInvoices": "Offene Rechnungen",
+        "overdueInvoices": "Überfällige Rechnungen",
+        "balance": "Offener Betrag"
+      },
+      "filters": {
+        "searchPlaceholder": "Forderungsbericht filtern",
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen"
+      },
+      "statuses": {
+        "open": "Offen",
+        "overdue": "Überfällig"
+      },
+      "columns": {
+        "invoice": "Rechnung",
+        "customer": "Kunde",
+        "branch": "Filiale",
+        "dueDate": "Fällig am",
+        "status": "Status",
+        "balance": "Offen",
+        "daysOverdue": "Tage überfällig"
+      }
+    },
+    "stock": {
+      "title": "Bestandsbericht",
+      "description": "Überwachen Sie Bestandsrisiken und niedrige Bestände aus dem Lager-Ledger.",
+      "summary": "{count} Bestandspositionen",
+      "searchPlaceholder": "SKU oder Artikelname suchen",
+      "emptyTitle": "Keine Bestandsdaten",
+      "emptyDescription": "Bestandszeilen erscheinen hier, nachdem Bewegungen gebucht wurden.",
+      "cards": {
+        "positions": "Positionen",
+        "quantity": "Gesamtmenge",
+        "lowStock": "Niedrige Bestände"
+      },
+      "filters": {
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen"
+      },
+      "statuses": {
+        "healthy": "In Ordnung",
+        "lowStock": "Niedriger Bestand"
+      },
+      "columns": {
+        "item": "Artikel",
+        "branch": "Filiale",
+        "location": "Lagerort",
+        "quantity": "Menge",
+        "reorderLevel": "Meldebestand",
+        "status": "Status"
+      }
+    },
+    "tax": {
+      "title": "Steuerbericht",
+      "description": "Fassen Sie Steuerbasis und Steuerbetrag je Profil für den gewählten Zeitraum zusammen.",
+      "summary": "{count} Steuerprofile",
+      "emptyTitle": "Keine Steuerdaten",
+      "emptyDescription": "Ausgestellte Rechnungen mit steuerpflichtigen Zeilen erscheinen hier bei vorhandener Aktivität.",
+      "cards": {
+        "taxProfiles": "Steuerprofile",
+        "taxableBase": "Steuerbasis",
+        "taxAmount": "Steuerbetrag"
+      },
+      "filters": {
+        "searchPlaceholder": "Steuerbericht filtern",
+        "apply": "Filter anwenden",
+        "reset": "Zurücksetzen",
+        "allBranches": "Alle Filialen"
+      },
+      "columns": {
+        "taxProfile": "Steuerprofil",
+        "rate": "Satz",
+        "taxableBase": "Steuerbasis",
+        "taxAmount": "Steuerbetrag",
+        "invoices": "Rechnungen"
+      }
+    }
+  },
+  "Stub": {
+    "invoices": {
+      "description": "Entwürfe erstellen, Rechnungen ausgeben und mehrsprachige Zahlungsabläufe vorbereiten.",
+      "action": "Rechnung erstellen",
+      "emptyTitle": "Noch keine Rechnungen",
+      "emptyDescription": "Erstellen Sie den ersten Rechnungsentwurf für diesen Mandanten und starten Sie den Ausgabeprozess.",
+      "search": "Rechnungen suchen"
+    },
+    "payments": {
+      "description": "Eingehende Zahlungen prüfen, Zuordnungen abstimmen und filialbezogene Übersichten vorbereiten.",
+      "action": "Zahlung erfassen",
+      "emptyTitle": "Keine Zahlungen erfasst",
+      "emptyDescription": "Zahlungen erscheinen hier, sobald Zuordnungen und Importe verbunden sind.",
+      "search": "Zahlungen suchen"
+    },
+    "reminders": {
+      "description": "Mahnläufe vorbereiten und überfällige Salden überwachen, bevor Automatisierungen aktiviert werden.",
+      "action": "Mahnlauf erstellen",
+      "emptyTitle": "Keine Mahnungen erzeugt",
+      "emptyDescription": "Mahnkandidaten erscheinen hier, sobald Richtlinien für Überfälligkeit konfiguriert sind.",
+      "search": "Mahnungen suchen"
+    },
+    "items": {
+      "description": "Artikelstammdaten, Übersetzungen, Preise und lagerrelevantes Verhalten verwalten.",
+      "action": "Artikel hinzufügen",
+      "emptyTitle": "Noch keine Artikel",
+      "emptyDescription": "Legen Sie den ersten verkaufbaren Artikel für Rechnung, POS und E-Commerce an.",
+      "search": "Artikel suchen"
+    },
+    "categories": {
+      "description": "Katalogartikel in Kategorien für Rechnungen, POS und Storefront strukturieren.",
+      "action": "Kategorie hinzufügen",
+      "emptyTitle": "Keine Kategorien konfiguriert",
+      "emptyDescription": "Erstellen Sie Kategorien, um den mehrsprachigen Produktkatalog zu organisieren.",
+      "search": "Kategorien suchen"
+    },
+    "customers": {
+      "description": "Abrechnungsprofile, Sprachpräferenzen und Zahlungseinstellungen für Kundendaten pflegen.",
+      "action": "Kunde hinzufügen",
+      "emptyTitle": "Noch keine Kundschaft",
+      "emptyDescription": "Kundendaten steuern später Rechnungsversand, Auszüge und Mahnprozesse.",
+      "search": "Kundschaft suchen"
+    },
+    "inventory": {
+      "description": "Lagerbewegungen, Warnsignale und Kanalzuordnung prüfen, bevor die vollständige Lagerlogik landet.",
+      "action": "Bewegung buchen",
+      "emptyTitle": "Noch keine Lagerbewegungen",
+      "emptyDescription": "Ledger-basierte Bewegungen erscheinen hier, sobald Lagerprozesse verbunden sind.",
+      "search": "Lager suchen"
+    },
+    "reports": {
+      "description": "Verkauf, Zahlungseingang und Filialleistung mit lokalisierter Berichtsbasis beobachten.",
+      "action": "Bericht erstellen",
+      "emptyTitle": "Keine Berichte erstellt",
+      "emptyDescription": "Gespeicherte Betriebsberichte erscheinen hier, wenn Analysemodule angebunden sind.",
+      "search": "Berichte suchen"
+    },
+    "company": {
+      "description": "Mandantenprofil, Rechnungsstandards und Dokumentidentität verwalten.",
+      "action": "Unternehmen aktualisieren",
+      "emptyTitle": "Unternehmenseinstellungen ausstehend",
+      "emptyDescription": "Vervollständigen Sie die Firmendaten für konforme Rechnungs- und Kommunikationsprozesse.",
+      "search": "Unternehmenseinstellungen suchen"
+    },
+    "branches": {
+      "description": "Filialen für POS, Rechnungen, Lager und Berichtszuordnung konfigurieren.",
+      "action": "Filiale hinzufügen",
+      "emptyTitle": "Keine Filialen konfiguriert",
+      "emptyDescription": "Erstellen Sie Filialen, um Abläufe zu trennen und Quellen sauber zuzuordnen.",
+      "search": "Filialen suchen"
+    },
+    "taxes": {
+      "description": "Steuerprofile und Sätze für mehrsprachige Dokumente und spätere Kanäle verwalten.",
+      "action": "Steuerprofil hinzufügen",
+      "emptyTitle": "Keine Steuerprofile konfiguriert",
+      "emptyDescription": "Legen Sie Steuern fest, bevor kommerzielle Dokumente ausgegeben werden.",
+      "search": "Steuern suchen"
+    },
+    "paymentTerms": {
+      "description": "Zahlungsfristen und Mahnzeitpunkte für vorhersehbare Abrechnungsabläufe definieren.",
+      "action": "Zahlungsbedingung hinzufügen",
+      "emptyTitle": "Keine Zahlungsbedingungen konfiguriert",
+      "emptyDescription": "Erstellen Sie wiederverwendbare Zahlungsbedingungen für konsistente Rechnungsprozesse.",
+      "search": "Zahlungsbedingungen suchen"
+    },
+    "templates": {
+      "description": "Schema-gesteuerte Vorlagen für Rechnungen und spätere Mahnungen auswählen.",
+      "action": "Vorlage erstellen",
+      "emptyTitle": "Keine Vorlagen konfiguriert",
+      "emptyDescription": "Dokumentvorlagen erscheinen hier, sobald Layoutmodule verbunden sind.",
+      "search": "Vorlagen suchen"
+    },
+    "subscription": {
+      "description": "Planlimits, Filialrechte und Nutzung für kommerzielle Funktionen überwachen.",
+      "action": "Plan prüfen",
+      "emptyTitle": "Aboübersicht nicht verfügbar",
+      "emptyDescription": "Plan- und Nutzungsdetails erscheinen hier, sobald die Abrechnung integriert ist.",
+      "search": "Abonnement suchen"
+    },
+    "taxProfiles": {
+      "description": "Steuerprofile für operative Dokumente und Berichte verwalten.",
+      "action": "Steuerprofil hinzufügen",
+      "emptyTitle": "Noch keine Steuerprofile",
+      "emptyDescription": "Steuerprofile erscheinen hier, sobald die Steuerkonfiguration verbunden ist.",
+      "search": "Steuerprofile suchen"
+    },
+    "productGrouping": {
+      "description": "Produkte für Merchandising und Berichte gruppieren.",
+      "action": "Produktgruppe hinzufügen",
+      "emptyTitle": "Noch keine Produktgruppen",
+      "emptyDescription": "Produktgruppen erscheinen hier, sobald die Gruppierung konfiguriert ist.",
+      "search": "Produktgruppen suchen"
+    },
+    "customerGroups": {
+      "description": "Kundschaft für Preise, Kommunikation und Berichte segmentieren.",
+      "action": "Kundengruppe hinzufügen",
+      "emptyTitle": "Noch keine Kundengruppen",
+      "emptyDescription": "Kundengruppen erscheinen hier, sobald die Segmentierung verbunden ist.",
+      "search": "Kundengruppen suchen"
+    },
+    "customerPaymentTerms": {
+      "description": "Kundenseitige Zahlungsbedingungen vorbereiten.",
+      "action": "Zahlungsbedingung hinzufügen",
+      "emptyTitle": "Noch keine kundenbezogenen Zahlungsbedingungen",
+      "emptyDescription": "Diese Bedingungen erscheinen hier, sobald Abrechnungsregeln verbunden sind.",
+      "search": "Kundenzahlungsbedingungen suchen"
+    },
+    "pricingRules": {
+      "description": "Preisregeln für Kundschaft und Gruppen vorbereiten.",
+      "action": "Preisregel hinzufügen",
+      "emptyTitle": "Noch keine Preisregeln",
+      "emptyDescription": "Preisregeln erscheinen hier, sobald Preislogik verbunden ist.",
+      "search": "Preisregeln suchen"
+    },
+    "stockOverview": {
+      "description": "Bestände über Filialen und Lagerorte hinweg prüfen.",
+      "action": "Bestand öffnen",
+      "emptyTitle": "Noch keine Bestandsübersicht",
+      "emptyDescription": "Bestandsdaten erscheinen hier, sobald Lagerledgers verbunden sind.",
+      "search": "Bestand suchen"
+    },
+    "adjustments": {
+      "description": "Manuelle Lageranpassungen mit prüfbarer Struktur vorbereiten.",
+      "action": "Anpassung erstellen",
+      "emptyTitle": "Noch keine Anpassungen",
+      "emptyDescription": "Anpassungen erscheinen hier, sobald Buchungsworkflows aktiviert sind.",
+      "search": "Anpassungen suchen"
+    },
+    "locations": {
+      "description": "Lagerorte und Standorte für Bestandsbewegungen definieren.",
+      "action": "Standort hinzufügen",
+      "emptyTitle": "Noch keine Standorte",
+      "emptyDescription": "Standorte erscheinen hier, sobald die Lagerstruktur konfiguriert ist.",
+      "search": "Standorte suchen"
+    },
+    "salesReports": {
+      "description": "Platzhalter für Verkaufsberichte mit einheitlicher Seitenschale vorbereiten.",
+      "action": "Verkaufsbericht erstellen",
+      "emptyTitle": "Noch keine Verkaufsberichte",
+      "emptyDescription": "Verkaufsberichte erscheinen hier, sobald Berichtsdaten verbunden sind.",
+      "search": "Verkaufsberichte suchen"
+    },
+    "receivables": {
+      "description": "Forderungsberichte für offene und überfällige Salden vorbereiten.",
+      "action": "Forderungen öffnen",
+      "emptyTitle": "Noch keine Forderungsberichte",
+      "emptyDescription": "Forderungsberichte erscheinen hier, sobald Finanzberichte verbunden sind.",
+      "search": "Forderungen suchen"
+    },
+    "stockReports": {
+      "description": "Bestandsberichte für Bewertung und Bewegungen vorbereiten.",
+      "action": "Bestandsbericht erstellen",
+      "emptyTitle": "Noch keine Bestandsberichte",
+      "emptyDescription": "Bestandsberichte erscheinen hier, sobald Lagerberichte verbunden sind.",
+      "search": "Bestandsberichte suchen"
+    },
+    "taxReports": {
+      "description": "Steuerberichte für spätere Compliance-Abläufe vorbereiten.",
+      "action": "Steuerbericht erstellen",
+      "emptyTitle": "Noch keine Steuerberichte",
+      "emptyDescription": "Steuerberichte erscheinen hier, sobald Compliance-Berichte verbunden sind.",
+      "search": "Steuerberichte suchen"
+    },
+    "usersRoles": {
+      "description": "Zugangsstruktur für Teamrollen und Berechtigungen vorbereiten.",
+      "action": "Benutzer einladen",
+      "emptyTitle": "Noch keine Benutzer konfiguriert",
+      "emptyDescription": "Benutzer und Rollen erscheinen hier, sobald die Zugriffsverwaltung verbunden ist.",
+      "search": "Benutzer suchen"
+    },
+    "languages": {
+      "description": "Aktive Sprachen und Übersetzungsverhalten konfigurieren.",
+      "action": "Sprachen aktualisieren",
+      "emptyTitle": "Noch keine Spracheinstellungen",
+      "emptyDescription": "Spracheinstellungen erscheinen hier, sobald die Konfiguration verbunden ist.",
+      "search": "Sprachen suchen"
+    },
+    "emailSettings": {
+      "description": "Absenderidentitäten und E-Mail-Verhalten für Transaktionsabläufe vorbereiten.",
+      "action": "E-Mail-Einstellungen aktualisieren",
+      "emptyTitle": "Noch keine E-Mail-Einstellungen",
+      "emptyDescription": "E-Mail-Einstellungen erscheinen hier, sobald die Zustellung konfiguriert ist.",
+      "search": "E-Mail-Einstellungen suchen"
+    },
+    "subscriptionPlan": {
+      "description": "Aktuellen Plan und enthaltene Funktionen prüfen.",
+      "action": "Plan prüfen",
+      "emptyTitle": "Noch keine Plandetails",
+      "emptyDescription": "Plandetails erscheinen hier, sobald die Abrechnung integriert ist.",
+      "search": "Plandetails suchen"
+    },
+    "subscriptionUsage": {
+      "description": "Nutzungsplatzhalter für Kontingente und Limits überwachen.",
+      "action": "Nutzung prüfen",
+      "emptyTitle": "Noch keine Nutzungsdetails",
+      "emptyDescription": "Nutzungsdetails erscheinen hier, sobald die Abrechnung integriert ist.",
+      "search": "Nutzungsdetails suchen"
+    },
+    "subscriptionBilling": {
+      "description": "Bereiche für Rechnungen und Zahlungsmittel vorbereiten.",
+      "action": "Abrechnung öffnen",
+      "emptyTitle": "Noch keine Abrechnungsdetails",
+      "emptyDescription": "Abrechnungsdetails erscheinen hier, sobald die Aboabrechnung verbunden ist.",
+      "search": "Abrechnungsdetails suchen"
+    }
+  },
+  "Ecommerce": {
+    "storefront": {
+      "intro": "Durchsuchen Sie Produkte dieser Storefront und grenzen Sie den Katalog mit Suche, Sortierung und Bestandfiltern ein.",
+      "cart": "Warenkorb",
+      "search": "Suche",
+      "searchPlaceholder": "Produkte oder SKU suchen",
+      "apply": "Suchen",
+      "productFallback": "Oeffnen Sie das Produkt, um Verfuegbarkeit, Preise und Checkout-Optionen zu pruefen.",
+      "viewProduct": "Produkt ansehen",
+      "viewProductNamed": "Produkt {title} ansehen",
+      "featuredBadge": "Empfohlen",
+      "pageSize": "Pro Seite",
+      "resultSummary": "{count} von {total} Produkten. Seite {page} von {totalPages}.",
+      "currentSort": "Sortierung: {sort}",
+      "emptyTitle": "Keine Produkte gefunden",
+      "emptyDescription": "Passen Sie Suche oder Filter an und versuchen Sie es erneut.",
+      "paginationLabel": "Katalog-Paginierung",
+      "pageIndicator": "Seite {page} / {totalPages}",
+      "sort": {
+        "featured": "Empfohlen zuerst",
+        "priceAsc": "Preis aufsteigend",
+        "priceDesc": "Preis absteigend"
+      },
+      "stock": {
+        "all": "Alle Bestaende",
+        "inStock": "Auf Lager"
+      },
+      "pagination": {
+        "first": "Erste",
+        "previous": "Zurueck",
+        "next": "Weiter",
+        "last": "Letzte"
+      }
+    }
+  },
+  "Settings": {
+    "company": {
+      "title": "Firmenprofil",
+      "description": "Pflegen Sie Mandantenidentitat, Adresse, Lokalisierung, Rechnungsvorgaben und Branding in den datenbankgestutzten Firmeneinstellungen.",
+      "identity": {
+        "title": "Unternehmensidentitat",
+        "description": "Kommerzielle Identitat fur Dashboard, Rechnungen und Versand."
+      },
+      "address": {
+        "title": "Adresse",
+        "description": "Registrierte Firmenadresse fur kaufmannische Dokumente."
+      },
+      "localization": {
+        "title": "Lokalisierung",
+        "description": "Standardwerte fur Wahrung, Zeitzone und Dokumentsprache."
+      },
+      "invoiceDefaults": {
+        "title": "Rechnungsvorgaben",
+        "description": "Standard-Zahlungsbedingung und Zahlungsinformationen fur Rechnungen."
+      },
+      "branding": {
+        "title": "Branding",
+        "description": "Laden Sie ein Firmenlogo fur tenant-spezifische Dokumente hoch.",
+        "action": "Logo hochladen",
+        "uploading": "Logo wird hochgeladen...",
+        "uploaded": "Logo wurde im Tenant-Speicher hochgeladen.",
+        "helper": "Laden Sie ein tenant-spezifisches Logo in den tenant-assets Bucket hoch.",
+        "previewAlt": "Vorschau des Firmenlogos",
+        "tenantMissing": "Vor dem Upload ist ein Tenant-Kontext erforderlich."
+      },
+      "fields": {
+        "displayName": "Firmenanzeigename",
+        "legalName": "Rechtlicher Name",
+        "taxNumber": "Steuer- / MwSt.-Nummer",
+        "registrationNumber": "Registrierungsnummer",
+        "email": "Firmen-E-Mail",
+        "phone": "Telefon",
+        "website": "Website",
+        "defaultCurrency": "Standardwahrung",
+        "timezone": "Zeitzone",
+        "defaultLocale": "Standardsprache",
+        "addressLine1": "Adresszeile 1",
+        "addressLine2": "Adresszeile 2",
+        "city": "Ort",
+        "postalCode": "Postleitzahl",
+        "country": "Land",
+        "defaultPaymentTerm": "Standard-Zahlungsbedingung",
+        "defaultPaymentTermPlaceholder": "Zahlungsbedingung auswahlen",
+        "invoiceTermsDefault": "Standard-Rechnungsbedingungen",
+        "paymentInstructions": "Zahlungsanweisungen"
+      },
+      "actions": {
+        "save": "Firmeneinstellungen speichern",
+        "saving": "Speichern..."
+      },
+      "messages": {
+        "validation": "Prufen Sie die erforderlichen Firmendaten und versuchen Sie es erneut.",
+        "save-failed": "Die Firmeneinstellungen konnten nicht gespeichert werden.",
+        "saved": "Firmeneinstellungen gespeichert."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die angeforderte Route existiert im aktuellen Arbeitsbereich nicht.",
+    "action": "Zurück zum Dashboard"
+  },
+  "Onboarding": {
+    "eyebrow": "Ersteinrichtung",
+    "title": "Ersten Arbeitsbereich erstellen",
+    "description": "Schlie?en Sie die Mandanteneinrichtung ab, bevor Sie ins Dashboard wechseln.",
+    "form": {
+      "companyName": "Rechtlicher Firmenname",
+      "branchName": "Name der ersten Filiale",
+      "country": "Land",
+      "defaultCurrency": "Standardw?hrung",
+      "defaultLocale": "Standardsprache",
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franz?sisch"
+      },
+      "submit": "Arbeitsbereich erstellen",
+      "submitting": "Arbeitsbereich wird erstellt..."
+    }
+  }
+}

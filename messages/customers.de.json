@@ -1,0 +1,316 @@
+{
+  "Customers": {
+    "common": {
+      "messages": {
+        "validation": "Prufen Sie die Pflichtfelder und versuchen Sie es erneut.",
+        "save-failed": "Der Kundendatensatz konnte nicht gespeichert werden."
+      }
+    },
+    "list": {
+      "title": "Kundschaft",
+      "description": "Verwalten Sie Abrechnungsstandards, Kontakte, Mahnungen und Adressen.",
+      "create": "Kunde erstellen",
+      "searchPlaceholder": "Kundschaft suchen",
+      "emptyTitle": "Keine Kundschaft erstellt",
+      "emptyDescription": "Erstellen Sie den ersten Kundendatensatz fur Rechnungsprozesse.",
+      "columns": {
+        "customer": "Kunde",
+        "code": "Code",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "group": "Gruppe",
+        "locale": "Sprache",
+        "terms": "Zahlungsbedingung",
+        "discount": "Rabatt",
+        "active": "Status",
+        "actions": "Aktionen"
+      },
+      "filters": {
+        "allGroups": "Alle Gruppen",
+        "allLocales": "Alle Sprachen",
+        "allStates": "Alle Status",
+        "allReminderStates": "Alle Erinnerungseinstellungen",
+        "remindersDisabled": "Mahnungen deaktiviert",
+        "remindersEnabled": "Mahnungen aktiv",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "summary": "{count} Kunden",
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "actions": {
+        "view": "Ansehen",
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "updating": "Aktualisieren..."
+      },
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franzosisch"
+      }
+    },
+    "new": {
+      "title": "Kunde erstellen",
+      "description": "Legen Sie einen Kunden mit Standardwerten, Mahnungen und Adressen an."
+    },
+    "edit": {
+      "title": "Kunde bearbeiten",
+      "description": "Aktualisieren Sie Standardwerte, Adressen und Kommunikation."
+    },
+    "detail": {
+      "edit": "Kunde bearbeiten",
+      "tabs": {
+        "overview": "Ubersicht",
+        "addresses": "Adressen",
+        "pricingOverrides": "Preisuberschreibungen",
+        "invoices": "Rechnungen",
+        "payments": "Zahlungen",
+        "settings": "Einstellungen"
+      },
+      "overviewDescription": "Kommerzielle Standardwerte des Kundenprofils.",
+      "addressDescription": "Rechnungs- und Lieferadressen fur Kundendokumente.",
+      "pricingOverridesDescription": "Kundenspezifische und gruppenspezifische Preise fur die Preisauflosung.",
+      "invoicesDescription": "Aktuelle Rechnungen dieses Kunden.",
+      "paymentsDescription": "Aktuelle Zahlungen zu Rechnungen dieses Kunden.",
+      "settingsDescription": "Mahn- und Profilparameter fur nachgelagerte Prozesse.",
+      "emptyInvoices": "Fur diesen Kunden wurden noch keine Rechnungen erstellt.",
+      "emptyPayments": "Fur diesen Kunden wurden noch keine Zahlungen erfasst.",
+      "yes": "Ja",
+      "no": "Nein",
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "fields": {
+        "code": "Kundencode",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "group": "Kundengruppe",
+        "paymentTerm": "Zahlungsbedingung",
+        "locale": "Bevorzugte Sprache",
+        "discount": "Standardrabatt",
+        "reminderFee": "Mahngebuhr",
+        "billingAddress": "Rechnungsadresse",
+        "shippingAddress": "Lieferadresse",
+        "status": "Status",
+        "taxNumber": "Steuernummer",
+        "legalName": "Rechtlicher Name",
+        "remindersDisabled": "Mahnungen deaktiviert",
+        "customerItemPrices": "Kundenpreise",
+        "customerGroupPrices": "Gruppenpreise",
+        "discountRules": "Rabattregeln",
+        "balance": "Saldo"
+      },
+      "pricingManager": {
+        "listTitle": "Kundenspezifische Artikelpreise",
+        "listDescription": "Uberschreiben Sie Basispreise oder hinterlegen Sie einen direkten Rabatt fur diesen Kunden.",
+        "empty": "Es sind keine kundenspezifischen Preisregeln konfiguriert.",
+        "fixedPriceLabel": "Festpreis: {value}",
+        "discountPercentLabel": "Rabatt: {value}%",
+        "fields": {
+          "item": "Artikel",
+          "fixedPrice": "Festpreis",
+          "discountPercent": "Rabatt in Prozent"
+        },
+        "actions": {
+          "create": "Override erstellen",
+          "saveChanges": "Anderungen speichern",
+          "saving": "Speichern...",
+          "edit": "Bearbeiten",
+          "remove": "Entfernen",
+          "cancel": "Abbrechen"
+        },
+        "editor": {
+          "createTitle": "Kundenartikel-Override erstellen",
+          "createDescription": "Legen Sie einen kundenspezifischen Preis oder Rabatt fur einen Artikel fest.",
+          "editTitle": "Kundenartikel-Override bearbeiten",
+          "editDescription": "Aktualisieren Sie Preis oder Rabatt vor den Gruppenregeln."
+        }
+      }
+    },
+    "form": {
+      "dirtyState": {
+        "dirty": "Ungespeicherte Anderungen sind vorhanden.",
+        "pristine": "Keine ungespeicherten Anderungen."
+      },
+      "sections": {
+        "profile": {
+          "title": "Kundenprofil",
+          "description": "Pflegen Sie Kennungen, rechtliche Angaben und Kontaktdaten."
+        },
+        "defaults": {
+          "title": "Kaufmannische Standards",
+          "description": "Konfigurieren Sie Sprache, Zahlung, Rabatte und Erinnerungsverhalten."
+        }
+      },
+      "customerCode": "Kundencode",
+      "displayName": "Anzeigename",
+      "legalName": "Rechtlicher Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "taxNumber": "Steuernummer",
+      "customerGroup": "Kundengruppe",
+      "defaultPaymentTerm": "Standard-Zahlungsbedingung",
+      "defaultDiscountPercent": "Standardrabatt in Prozent",
+      "reminderFeeOverride": "Mahngebuhr Uberschreibung",
+      "preferredLocale": "Bevorzugte Sprache",
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franzosisch"
+      },
+      "remindersDisabled": "Mahnungen fur diesen Kunden deaktivieren",
+      "isActive": "Kunde ist aktiv",
+      "selectPlaceholder": "Option auswahlen",
+      "billingAddress": {
+        "title": "Rechnungsadresse",
+        "description": "Diese Adresse wird standardmassig fur Rechnungsdokumente verwendet."
+      },
+      "shippingAddress": {
+        "title": "Lieferadresse",
+        "description": "Diese Adresse wird fur Versand und Fulfillment verwendet."
+      },
+      "addressFields": {
+        "company": "Firma",
+        "contactName": "Kontaktperson",
+        "line1": "Adresszeile 1",
+        "line2": "Adresszeile 2",
+        "postalCode": "Postleitzahl",
+        "city": "Ort",
+        "region": "Region",
+        "country": "Land"
+      },
+      "submit": "Kunde speichern",
+      "submitting": "Kunde wird gespeichert...",
+      "submitHint": "Die Validierung wird serverseitig erzwungen, bevor der Kunde gespeichert wird."
+    },
+    "groups": {
+      "title": "Kundengruppen",
+      "description": "Segmentieren Sie Kunden fur Preise, Kommunikation und Berichte.",
+      "searchPlaceholder": "Kundengruppen suchen",
+      "summary": "{count} Kundengruppen",
+      "tableTitle": "Konfigurierte Kundengruppen",
+      "tableDescription": "Verwalten Sie aktive und inaktive Kundengruppen des Mandanten.",
+      "empty": "Keine Kundengruppen fur die aktuellen Filter gefunden.",
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allStates": "Alle Status",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "fields": {
+        "name": "Gruppenname",
+        "defaultDiscountPercent": "Standardrabatt in Prozent",
+        "isActive": "Kundengruppe ist aktiv"
+      },
+      "defaultDiscountLabel": "Standardrabatt: {percent}%",
+      "actions": {
+        "create": "Kundengruppe erstellen",
+        "saveChanges": "Anderungen speichern",
+        "saving": "Speichern...",
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "cancel": "Abbrechen"
+      },
+      "editor": {
+        "createTitle": "Kundengruppe erstellen",
+        "createDescription": "Fugen Sie eine wiederverwendbare Segmentierung fur Preise und Kommunikation hinzu.",
+        "editTitle": "Kundengruppe bearbeiten",
+        "editDescription": "Aktualisieren Sie Name oder Verfugbarkeit."
+      }
+    },
+    "paymentTerms": {
+      "title": "Zahlungsbedingungen",
+      "description": "Pflegen Sie wiederverwendbare Zahlungsfenster fur Kunden und Rechnungen.",
+      "searchPlaceholder": "Zahlungsbedingungen suchen",
+      "summary": "{count} Zahlungsbedingungen",
+      "tableTitle": "Konfigurierte Zahlungsbedingungen",
+      "tableDescription": "Verwalten Sie mandantenbezogene Zahlungsbedingungen fur Kundenvorgaben.",
+      "empty": "Keine Zahlungsbedingungen fur die aktuellen Filter gefunden.",
+      "daysDueLabel": "{days} Tage Zahlungsziel",
+      "states": {
+        "default": "Standard",
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allStates": "Alle Status",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "fields": {
+        "name": "Name der Bedingung",
+        "daysDue": "Tage bis Falligkeit",
+        "description": "Beschreibung",
+        "isDefault": "Als Standard-Zahlungsbedingung verwenden",
+        "isActive": "Zahlungsbedingung ist aktiv"
+      },
+      "actions": {
+        "create": "Zahlungsbedingung erstellen",
+        "saveChanges": "Anderungen speichern",
+        "saving": "Speichern...",
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "cancel": "Abbrechen"
+      },
+      "editor": {
+        "createTitle": "Zahlungsbedingung erstellen",
+        "createDescription": "Fugen Sie eine wiederverwendbare Falligkeitsregel fur Kunden und Rechnungen hinzu.",
+        "editTitle": "Zahlungsbedingung bearbeiten",
+        "editDescription": "Aktualisieren Sie Name, Intervall oder Verfugbarkeit."
+      }
+    },
+    "pricingRules": {
+      "title": "Preisregeln",
+      "description": "Verwalten Sie artikelbezogene Preisregeln fur Kundengruppen und prufen Sie Standardrabatte vor der Rechnungsauswahl.",
+      "searchPlaceholder": "Preisregeln nach Gruppe oder Artikel suchen",
+      "summary": "{count} Preisregeln",
+      "tableTitle": "Artikelpreisregeln fur Kundengruppen",
+      "tableDescription": "Gruppenregeln greifen, wenn keine kundenspezifische Preisregel vorhanden ist.",
+      "empty": "Keine Preisregeln fur die aktuellen Filter gefunden.",
+      "fixedPriceLabel": "Festpreis: {value}",
+      "discountPercentLabel": "Rabatt: {value}%",
+      "groupDefaultDiscountLabel": "Standardrabatt der Gruppe: {percent}%",
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allStates": "Alle Status",
+        "selectGroup": "Alle Gruppen",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "fields": {
+        "customerGroup": "Kundengruppe",
+        "groupDefaultDiscount": "Standardrabatt der Gruppe",
+        "item": "Artikel",
+        "fixedPrice": "Festpreis",
+        "discountPercent": "Rabatt in Prozent"
+      },
+      "actions": {
+        "create": "Preisregel erstellen",
+        "saveChanges": "Anderungen speichern",
+        "saving": "Speichern...",
+        "edit": "Bearbeiten",
+        "remove": "Entfernen",
+        "cancel": "Abbrechen"
+      },
+      "editor": {
+        "createTitle": "Gruppenpreisregel erstellen",
+        "createDescription": "Legen Sie einen gruppenspezifischen Festpreis oder Rabatt fur einen Artikel an.",
+        "editTitle": "Gruppenpreisregel bearbeiten",
+        "editDescription": "Aktualisieren Sie die Regel nach kundenspezifischen Overrides."
+      }
+    }
+  }
+}

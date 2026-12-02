@@ -1,0 +1,424 @@
+{
+  "Catalog": {
+    "common": {
+      "messages": {
+        "validation": "Prufen Sie die Pflichtfelder und versuchen Sie es erneut.",
+        "save-failed": "Der Katalogdatensatz konnte nicht gespeichert werden.",
+        "category-in-use": "Diese Kategorie wird von Artikeln verwendet. Deaktivieren Sie sie stattdessen."
+      }
+    },
+    "categories": {
+      "title": "Kategorien",
+      "description": "Organisieren Sie Artikel mit mehrsprachigen Kategorien und Unterkategorien.",
+      "create": "Kategorie erstellen",
+      "searchPlaceholder": "Kategorien suchen",
+      "summary": "{count} Kategorien",
+      "emptyTitle": "Keine Kategorien erstellt",
+      "emptyDescription": "Erstellen Sie Ihre erste Kategorie, um den Katalog zu strukturieren.",
+      "columns": {
+        "name": "Name",
+        "level": "Ebene",
+        "state": "Status",
+        "actions": "Aktionen"
+      },
+      "levels": {
+        "category": "Kategorie",
+        "subcategory": "Unterkategorie"
+      },
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allLevels": "Alle Ebenen",
+        "allStates": "Alle Status",
+        "apply": "Filter anwenden",
+        "reset": "Filter loschen"
+      },
+      "actions": {
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "delete": "Loschen",
+        "deleteConfirm": "Diese Kategorie loschen? Dies kann nicht ruckgangig gemacht werden.",
+        "updating": "Aktualisieren..."
+      },
+      "new": {
+        "title": "Kategorie erstellen",
+        "description": "Fugen Sie eine neue Kategorie oder Unterkategorie mit Ubersetzungen hinzu."
+      },
+      "edit": {
+        "title": "Kategorie bearbeiten",
+        "description": "Aktualisieren Sie Ubersetzungen und Status."
+      }
+    },
+    "categoryForm": {
+      "code": "Code",
+      "level": "Ebene",
+      "levels": {
+        "category": "Kategorie",
+        "subcategory": "Unterkategorie"
+      },
+      "parent": "Oberkategorie",
+      "parentNone": "Keine Oberkategorie",
+      "name": {
+        "en": "Name (Englisch)",
+        "de": "Name (Deutsch)",
+        "fr": "Name (Franzosisch)"
+      },
+      "isActive": "Kategorie ist aktiv",
+      "submit": "Kategorie speichern",
+      "submitting": "Kategorie wird gespeichert..."
+    },
+    "items": {
+      "title": "Artikel",
+      "description": "Verwalten Sie mehrsprachige Artikel, Preise, Steuern und Lagerverhalten.",
+      "create": "Artikel erstellen",
+      "searchPlaceholder": "Nach SKU, Barcode oder Ubersetzung suchen",
+      "emptyTitle": "Keine Artikel erstellt",
+      "emptyDescription": "Erstellen Sie den ersten Artikel fur Katalog und Rechnungsprozesse.",
+      "columns": {
+        "image": "Bild",
+        "item": "Artikel",
+        "sku": "SKU",
+        "type": "Typ",
+        "category": "Kategorie",
+        "subcategory": "Unterkategorie",
+        "price": "Basispreis",
+        "taxProfile": "Steuerprofil",
+        "inventory": "Bestand",
+        "state": "Status",
+        "updatedAt": "Aktualisiert",
+        "actions": "Aktionen"
+      },
+      "filters": {
+        "title": "Suche und Filter",
+        "allCategories": "Alle Kategorien",
+        "allSubcategories": "Alle Unterkategorien",
+        "allStates": "Alle Status",
+        "allTypes": "Alle Artikeltypen",
+        "allInventory": "Alle Bestandsarten",
+        "inventoryTracked": "Mit Bestandsfuhrung",
+        "inventoryUntracked": "Ohne Bestandsfuhrung",
+        "sortRecent": "Neueste zuerst",
+        "sortNameAsc": "Name A-Z",
+        "sortNameDesc": "Name Z-A",
+        "sortPriceAsc": "Preis aufsteigend",
+        "sortPriceDesc": "Preis absteigend",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "summary": "{count} Artikel",
+      "imageFallback": "BILD",
+      "inventory": {
+        "tracked": "Gefuhrt",
+        "untracked": "Nicht gefuhrt"
+      },
+      "behavior": {
+        "hiddenFromPos": "Im POS verborgen",
+        "favorite": "Favorit",
+        "dailySpecial": "Tagesangebot",
+        "weighted": "Wiegeartikel",
+        "serial": "Seriennummer",
+        "kitchen": "Kuche"
+      },
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "itemTypes": {
+        "product": "Produkt",
+        "service": "Dienstleistung",
+        "bundle": "Bundle"
+      },
+      "actions": {
+        "view": "Ansehen",
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "updating": "Aktualisieren..."
+      },
+      "new": {
+        "title": "Artikel erstellen",
+        "description": "Legen Sie einen neuen Artikel mit Inhalt, Preis und Lagerregeln an."
+      },
+      "edit": {
+        "title": "Artikel bearbeiten",
+        "description": "Aktualisieren Sie Preise, Steuern und Verfugbarkeit."
+      },
+      "detail": {
+        "edit": "Artikel bearbeiten",
+        "descriptionFallback": "Artikeldetails und Preisubersicht.",
+        "tabs": {
+          "general": "Allgemein",
+          "pricing": "Preise",
+          "inventory": "Bestand",
+          "media": "Medien",
+          "translations": "Ubersetzungen"
+        },
+        "generalDescription": "Stammdaten und Klassifizierung des Artikels.",
+        "pricingDescription": "Basispreise fur Preisfindung und Verkaufsprozesse.",
+        "inventoryDescription": "Bestandsverhalten und Meldebestand dieses Artikels.",
+        "translationsDescription": "Lokalisierte Namen und Beschreibungen fur UI und Dokumente.",
+        "mediaDescription": "Produktbild in Supabase Storage.",
+        "noImage": "Noch kein Produktbild hochgeladen.",
+        "yes": "Ja",
+        "no": "Nein",
+        "states": {
+          "active": "Aktiv",
+          "inactive": "Inaktiv"
+        },
+        "inventory": {
+          "tracked": "Gefuhrt",
+          "untracked": "Nicht gefuhrt"
+        },
+        "locales": {
+          "en": "Englisch",
+          "de": "Deutsch",
+          "fr": "Franzosisch"
+        },
+        "fields": {
+          "sku": "SKU",
+          "barcode": "Barcode",
+          "itemType": "Artikeltyp",
+          "category": "Kategorie",
+          "subcategory": "Unterkategorie",
+          "unitOfMeasure": "Mengeneinheit",
+          "taxProfile": "Steuerprofil",
+          "basePrice": "Basispreis",
+          "costPrice": "Einstandspreis",
+          "reorderLevel": "Meldebestand",
+          "trackInventory": "Bestand fuhren",
+          "allowNegativeStock": "Negativen Bestand erlauben",
+          "active": "Status",
+          "updatedAt": "Aktualisiert",
+          "name": "Name",
+          "description": "Beschreibung"
+        },
+        "itemTypes": {
+          "product": "Produkt",
+          "service": "Dienstleistung",
+          "bundle": "Bundle"
+        }
+      }
+    },
+    "itemForm": {
+      "dirtyState": {
+        "dirty": "Ungespeicherte Anderungen sind vorhanden.",
+        "pristine": "Keine ungespeicherten Anderungen."
+      },
+      "sections": {
+        "basic": {
+          "title": "Basisdaten",
+          "description": "Definieren Sie Kennungen, Klassifizierung und die grundlegende Handelsstruktur."
+        },
+        "translations": {
+          "title": "Ubersetzungen",
+          "description": "Pflegen Sie Namen und Beschreibung fur Englisch, Deutsch und Franzosisch."
+        },
+        "pricing": {
+          "title": "Preis und Steuer",
+          "description": "Legen Sie Standardsteuer und Preise fur kaufmannische Ablaufe fest."
+        },
+        "inventory": {
+          "title": "Lageroptionen",
+          "description": "Steuern Sie Bestandsfuhrung und Nachbestellschwellen."
+        },
+        "media": {
+          "title": "Medien",
+          "description": "Laden Sie ein mandantenbezogenes Produktbild hoch."
+        },
+        "behavior": {
+          "title": "POS & Business Behavior",
+          "description": "Legen Sie operative Artikelregeln fur aktivierte POS-Geschaftsmodule fest."
+        }
+      },
+      "localeLabels": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franzosisch"
+      },
+      "sku": "SKU",
+      "barcode": "Barcode",
+      "itemType": "Artikeltyp",
+      "itemTypes": {
+        "product": "Produkt",
+        "service": "Dienstleistung",
+        "bundle": "Bundle"
+      },
+      "unitOfMeasure": "Mengeneinheit",
+      "name": {
+        "en": "Name (Englisch)",
+        "de": "Name (Deutsch)",
+        "fr": "Name (Franzosisch)"
+      },
+      "description": {
+        "en": "Beschreibung (Englisch)",
+        "de": "Beschreibung (Deutsch)",
+        "fr": "Beschreibung (Franzosisch)"
+      },
+      "category": "Kategorie",
+      "subcategory": "Unterkategorie",
+      "selectPlaceholder": "Option auswahlen",
+      "taxProfile": "Steuerprofil",
+      "basePrice": "Basispreis",
+      "costPrice": "Einstandspreis",
+      "reorderLevel": "Meldebestand",
+      "trackInventory": "Lagerbestand fur diesen Artikel fuhren",
+      "allowNegativeStock": "Negativen Bestand erlauben",
+      "isActive": "Artikel ist aktiv",
+      "behavior": {
+        "groups": {
+          "visibility": "POS-Sichtbarkeit",
+          "quickSale": "Schnellverkauf",
+          "prompts": "Abfragen",
+          "industry": "Branchenspezifisches Verhalten",
+          "warrantyRestriction": "Garantie / Beschrankung"
+        },
+        "fields": {
+          "showInPos": "Im POS anzeigen",
+          "isPosFavorite": "POS-Favorit",
+          "isDailySpecial": "Tagesangebot",
+          "promptQuantity": "Menge abfragen",
+          "promptNote": "Notiz abfragen",
+          "isWeightedItem": "Wiegeartikel",
+          "requiresSerialNumber": "Seriennummer erforderlich",
+          "requiresImei": "IMEI erforderlich",
+          "requiresBatchNumber": "Charge erforderlich",
+          "requiresExpiryDate": "Verfallsdatum erforderlich",
+          "requiresKitchen": "An Kuche senden",
+          "requiresModifierSelection": "Modifier-Auswahl erforderlich",
+          "hasWarranty": "Hat Garantie",
+          "ageRestricted": "Altersbeschrankt",
+          "warrantyMonths": "Garantiemonate",
+          "minimumAge": "Mindestalter",
+          "preparationTimeMinutes": "Zubereitungszeit Minuten",
+          "kitchenStation": "Kuchenstation",
+          "availableFromTime": "Verfugbar ab",
+          "availableToTime": "Verfugbar bis"
+        }
+      },
+      "submit": "Artikel speichern",
+      "submitting": "Artikel wird gespeichert...",
+      "submitHint": "Die Validierung wird serverseitig erzwungen, bevor der Artikel gespeichert wird.",
+      "image": {
+        "label": "Produktbild",
+        "action": "Bild hochladen",
+        "uploading": "Bild wird hochgeladen...",
+        "uploaded": "Bild wurde im Tenant-Speicher hochgeladen.",
+        "helper": "Laden Sie ein Produktbild in den product-media Bucket hoch.",
+        "previewAlt": "Vorschau des hochgeladenen Produktbildes",
+        "tenantMissing": "Vor dem Upload ist ein Tenant-Kontext erforderlich."
+      }
+    },
+    "taxProfiles": {
+      "title": "Steuerprofile",
+      "description": "Verwalten Sie wiederverwendbare Steuersatze fur Artikel und Rechnungsstandards.",
+      "searchPlaceholder": "Steuerprofile suchen",
+      "summary": "{count} Steuerprofile",
+      "tableTitle": "Konfigurierte Steuerprofile",
+      "tableDescription": "Verwalten Sie aktive und inaktive Steuermappings pro Mandant.",
+      "empty": "Keine Steuerprofile fur die aktuellen Filter gefunden.",
+      "rateLabel": "{rate}% Satz",
+      "states": {
+        "default": "Standard",
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allStates": "Alle Status",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Profilname",
+        "ratePercent": "Steuersatz",
+        "mode": "Steuermodus",
+        "isDefault": "Als Standard-Steuerprofil verwenden",
+        "isActive": "Steuerprofil ist aktiv"
+      },
+      "modes": {
+        "exclusive": "Exklusiv",
+        "inclusive": "Inklusiv"
+      },
+      "actions": {
+        "create": "Steuerprofil erstellen",
+        "saveChanges": "Anderungen speichern",
+        "saving": "Speichern...",
+        "edit": "Bearbeiten",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "cancel": "Abbrechen"
+      },
+      "editor": {
+        "createTitle": "Steuerprofil erstellen",
+        "createDescription": "Fugen Sie ein wiederverwendbares Steuerprofil fur Artikel und Rechnungen hinzu.",
+        "editTitle": "Steuerprofil bearbeiten",
+        "editDescription": "Aktualisieren Sie Bezeichnung, Satz oder Verfugbarkeit."
+      }
+    },
+    "productGrouping": {
+      "title": "Produktgruppen",
+      "description": "Verwalten Sie manuelle Produktgruppen und ordnen Sie Artikel fur Berichte, Commerce und POS zu.",
+      "searchPlaceholder": "Produktgruppen suchen",
+      "summary": "{count} Produktgruppen",
+      "states": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "filters": {
+        "allStates": "Alle Status",
+        "selectGroup": "Alle Gruppen",
+        "apply": "Filter anwenden",
+        "reset": "Zurucksetzen"
+      },
+      "actions": {
+        "create": "Produktgruppe erstellen",
+        "addItem": "Artikel hinzufugen",
+        "saveChanges": "Anderungen speichern",
+        "saving": "Speichern...",
+        "edit": "Bearbeiten",
+        "select": "Auswahlen",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren",
+        "remove": "Entfernen",
+        "cancel": "Abbrechen"
+      },
+      "groups": {
+        "tableTitle": "Konfigurierte Produktgruppen",
+        "tableDescription": "Verwalten Sie mandantenbezogene Produktgruppen fur nachgelagerte Kanale.",
+        "empty": "Keine Produktgruppen fur die aktuellen Filter gefunden.",
+        "fields": {
+          "code": "Code",
+          "name": "Name",
+          "groupType": "Gruppentyp",
+          "isActive": "Produktgruppe ist aktiv"
+        },
+        "editor": {
+          "createTitle": "Produktgruppe erstellen",
+          "createDescription": "Fugen Sie eine wiederverwendbare Gruppierung fur Merchandising oder Berichte hinzu.",
+          "editTitle": "Produktgruppe bearbeiten",
+          "editDescription": "Aktualisieren Sie Bezeichnung, Code oder Verfugbarkeit."
+        }
+      },
+      "assignments": {
+        "tableTitle": "Zugeordnete Artikel",
+        "tableDescription": "Ordnen Sie aktive Katalogartikel der ausgewahlten Produktgruppe zu.",
+        "empty": "Der ausgewahlten Produktgruppe sind noch keine Artikel zugeordnet.",
+        "sortOrderLabel": "Sortierung: {value}",
+        "fields": {
+          "productGroup": "Produktgruppe",
+          "item": "Artikel",
+          "sortOrder": "Sortierung"
+        },
+        "editor": {
+          "createTitle": "Artikel zuordnen",
+          "createDescription": "Fugen Sie der ausgewahlten Produktgruppe einen aktiven Artikel hinzu.",
+          "editTitle": "Zuordnung bearbeiten",
+          "editDescription": "Aktualisieren Sie Artikel oder Reihenfolge innerhalb der Gruppe."
+        }
+      }
+    }
+  }
+}

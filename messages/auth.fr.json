@@ -1,0 +1,59 @@
+{
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "Une plateforme pour la facturation, le stock, le POS et les operations commerciales.",
+    "description": "Les flux multilingues, les operations par succursale et le controle d'acces sur pour chaque tenant sont integres des la base."
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs mis en evidence puis reessayez.",
+        "missing-user": "Le compte n'a pas pu etre initialise. Veuillez reessayer.",
+        "confirmation-required": "Votre compte a ete cree. Confirmez votre e-mail si votre projet Supabase exige une verification.",
+        "recovery-sent": "Les instructions de recuperation du mot de passe ont ete envoyees a votre adresse e-mail.",
+        "forbidden": "Connectez-vous pour continuer.",
+        "already-onboarded": "Cet utilisateur a deja une adhesion tenant active.",
+        "onboarding-failed": "L'espace de travail n'a pas pu etre cree. Veuillez reessayer."
+      }
+    }
+  },
+  "AuthRegistration": {
+    "form": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Alex Morgan",
+      "fullNameError": "Saisissez votre nom complet.",
+      "email": "E-mail professionnel",
+      "emailPlaceholder": "nom@entreprise.ch",
+      "emailError": "Saisissez une adresse e-mail professionnelle valide.",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Creez un mot de passe",
+      "passwordError": "Le mot de passe doit contenir au moins 8 caracteres.",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Repetez le mot de passe",
+      "confirmPasswordError": "Les mots de passe doivent correspondre.",
+      "submit": "Creer le compte",
+      "submitting": "Creation du compte...",
+      "footer": "Vous avez deja un compte ?",
+      "loginLink": "Se connecter"
+    }
+  },
+  "Onboarding": {
+    "eyebrow": "Configuration initiale",
+    "title": "Creer votre premier espace",
+    "description": "Terminez la configuration du tenant avant d'ouvrir le tableau de bord.",
+    "form": {
+      "companyName": "Nom de la societe",
+      "branchName": "Nom de la premiere succursale",
+      "country": "Pays",
+      "defaultCurrency": "Devise par defaut",
+      "defaultLocale": "Langue par defaut",
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      },
+      "submit": "Creer l'espace",
+      "submitting": "Creation de l'espace..."
+    }
+  }
+}

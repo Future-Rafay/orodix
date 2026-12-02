@@ -1,0 +1,424 @@
+{
+  "Catalog": {
+    "common": {
+      "messages": {
+        "validation": "Review the required fields and try again.",
+        "save-failed": "The catalog record could not be saved.",
+        "category-in-use": "This category is used by items. Deactivate it instead."
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Organize items with multilingual categories and subcategories.",
+      "create": "Create category",
+      "searchPlaceholder": "Search categories",
+      "summary": "{count} categories",
+      "emptyTitle": "No categories created",
+      "emptyDescription": "Create your first category to organize catalog items.",
+      "columns": {
+        "name": "Name",
+        "level": "Level",
+        "state": "State",
+        "actions": "Actions"
+      },
+      "levels": {
+        "category": "Category",
+        "subcategory": "Subcategory"
+      },
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allLevels": "All levels",
+        "allStates": "All states",
+        "apply": "Apply filters",
+        "reset": "Clear filters"
+      },
+      "actions": {
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this category? This cannot be undone.",
+        "updating": "Updating..."
+      },
+      "new": {
+        "title": "Create category",
+        "description": "Add a new category or subcategory with tenant-aware translations."
+      },
+      "edit": {
+        "title": "Edit category",
+        "description": "Update translated labels and category state."
+      }
+    },
+    "categoryForm": {
+      "code": "Code",
+      "level": "Level",
+      "levels": {
+        "category": "Category",
+        "subcategory": "Subcategory"
+      },
+      "parent": "Parent category",
+      "parentNone": "No parent category",
+      "name": {
+        "en": "Name (English)",
+        "de": "Name (German)",
+        "fr": "Name (French)"
+      },
+      "isActive": "Category is active",
+      "submit": "Save category",
+      "submitting": "Saving category..."
+    },
+    "items": {
+      "title": "Items",
+      "description": "Manage multilingual sellable items, pricing, tax defaults, and inventory behavior.",
+      "create": "Create item",
+      "searchPlaceholder": "Search by SKU, barcode, or translated name",
+      "emptyTitle": "No items created",
+      "emptyDescription": "Create your first item to start catalog, invoice, and future POS workflows.",
+      "columns": {
+        "image": "Image",
+        "item": "Item",
+        "sku": "SKU",
+        "type": "Type",
+        "category": "Category",
+        "subcategory": "Subcategory",
+        "price": "Base price",
+        "taxProfile": "Tax profile",
+        "inventory": "Inventory",
+        "state": "State",
+        "updatedAt": "Updated",
+        "actions": "Actions"
+      },
+      "filters": {
+        "title": "Search and filters",
+        "allCategories": "All categories",
+        "allSubcategories": "All subcategories",
+        "allStates": "All states",
+        "allTypes": "All item types",
+        "allInventory": "All inventory modes",
+        "inventoryTracked": "Tracked inventory",
+        "inventoryUntracked": "Not tracked",
+        "sortRecent": "Newest first",
+        "sortNameAsc": "Name A-Z",
+        "sortNameDesc": "Name Z-A",
+        "sortPriceAsc": "Price low-high",
+        "sortPriceDesc": "Price high-low",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "summary": "{count} items",
+      "imageFallback": "IMG",
+      "inventory": {
+        "tracked": "Tracked",
+        "untracked": "Untracked"
+      },
+      "behavior": {
+        "hiddenFromPos": "Hidden from POS",
+        "favorite": "Favorite",
+        "dailySpecial": "Daily special",
+        "weighted": "Weighted",
+        "serial": "Serial",
+        "kitchen": "Kitchen"
+      },
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "itemTypes": {
+        "product": "Product",
+        "service": "Service",
+        "bundle": "Bundle"
+      },
+      "actions": {
+        "view": "View",
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "updating": "Updating..."
+      },
+      "new": {
+        "title": "Create item",
+        "description": "Configure a new item with multilingual content, pricing, and stock settings."
+      },
+      "edit": {
+        "title": "Edit item",
+        "description": "Update item pricing, tax, content, and availability."
+      },
+      "detail": {
+        "edit": "Edit item",
+        "descriptionFallback": "Item details and pricing overview.",
+        "tabs": {
+          "general": "General",
+          "pricing": "Pricing",
+          "inventory": "Inventory",
+          "media": "Media",
+          "translations": "Translations"
+        },
+        "generalDescription": "Core commercial and classification fields for the item.",
+        "pricingDescription": "Base price configuration used by pricing resolution and sales flows.",
+        "inventoryDescription": "Stock behavior and reorder settings for this item.",
+        "translationsDescription": "Localized names and descriptions used in the current locale and exported documents.",
+        "mediaDescription": "Product image stored in Supabase Storage.",
+        "noImage": "No product image uploaded yet.",
+        "yes": "Yes",
+        "no": "No",
+        "states": {
+          "active": "Active",
+          "inactive": "Inactive"
+        },
+        "inventory": {
+          "tracked": "Tracked",
+          "untracked": "Untracked"
+        },
+        "locales": {
+          "en": "English",
+          "de": "German",
+          "fr": "French"
+        },
+        "fields": {
+          "sku": "SKU",
+          "barcode": "Barcode",
+          "itemType": "Item type",
+          "category": "Category",
+          "subcategory": "Subcategory",
+          "unitOfMeasure": "Unit of measure",
+          "taxProfile": "Tax profile",
+          "basePrice": "Base price",
+          "costPrice": "Cost price",
+          "reorderLevel": "Reorder level",
+          "trackInventory": "Track inventory",
+          "allowNegativeStock": "Allow negative stock",
+          "active": "Status",
+          "updatedAt": "Updated",
+          "name": "Name",
+          "description": "Description"
+        },
+        "itemTypes": {
+          "product": "Product",
+          "service": "Service",
+          "bundle": "Bundle"
+        }
+      }
+    },
+    "itemForm": {
+      "dirtyState": {
+        "dirty": "Unsaved changes are present in this editor.",
+        "pristine": "No unsaved changes."
+      },
+      "sections": {
+        "basic": {
+          "title": "Basic info",
+          "description": "Define identifiers, classification, and the base commercial structure."
+        },
+        "translations": {
+          "title": "Translations",
+          "description": "Maintain the translated item name and description for English, German, and French."
+        },
+        "pricing": {
+          "title": "Pricing and tax",
+          "description": "Set the default tax mapping and pricing used by commercial workflows."
+        },
+        "inventory": {
+          "title": "Inventory options",
+          "description": "Control stock tracking behavior and reorder thresholds."
+        },
+        "media": {
+          "title": "Media",
+          "description": "Upload a tenant-scoped product image to storage."
+        },
+        "behavior": {
+          "title": "POS & Business Behavior",
+          "description": "Set operational item behavior used by enabled POS business modules."
+        }
+      },
+      "localeLabels": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "sku": "SKU",
+      "barcode": "Barcode",
+      "itemType": "Item type",
+      "itemTypes": {
+        "product": "Product",
+        "service": "Service",
+        "bundle": "Bundle"
+      },
+      "unitOfMeasure": "Unit of measure",
+      "name": {
+        "en": "Name (English)",
+        "de": "Name (German)",
+        "fr": "Name (French)"
+      },
+      "description": {
+        "en": "Description (English)",
+        "de": "Description (German)",
+        "fr": "Description (French)"
+      },
+      "category": "Category",
+      "subcategory": "Subcategory",
+      "selectPlaceholder": "Select an option",
+      "taxProfile": "Tax profile",
+      "basePrice": "Base price",
+      "costPrice": "Cost price",
+      "reorderLevel": "Reorder level",
+      "trackInventory": "Track inventory for this item",
+      "allowNegativeStock": "Allow negative stock",
+      "isActive": "Item is active",
+      "behavior": {
+        "groups": {
+          "visibility": "POS visibility",
+          "quickSale": "Quick sale flags",
+          "prompts": "Prompt behavior",
+          "industry": "Industry-specific behavior",
+          "warrantyRestriction": "Warranty / restriction"
+        },
+        "fields": {
+          "showInPos": "Show in POS",
+          "isPosFavorite": "Favorite in POS",
+          "isDailySpecial": "Daily special",
+          "promptQuantity": "Prompt quantity",
+          "promptNote": "Prompt note",
+          "isWeightedItem": "Weighted item",
+          "requiresSerialNumber": "Serial number required",
+          "requiresImei": "IMEI required",
+          "requiresBatchNumber": "Batch number required",
+          "requiresExpiryDate": "Expiry date required",
+          "requiresKitchen": "Send to kitchen",
+          "requiresModifierSelection": "Modifier selection required",
+          "hasWarranty": "Has warranty",
+          "ageRestricted": "Age restricted",
+          "warrantyMonths": "Warranty months",
+          "minimumAge": "Minimum age",
+          "preparationTimeMinutes": "Preparation time minutes",
+          "kitchenStation": "Kitchen station",
+          "availableFromTime": "Available from",
+          "availableToTime": "Available until"
+        }
+      },
+      "submit": "Save item",
+      "submitting": "Saving item...",
+      "submitHint": "Validation is enforced server-side before the item is stored.",
+      "image": {
+        "label": "Product image",
+        "action": "Upload image",
+        "uploading": "Uploading image...",
+        "uploaded": "Image uploaded to tenant storage.",
+        "helper": "Upload a product image to the product-media bucket.",
+        "previewAlt": "Uploaded product image preview",
+        "tenantMissing": "A tenant context is required before uploading."
+      }
+    },
+    "taxProfiles": {
+      "title": "Tax profiles",
+      "description": "Manage reusable tax rates for catalog items and downstream invoice defaults.",
+      "searchPlaceholder": "Search tax profiles",
+      "summary": "{count} tax profiles",
+      "tableTitle": "Configured tax profiles",
+      "tableDescription": "Keep active and inactive tax mappings available per tenant.",
+      "empty": "No tax profiles match the current filters.",
+      "rateLabel": "{rate}% rate",
+      "states": {
+        "default": "Default",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allStates": "All states",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Profile name",
+        "ratePercent": "Rate percent",
+        "mode": "Tax mode",
+        "isDefault": "Use as default tax profile",
+        "isActive": "Tax profile is active"
+      },
+      "modes": {
+        "exclusive": "Exclusive",
+        "inclusive": "Inclusive"
+      },
+      "actions": {
+        "create": "Create tax profile",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "cancel": "Cancel"
+      },
+      "editor": {
+        "createTitle": "Create tax profile",
+        "createDescription": "Add a reusable fiscal profile for item and invoice defaults.",
+        "editTitle": "Edit tax profile",
+        "editDescription": "Update the profile label, rate, or availability."
+      }
+    },
+    "productGrouping": {
+      "title": "Product grouping",
+      "description": "Maintain manual product groups and assign items for reporting, commerce, and POS shortcuts.",
+      "searchPlaceholder": "Search product groups",
+      "summary": "{count} product groups",
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "allStates": "All states",
+        "selectGroup": "All groups",
+        "apply": "Apply filters",
+        "reset": "Reset"
+      },
+      "actions": {
+        "create": "Create product group",
+        "addItem": "Add item",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "edit": "Edit",
+        "select": "Select",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "remove": "Remove",
+        "cancel": "Cancel"
+      },
+      "groups": {
+        "tableTitle": "Configured product groups",
+        "tableDescription": "Manage tenant-scoped product groups used by downstream channels.",
+        "empty": "No product groups match the current filters.",
+        "fields": {
+          "code": "Code",
+          "name": "Name",
+          "groupType": "Group type",
+          "isActive": "Product group is active"
+        },
+        "editor": {
+          "createTitle": "Create product group",
+          "createDescription": "Add a reusable grouping for manual merchandising or reporting.",
+          "editTitle": "Edit product group",
+          "editDescription": "Update the grouping label, code, or availability."
+        }
+      },
+      "assignments": {
+        "tableTitle": "Grouped items",
+        "tableDescription": "Assign active catalog items to the selected product group.",
+        "empty": "No items are assigned to the selected product group yet.",
+        "sortOrderLabel": "Sort order: {value}",
+        "fields": {
+          "productGroup": "Product group",
+          "item": "Item",
+          "sortOrder": "Sort order"
+        },
+        "editor": {
+          "createTitle": "Assign item",
+          "createDescription": "Add an active item to the selected product group.",
+          "editTitle": "Edit assignment",
+          "editDescription": "Update the assigned item or ordering within the group."
+        }
+      }
+    }
+  }
+}

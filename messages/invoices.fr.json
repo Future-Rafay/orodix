@@ -1,0 +1,311 @@
+{
+  "Invoices": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs requis et reessayez.",
+        "save-failed": "La facture n'a pas pu etre enregistree.",
+        "issued-readonly": "Les factures emises sont en lecture seule.",
+        "issue-failed": "La facture n'a pas pu etre emise.",
+        "payment-failed": "Le paiement n'a pas pu etre enregistre.",
+        "reminder-failed": "Le rappel n'a pas pu etre envoye.",
+        "invoice-quota-exceeded": "Le quota mensuel de factures est atteint.",
+        "invoice-already-issued": "Cette facture a deja ete emise.",
+        "forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
+        "subscription-inactive": "L'abonnement n'est pas actif.",
+        "customer-not-found": "Le client selectionne est introuvable.",
+        "invoice-not-found": "La facture est introuvable.",
+        "document-sequence-failed": "Le numero de document n'a pas pu etre attribue.",
+        "tax-profile-not-found": "Un profil de taxe requis est manquant.",
+        "email-sent": "L'e-mail de facture a ete envoye.",
+        "missing-customer-email": "Le client n'a pas d'adresse e-mail.",
+        "invalid-recipient-email": "Saisissez une adresse e-mail de destinataire valide.",
+        "missing-email-configuration": "La configuration d'expediteur ou Resend requise pour l'envoi des factures est manquante.",
+        "missing-email-from": "La configuration de l'expediteur pour l'envoi des factures est manquante.",
+        "missing-resend-api-key": "L'envoi des factures par e-mail n'est pas configure.",
+        "resend-send-failed": "Le fournisseur d'e-mail a refuse l'envoi.",
+        "email-send-failed": "L'e-mail de facture n'a pas pu etre envoye."
+      }
+    },
+    "list": {
+      "title": "Factures",
+      "description": "Creez, emettez et suivez des factures par succursale avec paiements et rappels.",
+      "create": "Creer une facture",
+      "searchPlaceholder": "Rechercher par numero ou reference",
+      "applyFilters": "Appliquer les filtres",
+      "summary": "{count} factures",
+      "draftNumber": "Facture brouillon",
+      "emptyTitle": "Aucune facture",
+      "emptyDescription": "Creez la premiere facture brouillon pour lancer le flux transactionnel.",
+      "columns": {
+        "number": "Document",
+        "customer": "Client",
+        "branch": "Succursale",
+        "issueDate": "Date d'emission",
+        "dueDate": "Echeance",
+          "channel": "Canal",
+          "locale": "Langue",
+        "paid": "Paye",
+        "total": "Total",
+        "balance": "Solde",
+        "lastReminder": "Dernier rappel",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allStatuses": "Tous les statuts",
+        "allAges": "Toutes les echeances",
+        "overdueOnly": "En retard uniquement",
+        "allBranches": "Toutes les succursales",
+        "allCustomers": "Tous les clients",
+          "allChannels": "Tous les canaux",
+          "reset": "Reinitialiser"
+      },
+      "channels": {
+        "invoice": "Facture"
+      },
+      "actions": {
+        "open": "Ouvrir",
+        "duplicate": "Dupliquer",
+        "duplicating": "Duplication...",
+        "send": "Envoyer",
+        "recordPayment": "Enregistrer un paiement",
+        "print": "Imprimer",
+        "downloadPdf": "Telecharger le PDF",
+        "sendEmail": "Envoyer par e-mail",
+        "resendEmail": "Renvoyer par e-mail"
+      },
+      "reminderSent": "Envoye",
+      "statuses": {
+        "draft": "Brouillon",
+        "issued": "Emise",
+        "partially_paid": "Partiellement payee",
+        "paid": "Payee",
+        "overdue": "En retard"
+      }
+    },
+    "new": {
+      "title": "Creer une facture",
+      "description": "Preparez une facture brouillon avant d'emettre le document commercial final."
+    },
+    "detail": {
+      "draftTitle": "Facture brouillon",
+      "description": "Consultez les montants, paiements, rappels et l'historique de statut.",
+      "linesTitle": "Lignes emises",
+      "paymentsTitle": "Paiements",
+      "remindersTitle": "Rappels",
+      "historyTitle": "Historique des statuts",
+      "activityTitle": "Journal d'activite",
+      "deliveryTitle": "Diffusion du document",
+      "emptyPayments": "Aucun paiement enregistre.",
+      "emptyReminders": "Aucun rappel envoye.",
+      "emptyActivity": "Aucune activite enregistree.",
+      "emptyDeliveries": "Aucune action de diffusion du document n'a encore ete journalisee.",
+      "reminderLabel": "Rappel {level}",
+      "activity": {
+        "invoice_issued": "Facture emise",
+        "payment_recorded": "Paiement enregistre",
+        "reminder_sent": "Rappel envoye"
+      },
+      "columns": {
+        "description": "Description",
+        "quantity": "Quantite",
+        "unit": "Unite",
+        "unitPrice": "Prix unitaire",
+        "total": "Total ligne"
+      },
+      "summary": {
+        "subtotal": "Sous-total",
+        "discount": "Remise",
+        "tax": "Taxe",
+        "fees": "Frais",
+        "total": "Total",
+        "paid": "Paye",
+        "balance": "Solde"
+      },
+      "statuses": {
+        "draft": "Brouillon",
+        "issued": "Emise",
+        "partially_paid": "Partiellement payee",
+        "paid": "Payee",
+        "overdue": "En retard"
+      }
+    },
+    "editor": {
+      "dirtyState": {
+        "dirty": "Des modifications non enregistrees sont presentes dans ce brouillon.",
+        "pristine": "Aucune modification non enregistree dans le brouillon."
+      },
+      "paymentTermsApplied": "{name} applique · {days} jours d'echeance",
+      "provisionalTotals": "Les totaux provisoires sont indicatifs. Les valeurs finales sont recalculees cote serveur lors de l'enregistrement ou de l'emission.",
+      "submitHint": "Les totaux finaux sont recalcules cote serveur avant l'enregistrement ou l'emission.",
+      "statuses": {
+        "draft": "Brouillon"
+      },
+      "sections": {
+        "header": {
+          "title": "En-tete du document",
+          "description": "Selectionnez la succursale, le client, la langue et les dates du document."
+        },
+        "lines": {
+          "description": "Recherchez les articles par SKU, code-barres ou nom traduit puis composez les lignes."
+        },
+        "notes": {
+          "title": "Notes et mentions",
+          "description": "Conservez les notes client et le contexte interne de preparation."
+        }
+      },
+      "entitySearch": {
+        "placeholder": "Rechercher un article",
+        "typeToSearch": "Saisissez pour rechercher par SKU, code-barres ou nom traduit.",
+        "empty": "Aucun article correspondant."
+      },
+      "sidebar": {
+        "paymentSummaryTitle": "Resume des paiements",
+        "metadataTitle": "Metadonnees",
+        "localeTitle": "Langue et contexte de rappel",
+        "createdLabel": "Cree",
+        "updatedLabel": "Mis a jour",
+        "issueStatusLabel": "Emise",
+        "notCreated": "Pas encore enregistree",
+        "notUpdated": "Pas encore enregistree",
+        "notIssued": "Pas encore emise",
+        "documentLocaleLabel": "Langue du document",
+        "customerLocaleLabel": "Langue du client",
+        "paymentTermLabel": "Condition de paiement",
+        "snapshotNote": "Les factures emises deviennent des instantanes immuables et restent calculees cote serveur."
+      },
+      "branch": "Succursale",
+      "customer": "Client",
+      "issueDate": "Date d'emission",
+      "dueDate": "Echeance",
+      "paymentTerms": "Conditions de paiement",
+      "locale": "Langue du document",
+      "referenceNumber": "Numero de reference",
+      "customerNote": "Note client",
+      "internalNote": "Note interne",
+      "linesTitle": "Lignes de facture",
+      "addLine": "Ajouter une ligne",
+      "removeLine": "Supprimer la ligne",
+      "summaryTitle": "Resume",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement du brouillon...",
+      "selectPlaceholder": "Selectionner une option",
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      },
+      "line": {
+        "item": "Article",
+        "description": "Description",
+        "quantity": "Quantite",
+        "unit": "Unite",
+        "unitPrice": "Prix unitaire",
+        "discountType": "Type de remise",
+        "discountValue": "Valeur de remise",
+        "taxProfile": "Profil de taxe",
+        "lineTotal": "Total ligne"
+      },
+      "discountTypes": {
+        "percent": "Pourcentage",
+        "fixed": "Montant fixe"
+      },
+      "summary": {
+        "subtotal": "Sous-total",
+        "discount": "Remise",
+        "tax": "Taxe",
+        "fees": "Frais",
+        "total": "Total",
+        "paid": "Paye",
+        "balance": "Solde"
+      }
+    },
+    "issue": {
+      "submit": "Emettre la facture",
+      "submitting": "Emission de la facture..."
+    },
+    "paymentForm": {
+      "title": "Enregistrer un paiement",
+      "paymentDate": "Date du paiement",
+      "method": "Methode",
+      "amount": "Montant",
+      "reference": "Reference",
+      "notes": "Notes",
+      "submit": "Enregistrer le paiement",
+      "submitting": "Enregistrement du paiement..."
+    },
+    "deliveryDialog": {
+      "sendTitle": "Envoyer la facture par e-mail",
+      "resendTitle": "Renvoyer la facture par e-mail",
+      "sendDescription": "Verifiez le destinataire et l'aperçu avant d'envoyer le PDF de la facture.",
+      "resendDescription": "Renvoyez le PDF de la facture et enregistrez cette nouvelle tentative d'envoi.",
+      "recipientLabel": "E-mail du destinataire",
+      "recipientPlaceholder": "client@example.com",
+      "recipientHint": "Vous pouvez remplacer l'e-mail du client pour cet envoi.",
+      "recipientRequired": "Saisissez une adresse e-mail destinataire.",
+      "recipientInvalid": "Saisissez une adresse e-mail valide.",
+      "localeLabel": "Langue de la facture",
+      "subjectLabel": "Apercu de l'objet",
+      "messageLabel": "Apercu du message",
+      "lastSentLabel": "Dernier envoi",
+      "neverSent": "Jamais envoye",
+      "cancel": "Annuler",
+      "sendAction": "Envoyer la facture",
+      "resendAction": "Renvoyer la facture"
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Paiements",
+      "description": "Consultez les paiements enregistres sur les factures emises.",
+      "emptyTitle": "Aucun paiement",
+      "emptyDescription": "Les paiements apparaitront ici apres enregistrement sur des factures emises.",
+      "openInvoices": "Factures ouvertes",
+      "unissued": "Facture brouillon",
+      "columns": {
+        "date": "Date du paiement",
+        "invoice": "Facture",
+        "method": "Methode",
+        "amount": "Montant"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Rappels",
+      "description": "Suivez les factures en retard et envoyez des rappels manuels avec les regles du tenant.",
+      "settings": "Parametres de rappel",
+      "emptyTitle": "Aucune facture en retard",
+      "emptyDescription": "Les rappels apparaitront ici lorsque des factures emises seront en retard.",
+      "openInvoices": "Factures ouvertes",
+      "draftNumber": "Facture brouillon",
+      "view": "Voir la facture",
+      "columns": {
+        "invoice": "Facture",
+        "customer": "Client",
+        "dueDate": "Echeance",
+        "balance": "Solde",
+        "open": "Ouvrir"
+      }
+    },
+    "settings": {
+      "title": "Parametres de rappel",
+      "description": "Configurez les frais par defaut, les intervalles et les details de l'expediteur."
+    },
+    "settingsForm": {
+      "title": "Politique de rappel par defaut",
+      "defaultFee": "Frais par defaut",
+      "intervalDays": "Jours d'intervalle",
+      "senderName": "Nom de l'expediteur",
+      "senderEmail": "Email de l'expediteur",
+      "submit": "Enregistrer les parametres",
+      "submitting": "Enregistrement des parametres..."
+    },
+    "sendForm": {
+      "title": "Envoyer un rappel",
+      "notes": "Notes du rappel",
+      "submit": "Envoyer le rappel",
+      "submitting": "Envoi du rappel..."
+    }
+  }
+}

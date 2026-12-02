@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f7fb;
+  --foreground: #142033;
+  --card: #ffffff;
+  --card-foreground: #142033;
+  --muted: #eff4fb;
+  --muted-foreground: #66758c;
+  --border: #d7e1ef;
+  --border-strong: #b9c9dd;
+  --accent: #dff0ff;
+  --accent-foreground: #0c4a6e;
+  --primary: #0f6fda;
+  --primary-foreground: #ffffff;
+  --ring: rgba(15, 111, 218, 0.2);
+  --success: #127654;
+  --success-soft: #e3f7ef;
+  --warning: #9a6700;
+  --warning-soft: #fff3d6;
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+  --sidebar: rgba(255, 255, 255, 0.9);
+  --sidebar-foreground: #213047;
+  --topbar: rgba(255, 255, 255, 0.86);
+  --shadow: 0 16px 40px rgba(15, 32, 56, 0.08);
+  --font-sans:
+    "Aptos",
+    "Segoe UI Variable",
+    "Segoe UI",
+    "Helvetica Neue",
+    sans-serif;
+  --font-mono:
+    "Cascadia Mono",
+    "SFMono-Regular",
+    "Consolas",
+    monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(15, 111, 218, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(86, 184, 118, 0.08), transparent 24%),
+    linear-gradient(180deg, #f8fbff 0%, var(--background) 240px);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(15, 111, 218, 0.16);
+}
+
+.numeric-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-blur {
+  backdrop-filter: blur(16px);
+}
+
+.shadow-panel {
+  box-shadow: var(--shadow);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.pos-register-shell {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pos-register-main {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.pos-register-layout {
+  display: grid;
+  min-height: 0;
+  height: 100%;
+  grid-template-columns: minmax(0, 3fr) clamp(360px, 24vw, 420px);
+  gap: 1rem;
+}
+
+.pos-products {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.pos-operational-panel {
+  min-width: 360px;
+  max-width: 420px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pos-operational-card {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.pos-operational-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.pos-cart-lines {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.pos-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .pos-register-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .pos-register-main {
+    overflow-y: auto;
+  }
+
+  .pos-register-layout {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pos-products {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .pos-operational-panel {
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .pos-operational-card,
+  .pos-operational-content {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pos-cart-lines {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .pos-mobile-nav {
+    display: block;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .report-print-surface {
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}

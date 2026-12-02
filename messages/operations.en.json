@@ -1,0 +1,184 @@
+{
+  "Operations": {
+    "overview": {
+      "title": "Omnichannel operations",
+      "description": "Coordinate fulfillment, reservations, transfers, returns, promotions, and notifications across shared commerce channels.",
+      "open": "Open",
+      "cards": {
+        "fulfillment": {
+          "title": "Fulfillment queue",
+          "description": "Track sales documents as operational handover, pickup, shipment, or delivery work."
+        },
+        "reservations": {
+          "title": "Reservations",
+          "description": "Reserve stock for orders without deducting on-hand inventory until fulfillment."
+        },
+        "transfers": {
+          "title": "Transfers",
+          "description": "Move stock between branches or locations through auditable transfer movements."
+        },
+        "returns": {
+          "title": "Returns",
+          "description": "Handle reverse flows across invoice, POS, and ecommerce channels."
+        },
+        "promotions": {
+          "title": "Promotions",
+          "description": "Manage deterministic discount and coupon rules for shared commerce channels."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Prepare event templates and review generated delivery work."
+        }
+      }
+    },
+    "fulfillment": {
+      "title": "Fulfillment queue",
+      "description": "Monitor operational fulfillment separately from financial document status.",
+      "detailTitle": "Fulfillment detail",
+      "detailDescription": "Operational handling record {id}.",
+      "emptyTitle": "No fulfillments yet",
+      "emptyDescription": "Fulfillment records will appear here once sales documents need operational handling.",
+      "open": "Open",
+      "columns": {
+        "document": "Document",
+        "channel": "Channel",
+        "method": "Method",
+        "status": "Status",
+        "open": "Open"
+      }
+    },
+    "reservations": {
+      "title": "Stock reservations",
+      "description": "Claim available stock for future fulfillment without creating stock movements.",
+      "createTitle": "Create reservation",
+      "createDescription": "Reserve a tracked item for a source document or operational hold.",
+      "emptyTitle": "No reservations",
+      "emptyDescription": "Reservations appear here when stock is claimed before fulfillment.",
+      "unassigned": "Unassigned",
+      "reservedQuantity": "Reserved quantity",
+      "sourceType": "Source type",
+      "notes": "Notes",
+      "createAction": "Create reservation",
+      "releaseAction": "Release",
+      "columns": {
+        "item": "Item",
+        "branch": "Branch",
+        "source": "Source",
+        "quantity": "Quantity",
+        "status": "Status",
+        "release": "Release"
+      }
+    },
+    "transfers": {
+      "title": "Inventory transfers",
+      "description": "Request, send, and receive stock between branches or locations using movement events.",
+      "createTitle": "Create transfer",
+      "createDescription": "Open a transfer request for one tracked item.",
+      "detailTitle": "Transfer detail",
+      "detailDescription": "Transfer workflow {id}.",
+      "emptyTitle": "No transfers",
+      "emptyDescription": "Transfers appear here once stock movement between branches is requested.",
+      "unassigned": "Unassigned",
+      "quantityRequested": "Requested quantity",
+      "quantitySent": "Sent quantity",
+      "quantityReceived": "Received quantity",
+      "notes": "Notes",
+      "createAction": "Create transfer",
+      "sendTitle": "Send stock",
+      "sendAction": "Send",
+      "receiveTitle": "Receive stock",
+      "receiveAction": "Receive",
+      "open": "Open",
+      "columns": {
+        "from": "From",
+        "to": "To",
+        "status": "Status",
+        "open": "Open",
+        "item": "Item"
+      }
+    },
+    "returns": {
+      "title": "Returns",
+      "description": "Create and complete returns while keeping stock and refund effects auditable.",
+      "createTitle": "Create return",
+      "createDescription": "Link a return to its original sales document when available.",
+      "detailTitle": "Return detail",
+      "detailDescription": "Reverse flow {id}.",
+      "emptyTitle": "No returns",
+      "emptyDescription": "Returns appear here after a branch, customer, or channel starts a reverse flow.",
+      "unassigned": "Unassigned",
+      "quantityReturned": "Returned quantity",
+      "quantityRestocked": "Restocked quantity",
+      "refundAmount": "Refund amount",
+      "restockCondition": "Restock condition",
+      "reasonCode": "Reason code",
+      "notes": "Notes",
+      "createAction": "Create return",
+      "completeTitle": "Complete return",
+      "completeAction": "Complete return",
+      "open": "Open",
+      "columns": {
+        "sourceDocument": "Source document",
+        "channel": "Channel",
+        "method": "Method",
+        "status": "Status",
+        "open": "Open",
+        "item": "Item"
+      }
+    },
+    "promotions": {
+      "title": "Promotions and coupons",
+      "description": "Define reusable discount logic with channel scope, priority, and exclusivity controls.",
+      "createTitle": "Create promotion",
+      "createDescription": "Add a deterministic promotion rule for ecommerce, POS, or invoice workflows.",
+      "couponTitle": "Create coupon",
+      "couponDescription": "Attach a reusable coupon code to an existing promotion.",
+      "couponListTitle": "Coupon codes",
+      "couponEmpty": "No coupon codes yet.",
+      "emptyTitle": "No promotions",
+      "emptyDescription": "Promotions appear here once rules are configured.",
+      "name": "Promotion name",
+      "code": "Internal code",
+      "discountValue": "Discount value",
+      "minSubtotal": "Minimum subtotal",
+      "couponCode": "Coupon code",
+      "usageLimit": "Usage limit",
+      "perCustomerLimit": "Per customer limit",
+      "createAction": "Create promotion",
+      "couponAction": "Create coupon",
+      "columns": {
+        "name": "Name",
+        "scope": "Scope",
+        "priority": "Priority",
+        "mode": "Mode"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Manage event templates and generate pending delivery rows for operational workflows.",
+      "templateTitle": "Create template",
+      "templateDescription": "Templates are matched by event key, locale, and delivery channel.",
+      "eventTitle": "Trigger event",
+      "eventDescription": "Create a notification event and pending deliveries for matching active templates.",
+      "logTitle": "Delivery log",
+      "templatesTitle": "Templates",
+      "emptyTemplates": "No templates configured yet.",
+      "emptyDeliveries": "No notification deliveries have been generated yet.",
+      "eventKey": "Event key",
+      "subject": "Subject",
+      "body": "Body",
+      "recipient": "Recipient",
+      "createTemplateAction": "Create template",
+      "triggerAction": "Trigger event",
+      "columns": {
+        "event": "Event",
+        "locale": "Locale",
+        "channel": "Channel",
+        "subject": "Subject",
+        "recipient": "Recipient",
+        "status": "Status",
+        "created": "Created"
+      }
+    }
+  }
+}

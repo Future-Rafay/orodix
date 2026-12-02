@@ -1,0 +1,311 @@
+{
+  "Invoices": {
+    "common": {
+      "messages": {
+        "validation": "Prufen Sie die Pflichtfelder und versuchen Sie es erneut.",
+        "save-failed": "Die Rechnung konnte nicht gespeichert werden.",
+        "issued-readonly": "Ausgestellte Rechnungen sind schreibgeschutzt.",
+        "issue-failed": "Die Rechnung konnte nicht ausgestellt werden.",
+        "payment-failed": "Die Zahlung konnte nicht erfasst werden.",
+        "reminder-failed": "Die Mahnung konnte nicht gesendet werden.",
+        "invoice-quota-exceeded": "Das monatliche Rechnungslimit ist erreicht.",
+        "invoice-already-issued": "Diese Rechnung wurde bereits ausgestellt.",
+        "forbidden": "Sie haben keine Berechtigung fur diese Aktion.",
+        "subscription-inactive": "Das Abonnement ist nicht aktiv.",
+        "customer-not-found": "Der ausgewahlte Kunde wurde nicht gefunden.",
+        "invoice-not-found": "Die Rechnung wurde nicht gefunden.",
+        "document-sequence-failed": "Die Belegnummer konnte nicht vergeben werden.",
+        "tax-profile-not-found": "Ein erforderliches Steuerprofil fehlt.",
+        "email-sent": "Die Rechnungs-E-Mail wurde gesendet.",
+        "missing-customer-email": "Der Kunde hat keine E-Mail-Adresse.",
+        "invalid-recipient-email": "Geben Sie eine gueltige Empfaenger-E-Mail-Adresse ein.",
+        "missing-email-configuration": "Fuer den Rechnungsversand fehlen Absender- oder Resend-Konfigurationswerte.",
+        "missing-email-from": "Die Absenderkonfiguration fuer den Rechnungsversand fehlt.",
+        "missing-resend-api-key": "Der Rechnungsversand per E-Mail ist nicht konfiguriert.",
+        "resend-send-failed": "Der E-Mail-Anbieter hat den Versand abgelehnt.",
+        "email-send-failed": "Die Rechnungs-E-Mail konnte nicht gesendet werden."
+      }
+    },
+    "list": {
+      "title": "Rechnungen",
+      "description": "Erstellen, ausstellen und uberwachen Sie filialbezogene Rechnungen mit Zahlungen und Mahnungen.",
+      "create": "Rechnung erstellen",
+      "searchPlaceholder": "Nach Belegnummer oder Referenz suchen",
+      "applyFilters": "Filter anwenden",
+      "summary": "{count} Rechnungen",
+      "draftNumber": "Entwurfsrechnung",
+      "emptyTitle": "Keine Rechnungen vorhanden",
+      "emptyDescription": "Erstellen Sie die erste Entwurfsrechnung fur den Transaktionsablauf.",
+      "columns": {
+        "number": "Beleg",
+        "customer": "Kunde",
+        "branch": "Filiale",
+        "issueDate": "Belegdatum",
+        "dueDate": "Falligkeit",
+          "channel": "Kanal",
+          "locale": "Sprache",
+        "paid": "Bezahlt",
+        "total": "Gesamt",
+        "balance": "Offen",
+        "lastReminder": "Letzte Mahnung",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "filters": {
+        "allStatuses": "Alle Status",
+        "allAges": "Alle Falligkeiten",
+        "overdueOnly": "Nur uberfallig",
+        "allBranches": "Alle Filialen",
+        "allCustomers": "Alle Kunden",
+          "allChannels": "Alle Kanale",
+          "reset": "Zurucksetzen"
+      },
+      "channels": {
+        "invoice": "Rechnung"
+      },
+      "actions": {
+        "open": "Offnen",
+        "duplicate": "Duplizieren",
+        "duplicating": "Wird dupliziert...",
+        "send": "Senden",
+        "recordPayment": "Zahlung erfassen",
+        "print": "Drucken",
+        "downloadPdf": "PDF herunterladen",
+        "sendEmail": "E-Mail senden",
+        "resendEmail": "E-Mail erneut senden"
+      },
+      "reminderSent": "Gesendet",
+      "statuses": {
+        "draft": "Entwurf",
+        "issued": "Ausgestellt",
+        "partially_paid": "Teilweise bezahlt",
+        "paid": "Bezahlt",
+        "overdue": "Uberfallig"
+      }
+    },
+    "new": {
+      "title": "Rechnung erstellen",
+      "description": "Bereiten Sie eine Entwurfsrechnung vor, bevor das finale Snapshot-Dokument ausgestellt wird."
+    },
+    "detail": {
+      "draftTitle": "Entwurfsrechnung",
+      "description": "Prufen Sie Summen, Zahlungen, Mahnungen und den Statusverlauf.",
+      "linesTitle": "Ausgestellte Positionen",
+      "paymentsTitle": "Zahlungen",
+      "remindersTitle": "Mahnungen",
+      "historyTitle": "Statusverlauf",
+      "activityTitle": "Aktivitatsprotokoll",
+      "deliveryTitle": "Dokumentausgabe",
+      "emptyPayments": "Noch keine Zahlungen erfasst.",
+      "emptyReminders": "Noch keine Mahnungen gesendet.",
+      "emptyActivity": "Noch keine Aktivitaten protokolliert.",
+      "emptyDeliveries": "Noch keine Dokumentaktionen protokolliert.",
+      "reminderLabel": "Mahnung {level}",
+      "activity": {
+        "invoice_issued": "Rechnung ausgestellt",
+        "payment_recorded": "Zahlung erfasst",
+        "reminder_sent": "Mahnung gesendet"
+      },
+      "columns": {
+        "description": "Beschreibung",
+        "quantity": "Menge",
+        "unit": "Einheit",
+        "unitPrice": "Einzelpreis",
+        "total": "Zeilensumme"
+      },
+      "summary": {
+        "subtotal": "Zwischensumme",
+        "discount": "Rabatt",
+        "tax": "Steuer",
+        "fees": "Gebuhren",
+        "total": "Gesamt",
+        "paid": "Bezahlt",
+        "balance": "Offen"
+      },
+      "statuses": {
+        "draft": "Entwurf",
+        "issued": "Ausgestellt",
+        "partially_paid": "Teilweise bezahlt",
+        "paid": "Bezahlt",
+        "overdue": "Uberfallig"
+      }
+    },
+    "editor": {
+      "dirtyState": {
+        "dirty": "Ungespeicherte Anderungen sind in diesem Entwurf vorhanden.",
+        "pristine": "Keine ungespeicherten Anderungen im Entwurf."
+      },
+      "paymentTermsApplied": "{name} angewendet · {days} Tage Zahlungsziel",
+      "provisionalTotals": "Vorlaufige Summen dienen nur zur Orientierung. Endwerte werden beim Speichern oder Ausstellen serverseitig neu berechnet.",
+      "submitHint": "Endgultige Summen werden serverseitig neu berechnet, bevor der Entwurf gespeichert oder ausgestellt wird.",
+      "statuses": {
+        "draft": "Entwurf"
+      },
+      "sections": {
+        "header": {
+          "title": "Dokumentkopf",
+          "description": "Wahlen Sie Filiale, Kunde, Sprache und Datumswerte."
+        },
+        "lines": {
+          "description": "Suchen Sie Artikel nach SKU, Barcode oder Ubersetzung und bauen Sie die Positionen auf."
+        },
+        "notes": {
+          "title": "Notizen und Hinweise",
+          "description": "Speichern Sie Kundennotizen und interne Entwurfsinformationen."
+        }
+      },
+      "entitySearch": {
+        "placeholder": "Artikel suchen",
+        "typeToSearch": "Tippen Sie, um nach SKU, Barcode oder Ubersetzung zu suchen.",
+        "empty": "Keine passenden Artikel gefunden."
+      },
+      "sidebar": {
+        "paymentSummaryTitle": "Zahlungsubersicht",
+        "metadataTitle": "Metadaten",
+        "localeTitle": "Sprache und Mahnkontext",
+        "createdLabel": "Erstellt",
+        "updatedLabel": "Aktualisiert",
+        "issueStatusLabel": "Ausgestellt",
+        "notCreated": "Noch nicht gespeichert",
+        "notUpdated": "Noch nicht gespeichert",
+        "notIssued": "Noch nicht ausgestellt",
+        "documentLocaleLabel": "Dokumentsprache",
+        "customerLocaleLabel": "Kundensprache",
+        "paymentTermLabel": "Zahlungsbedingung",
+        "snapshotNote": "Ausgestellte Rechnungen werden unveranderliche Snapshots und bleiben serverseitig berechnet."
+      },
+      "branch": "Filiale",
+      "customer": "Kunde",
+      "issueDate": "Belegdatum",
+      "dueDate": "Falligkeit",
+      "paymentTerms": "Zahlungsbedingungen",
+      "locale": "Dokumentsprache",
+      "referenceNumber": "Referenznummer",
+      "customerNote": "Kundennotiz",
+      "internalNote": "Interne Notiz",
+      "linesTitle": "Rechnungspositionen",
+      "addLine": "Position hinzufugen",
+      "removeLine": "Position entfernen",
+      "summaryTitle": "Zusammenfassung",
+      "save": "Entwurf speichern",
+      "saving": "Entwurf wird gespeichert...",
+      "selectPlaceholder": "Option auswahlen",
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franzosisch"
+      },
+      "line": {
+        "item": "Artikel",
+        "description": "Beschreibung",
+        "quantity": "Menge",
+        "unit": "Einheit",
+        "unitPrice": "Einzelpreis",
+        "discountType": "Rabattart",
+        "discountValue": "Rabattwert",
+        "taxProfile": "Steuerprofil",
+        "lineTotal": "Zeilensumme"
+      },
+      "discountTypes": {
+        "percent": "Prozent",
+        "fixed": "Festbetrag"
+      },
+      "summary": {
+        "subtotal": "Zwischensumme",
+        "discount": "Rabatt",
+        "tax": "Steuer",
+        "fees": "Gebuhren",
+        "total": "Gesamt",
+        "paid": "Bezahlt",
+        "balance": "Offen"
+      }
+    },
+    "issue": {
+      "submit": "Rechnung ausstellen",
+      "submitting": "Rechnung wird ausgestellt..."
+    },
+    "paymentForm": {
+      "title": "Zahlung erfassen",
+      "paymentDate": "Zahlungsdatum",
+      "method": "Methode",
+      "amount": "Betrag",
+      "reference": "Referenz",
+      "notes": "Notizen",
+      "submit": "Zahlung erfassen",
+      "submitting": "Zahlung wird erfasst..."
+    },
+    "deliveryDialog": {
+      "sendTitle": "Rechnung per E-Mail senden",
+      "resendTitle": "Rechnung erneut per E-Mail senden",
+      "sendDescription": "Prufen Sie Empfaenger und Vorschau, bevor die Rechnungs-PDF gesendet wird.",
+      "resendDescription": "Senden Sie die Rechnungs-PDF erneut und protokollieren Sie den neuen Versandversuch.",
+      "recipientLabel": "Empfaenger-E-Mail",
+      "recipientPlaceholder": "kunde@example.com",
+      "recipientHint": "Sie konnen die Kunden-E-Mail fuer diesen Versand uberschreiben.",
+      "recipientRequired": "Geben Sie eine Empfaenger-E-Mail-Adresse ein.",
+      "recipientInvalid": "Geben Sie eine gueltige E-Mail-Adresse ein.",
+      "localeLabel": "Rechnungssprache",
+      "subjectLabel": "Betreffvorschau",
+      "messageLabel": "Nachrichtenvorschau",
+      "lastSentLabel": "Zuletzt gemailt",
+      "neverSent": "Noch nie gesendet",
+      "cancel": "Abbrechen",
+      "sendAction": "Rechnung senden",
+      "resendAction": "Rechnung erneut senden"
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Zahlungen",
+      "description": "Prufen Sie erfasste Zahlungen zu ausgestellten Rechnungen.",
+      "emptyTitle": "Keine Zahlungen vorhanden",
+      "emptyDescription": "Zahlungen erscheinen hier, sobald sie zu ausgestellten Rechnungen erfasst werden.",
+      "openInvoices": "Offene Rechnungen",
+      "unissued": "Entwurfsrechnung",
+      "columns": {
+        "date": "Zahlungsdatum",
+        "invoice": "Rechnung",
+        "method": "Methode",
+        "amount": "Betrag"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Mahnungen",
+      "description": "Uberwachen Sie uberfallige Rechnungen und senden Sie manuelle Mahnungen mit Tenant-Regeln.",
+      "settings": "Mahnungseinstellungen",
+      "emptyTitle": "Keine uberfalligen Rechnungen",
+      "emptyDescription": "Mahnkandidaten erscheinen hier, sobald ausgestellte Rechnungen uberfallig werden.",
+      "openInvoices": "Offene Rechnungen",
+      "draftNumber": "Entwurfsrechnung",
+      "view": "Rechnung anzeigen",
+      "columns": {
+        "invoice": "Rechnung",
+        "customer": "Kunde",
+        "dueDate": "Falligkeit",
+        "balance": "Offen",
+        "open": "Offnen"
+      }
+    },
+    "settings": {
+      "title": "Mahnungseinstellungen",
+      "description": "Konfigurieren Sie Standardgebuhren, Intervalle und Absenderdaten."
+    },
+    "settingsForm": {
+      "title": "Standard-Mahnregel",
+      "defaultFee": "Standardgebuhr",
+      "intervalDays": "Intervalltage",
+      "senderName": "Absendername",
+      "senderEmail": "Absender-E-Mail",
+      "submit": "Einstellungen speichern",
+      "submitting": "Einstellungen werden gespeichert..."
+    },
+    "sendForm": {
+      "title": "Mahnung senden",
+      "notes": "Mahnungshinweis",
+      "submit": "Mahnung senden",
+      "submitting": "Mahnung wird gesendet..."
+    }
+  }
+}

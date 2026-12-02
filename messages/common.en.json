@@ -1,0 +1,31 @@
+{
+  "Shell": {
+    "sidebarDescription": "Manage invoicing, catalog, customers, and branch operations from one shared workspace.",
+    "workspace": "Current workspace",
+    "workspaceName": "Alpine Retail Group",
+    "tenant": "Tenant",
+    "branch": "Branch",
+    "user": "User"
+  },
+  "LocaleSwitcher": {
+    "label": "Choose language",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "Francais"
+    }
+  },
+  "Status": {
+    "active": "Active",
+    "draft": "Draft",
+    "paid": "Paid",
+    "warning": "Needs attention",
+    "info": "Informational",
+    "error": "Issue"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The requested route does not exist in the current workspace.",
+    "action": "Return to dashboard"
+  }
+}

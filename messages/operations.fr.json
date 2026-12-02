@@ -1,0 +1,184 @@
+{
+  "Operations": {
+    "overview": {
+      "title": "Operations omnicanales",
+      "description": "Coordonnez fulfillment, reservations, transferts, retours, promotions et notifications sur les canaux commerce partages.",
+      "open": "Ouvrir",
+      "cards": {
+        "fulfillment": {
+          "title": "File de fulfillment",
+          "description": "Suivez les documents de vente comme remise, retrait, expedition ou livraison."
+        },
+        "reservations": {
+          "title": "Reservations",
+          "description": "Reservez du stock pour les commandes sans deduire le stock disponible avant fulfillment."
+        },
+        "transfers": {
+          "title": "Transferts",
+          "description": "Deplacez du stock entre succursales ou emplacements avec des mouvements auditables."
+        },
+        "returns": {
+          "title": "Retours",
+          "description": "Traitez les flux inverses pour facture, POS et ecommerce."
+        },
+        "promotions": {
+          "title": "Promotions",
+          "description": "Gerez des regles de remise et coupons deterministes pour les canaux partages."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Preparez les modeles d'evenements et consultez les livraisons generees."
+        }
+      }
+    },
+    "fulfillment": {
+      "title": "File de fulfillment",
+      "description": "Surveillez le fulfillment operationnel separement du statut financier.",
+      "detailTitle": "Detail fulfillment",
+      "detailDescription": "Enregistrement operationnel {id}.",
+      "emptyTitle": "Aucun fulfillment",
+      "emptyDescription": "Les enregistrements de fulfillment apparaitront ici quand des documents de vente doivent etre traites.",
+      "open": "Ouvrir",
+      "columns": {
+        "document": "Document",
+        "channel": "Canal",
+        "method": "Methode",
+        "status": "Statut",
+        "open": "Ouvrir"
+      }
+    },
+    "reservations": {
+      "title": "Reservations de stock",
+      "description": "Reclamez du stock disponible pour un fulfillment futur sans mouvement de stock.",
+      "createTitle": "Creer une reservation",
+      "createDescription": "Reservez un article suivi pour un document source ou un blocage operationnel.",
+      "emptyTitle": "Aucune reservation",
+      "emptyDescription": "Les reservations apparaissent ici quand du stock est reclame avant fulfillment.",
+      "unassigned": "Non assigne",
+      "reservedQuantity": "Quantite reservee",
+      "sourceType": "Type source",
+      "notes": "Notes",
+      "createAction": "Creer la reservation",
+      "releaseAction": "Liberer",
+      "columns": {
+        "item": "Article",
+        "branch": "Succursale",
+        "source": "Source",
+        "quantity": "Quantite",
+        "status": "Statut",
+        "release": "Liberation"
+      }
+    },
+    "transfers": {
+      "title": "Transferts de stock",
+      "description": "Demandez, envoyez et recevez du stock entre succursales ou emplacements avec des mouvements.",
+      "createTitle": "Creer un transfert",
+      "createDescription": "Ouvrez une demande de transfert pour un article suivi.",
+      "detailTitle": "Detail transfert",
+      "detailDescription": "Workflow de transfert {id}.",
+      "emptyTitle": "Aucun transfert",
+      "emptyDescription": "Les transferts apparaissent ici quand du stock est demande entre succursales.",
+      "unassigned": "Non assigne",
+      "quantityRequested": "Quantite demandee",
+      "quantitySent": "Quantite envoyee",
+      "quantityReceived": "Quantite recue",
+      "notes": "Notes",
+      "createAction": "Creer le transfert",
+      "sendTitle": "Envoyer le stock",
+      "sendAction": "Envoyer",
+      "receiveTitle": "Recevoir le stock",
+      "receiveAction": "Recevoir",
+      "open": "Ouvrir",
+      "columns": {
+        "from": "De",
+        "to": "Vers",
+        "status": "Statut",
+        "open": "Ouvrir",
+        "item": "Article"
+      }
+    },
+    "returns": {
+      "title": "Retours",
+      "description": "Creez et finalisez des retours en conservant des effets stock et remboursement auditables.",
+      "createTitle": "Creer un retour",
+      "createDescription": "Reliez un retour au document de vente d'origine lorsque possible.",
+      "detailTitle": "Detail retour",
+      "detailDescription": "Flux inverse {id}.",
+      "emptyTitle": "Aucun retour",
+      "emptyDescription": "Les retours apparaissent ici apres le demarrage d'un flux inverse.",
+      "unassigned": "Non assigne",
+      "quantityReturned": "Quantite retournee",
+      "quantityRestocked": "Quantite remise en stock",
+      "refundAmount": "Montant rembourse",
+      "restockCondition": "Etat de restock",
+      "reasonCode": "Code motif",
+      "notes": "Notes",
+      "createAction": "Creer le retour",
+      "completeTitle": "Finaliser le retour",
+      "completeAction": "Finaliser le retour",
+      "open": "Ouvrir",
+      "columns": {
+        "sourceDocument": "Document source",
+        "channel": "Canal",
+        "method": "Methode",
+        "status": "Statut",
+        "open": "Ouvrir",
+        "item": "Article"
+      }
+    },
+    "promotions": {
+      "title": "Promotions et coupons",
+      "description": "Definissez une logique de remise reutilisable avec canal, priorite et exclusivite.",
+      "createTitle": "Creer une promotion",
+      "createDescription": "Ajoutez une regle de promotion deterministe pour ecommerce, POS ou factures.",
+      "couponTitle": "Creer un coupon",
+      "couponDescription": "Associez un code coupon reutilisable a une promotion existante.",
+      "couponListTitle": "Codes coupon",
+      "couponEmpty": "Aucun code coupon.",
+      "emptyTitle": "Aucune promotion",
+      "emptyDescription": "Les promotions apparaissent ici une fois les regles configurees.",
+      "name": "Nom promotion",
+      "code": "Code interne",
+      "discountValue": "Valeur remise",
+      "minSubtotal": "Sous-total minimum",
+      "couponCode": "Code coupon",
+      "usageLimit": "Limite d'utilisation",
+      "perCustomerLimit": "Limite par client",
+      "createAction": "Creer la promotion",
+      "couponAction": "Creer le coupon",
+      "columns": {
+        "name": "Nom",
+        "scope": "Portee",
+        "priority": "Priorite",
+        "mode": "Mode"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Gerez les modeles d'evenements et creez des livraisons en attente pour les workflows.",
+      "templateTitle": "Creer un modele",
+      "templateDescription": "Les modeles correspondent par cle d'evenement, langue et canal.",
+      "eventTitle": "Declencher un evenement",
+      "eventDescription": "Creez un evenement et des livraisons en attente pour les modeles actifs correspondants.",
+      "logTitle": "Journal de livraison",
+      "templatesTitle": "Modeles",
+      "emptyTemplates": "Aucun modele configure.",
+      "emptyDeliveries": "Aucune livraison de notification generee.",
+      "eventKey": "Cle evenement",
+      "subject": "Sujet",
+      "body": "Corps",
+      "recipient": "Destinataire",
+      "createTemplateAction": "Creer le modele",
+      "triggerAction": "Declencher",
+      "columns": {
+        "event": "Evenement",
+        "locale": "Langue",
+        "channel": "Canal",
+        "subject": "Sujet",
+        "recipient": "Destinataire",
+        "status": "Statut",
+        "created": "Cree"
+      }
+    }
+  }
+}

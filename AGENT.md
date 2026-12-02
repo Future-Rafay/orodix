@@ -1,0 +1,97 @@
+# AGENT.md
+
+## Mission
+Build a multilingual SaaS commerce platform that starts as online invoicing + inventory and evolves into POS + eCommerce on one shared backend and one shared database.
+
+The codebase must use:
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Supabase Auth
+- Supabase Postgres
+- Supabase Storage
+- Supabase Row Level Security
+- next-intl
+
+Supported locales:
+- en (default)
+- de
+- fr
+
+## Non-Negotiable Product Constraints
+1. Multi-tenancy is mandatory. Every tenant-owned table must carry `tenant_id`.
+2. Tenant isolation must be enforced with Postgres RLS, not only application code.
+3. All commercial transactions must carry source attribution:
+   - sales_channel
+   - branch_id
+   - source_salesperson_id nullable
+   - source_pos_terminal_id nullable
+   - source_storefront_id nullable
+4. Inventory is ledger-based. Do not use only an `items.stock_qty` style design.
+5. Issued documents are snapshot-based and must not silently change when item/customer master data changes later.
+6. UI and emails must be locale-aware.
+7. System labels must never be hardcoded only in English.
+8. Use server-side actions or route handlers for sensitive business workflows:
+   - issue invoice
+   - record payment
+   - send reminder
+   - post inventory
+   - upload protected assets
+9. Do not use service role credentials in the browser.
+10. Documents, logos, and images must live in Supabase Storage buckets with tenant-scoped paths.
+
+## Architecture Rules
+- Build as a modular monolith.
+- Keep business rules inside feature modules, not scattered in pages.
+- Keep shared helpers in `/lib`, but domain logic belongs in `/features/*`.
+- Prefer server components for data-heavy screens and client components only where interactivity is required.
+- Use zod schemas at all form boundaries and server-action boundaries.
+- Use typed DTOs and selectors instead of leaking raw DB rows everywhere.
+
+## UX Rules
+- Prioritize dense, admin-friendly workflows.
+- Listing screens must support filtering, search, sorting, pagination, and quick actions.
+- Forms must support autosave where appropriate for long documents.
+- Invoice and item entry must be keyboard-efficient.
+- Global navigation must be stable across modules.
+- Use a consistent list/detail/create/edit mental model across all modules.
+- Empty states must explain the next action.
+- Errors must be explicit and actionable.
+
+## Styling Rules
+- Use Tailwind and shadcn/ui only.
+- Do not introduce a second component system.
+- Use semantic spacing tokens and consistent page shells.
+- Default to neutral, business-grade styling.
+- Avoid novelty UI or marketing-style visuals in the admin area.
+
+## Data and DB Rules
+- Write migrations in `/sql`.
+- Do not hand-edit production tables from the dashboard.
+- Every migration must be idempotent where practical and ordered.
+- Add indexes for foreign keys and for columns used in RLS predicates.
+- Use enums only for bounded global values. Use tables for tenant-configurable values.
+
+## Security Rules
+- RLS on every tenant-owned table.
+- Storage policies must enforce tenant path ownership.
+- Use security definer functions only where justified and keep them minimal.
+- Log important mutations in `activity_log`.
+- Never trust client-supplied totals.
+
+## Document Workflow Rules
+- Draft invoices are editable.
+- Issued invoices count toward subscription limits.
+- Document numbers are assigned on issuance unless explicitly configured otherwise.
+- Issuing an invoice snapshots customer, item, pricing, taxes, locale, and template version.
+- Stock posting happens on issue for stock items if the tenant setting is enabled.
+
+## Deliverable Quality Bar
+Every implemented feature must include:
+- schema or migration changes if applicable
+- server-side validation
+- UI states: loading, empty, error, success
+- permissions checks
+- localization hooks/messages
+- basic tests for critical business logic

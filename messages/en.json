@@ -1,0 +1,1311 @@
+{
+  "Shell": {
+    "sidebarDescription": "Manage invoicing, catalog, customers, and branch operations from one shared workspace.",
+    "workspace": "Current workspace",
+    "workspaceName": "Alpine Retail Group",
+    "tenant": "Tenant",
+    "branch": "Branch",
+    "user": "User",
+    "logout": "Logout"
+  },
+  "LocaleSwitcher": {
+    "label": "Choose language",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "Français"
+    }
+  },
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "One platform for invoicing, inventory, POS, and commerce operations.",
+    "description": "Multilingual workflows, branch-aware operations, and tenant-safe access control are built into the foundation from the start.",
+    "panelOne": "Issued documents stay historically accurate through snapshot-based rendering.",
+    "panelTwo": "Inventory remains ledger-driven so every movement stays auditable.",
+    "links": {
+      "login": "Login",
+      "register": "Register"
+    }
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "Please review the highlighted fields and try again.",
+        "missing-user": "The account could not be initialized. Please try again.",
+        "confirmation-required": "Your account was created. Confirm your email if your Supabase project requires email verification.",
+        "recovery-sent": "Password recovery instructions have been sent to your email address.",
+        "invalid-credentials": "The email or password is incorrect.",
+        "email-not-confirmed": "Confirm your email address before signing in.",
+        "email-in-use": "An account with this email address already exists.",
+        "forbidden": "Sign in to continue.",
+        "already-onboarded": "This user already has an active tenant membership.",
+        "onboarding-failed": "The workspace could not be created. Please try again."
+      }
+    },
+    "login": {
+      "eyebrow": "Access",
+      "title": "Log in to your workspace",
+      "description": "Use your company account to access the multilingual operations dashboard.",
+      "form": {
+        "email": "Work email",
+        "emailPlaceholder": "name@company.com",
+        "emailError": "Enter a valid work email address.",
+        "password": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "passwordError": "Password must be at least 8 characters.",
+        "forgotLink": "Forgot password?",
+        "submit": "Log in",
+        "submitting": "Logging in...",
+        "footer": "Need an account?",
+        "registerLink": "Create one"
+      }
+    },
+    "register": {
+      "eyebrow": "Onboarding",
+      "title": "Create your tenant workspace",
+      "description": "Register your company account and provision the initial tenant, membership, and default branch.",
+      "form": {
+        "fullName": "Full name",
+        "fullNamePlaceholder": "Alex Morgan",
+        "fullNameError": "Enter your full name.",
+        "companyName": "Company name",
+        "companyNamePlaceholder": "Alpine Retail Group",
+        "companyNameError": "Enter a company name.",
+        "email": "Work email",
+        "emailPlaceholder": "name@company.com",
+        "emailError": "Enter a valid work email address.",
+        "password": "Password",
+        "passwordPlaceholder": "Create a password",
+        "passwordError": "Password must be at least 8 characters.",
+        "confirmPassword": "Confirm password",
+        "confirmPasswordPlaceholder": "Repeat the password",
+        "confirmPasswordError": "Passwords must match.",
+        "submit": "Create workspace",
+        "submitting": "Creating workspace...",
+        "footer": "Already have an account?",
+        "loginLink": "Log in"
+      }
+    },
+    "forgotPassword": {
+      "eyebrow": "Recovery",
+      "title": "Reset your password",
+      "description": "Request a secure recovery link for your workspace account.",
+      "form": {
+        "email": "Work email",
+        "emailPlaceholder": "name@company.com",
+        "emailError": "Enter a valid work email address.",
+        "submit": "Send recovery link",
+        "submitting": "Sending link...",
+        "backToLogin": "Back to login"
+      }
+    },
+    "resetPassword": {
+      "eyebrow": "Security",
+      "title": "Choose a new password",
+      "description": "Set a new password for your workspace account after recovery verification.",
+      "form": {
+        "password": "New password",
+        "passwordPlaceholder": "Enter a new password",
+        "passwordError": "Password must be at least 8 characters.",
+        "confirmPassword": "Confirm new password",
+        "confirmPasswordPlaceholder": "Repeat the new password",
+        "confirmPasswordError": "Passwords must match.",
+        "submit": "Update password",
+        "submitting": "Updating password..."
+      }
+    }
+  },
+  "Dashboard": {
+    "title": "Operational overview",
+    "description": "Track revenue pipeline, overdue follow-up, and branch activity across invoicing and inventory.",
+    "status": "Live workspace",
+    "pipeline": {
+      "title": "Invoice pipeline",
+      "description": "Current volume by operational stage.",
+      "drafts": "Drafts",
+      "awaiting": "Awaiting payment",
+      "overdue": "Overdue"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "description": "Latest events across branches and finance."
+    },
+    "metrics": {
+      "draftRevenue": {
+        "label": "Draft revenue"
+      },
+      "paymentsReceived": {
+        "label": "Payments received"
+      },
+      "openInvoices": {
+        "label": "Open invoices"
+      },
+      "inventoryAlerts": {
+        "label": "Inventory alerts"
+      }
+    }
+  },
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Sales",
+      "catalog": "Catalog",
+      "customers": "Customers",
+      "inventory": "Inventory",
+      "reports": "Reports",
+      "settings": "Settings",
+      "subscription": "Subscription",
+      "operations": "Operations"
+    },
+    "dashboard": {
+      "overview": "Overview"
+    },
+    "sales": {
+      "pos": "POS",
+      "invoices": "Invoices",
+      "payments": "Payments",
+      "reminders": "Reminders"
+    },
+    "catalog": {
+      "items": "Items",
+      "categories": "Categories",
+      "taxProfiles": "Tax Profiles",
+      "productGrouping": "Product Grouping"
+    },
+    "categories": {
+      "eidt": "Edit"
+    },
+    "customers": {
+      "customers": "Customers",
+      "customerGroups": "Customer Groups",
+      "paymentTerms": "Payment Terms",
+      "pricingRules": "Pricing Rules"
+    },
+    "inventory": {
+      "stockOverview": "Stock Overview",
+      "adjustments": "Adjustments",
+      "locations": "Locations"
+    },
+    "reports": {
+      "sales": "Sales",
+      "receivables": "Receivables",
+      "stock": "Stock",
+      "tax": "Tax"
+    },
+    "settings": {
+      "company": "Company",
+      "branches": "Branches",
+      "templates": "Templates",
+      "taxes": "Taxes",
+      "paymentTerms": "Payment Terms",
+      "usersRoles": "Users & Roles",
+      "languages": "Languages",
+      "emailSettings": "Email Settings",
+      "helpEditor": "Help Editor",
+      "pos": "POS"
+    },
+    "subscription": {
+      "plan": "Plan",
+      "usage": "Usage",
+      "billing": "Billing"
+    },
+    "operations": {
+      "notifications": "Notification",
+      "promotions": "Promotions",
+      "returns": "Returns",
+      "transfers": "Transfers",
+      "reservations": "Reservations",
+      "fulfillment": "Fulfillment",
+      "overview": "Overview"
+
+    }
+  },
+  "Status": {
+    "active": "Active",
+    "draft": "Draft",
+    "paid": "Paid",
+    "warning": "Needs attention",
+    "info": "Informational",
+    "error": "Issue"
+  },
+  "Invoices": {
+    "new": {
+      "new": "New",
+      "description": "Description",
+      "title": "Title"
+    },
+    "common": {
+      "messages": {
+        "validation": "Review the invoice fields and try again.",
+        "save-failed": "The invoice could not be saved.",
+        "issued-readonly": "Issued invoices are read-only.",
+        "issue-failed": "The invoice could not be issued.",
+        "invoice-not-found": "The invoice could not be found.",
+        "invoice-already-issued": "This invoice has already been issued.",
+        "invoice-quota-exceeded": "The monthly invoice quota has been reached.",
+        "subscription-inactive": "The subscription is not active.",
+        "payment-failed": "The payment could not be recorded.",
+        "payment-exceeds-balance": "The payment exceeds the outstanding balance.",
+        "reminder-failed": "The reminder could not be sent.",
+        "reminders-disabled": "Reminders are disabled for this customer.",
+        "invalid-status": "This invoice cannot receive that action in its current status.",
+        "not-overdue": "Only overdue invoices can receive reminders.",
+        "no-balance": "Paid invoices cannot receive this action.",
+        "interval-not-reached": "The reminder interval has not been reached yet.",
+        "document-sequence-failed": "The next invoice number could not be allocated.",
+        "forbidden": "You do not have permission to perform this action."
+      }
+    },
+    "list": {
+      "title": "Invoices",
+      "summary": "Summary",
+      "description": "Filter draft and issued invoices, then jump into payment, reminder, and print actions.",
+      "create": "New invoice",
+      "searchPlaceholder": "Search number or reference",
+      "applyFilters": "Apply filters",
+      "emptyTitle": "No invoices found",
+      "emptyDescription": "Create a draft invoice or widen the current filters.",
+      "draftNumber": "Draft",
+      "reminderSent": "Reminder sent",
+      "columns": {
+        "number": "Number",
+        "customer": "Customer",
+        "branch": "Branch",
+        "issueDate": "Issue date",
+        "dueDate": "Due date",
+        "channel": "Channel",
+        "paid": "Paid",
+        "total": "Total",
+        "balance": "Balance",
+        "lastReminder": "Last reminder",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allStatuses": "All statuses",
+        "allAges": "All due states",
+        "overdueOnly": "Overdue only",
+        "allBranches": "All branches",
+        "allCustomers": "All customers",
+        "allChannels": "All channels",
+        "reset": "Reset"
+      },
+      "statuses": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "partially_paid": "Partially paid",
+        "paid": "Paid",
+        "overdue": "Overdue"
+      },
+      "channels": {
+        "invoice": "Invoice"
+      },
+      "actions": {
+        "open": "Open",
+        "duplicate": "Duplicate",
+        "duplicating": "Duplicating...",
+        "recordPayment": "Record payment",
+        "send": "Send reminder",
+        "print": "Print"
+      }
+    },
+    "editor": {
+      "branch": "Branch",
+      "customer": "Customer",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "locale": "Document locale",
+      "referenceNumber": "Reference number",
+      "customerNote": "Customer note",
+      "internalNote": "Internal note",
+      "linesTitle": "Line items",
+      "addLine": "Add line",
+      "selectPlaceholder": "Select an option",
+      "summaryTitle": "Totals",
+      "save": "Save draft",
+      "submitHint": "Submit Hint",
+      "saving": "Saving...",
+      "provisionalTotals": "Provisional Totals",
+      "paymentTerms": "Payment Terms",
+      "paymentTermsApplied": "Payment Terms Applied",
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "entitySearch": {
+        "typeToSearch": "Type to search",
+        "placeholder": "Place Holder"
+      },
+      "sections": {
+        "notes": {
+          "description": "Description",
+          "title": "Title"
+        },
+        "lines": {
+          "description": "Description"
+        },
+        "header": {
+          "description": "Description",
+          "title": "Title"
+        }
+      },
+      "dirtyState": {
+        "pristine": "Pristine",
+        "dirty": "Dirty"
+      },
+
+      "sidebar": {
+        "documentLocaleLabel": "Document",
+        "localeTitle": "Title",
+        "notIssued": "Not Issued",
+        "issueStatusLabel": "Issue Status",
+        "notUpdated": "Not Updated",
+        "updatedLabel": "Updated",
+        "notCreated": "Not Created",
+        "createdLabel": "Created",
+        "metadataTitle": "Meta Deta",
+        "paymentSummaryTitle": "Payment Summary",
+        "snapshotNote": "Snapshot Notes",
+        "paymentTermLabel": "Payment Term",
+        "customerLocaleLabel": "Customer Locale"
+      },
+      "discountTypes": {
+        "percent": "Percent",
+        "fixed": "Fixed"
+      },
+      "line": {
+        "item": "Item",
+        "description": "Description",
+        "quantity": "Qty",
+        "unit": "Unit",
+        "unitPrice": "Unit price",
+        "discountType": "Disc. type",
+        "discountValue": "Discount",
+        "taxProfile": "Tax",
+        "lineTotal": "Line total"
+      },
+      "summary": {
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "tax": "Tax",
+        "fees": "Fees",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance"
+      },
+      "removeLine": "Remove line"
+    },
+    "issue": {
+      "submit": "Issue invoice",
+      "submitting": "Issuing..."
+    },
+    "paymentForm": {
+      "title": "Record payment",
+      "paymentDate": "Payment date",
+      "method": "Method",
+      "amount": "Amount",
+      "reference": "Reference",
+      "notes": "Notes",
+      "submit": "Record payment",
+      "submitting": "Recording..."
+    },
+    "detail": {
+      "draftTitle": "Draft invoice",
+      "description": "Review totals, payments, reminders, and audit activity for this invoice.",
+      "linesTitle": "Issued lines",
+      "paymentsTitle": "Payments",
+      "remindersTitle": "Reminders",
+      "historyTitle": "Status history",
+      "activityTitle": "Activity",
+      "emptyPayments": "No payments recorded yet.",
+      "emptyReminders": "No reminders sent yet.",
+      "emptyActivity": "No activity logged yet.",
+      "reminderLabel": "Reminder {level}",
+      "columns": {
+        "description": "Description",
+        "quantity": "Qty",
+        "unit": "Unit",
+        "unitPrice": "Unit price",
+        "total": "Total"
+      },
+      "summary": {
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "tax": "Tax",
+        "fees": "Fees",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance"
+      },
+      "statuses": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "partially_paid": "Partially paid",
+        "paid": "Paid",
+        "overdue": "Overdue"
+      },
+      "activity": {
+        "invoice_issued": "Invoice issued",
+        "payment_recorded": "Payment recorded",
+        "reminder_sent": "Reminder sent"
+      }
+    }
+  },
+  "Payments": {
+    "list": {
+      "title": "Payments",
+      "description": "Review recorded invoice payments and allocation history.",
+      "emptyTitle": "No payments recorded",
+      "emptyDescription": "Payments appear here after issued invoices receive allocations.",
+      "openInvoices": "Open invoices",
+      "unissued": "Unissued invoice",
+      "columns": {
+        "date": "Date",
+        "invoice": "Invoice",
+        "method": "Method",
+        "amount": "Amount"
+      }
+    }
+  },
+  "Reminders": {
+    "list": {
+      "title": "Reminders",
+      "description": "Track overdue invoices that are eligible for the next reminder action.",
+      "settings": "Reminder settings",
+      "emptyTitle": "No overdue reminders",
+      "emptyDescription": "Invoices will appear here once they are overdue and still unpaid.",
+      "openInvoices": "Open invoices",
+      "draftNumber": "Draft",
+      "view": "View invoice",
+      "columns": {
+        "invoice": "Invoice",
+        "customer": "Customer",
+        "dueDate": "Due date",
+        "balance": "Balance",
+        "open": "Open"
+      }
+    },
+    "settings": {
+      "title": "Reminder settings",
+      "description": "Define default reminder fees and cadence for invoice follow-up."
+    },
+    "settingsForm": {
+      "title": "Default reminder rules",
+      "defaultFee": "Default fee",
+      "intervalDays": "Interval days",
+      "senderName": "Sender name",
+      "senderEmail": "Sender email",
+      "submit": "Save settings",
+      "submitting": "Saving..."
+    },
+    "sendForm": {
+      "title": "Send reminder",
+      "notes": "Internal notes",
+      "submit": "Send reminder",
+      "submitting": "Sending..."
+    }
+  },
+  "Sales": {
+    "subscription": {
+      "title": "Subscription",
+      "description": "Monitor issued invoice quota and workspace resource usage.",
+      "cards": {
+        "plan": "Current plan",
+        "invoiceUsage": "Invoice usage this month",
+        "users": "Users",
+        "items": "Items"
+      },
+      "plans": {
+        "active": "Active",
+        "past_due": "Past due",
+        "cancelled": "Cancelled"
+      },
+      "notices": {
+        "quota80": "{issued} of {quota} issued invoices used this month.",
+        "quota90": "{issued} of {quota} issued invoices used this month. Upgrade planning is recommended.",
+        "quota100": "{issued} of {quota} issued invoices used this month. New issuance is blocked."
+      }
+    }
+  },
+  "Inventory": {
+    "common": {
+      "messages": {
+        "validation": "Review the highlighted inventory fields and try again.",
+        "save-failed": "The inventory change could not be saved.",
+        "forbidden": "You do not have permission to perform this inventory action.",
+        "item-not-found": "The selected stock item could not be found."
+      }
+    },
+    "locations": {
+      "title": "Inventory locations",
+      "description": "Define branch-level storage locations that inventory movements can post against.",
+      "summary": "{count} locations",
+      "searchPlaceholder": "Search code, name, or description",
+      "emptyTitle": "No inventory locations yet",
+      "emptyDescription": "Create the first location to prepare branch stock handling.",
+      "filters": {
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches",
+        "allStates": "All states"
+      },
+      "states": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "defaults": {
+        "default": "Default",
+        "secondary": "Secondary"
+      },
+      "form": {
+        "title": "Add location",
+        "description": "Create a storage location for a branch and optionally mark it as the default posting location.",
+        "branch": "Branch",
+        "selectBranch": "Select branch",
+        "code": "Code",
+        "name": "Name",
+        "descriptionLabel": "Description",
+        "active": "Active",
+        "default": "Use as default",
+        "submit": "Save location",
+        "submitting": "Saving..."
+      },
+      "columns": {
+        "location": "Location",
+        "branch": "Branch",
+        "description": "Description",
+        "default": "Default",
+        "state": "State",
+        "updatedAt": "Updated"
+      }
+    },
+    "adjustments": {
+      "title": "Stock adjustments",
+      "description": "Post manual stock corrections through the ledger and review the adjustment history.",
+      "summary": "{count} adjustments",
+      "searchPlaceholder": "Search reason or notes",
+      "emptyTitle": "No adjustments posted",
+      "emptyDescription": "Use the adjustment form to create the first manual inventory movement.",
+      "filters": {
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches",
+        "allLocations": "All locations"
+      },
+      "form": {
+        "title": "Post adjustment",
+        "description": "Create a positive or negative ledger movement for a tracked item.",
+        "branch": "Branch",
+        "selectBranch": "Select branch",
+        "location": "Location",
+        "unassigned": "Unassigned",
+        "item": "Item",
+        "selectItem": "Select item",
+        "quantityDelta": "Quantity delta",
+        "reason": "Reason",
+        "notes": "Notes",
+        "submit": "Post adjustment",
+        "submitting": "Posting..."
+      },
+      "columns": {
+        "item": "Item",
+        "branch": "Branch",
+        "location": "Location",
+        "reason": "Reason",
+        "quantity": "Quantity",
+        "postedAt": "Posted"
+      }
+    },
+    "stock": {
+      "title": "Stock on hand",
+      "description": "Review ledger-derived stock positions by branch and location.",
+      "summary": "{count} stock rows",
+      "searchPlaceholder": "Search SKU or item name",
+      "emptyTitle": "No stock positions yet",
+      "emptyDescription": "Stock-on-hand rows will appear after issued invoices or manual adjustments post movements.",
+      "filters": {
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches"
+      },
+      "cards": {
+        "rows": "Stock rows",
+        "quantity": "Quantity on hand",
+        "lowStock": "Low-stock rows",
+        "locations": "Locations"
+      },
+      "statuses": {
+        "inStock": "In stock",
+        "lowStock": "Low stock"
+      },
+      "columns": {
+        "item": "Item",
+        "branch": "Branch",
+        "location": "Location",
+        "quantity": "Quantity",
+        "reorderLevel": "Reorder level",
+        "status": "Status",
+        "lastMovement": "Last movement"
+      }
+    }
+  },
+  "SubscriptionUsage": {
+    "title": "Usage",
+    "description": "Track invoice quota usage derived from issued invoices only, plus branch-level utilization.",
+    "statuses": {
+      "active": "Active",
+      "past_due": "Past due",
+      "cancelled": "Cancelled"
+    },
+    "notice": {
+      "healthy": "{issued} of {quota} issued invoices have been used this period.",
+      "warning": "{issued} of {quota} issued invoices have been used this period. Monitor capacity closely.",
+      "limit": "{issued} of {quota} issued invoices have been used this period. New issuance is blocked."
+    },
+    "cards": {
+      "issuedInvoices": "Issued invoices",
+      "invoiceLimit": "Invoice limit",
+      "users": "Users used",
+      "items": "Items used",
+      "currentPlan": "Current plan",
+      "usageSummary": "Usage summary"
+    },
+    "labels": {
+      "planStatus": "Plan status",
+      "periodStart": "Current period start",
+      "usageMonth": "Usage month",
+      "remainingInvoices": "Remaining invoices"
+    },
+    "branchBreakdown": {
+      "title": "Branch breakdown",
+      "columns": {
+        "branch": "Branch",
+        "issued": "Issued",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance"
+      }
+    }
+  },
+  "POS": {
+    "launch": {
+      "title": "Point of Sale",
+      "description": "Choose a terminal, open the register session, and start selling with the shared commerce backend.",
+      "settings": "POS settings",
+      "layouts": "POS layouts",
+      "unknownBranch": "Unknown branch",
+      "sessionOpen": "Session open",
+      "sessionClosed": "Session closed",
+      "openSessionRequired": "This terminal requires an open register session before selling.",
+      "openSessionOptional": "This terminal can sell without an open session.",
+      "enterRegister": "Enter register",
+      "openRegister": "Open register"
+    },
+    "terminal": {
+      "description": "Touch-first selling, scanner-friendly lookup, and server-side sale completion."
+    },
+    "session": {
+      "openTitle": "Open register session",
+      "openDescription": "Confirm the opening cash amount for {terminal}.",
+      "openingCashAmount": "Opening cash amount",
+      "note": "Note",
+      "openAction": "Open session",
+      "opening": "Opening...",
+      "closeTitle": "Close register session",
+      "closeDescription": "Enter the counted cash amount and close the active shift.",
+      "countedCashAmount": "Counted cash amount",
+      "closeAction": "Close session",
+      "closing": "Closing...",
+      "openedAt": "Opened at",
+      "openedBy": "Opened by",
+      "cashSales": "Cash sales",
+      "manualCashIn": "Manual cash in",
+      "manualCashOut": "Manual cash out",
+      "expectedCash": "Expected cash",
+      "cardTotal": "Card total",
+      "mobilePaymentTotal": "Mobile payment total",
+      "otherPaymentTotal": "Other payment total",
+      "totalSales": "Total sales",
+      "salesCount": "Sales count",
+      "variance": "Variance"
+    },
+    "register": {
+      "browseTitle": "Sell",
+      "sessionOpen": "Register session open",
+      "sessionOptional": "Session optional",
+      "branch": "Branch",
+      "terminal": "Terminal",
+      "cashier": "Cashier",
+      "openedAt": "Opened at",
+      "noSessionRequired": "No session required",
+      "closeRegister": "Close register",
+      "managerMenu": "Manager Menu",
+      "managerMenuReady": "Manager actions are available from the register controls.",
+      "enterFullscreen": "Enter Full Screen",
+      "exitFullscreen": "Exit Full Screen",
+      "fullscreenUnavailable": "Fullscreen is not available in this browser context.",
+      "searchPlaceholder": "Search by name or SKU",
+      "barcodePlaceholder": "Scan barcode",
+      "scanNotFound": "No matching item was found for the current scan.",
+      "drawerOpened": "Cash drawer event logged.",
+      "openDrawer": "Open drawer",
+      "cartTitle": "Cart",
+      "customer": "Customer",
+      "walkInCustomer": "Walk-in customer",
+      "emptyCart": "Add products by tile, search, or barcode.",
+      "fixedDiscount": "Fixed discount",
+      "percentDiscount": "Percent discount",
+      "defaultLocation": "Default location",
+      "totalsTitle": "Payment",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "Tax",
+      "total": "Total",
+      "paymentMethod": "Payment method",
+      "paymentAmount": "Amount to pay",
+      "tenderedAmount": "Tendered cash",
+      "amountTendered": "Amount tendered",
+      "changeDue": "Change due",
+      "clearSale": "Clear sale",
+      "confirmClearSale": "Clear the current cart?",
+      "holdSale": "Hold sale",
+      "holdNote": "Hold note",
+      "saleHeld": "Sale held.",
+      "heldSales": "Held sales",
+      "heldSale": "Held sale",
+      "noHeldSales": "No held sales.",
+      "heldSaleResumed": "Held sale resumed.",
+      "heldSaleCanceled": "Held sale canceled.",
+      "resume": "Resume",
+      "cancel": "Cancel",
+      "items": "items",
+      "completeSale": "Complete sale",
+      "completing": "Completing...",
+      "saleCompleted": "Sale completed successfully.",
+      "drawerRequested": "Cash drawer open request logged.",
+      "openReceipt": "Open receipt",
+      "reprintReceipt": "Reprint",
+      "receiptReprintLogged": "Receipt reprint logged. The receipt opened in a print-friendly tab.",
+      "salesHistory": "Sales history",
+      "noSalesHistory": "No sales in this session yet.",
+      "viewReceipt": "View receipt",
+      "returnItems": "Return",
+      "payments": {
+        "cash": "Cash",
+        "card": "Card",
+        "mobile_payment": "Mobile payment",
+        "other": "Other"
+      }
+    },
+    "settings": {
+      "title": "POS settings",
+      "description": "Review terminal configuration, device setup, and receipt behavior.",
+      "openDesigner": "Open layout designer",
+      "requireSession": "Require open session",
+      "defaultLocation": "Default location",
+      "unassigned": "Unassigned",
+      "noDevices": "No device configuration stored yet.",
+      "receiptConfig": "Receipt configuration",
+      "receiptDescription": "Thermal receipt rendering uses the stored schema config.",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "designer": {
+      "title": "POS layout designer",
+      "description": "Maintain a schema-driven tile layout for the cashier register.",
+      "layoutName": "Layout name",
+      "terminalScope": "Terminal scope",
+      "allTerminals": "All terminals",
+      "addProductTile": "Add product tile",
+      "selectItem": "Select item",
+      "previewTitle": "Preview",
+      "previewDescription": "This preview reflects the saved layout schema order.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "save": "Save layout",
+      "saving": "Saving...",
+      "saved": "Layout saved."
+    },
+    "receipt": {
+      "title": "Receipt",
+      "description": "Reprint from the stored POS receipt snapshot.",
+      "reprint": "Reprint",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "Tax",
+      "payment": "Payment",
+      "amountTendered": "Amount tendered",
+      "changeDue": "Change due",
+      "total": "Total"
+    },
+    "returns": {
+      "title": "POS returns",
+      "description": "Lookup a POS receipt, return items, and issue a compensating refund."
+    }
+  },
+  "Reports": {
+    "sales": {
+      "title": "Sales report",
+      "description": "Review issued invoice volume and value by branch.",
+      "summary": "{count} branch rows",
+      "emptyTitle": "No sales data",
+      "emptyDescription": "Issued invoices will appear here once the selected period contains activity.",
+      "cards": {
+        "invoices": "Invoices",
+        "grossTotal": "Gross total",
+        "paidTotal": "Paid total",
+        "outstanding": "Outstanding"
+      },
+      "filters": {
+        "searchPlaceholder": "Filter sales report",
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches"
+      },
+      "columns": {
+        "branch": "Branch",
+        "invoices": "Invoices",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "gross": "Gross",
+        "collected": "Collected",
+        "outstanding": "Outstanding"
+      }
+    },
+    "receivables": {
+      "title": "Receivables report",
+      "description": "Track open balances and overdue exposure by invoice and branch.",
+      "summary": "{count} open invoices",
+      "emptyTitle": "No receivables data",
+      "emptyDescription": "Open issued invoices will appear here once balances remain outstanding.",
+      "cards": {
+        "openInvoices": "Open invoices",
+        "overdueInvoices": "Overdue invoices",
+        "balance": "Open balance"
+      },
+      "filters": {
+        "searchPlaceholder": "Filter receivables report",
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches"
+      },
+      "statuses": {
+        "open": "Open",
+        "overdue": "Overdue"
+      },
+      "columns": {
+        "invoice": "Invoice",
+        "customer": "Customer",
+        "branch": "Branch",
+        "dueDate": "Due date",
+        "status": "Status",
+        "balance": "Balance",
+        "daysOverdue": "Days overdue"
+      }
+    },
+    "stock": {
+      "title": "Stock report",
+      "description": "Monitor stock exposure and low-stock risk from the inventory ledger.",
+      "summary": "{count} stock positions",
+      "searchPlaceholder": "Search SKU or item name",
+      "emptyTitle": "No stock data",
+      "emptyDescription": "Inventory ledger rows will appear here after movements are posted.",
+      "cards": {
+        "positions": "Positions",
+        "quantity": "Total quantity",
+        "lowStock": "Low-stock rows"
+      },
+      "filters": {
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches"
+      },
+      "statuses": {
+        "healthy": "Healthy",
+        "lowStock": "Low stock"
+      },
+      "columns": {
+        "item": "Item",
+        "branch": "Branch",
+        "location": "Location",
+        "quantity": "Quantity",
+        "reorderLevel": "Reorder level",
+        "status": "Status"
+      }
+    },
+    "tax": {
+      "title": "Tax report",
+      "description": "Summarize taxable base and collected tax by profile for the selected period.",
+      "summary": "{count} tax profiles",
+      "emptyTitle": "No tax data",
+      "emptyDescription": "Issued invoices with taxed lines will appear here once activity is available.",
+      "cards": {
+        "taxProfiles": "Tax profiles",
+        "taxableBase": "Taxable base",
+        "taxAmount": "Tax amount"
+      },
+      "filters": {
+        "searchPlaceholder": "Filter tax report",
+        "apply": "Apply filters",
+        "reset": "Reset",
+        "allBranches": "All branches"
+      },
+      "columns": {
+        "taxProfile": "Tax profile",
+        "rate": "Rate",
+        "taxableBase": "Taxable base",
+        "taxAmount": "Tax amount",
+        "invoices": "Invoices"
+      }
+    }
+  },
+  "Stub": {
+    "invoices": {
+      "description": "Draft, issue, and track multilingual invoices with room for tax and payment workflows.",
+      "action": "Create invoice",
+      "emptyTitle": "No invoices yet",
+      "emptyDescription": "Create the first invoice draft for this tenant and start the issue workflow.",
+      "search": "Search invoices"
+    },
+    "payments": {
+      "description": "Review incoming payments, reconcile allocation, and prepare branch-level cash summaries.",
+      "action": "Record payment",
+      "emptyTitle": "No payments recorded",
+      "emptyDescription": "Payments will appear here once allocations and imports are connected.",
+      "search": "Search payments"
+    },
+    "reminders": {
+      "description": "Prepare dunning runs and monitor overdue balances before reminder automation is enabled.",
+      "action": "Create reminder run",
+      "emptyTitle": "No reminders generated",
+      "emptyDescription": "Reminder candidates will appear here as overdue policies are configured.",
+      "search": "Search reminders"
+    },
+    "items": {
+      "description": "Manage item master data, translations, pricing, and ledger-aware stock behavior.",
+      "action": "Add item",
+      "emptyTitle": "No items yet",
+      "emptyDescription": "Add your first sellable item to prepare invoice, POS, and eCommerce catalogs.",
+      "search": "Search items"
+    },
+    "categories": {
+      "description": "Group catalog items into structured categories for invoices, POS, and storefront navigation.",
+      "action": "Add category",
+      "emptyTitle": "No categories configured",
+      "emptyDescription": "Create categories to organize your multilingual product catalog.",
+      "search": "Search categories",
+      "edit": "Edit"
+    },
+    "customers": {
+      "description": "Store billing profiles, language preferences, and payment settings for customer records.",
+      "action": "Add customer",
+      "emptyTitle": "No customers yet",
+      "emptyDescription": "Customer records will power invoice delivery, statements, and reminder flows.",
+      "search": "Search customers"
+    },
+    "inventory": {
+      "description": "Review stock movements, warehouse signals, and channel attribution before ledger details land.",
+      "action": "Post movement",
+      "emptyTitle": "No inventory movements yet",
+      "emptyDescription": "Ledger-driven movements will appear here once stock workflows are connected.",
+      "search": "Search inventory"
+    },
+    "reports": {
+      "description": "Monitor sales, collection, and branch performance with locale-aware reporting foundations.",
+      "action": "Build report",
+      "emptyTitle": "No reports created",
+      "emptyDescription": "Saved operational reports will appear here when analytics modules are connected.",
+      "search": "Search reports"
+    },
+    "company": {
+      "description": "Maintain core tenant profile data, invoice defaults, and document identity settings.",
+      "action": "Update company profile",
+      "emptyTitle": "Company settings pending",
+      "emptyDescription": "Complete company details to unlock compliant invoicing and communications.",
+      "search": "Search company settings"
+    },
+    "branches": {
+      "description": "Configure operational branches for POS, invoicing, inventory, and reporting attribution.",
+      "action": "Add branch",
+      "emptyTitle": "No branches configured",
+      "emptyDescription": "Create branches to separate operations and preserve source attribution.",
+      "search": "Search branches"
+    },
+    "taxes": {
+      "description": "Manage tax profiles and rates for multilingual documents and future channel coverage.",
+      "action": "Add tax profile",
+      "emptyTitle": "No tax profiles configured",
+      "emptyDescription": "Add tax definitions before issuing commercial documents.",
+      "search": "Search taxes"
+    },
+    "paymentTerms": {
+      "description": "Define payment windows and reminder timing for predictable billing workflows.",
+      "action": "Add payment term",
+      "emptyTitle": "No payment terms configured",
+      "emptyDescription": "Create reusable payment terms to keep invoice issuance consistent.",
+      "search": "Search payment terms"
+    },
+    "templates": {
+      "description": "Choose schema-driven templates for invoices and future reminders without raw HTML editing.",
+      "action": "Create template",
+      "emptyTitle": "No templates configured",
+      "emptyDescription": "Document templates will appear here as layout modules are connected.",
+      "search": "Search templates"
+    },
+    "subscription": {
+      "description": "Track plan limits, branch entitlements, and usage for commercial feature access.",
+      "action": "Review plan",
+      "emptyTitle": "Subscription overview unavailable",
+      "emptyDescription": "Plan and usage details will appear here once billing integration is connected.",
+      "search": "Search subscription details"
+    },
+    "taxProfiles": {
+      "description": "Manage reusable tax profiles for operational documents and reporting.",
+      "action": "Add tax profile",
+      "emptyTitle": "No tax profiles yet",
+      "emptyDescription": "Tax profiles will appear here once fiscal configuration is connected.",
+      "search": "Search tax profiles"
+    },
+    "productGrouping": {
+      "description": "Organize products into merchandising and reporting groups.",
+      "action": "Add grouping",
+      "emptyTitle": "No product groups yet",
+      "emptyDescription": "Product grouping placeholders will appear here before merchandising rules are added.",
+      "search": "Search product groups"
+    },
+    "customerGroups": {
+      "description": "Group customers for pricing, communication, and reporting workflows.",
+      "action": "Add customer group",
+      "emptyTitle": "No customer groups yet",
+      "emptyDescription": "Customer groups will appear here once segmentation is configured.",
+      "search": "Search customer groups"
+    },
+    "customerPaymentTerms": {
+      "description": "Maintain customer-facing payment terms separately from billing workflows.",
+      "action": "Add customer payment term",
+      "emptyTitle": "No customer payment terms yet",
+      "emptyDescription": "Customer payment terms will appear here once billing policies are configured.",
+      "search": "Search customer payment terms"
+    },
+    "pricingRules": {
+      "description": "Prepare pricing rules for customer and group-specific selling logic.",
+      "action": "Add pricing rule",
+      "emptyTitle": "No pricing rules yet",
+      "emptyDescription": "Pricing rules will appear here once commercial pricing logic is connected.",
+      "search": "Search pricing rules"
+    },
+    "stockOverview": {
+      "description": "Review stock positions across branches and operational locations.",
+      "action": "Open stock view",
+      "emptyTitle": "No stock overview yet",
+      "emptyDescription": "Stock overview data will appear here when inventory ledgers are connected.",
+      "search": "Search stock"
+    },
+    "adjustments": {
+      "description": "Prepare manual inventory adjustment workflows with audit-ready structure.",
+      "action": "Create adjustment",
+      "emptyTitle": "No adjustments yet",
+      "emptyDescription": "Inventory adjustments will appear here once posting workflows are enabled.",
+      "search": "Search adjustments"
+    },
+    "locations": {
+      "description": "Define storage and stock locations for operational inventory movement.",
+      "action": "Add location",
+      "emptyTitle": "No locations yet",
+      "emptyDescription": "Inventory locations will appear here once warehouse structure is configured.",
+      "search": "Search locations"
+    },
+    "salesReports": {
+      "description": "Prepare sales reporting surfaces with consistent page-shell structure.",
+      "action": "Create sales report",
+      "emptyTitle": "No sales reports yet",
+      "emptyDescription": "Sales reports will appear here once reporting datasets are connected.",
+      "search": "Search sales reports"
+    },
+    "receivables": {
+      "description": "Track receivables reporting for unpaid and overdue balances.",
+      "action": "Open receivables",
+      "emptyTitle": "No receivables reports yet",
+      "emptyDescription": "Receivables reports will appear here once finance reporting is connected.",
+      "search": "Search receivables"
+    },
+    "stockReports": {
+      "description": "Review stock reporting placeholders for valuation and movement summaries.",
+      "action": "Create stock report",
+      "emptyTitle": "No stock reports yet",
+      "emptyDescription": "Stock reports will appear here once inventory reporting is connected.",
+      "search": "Search stock reports"
+    },
+    "taxReports": {
+      "description": "Prepare tax reporting pages for future compliance workflows.",
+      "action": "Create tax report",
+      "emptyTitle": "No tax reports yet",
+      "emptyDescription": "Tax reports will appear here once compliance reporting is connected.",
+      "search": "Search tax reports"
+    },
+    "usersRoles": {
+      "description": "Manage workspace access structure for team roles and permissions.",
+      "action": "Invite user",
+      "emptyTitle": "No users configured",
+      "emptyDescription": "Users and roles will appear here once access management is connected.",
+      "search": "Search users"
+    },
+    "languages": {
+      "description": "Configure enabled workspace languages and translation behavior.",
+      "action": "Update languages",
+      "emptyTitle": "No language settings yet",
+      "emptyDescription": "Language configuration will appear here once translation settings are connected.",
+      "search": "Search languages"
+    },
+    "emailSettings": {
+      "description": "Prepare sender identities and email behavior for transactional workflows.",
+      "action": "Update email settings",
+      "emptyTitle": "No email settings yet",
+      "emptyDescription": "Email settings will appear here once delivery configuration is connected.",
+      "search": "Search email settings"
+    },
+    "subscriptionPlan": {
+      "description": "Review current plan structure and included commercial capabilities.",
+      "action": "Review plan",
+      "emptyTitle": "No plan details yet",
+      "emptyDescription": "Plan details will appear here once billing integration is connected.",
+      "search": "Search plan details"
+    },
+    "subscriptionUsage": {
+      "description": "Monitor usage placeholders for invoice quotas and workspace limits.",
+      "action": "Review usage",
+      "emptyTitle": "No usage details yet",
+      "emptyDescription": "Usage details will appear here once billing integration is connected.",
+      "search": "Search usage details"
+    },
+    "subscriptionBilling": {
+      "description": "Prepare billing history and payment method areas for future subscription workflows.",
+      "action": "Open billing",
+      "emptyTitle": "No billing details yet",
+      "emptyDescription": "Billing details will appear here once subscription billing is connected.",
+      "search": "Search billing details"
+    }
+  },
+  "Ecommerce": {
+    "storefront": {
+      "intro": "Browse products from this storefront and use search, sorting, and stock filters to narrow the catalog.",
+      "cart": "Cart",
+      "search": "Search",
+      "searchPlaceholder": "Search products or SKU",
+      "apply": "Search",
+      "productFallback": "Open the product to review availability, pricing, and checkout options.",
+      "viewProduct": "View product",
+      "viewProductNamed": "View product {title}",
+      "featuredBadge": "Featured",
+      "pageSize": "Per page",
+      "resultSummary": "Showing {count} of {total} products. Page {page} of {totalPages}.",
+      "currentSort": "Sort: {sort}",
+      "emptyTitle": "No products found",
+      "emptyDescription": "Adjust the search or filters and try again.",
+      "paginationLabel": "Catalog pagination",
+      "pageIndicator": "Page {page} / {totalPages}",
+      "sort": {
+        "featured": "Featured first",
+        "priceAsc": "Price low-high",
+        "priceDesc": "Price high-low"
+      },
+      "stock": {
+        "all": "All stock",
+        "inStock": "In stock"
+      },
+      "pagination": {
+        "first": "First",
+        "previous": "Previous",
+        "next": "Next",
+        "last": "Last"
+      }
+    }
+  },
+  "Settings": {
+    "company": {
+      "title": "Company profile",
+      "description": "Maintain tenant identity, address, localization, invoice defaults, and branding from the database-backed company settings record.",
+      "identity": {
+        "title": "Company identity",
+        "description": "Commercial identity used in the dashboard, invoices, and delivery flows."
+      },
+      "address": {
+        "title": "Address",
+        "description": "Registered business address used on commercial documents."
+      },
+      "localization": {
+        "title": "Localization",
+        "description": "Workspace defaults for currency, timezone, and document language."
+      },
+      "invoiceDefaults": {
+        "title": "Invoice defaults",
+        "description": "Default payment term and reusable payment instructions for invoices."
+      },
+      "branding": {
+        "title": "Branding",
+        "description": "Upload a company logo for tenant-scoped document rendering.",
+        "action": "Upload logo",
+        "uploading": "Uploading logo...",
+        "uploaded": "Logo uploaded to tenant storage.",
+        "helper": "Upload a tenant-scoped logo to the tenant-assets bucket.",
+        "previewAlt": "Uploaded company logo preview",
+        "tenantMissing": "A tenant context is required before uploading."
+      },
+      "fields": {
+        "displayName": "Company display name",
+        "legalName": "Legal name",
+        "taxNumber": "Tax / VAT number",
+        "registrationNumber": "Registration number",
+        "email": "Company email",
+        "phone": "Phone",
+        "website": "Website",
+        "defaultCurrency": "Default currency",
+        "timezone": "Timezone",
+        "defaultLocale": "Default language",
+        "addressLine1": "Address line 1",
+        "addressLine2": "Address line 2",
+        "city": "City",
+        "postalCode": "Postal code",
+        "country": "Country",
+        "defaultPaymentTerm": "Default payment term",
+        "defaultPaymentTermPlaceholder": "Select a payment term",
+        "invoiceTermsDefault": "Invoice terms default",
+        "paymentInstructions": "Payment instructions"
+      },
+      "actions": {
+        "save": "Save company settings",
+        "saving": "Saving..."
+      },
+      "messages": {
+        "validation": "Review the required company fields and try again.",
+        "save-failed": "The company settings could not be saved.",
+        "saved": "Company settings saved."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The requested route does not exist in the current workspace.",
+    "action": "Return to dashboard"
+  },
+  "Onboarding": {
+    "eyebrow": "First-run setup",
+    "title": "Create your first workspace",
+    "description": "Complete tenant setup before entering the operational dashboard.",
+    "form": {
+      "companyName": "Company legal name",
+      "branchName": "First branch name",
+      "country": "Country",
+      "defaultCurrency": "Default currency",
+      "defaultLocale": "Default locale",
+      "localeOptions": {
+        "en": "English",
+        "de": "German",
+        "fr": "French"
+      },
+      "submit": "Create workspace",
+      "submitting": "Creating workspace..."
+    }
+  }
+}

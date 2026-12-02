@@ -1,0 +1,59 @@
+{
+  "AuthLayout": {
+    "eyebrow": "Orodix Suite",
+    "title": "Eine Plattform fur Rechnungen, Lager, POS und Commerce-Ablaufe.",
+    "description": "Mehrsprachige Ablaufe, filialbezogene Prozesse und mandantensichere Zugriffe sind von Anfang an im Fundament verankert."
+  },
+  "Auth": {
+    "common": {
+      "messages": {
+        "validation": "Bitte prufen Sie die markierten Felder und versuchen Sie es erneut.",
+        "missing-user": "Das Konto konnte nicht initialisiert werden. Bitte versuchen Sie es erneut.",
+        "confirmation-required": "Ihr Konto wurde erstellt. Bestatigen Sie Ihre E-Mail, falls Ihr Supabase-Projekt eine Verifizierung verlangt.",
+        "recovery-sent": "Anweisungen zur Passwortwiederherstellung wurden an Ihre E-Mail-Adresse gesendet.",
+        "forbidden": "Melden Sie sich an, um fortzufahren.",
+        "already-onboarded": "Dieser Benutzer hat bereits eine aktive Mandantenmitgliedschaft.",
+        "onboarding-failed": "Der Arbeitsbereich konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+      }
+    }
+  },
+  "AuthRegistration": {
+    "form": {
+      "fullName": "Vollstandiger Name",
+      "fullNamePlaceholder": "Alex Morgan",
+      "fullNameError": "Geben Sie Ihren vollstandigen Namen ein.",
+      "email": "Geschaftliche E-Mail",
+      "emailPlaceholder": "name@unternehmen.ch",
+      "emailError": "Geben Sie eine gultige geschftliche E-Mail-Adresse ein.",
+      "password": "Passwort",
+      "passwordPlaceholder": "Passwort erstellen",
+      "passwordError": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+      "confirmPassword": "Passwort bestatigen",
+      "confirmPasswordPlaceholder": "Passwort wiederholen",
+      "confirmPasswordError": "Die Passworter mussen ubereinstimmen.",
+      "submit": "Konto erstellen",
+      "submitting": "Konto wird erstellt...",
+      "footer": "Bereits registriert?",
+      "loginLink": "Anmelden"
+    }
+  },
+  "Onboarding": {
+    "eyebrow": "Ersteinrichtung",
+    "title": "Ersten Arbeitsbereich erstellen",
+    "description": "Schliessen Sie die Mandanteneinrichtung ab, bevor Sie ins Dashboard wechseln.",
+    "form": {
+      "companyName": "Firmenname",
+      "branchName": "Name der ersten Filiale",
+      "country": "Land",
+      "defaultCurrency": "Standardwahrung",
+      "defaultLocale": "Standardsprache",
+      "localeOptions": {
+        "en": "Englisch",
+        "de": "Deutsch",
+        "fr": "Franzosisch"
+      },
+      "submit": "Arbeitsbereich erstellen",
+      "submitting": "Arbeitsbereich wird erstellt..."
+    }
+  }
+}

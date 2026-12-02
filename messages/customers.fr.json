@@ -1,0 +1,316 @@
+{
+  "Customers": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs obligatoires puis reessayez.",
+        "save-failed": "L'enregistrement du client n'a pas pu etre sauvegarde."
+      }
+    },
+    "list": {
+      "title": "Clients",
+      "description": "Gerez les parametres de facturation, les contacts, les relances et les adresses.",
+      "create": "Creer un client",
+      "searchPlaceholder": "Rechercher des clients",
+      "emptyTitle": "Aucun client cree",
+      "emptyDescription": "Creez la premiere fiche client pour la facturation.",
+      "columns": {
+        "customer": "Client",
+        "code": "Code",
+        "email": "E-mail",
+        "phone": "Telephone",
+        "group": "Groupe",
+        "locale": "Langue",
+        "terms": "Conditions",
+        "discount": "Remise",
+        "active": "Etat",
+        "actions": "Actions"
+      },
+      "filters": {
+        "allGroups": "Tous les groupes",
+        "allLocales": "Toutes les langues",
+        "allStates": "Tous les etats",
+        "allReminderStates": "Tous les etats de rappel",
+        "remindersDisabled": "Rappels desactives",
+        "remindersEnabled": "Rappels actifs",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser"
+      },
+      "summary": "{count} clients",
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "actions": {
+        "view": "Voir",
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "updating": "Mise a jour..."
+      },
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      }
+    },
+    "new": {
+      "title": "Creer un client",
+      "description": "Ajoutez un client avec valeurs par defaut, relances et adresses."
+    },
+    "edit": {
+      "title": "Modifier le client",
+      "description": "Mettez a jour les valeurs par defaut, les adresses et la communication."
+    },
+    "detail": {
+      "edit": "Modifier le client",
+      "tabs": {
+        "overview": "Vue d'ensemble",
+        "addresses": "Adresses",
+        "pricingOverrides": "Tarifs specifiques",
+        "invoices": "Factures",
+        "payments": "Paiements",
+        "settings": "Parametres"
+      },
+      "overviewDescription": "Parametres commerciaux enregistres sur le profil client.",
+      "addressDescription": "Adresses de facturation et de livraison pour les documents client.",
+      "pricingOverridesDescription": "Tarifs client et groupe client qui influencent la resolution du prix.",
+      "invoicesDescription": "Factures recentes emises pour ce client.",
+      "paymentsDescription": "Paiements recents enregistres sur les factures de ce client.",
+      "settingsDescription": "Parametres de relance et de profil utilises dans les flux suivants.",
+      "emptyInvoices": "Aucune facture n'a encore ete creee pour ce client.",
+      "emptyPayments": "Aucun paiement n'a encore ete enregistre pour ce client.",
+      "yes": "Oui",
+      "no": "Non",
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "fields": {
+        "code": "Code client",
+        "email": "E-mail",
+        "phone": "Telephone",
+        "group": "Groupe client",
+        "paymentTerm": "Condition de paiement",
+        "locale": "Langue preferee",
+        "discount": "Remise par defaut",
+        "reminderFee": "Frais de relance",
+        "billingAddress": "Adresse de facturation",
+        "shippingAddress": "Adresse de livraison",
+        "status": "Etat",
+        "taxNumber": "Numero fiscal",
+        "legalName": "Raison sociale",
+        "remindersDisabled": "Relances desactivees",
+        "customerItemPrices": "Tarifs client",
+        "customerGroupPrices": "Tarifs groupe",
+        "discountRules": "Regles de remise",
+        "balance": "Solde"
+      },
+      "pricingManager": {
+        "listTitle": "Tarification specifique au client",
+        "listDescription": "Remplacez le prix de base ou appliquez une remise directe pour ce client.",
+        "empty": "Aucune regle de prix specifique au client n'est configuree.",
+        "fixedPriceLabel": "Prix fixe : {value}",
+        "discountPercentLabel": "Remise : {value}%",
+        "fields": {
+          "item": "Article",
+          "fixedPrice": "Prix fixe",
+          "discountPercent": "Remise en pourcentage"
+        },
+        "actions": {
+          "create": "Creer une surcharge",
+          "saveChanges": "Enregistrer les modifications",
+          "saving": "Enregistrement...",
+          "edit": "Modifier",
+          "remove": "Supprimer",
+          "cancel": "Annuler"
+        },
+        "editor": {
+          "createTitle": "Creer une surcharge client/article",
+          "createDescription": "Ajoutez un prix ou une remise specifique a un client pour un article du catalogue.",
+          "editTitle": "Modifier la surcharge client/article",
+          "editDescription": "Mettez a jour le prix ou la remise avant les regles de groupe."
+        }
+      }
+    },
+    "form": {
+      "dirtyState": {
+        "dirty": "Des modifications non enregistrees sont presentes.",
+        "pristine": "Aucune modification non enregistree."
+      },
+      "sections": {
+        "profile": {
+          "title": "Profil client",
+          "description": "Renseignez les identifiants, les donnees legales et les contacts."
+        },
+        "defaults": {
+          "title": "Parametres commerciaux",
+          "description": "Configurez la langue, le paiement, les remises et les rappels."
+        }
+      },
+      "customerCode": "Code client",
+      "displayName": "Nom d'affichage",
+      "legalName": "Raison sociale",
+      "email": "E-mail",
+      "phone": "Telephone",
+      "taxNumber": "Numero fiscal",
+      "customerGroup": "Groupe client",
+      "defaultPaymentTerm": "Condition de paiement par defaut",
+      "defaultDiscountPercent": "Remise par defaut en pourcentage",
+      "reminderFeeOverride": "Frais de relance specifiques",
+      "preferredLocale": "Langue preferee",
+      "localeOptions": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      },
+      "remindersDisabled": "Desactiver les relances pour ce client",
+      "isActive": "Le client est actif",
+      "selectPlaceholder": "Selectionner une option",
+      "billingAddress": {
+        "title": "Adresse de facturation",
+        "description": "Cette adresse est utilisee par defaut sur les documents de facturation."
+      },
+      "shippingAddress": {
+        "title": "Adresse de livraison",
+        "description": "Cette adresse est utilisee pour la livraison et le fulfillment."
+      },
+      "addressFields": {
+        "company": "Societe",
+        "contactName": "Nom du contact",
+        "line1": "Adresse ligne 1",
+        "line2": "Adresse ligne 2",
+        "postalCode": "Code postal",
+        "city": "Ville",
+        "region": "Region",
+        "country": "Pays"
+      },
+      "submit": "Enregistrer le client",
+      "submitting": "Enregistrement...",
+      "submitHint": "La validation est appliquee cote serveur avant l'enregistrement."
+    },
+    "groups": {
+      "title": "Groupes de clients",
+      "description": "Segmentez les clients pour la tarification, la communication et les rapports.",
+      "searchPlaceholder": "Rechercher des groupes de clients",
+      "summary": "{count} groupes de clients",
+      "tableTitle": "Groupes de clients configures",
+      "tableDescription": "Gerez les groupes actifs et inactifs du tenant.",
+      "empty": "Aucun groupe de clients ne correspond aux filtres actuels.",
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allStates": "Tous les statuts",
+        "apply": "Appliquer les filtres",
+        "reset": "Reinitialiser"
+      },
+      "fields": {
+        "name": "Nom du groupe",
+        "defaultDiscountPercent": "Remise par defaut en pourcentage",
+        "isActive": "Le groupe de clients est actif"
+      },
+      "defaultDiscountLabel": "Remise par defaut : {percent}%",
+      "actions": {
+        "create": "Creer un groupe de clients",
+        "saveChanges": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "cancel": "Annuler"
+      },
+      "editor": {
+        "createTitle": "Creer un groupe de clients",
+        "createDescription": "Ajoutez une segmentation reutilisable pour les regles commerciales.",
+        "editTitle": "Modifier le groupe de clients",
+        "editDescription": "Mettez a jour le nom ou la disponibilite."
+      }
+    },
+    "paymentTerms": {
+      "title": "Conditions de paiement",
+      "description": "Gerez des delais de paiement reutilisables pour les clients et les factures.",
+      "searchPlaceholder": "Rechercher des conditions de paiement",
+      "summary": "{count} conditions de paiement",
+      "tableTitle": "Conditions de paiement configurees",
+      "tableDescription": "Conservez des conditions de paiement reutilisables et limitees au tenant.",
+      "empty": "Aucune condition de paiement ne correspond aux filtres actuels.",
+      "daysDueLabel": "{days} jours d'echeance",
+      "states": {
+        "default": "Par defaut",
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allStates": "Tous les statuts",
+        "apply": "Appliquer les filtres",
+        "reset": "Reinitialiser"
+      },
+      "fields": {
+        "name": "Nom de la condition",
+        "daysDue": "Jours d'echeance",
+        "description": "Description",
+        "isDefault": "Utiliser comme condition de paiement par defaut",
+        "isActive": "La condition de paiement est active"
+      },
+      "actions": {
+        "create": "Creer une condition de paiement",
+        "saveChanges": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "cancel": "Annuler"
+      },
+      "editor": {
+        "createTitle": "Creer une condition de paiement",
+        "createDescription": "Ajoutez une regle reutilisable pour calculer les dates d'echeance.",
+        "editTitle": "Modifier la condition de paiement",
+        "editDescription": "Mettez a jour le nom, le delai ou la disponibilite."
+      }
+    },
+    "pricingRules": {
+      "title": "Regles tarifaires",
+      "description": "Gerez les regles tarifaires par article pour les groupes clients et verifiez les remises par defaut avant la selection de facture.",
+      "searchPlaceholder": "Rechercher des regles par groupe ou article",
+      "summary": "{count} regles tarifaires",
+      "tableTitle": "Regles tarifaires par article pour les groupes clients",
+      "tableDescription": "Les regles de groupe s'appliquent lorsqu'aucun prix specifique client n'existe.",
+      "empty": "Aucune regle tarifaire ne correspond aux filtres actuels.",
+      "fixedPriceLabel": "Prix fixe : {value}",
+      "discountPercentLabel": "Remise : {value}%",
+      "groupDefaultDiscountLabel": "Remise par defaut du groupe : {percent}%",
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allStates": "Tous les etats",
+        "selectGroup": "Tous les groupes",
+        "apply": "Appliquer les filtres",
+        "reset": "Reinitialiser"
+      },
+      "fields": {
+        "customerGroup": "Groupe client",
+        "groupDefaultDiscount": "Remise par defaut du groupe",
+        "item": "Article",
+        "fixedPrice": "Prix fixe",
+        "discountPercent": "Remise en pourcentage"
+      },
+      "actions": {
+        "create": "Creer une regle tarifaire",
+        "saveChanges": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "edit": "Modifier",
+        "remove": "Supprimer",
+        "cancel": "Annuler"
+      },
+      "editor": {
+        "createTitle": "Creer une regle de groupe",
+        "createDescription": "Ajoutez un prix fixe ou une remise de groupe pour un article.",
+        "editTitle": "Modifier la regle de groupe",
+        "editDescription": "Mettez a jour la regle appliquee apres les surcharges client."
+      }
+    }
+  }
+}

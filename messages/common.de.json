@@ -1,0 +1,31 @@
+{
+  "Shell": {
+    "sidebarDescription": "Verwalten Sie Rechnungen, Katalog, Kundschaft und Filialbetrieb in einem gemeinsamen Arbeitsbereich.",
+    "workspace": "Aktueller Arbeitsbereich",
+    "workspaceName": "Alpine Retail Group",
+    "tenant": "Mandant",
+    "branch": "Filiale",
+    "user": "Benutzer"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache wahlen",
+    "options": {
+      "en": "English",
+      "de": "Deutsch",
+      "fr": "Francais"
+    }
+  },
+  "Status": {
+    "active": "Aktiv",
+    "draft": "Entwurf",
+    "paid": "Bezahlt",
+    "warning": "Handlungsbedarf",
+    "info": "Information",
+    "error": "Problem"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die angeforderte Route existiert im aktuellen Arbeitsbereich nicht.",
+    "action": "Zuruck zum Dashboard"
+  }
+}

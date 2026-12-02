@@ -1,0 +1,34 @@
+{
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Ventes",
+      "catalog": "Catalogue",
+      "customers": "Clients",
+      "inventory": "Stock",
+      "reports": "Rapports",
+      "settings": "Parametres"
+    },
+    "dashboard": "Dashboard",
+    "sales": {
+      "invoices": "Factures",
+      "payments": "Paiements",
+      "reminders": "Relances"
+    },
+    "catalog": {
+      "items": "Articles",
+      "categories": "Categories"
+    },
+    "customers": "Clients",
+    "inventory": "Stock",
+    "reports": "Rapports",
+    "settings": {
+      "company": "Societe",
+      "branches": "Succursales",
+      "taxes": "Taxes",
+      "paymentTerms": "Conditions de paiement",
+      "templates": "Modeles",
+      "subscription": "Abonnement"
+    }
+  }
+}

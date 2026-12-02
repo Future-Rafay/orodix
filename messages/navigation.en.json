@@ -1,0 +1,47 @@
+{
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Sales",
+      "catalog": "Catalog",
+      "customers": "Customers",
+      "inventory": "Inventory",
+      "reports": "Reports",
+      "settings": "Settings",
+      "operations": "Operations"
+
+    },
+    "dashboard": "Dashboard",
+    "sales": {
+      "invoices": "Invoices",
+      "payments": "Payments",
+      "reminders": "Reminders"
+    },
+    "catalog": {
+      "items": "Items",
+      "categories": "Categories"
+    },
+    "customers": "Customers",
+    "inventory": "Inventory",
+    "reports": "Reports",
+    "settings": {
+      "company": "Company",
+      "branches": "Branches",
+      "taxes": "Taxes",
+      "paymentTerms": "Payment Terms",
+      "templates": "Templates",
+      "subscription": "Subscription"
+      ,"helpEditor": "Help Editor"
+    },
+    "operations": {
+      "notifications": "Notification",
+      "promotions": "Promotions",
+      "returns": "Returns",
+      "transfers": "Transfers",
+      "reservations": "Reservations",
+      "fulfillment": "Fulfillment",
+      "overview": "Overview"
+      
+    }
+  }
+}

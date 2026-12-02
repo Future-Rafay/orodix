@@ -1,0 +1,34 @@
+{
+  "Navigation": {
+    "groups": {
+      "dashboard": "Dashboard",
+      "sales": "Verkauf",
+      "catalog": "Katalog",
+      "customers": "Kundschaft",
+      "inventory": "Lager",
+      "reports": "Berichte",
+      "settings": "Einstellungen"
+    },
+    "dashboard": "Dashboard",
+    "sales": {
+      "invoices": "Rechnungen",
+      "payments": "Zahlungen",
+      "reminders": "Mahnungen"
+    },
+    "catalog": {
+      "items": "Artikel",
+      "categories": "Kategorien"
+    },
+    "customers": "Kundschaft",
+    "inventory": "Lager",
+    "reports": "Berichte",
+    "settings": {
+      "company": "Unternehmen",
+      "branches": "Filialen",
+      "taxes": "Steuern",
+      "paymentTerms": "Zahlungsbedingungen",
+      "templates": "Vorlagen",
+      "subscription": "Abonnement"
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "Catalog": {
+    "common": {
+      "messages": {
+        "validation": "Verifiez les champs obligatoires puis reessayez.",
+        "save-failed": "L'enregistrement du catalogue n'a pas pu etre sauvegarde.",
+        "category-in-use": "Cette categorie est utilisee par des articles. Desactivez-la plutot."
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Organisez les articles avec des categories et sous-categories multilingues.",
+      "create": "Creer une categorie",
+      "searchPlaceholder": "Rechercher des categories",
+      "summary": "{count} categories",
+      "emptyTitle": "Aucune categorie creee",
+      "emptyDescription": "Creez votre premiere categorie pour structurer le catalogue.",
+      "columns": {
+        "name": "Nom",
+        "level": "Niveau",
+        "state": "Etat",
+        "actions": "Actions"
+      },
+      "levels": {
+        "category": "Categorie",
+        "subcategory": "Sous-categorie"
+      },
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allLevels": "Tous les niveaux",
+        "allStates": "Tous les etats",
+        "apply": "Appliquer",
+        "reset": "Effacer les filtres"
+      },
+      "actions": {
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "delete": "Supprimer",
+        "deleteConfirm": "Supprimer cette categorie ? Cette action est definitive.",
+        "updating": "Mise a jour..."
+      },
+      "new": {
+        "title": "Creer une categorie",
+        "description": "Ajoutez une categorie ou sous-categorie avec traductions."
+      },
+      "edit": {
+        "title": "Modifier la categorie",
+        "description": "Mettez a jour les traductions et l'etat."
+      }
+    },
+    "categoryForm": {
+      "code": "Code",
+      "level": "Niveau",
+      "levels": {
+        "category": "Categorie",
+        "subcategory": "Sous-categorie"
+      },
+      "parent": "Categorie parente",
+      "parentNone": "Aucune categorie parente",
+      "name": {
+        "en": "Nom (anglais)",
+        "de": "Nom (allemand)",
+        "fr": "Nom (francais)"
+      },
+      "isActive": "La categorie est active",
+      "submit": "Enregistrer la categorie",
+      "submitting": "Enregistrement..."
+    },
+    "items": {
+      "title": "Articles",
+      "description": "Gerez les articles multilingues, les prix, les taxes et les regles de stock.",
+      "create": "Creer un article",
+      "searchPlaceholder": "Rechercher par SKU, code-barres ou nom traduit",
+      "emptyTitle": "Aucun article cree",
+      "emptyDescription": "Creez votre premier article pour demarrer les flux catalogue et facturation.",
+      "columns": {
+        "image": "Image",
+        "item": "Article",
+        "sku": "SKU",
+        "type": "Type",
+        "category": "Categorie",
+        "subcategory": "Sous-categorie",
+        "price": "Prix de base",
+        "taxProfile": "Profil fiscal",
+        "inventory": "Stock",
+        "state": "Etat",
+        "updatedAt": "Mis a jour",
+        "actions": "Actions"
+      },
+      "filters": {
+        "title": "Recherche et filtres",
+        "allCategories": "Toutes les categories",
+        "allSubcategories": "Toutes les sous-categories",
+        "allStates": "Tous les etats",
+        "allTypes": "Tous les types",
+        "allInventory": "Tous les modes de stock",
+        "inventoryTracked": "Stock suivi",
+        "inventoryUntracked": "Stock non suivi",
+        "sortRecent": "Plus recents d'abord",
+        "sortNameAsc": "Nom A-Z",
+        "sortNameDesc": "Nom Z-A",
+        "sortPriceAsc": "Prix croissant",
+        "sortPriceDesc": "Prix decroissant",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser"
+      },
+      "summary": "{count} articles",
+      "imageFallback": "IMG",
+      "inventory": {
+        "tracked": "Suivi",
+        "untracked": "Non suivi"
+      },
+      "behavior": {
+        "hiddenFromPos": "Masque du POS",
+        "favorite": "Favori",
+        "dailySpecial": "Suggestion",
+        "weighted": "Pese",
+        "serial": "Serie",
+        "kitchen": "Cuisine"
+      },
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "itemTypes": {
+        "product": "Produit",
+        "service": "Service",
+        "bundle": "Bundle"
+      },
+      "actions": {
+        "view": "Voir",
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "updating": "Mise a jour..."
+      },
+      "new": {
+        "title": "Creer un article",
+        "description": "Configurez un nouvel article avec contenu, prix et stock."
+      },
+      "edit": {
+        "title": "Modifier l'article",
+        "description": "Mettez a jour les prix, taxes et disponibilite."
+      },
+      "detail": {
+        "edit": "Modifier l'article",
+        "descriptionFallback": "Details de l'article et vue tarifaire.",
+        "tabs": {
+          "general": "General",
+          "pricing": "Tarification",
+          "inventory": "Stock",
+          "media": "Media",
+          "translations": "Traductions"
+        },
+        "generalDescription": "Champs commerciaux et de classification de l'article.",
+        "pricingDescription": "Configuration tarifaire de base pour la resolution des prix.",
+        "inventoryDescription": "Comportement de stock et seuil de reapprovisionnement.",
+        "translationsDescription": "Noms et descriptions localises utilises dans l'interface et les documents.",
+        "mediaDescription": "Image produit stockee dans Supabase Storage.",
+        "noImage": "Aucune image produit n'a encore ete telechargee.",
+        "yes": "Oui",
+        "no": "Non",
+        "states": {
+          "active": "Actif",
+          "inactive": "Inactif"
+        },
+        "inventory": {
+          "tracked": "Suivi",
+          "untracked": "Non suivi"
+        },
+        "locales": {
+          "en": "Anglais",
+          "de": "Allemand",
+          "fr": "Francais"
+        },
+        "fields": {
+          "sku": "SKU",
+          "barcode": "Code-barres",
+          "itemType": "Type d'article",
+          "category": "Categorie",
+          "subcategory": "Sous-categorie",
+          "unitOfMeasure": "Unite",
+          "taxProfile": "Profil fiscal",
+          "basePrice": "Prix de base",
+          "costPrice": "Prix de revient",
+          "reorderLevel": "Seuil de reapprovisionnement",
+          "trackInventory": "Suivre le stock",
+          "allowNegativeStock": "Autoriser le stock negatif",
+          "active": "Etat",
+          "updatedAt": "Mis a jour",
+          "name": "Nom",
+          "description": "Description"
+        },
+        "itemTypes": {
+          "product": "Produit",
+          "service": "Service",
+          "bundle": "Bundle"
+        }
+      }
+    },
+    "itemForm": {
+      "dirtyState": {
+        "dirty": "Des modifications non enregistrees sont presentes.",
+        "pristine": "Aucune modification non enregistree."
+      },
+      "sections": {
+        "basic": {
+          "title": "Informations de base",
+          "description": "Definissez les identifiants, la classification et la structure commerciale de base."
+        },
+        "translations": {
+          "title": "Traductions",
+          "description": "Renseignez le nom et la description en anglais, allemand et francais."
+        },
+        "pricing": {
+          "title": "Prix et taxe",
+          "description": "Definissez le profil fiscal et les prix par defaut."
+        },
+        "inventory": {
+          "title": "Options de stock",
+          "description": "Controlez le suivi du stock et le seuil de reapprovisionnement."
+        },
+        "media": {
+          "title": "Media",
+          "description": "Telechargez une image produit dans le stockage du tenant."
+        },
+        "behavior": {
+          "title": "POS & Business Behavior",
+          "description": "Definissez le comportement operationnel utilise par les modules POS actives."
+        }
+      },
+      "localeLabels": {
+        "en": "Anglais",
+        "de": "Allemand",
+        "fr": "Francais"
+      },
+      "sku": "SKU",
+      "barcode": "Code-barres",
+      "itemType": "Type d'article",
+      "itemTypes": {
+        "product": "Produit",
+        "service": "Service",
+        "bundle": "Bundle"
+      },
+      "unitOfMeasure": "Unite",
+      "name": {
+        "en": "Nom (anglais)",
+        "de": "Nom (allemand)",
+        "fr": "Nom (francais)"
+      },
+      "description": {
+        "en": "Description (anglais)",
+        "de": "Description (allemand)",
+        "fr": "Description (francais)"
+      },
+      "category": "Categorie",
+      "subcategory": "Sous-categorie",
+      "selectPlaceholder": "Selectionner une option",
+      "taxProfile": "Profil fiscal",
+      "basePrice": "Prix de base",
+      "costPrice": "Prix de revient",
+      "reorderLevel": "Seuil de reapprovisionnement",
+      "trackInventory": "Suivre le stock pour cet article",
+      "allowNegativeStock": "Autoriser le stock negatif",
+      "isActive": "L'article est actif",
+      "behavior": {
+        "groups": {
+          "visibility": "Visibilite POS",
+          "quickSale": "Vente rapide",
+          "prompts": "Saisies demandees",
+          "industry": "Comportement metier",
+          "warrantyRestriction": "Garantie / restriction"
+        },
+        "fields": {
+          "showInPos": "Afficher dans le POS",
+          "isPosFavorite": "Favori POS",
+          "isDailySpecial": "Suggestion du jour",
+          "promptQuantity": "Demander la quantite",
+          "promptNote": "Demander une note",
+          "isWeightedItem": "Article pese",
+          "requiresSerialNumber": "Numero de serie requis",
+          "requiresImei": "IMEI requis",
+          "requiresBatchNumber": "Lot requis",
+          "requiresExpiryDate": "Date d'expiration requise",
+          "requiresKitchen": "Envoyer en cuisine",
+          "requiresModifierSelection": "Selection de modificateurs requise",
+          "hasWarranty": "Avec garantie",
+          "ageRestricted": "Restriction d'age",
+          "warrantyMonths": "Mois de garantie",
+          "minimumAge": "Age minimum",
+          "preparationTimeMinutes": "Temps de preparation minutes",
+          "kitchenStation": "Poste cuisine",
+          "availableFromTime": "Disponible depuis",
+          "availableToTime": "Disponible jusqu'a"
+        }
+      },
+      "submit": "Enregistrer l'article",
+      "submitting": "Enregistrement...",
+      "submitHint": "La validation est appliquee cote serveur avant l'enregistrement.",
+      "image": {
+        "label": "Image produit",
+        "action": "Telecharger une image",
+        "uploading": "Telechargement...",
+        "uploaded": "Image envoyee dans le stockage du tenant.",
+        "helper": "Telechargez une image produit dans le bucket product-media.",
+        "previewAlt": "Apercu de l'image produit",
+        "tenantMissing": "Un contexte tenant est requis avant l'envoi."
+      }
+    },
+    "taxProfiles": {
+      "title": "Profils fiscaux",
+      "description": "Gerez des taux de taxe reutilisables pour les articles et les factures.",
+      "searchPlaceholder": "Rechercher des profils fiscaux",
+      "summary": "{count} profils fiscaux",
+      "tableTitle": "Profils fiscaux configures",
+      "tableDescription": "Gerez les profils actifs et inactifs pour le tenant.",
+      "empty": "Aucun profil fiscal ne correspond aux filtres actuels.",
+      "rateLabel": "Taux de {rate}%",
+      "states": {
+        "default": "Par defaut",
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allStates": "Tous les statuts",
+        "apply": "Appliquer les filtres",
+        "reset": "Reinitialiser"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Nom du profil",
+        "ratePercent": "Taux",
+        "mode": "Mode de taxe",
+        "isDefault": "Utiliser comme profil fiscal par defaut",
+        "isActive": "Le profil fiscal est actif"
+      },
+      "modes": {
+        "exclusive": "Exclusif",
+        "inclusive": "Inclusif"
+      },
+      "actions": {
+        "create": "Creer un profil fiscal",
+        "saveChanges": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "edit": "Modifier",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "cancel": "Annuler"
+      },
+      "editor": {
+        "createTitle": "Creer un profil fiscal",
+        "createDescription": "Ajoutez un profil fiscal reutilisable pour les articles et factures.",
+        "editTitle": "Modifier le profil fiscal",
+        "editDescription": "Mettez a jour le nom, le taux ou la disponibilite."
+      }
+    },
+    "productGrouping": {
+      "title": "Groupement de produits",
+      "description": "Gerez des groupes de produits manuels et affectez des articles pour les rapports, le commerce et le POS.",
+      "searchPlaceholder": "Rechercher des groupes de produits",
+      "summary": "{count} groupes de produits",
+      "states": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "allStates": "Tous les etats",
+        "selectGroup": "Tous les groupes",
+        "apply": "Appliquer",
+        "reset": "Reinitialiser"
+      },
+      "actions": {
+        "create": "Creer un groupe",
+        "addItem": "Ajouter l'article",
+        "saveChanges": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "edit": "Modifier",
+        "select": "Selectionner",
+        "activate": "Activer",
+        "deactivate": "Desactiver",
+        "remove": "Supprimer",
+        "cancel": "Annuler"
+      },
+      "groups": {
+        "tableTitle": "Groupes de produits configures",
+        "tableDescription": "Gerez les groupes de produits du tenant utilises par les canaux suivants.",
+        "empty": "Aucun groupe de produits ne correspond aux filtres actuels.",
+        "fields": {
+          "code": "Code",
+          "name": "Nom",
+          "groupType": "Type de groupe",
+          "isActive": "Le groupe de produits est actif"
+        },
+        "editor": {
+          "createTitle": "Creer un groupe de produits",
+          "createDescription": "Ajoutez un regroupement reutilisable pour le merchandising ou les rapports.",
+          "editTitle": "Modifier le groupe de produits",
+          "editDescription": "Mettez a jour le libelle, le code ou la disponibilite."
+        }
+      },
+      "assignments": {
+        "tableTitle": "Articles du groupe",
+        "tableDescription": "Affectez des articles actifs du catalogue au groupe de produits selectionne.",
+        "empty": "Aucun article n'est encore affecte au groupe de produits selectionne.",
+        "sortOrderLabel": "Ordre: {value}",
+        "fields": {
+          "productGroup": "Groupe de produits",
+          "item": "Article",
+          "sortOrder": "Ordre"
+        },
+        "editor": {
+          "createTitle": "Affecter un article",
+          "createDescription": "Ajoutez un article actif au groupe de produits selectionne.",
+          "editTitle": "Modifier l'affectation",
+          "editDescription": "Mettez a jour l'article affecte ou son ordre dans le groupe."
+        }
+      }
+    }
+  }
+}
