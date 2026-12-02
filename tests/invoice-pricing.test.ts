@@ -26,7 +26,7 @@ const draft = (line: Record<string, unknown>) => ({
   issueDate: "2026-12-03",
   locale: "en" as const,
   currencyCode: "CHF",
-  lines: [{ itemId: "i1", description: "Battery", quantity: 1, unitSnapshot: "pc", discountType: "percent" as const, discountValue: 0, taxProfileId: "t1", ...line }],
+  lines: [{ itemId: "i1", description: "Battery", quantity: 1, unitSnapshot: "pc", unitPrice: 0, discountType: "percent" as const, discountValue: 0, taxProfileId: "t1", ...line }],
 });
 
 beforeEach(() => {

@@ -23,6 +23,7 @@ import {
   cancelHeldPosSaleAction,
   completePosSaleAction,
   holdPosSaleAction,
+  previewPosCartAction,
   listDynamicPosProductsAction,
   openCashDrawerAction,
   reprintReceiptAction,
@@ -478,7 +479,7 @@ export function PosRegister({
     setCollectionFilterId(null);
   }
 
-  const cartDetailed = useMemo(
+  const clientCartDetailed = useMemo(
     () =>
       calculatePosRuntimeCart({
         lines: cartLines,
@@ -488,7 +489,7 @@ export function PosRegister({
       }).detailedLines,
     [cartLines, items, locale, taxes],
   );
-  const totals = useMemo(() => {
+  const clientTotals = useMemo(() => {
     return calculatePosRuntimeCart({
       lines: cartLines,
       items,
@@ -496,6 +497,30 @@ export function PosRegister({
       locale,
     }).totals;
   }, [cartLines, items, locale, taxes]);
+
+  // The local estimate only knows list prices; the server also applies customer/group prices and discount rules.
+  // Show and charge the server's prices once they arrive for the current cart and customer.
+  const previewKey = JSON.stringify([selectedCustomerId, buildCartLineInputs()]);
+  const [serverPreview, setServerPreview] = useState<{
+    key: string;
+    totals: { subtotal: number; discount: number; tax: number; total: number };
+    lines: Array<{ unitPrice: number; lineTotal: number }>;
+  } | null>(null);
+  useEffect(() => {
+    if (cartLines.length === 0) return;
+    const key = previewKey;
+    const timer = window.setTimeout(async () => {
+      const [customerId, lines] = JSON.parse(key) as [string, unknown];
+      const result = await previewPosCartAction({ tenantId, values: { customerId: customerId || null, locale, lines } });
+      if (result.status === "success") setServerPreview({ key, totals: result.totals, lines: result.lines });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [previewKey, cartLines.length, tenantId, locale]);
+  const preview = serverPreview?.key === previewKey ? serverPreview : null;
+  const cartDetailed = preview
+    ? clientCartDetailed.map((line, index) => ({ ...line, ...preview.lines[index] }))
+    : clientCartDetailed;
+  const totals = preview ? { ...clientTotals, ...preview.totals } : clientTotals;
 
   const changeDue = Math.max(
     Number(tenderedAmount || paymentAmount || 0) - totals.total,
@@ -1043,18 +1068,28 @@ export function PosRegister({
   async function completeSale() {
     setMessage(null);
     if (!requireRestaurantTableSelection()) return;
+    // Re-price on the server right before charging, so the amount is exactly what the sale will record.
+    const priced = await previewPosCartAction({
+      tenantId,
+      values: { customerId: selectedCustomerId || null, locale, lines: buildCartLineInputs() },
+    });
+    if (priced.status !== "success") {
+      setMessage(priced.message);
+      return;
+    }
+    const saleTotal = priced.totals.total;
     const tendered =
       paymentMethod === "cash"
-        ? Number(tenderedAmount || paymentAmount || totals.total)
-        : Number(paymentAmount || totals.total);
+        ? Number(tenderedAmount || paymentAmount || saleTotal)
+        : saleTotal;
     const paymentForValidation = {
       method: paymentMethod,
-      amount: paymentMethod === "cash" ? totals.total : tendered,
+      amount: paymentMethod === "cash" ? saleTotal : tendered,
       tenderedAmount: tendered,
     };
     const paymentValidation = validateSinglePosPayment({
       payment: paymentForValidation,
-      total: totals.total,
+      total: saleTotal,
     });
     if (!paymentValidation.valid) {
       setMessage(paymentValidation.reason);

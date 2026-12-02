@@ -7,6 +7,7 @@ import { z } from "zod";
 import {
   closeRegisterSessionSchema,
   completePosSaleSchema,
+  previewPosCartSchema,
   openCashDrawerSchema,
   openRegisterSessionSchema,
   logReceiptPrintSchema,
@@ -2938,5 +2939,42 @@ export async function savePosDashboardLayoutAction(params: {
       status: "error",
       message: error instanceof Error ? error.message : "save-layout-failed",
     } satisfies MutationError;
+  }
+}
+
+/**
+ * Prices the cart exactly as completePosSaleAction will (customer and group prices, discount rules), so the till
+ * shows and charges the same total. The till's own estimate only knows list prices, so card payments for
+ * customers with special pricing were rejected with "exact-payment-required".
+ */
+export async function previewPosCartAction(params: { tenantId: string; values: unknown }) {
+  const parsed = previewPosCartSchema.safeParse(params.values);
+  if (!parsed.success) return { status: "error" as const, message: "validation" };
+  try {
+    await requireActor(params.tenantId);
+    const pricing = await getPosPricingLookups({
+      tenantId: params.tenantId,
+      customerId: parsed.data.customerId ?? null,
+      itemIds: parsed.data.lines.map((line) => line.itemId),
+    });
+    const { calculatedLines, summary } = calculatePosTotals(
+      buildPosResolvedLines({
+        lines: parsed.data.lines,
+        items: pricing.items,
+        taxes: pricing.taxes,
+        customer: pricing.customer,
+        customerItemPrices: pricing.customerItemPrices,
+        customerGroupItemPrices: pricing.customerGroupItemPrices,
+        discountRules: pricing.discountRules,
+        locale: parsed.data.locale,
+      }),
+    );
+    return {
+      status: "success" as const,
+      totals: { subtotal: summary.subtotal, discount: summary.discount, tax: summary.tax, total: summary.total },
+      lines: calculatedLines.map((line) => ({ unitPrice: line.unitPrice, lineTotal: line.lineTotal })),
+    };
+  } catch (error) {
+    return { status: "error" as const, message: error instanceof Error ? error.message : "preview-failed" };
   }
 }

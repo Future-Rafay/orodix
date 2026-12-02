@@ -455,3 +455,9 @@ export type SavePosDashboardLayoutValues = z.infer<
 export type PosTerminalFormValues = z.infer<typeof posTerminalFormSchema>;
 export type PosDashboardLayoutValues = PosDashboardLayoutSchema;
 export type PosLocale = Locale;
+
+export const previewPosCartSchema = z.object({
+  customerId: z.string().uuid().nullable().optional(),
+  locale: z.enum(["en", "de", "fr"]),
+  lines: z.array(posCartLineSchema).min(1),
+});
