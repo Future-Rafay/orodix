@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { completeOnboardingAction } from "@/features/tenant/actions/onboarding-actions";
 import { onboardingSchema, type OnboardingValues } from "@/features/tenant/schemas";
 import type { Locale } from "@/lib/i18n";
+import { FieldError } from "@/components/form/field-error";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -63,12 +64,14 @@ export function OnboardingForm({ initialValues }: OnboardingFormProps) {
               {t("companyName")}
             </label>
             <Input id="companyName" autoComplete="organization" {...form.register("companyName")} />
+            <FieldError message={form.formState.errors.companyName?.message} />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium" htmlFor="branchName">
               {t("branchName")}
             </label>
             <Input id="branchName" {...form.register("branchName")} />
+            <FieldError message={form.formState.errors.branchName?.message} />
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
@@ -76,12 +79,14 @@ export function OnboardingForm({ initialValues }: OnboardingFormProps) {
                 {t("country")}
               </label>
               <Input id="country" {...form.register("country")} />
+            <FieldError message={form.formState.errors.country?.message} />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor="defaultCurrency">
                 {t("defaultCurrency")}
               </label>
               <Input id="defaultCurrency" maxLength={3} {...form.register("defaultCurrency")} />
+            <FieldError message={form.formState.errors.defaultCurrency?.message} />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor="defaultLocale">

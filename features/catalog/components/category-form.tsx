@@ -10,6 +10,7 @@ import { categorySchema, type CategoryFormValues } from "@/features/catalog/sche
 import type { CatalogCategoryRecord } from "@/features/catalog/types";
 import type { ActionResult } from "@/features/_shared/types/action-result";
 import type { Locale } from "@/lib/i18n";
+import { FieldError } from "@/components/form/field-error";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -72,6 +73,7 @@ export function CategoryForm({ tenantId, currentUserId, currentUserEmail, catego
               {t("code")}
             </label>
             <Input id="code" {...form.register("code")} />
+            <FieldError message={form.formState.errors.code?.message} />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium" htmlFor="level">
@@ -107,6 +109,7 @@ export function CategoryForm({ tenantId, currentUserId, currentUserEmail, catego
                 {t(`name.${lang}`)}
               </label>
               <Input id={`name-${lang}`} {...form.register(`nameTranslations.${lang}`)} />
+              <FieldError message={form.formState.errors.nameTranslations?.[lang]?.message ?? form.formState.errors.nameTranslations?.message} />
             </div>
           ))}
           <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm md:col-span-2">
