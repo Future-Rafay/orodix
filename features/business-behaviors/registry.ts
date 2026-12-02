@@ -43,8 +43,8 @@ export function resolveBusinessBehaviorModules(
 ): BusinessBehaviorModule[] {
   const uniqueKeys = [...new Set(keys)];
   return uniqueKeys.flatMap((key) => {
-    const module = getBusinessBehaviorModule(key);
-    return module ? [module] : [];
+    const behaviorModule = getBusinessBehaviorModule(key);
+    return behaviorModule ? [behaviorModule] : [];
   });
 }
 
