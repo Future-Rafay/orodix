@@ -46,7 +46,7 @@ async function requireAuthenticatedActor() {
 function buildDraftInvoicePayload(
   tenantId: string,
   values: InvoiceDraftValues,
-  payload: Awaited<ReturnType<typeof buildInvoiceDraftPayload>>,
+  payload: DraftPayload,
 ) {
   return {
     tenant_id: tenantId,
@@ -72,6 +72,34 @@ function buildDraftInvoicePayload(
     total_amount: payload.summary.total,
     balance_amount: payload.summary.balance,
   };
+}
+
+type DraftPayload = Awaited<ReturnType<typeof buildInvoiceDraftPayload>>;
+
+// Single source for invoice_lines rows, so saved, created and duplicated invoices always store the same columns.
+function toLineRows(tenantId: string, invoiceId: string, payload: DraftPayload) {
+  return payload.snapshot.lines.map((line, index) => ({
+    tenant_id: tenantId,
+    invoice_id: invoiceId,
+    sort_order: index,
+    line_no: index + 1,
+    line_type: line.lineType,
+    item_id: line.itemId,
+    description: line.description,
+    quantity: line.quantity,
+    unit_snapshot: line.unitSnapshot,
+    unit_price: line.unitPrice,
+    discount_type: line.discountType,
+    discount_value: line.discountValue,
+    tax_profile_id: line.taxProfileId,
+    tax_rate: line.taxRate,
+    line_subtotal: payload.calculatedLines[index].lineSubtotal,
+    line_discount_amount: payload.calculatedLines[index].lineDiscountAmount,
+    line_tax_amount: payload.calculatedLines[index].lineTaxAmount,
+    line_total: payload.calculatedLines[index].lineTotal,
+    source_inventory_location_id: line.sourceInventoryLocationId ?? null,
+    metadata: line.metadata ?? {},
+  }));
 }
 
 export async function saveInvoiceDraftAction(params: {
@@ -117,28 +145,7 @@ export async function saveInvoiceDraftAction(params: {
       if (deleteError) return { status: "error", message: "save-failed" } satisfies ActionError;
 
       const { error: lineError } = await admin.from("invoice_lines").insert(
-        payload.snapshot.lines.map((line, index) => ({
-          tenant_id: params.tenantId,
-          invoice_id: params.invoiceId,
-          sort_order: index,
-          line_no: index + 1,
-          line_type: line.lineType,
-          item_id: line.itemId,
-          description: line.description,
-          quantity: line.quantity,
-          unit_snapshot: line.unitSnapshot,
-          unit_price: line.unitPrice,
-          discount_type: line.discountType,
-          discount_value: line.discountValue,
-          tax_profile_id: line.taxProfileId,
-          tax_rate: line.taxRate,
-          line_subtotal: payload.calculatedLines[index].lineSubtotal,
-          line_discount_amount: payload.calculatedLines[index].lineDiscountAmount,
-          line_tax_amount: payload.calculatedLines[index].lineTaxAmount,
-          line_total: payload.calculatedLines[index].lineTotal,
-          source_inventory_location_id: line.sourceInventoryLocationId ?? null,
-          metadata: line.metadata ?? {},
-        })),
+        toLineRows(params.tenantId, params.invoiceId, payload),
       );
       if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
 
@@ -154,28 +161,7 @@ export async function saveInvoiceDraftAction(params: {
     if (error || !created) return { status: "error", message: "save-failed" } satisfies ActionError;
 
     const { error: lineError } = await admin.from("invoice_lines").insert(
-      payload.snapshot.lines.map((line, index) => ({
-        tenant_id: params.tenantId,
-        invoice_id: created.id,
-        sort_order: index,
-        line_no: index + 1,
-        line_type: line.lineType,
-        item_id: line.itemId,
-        description: line.description,
-        quantity: line.quantity,
-        unit_snapshot: line.unitSnapshot,
-        unit_price: line.unitPrice,
-        discount_type: line.discountType,
-        discount_value: line.discountValue,
-        tax_profile_id: line.taxProfileId,
-        tax_rate: line.taxRate,
-        line_subtotal: payload.calculatedLines[index].lineSubtotal,
-        line_discount_amount: payload.calculatedLines[index].lineDiscountAmount,
-        line_tax_amount: payload.calculatedLines[index].lineTaxAmount,
-        line_total: payload.calculatedLines[index].lineTotal,
-        source_inventory_location_id: line.sourceInventoryLocationId ?? null,
-        metadata: line.metadata ?? {},
-      })),
+      toLineRows(params.tenantId, created.id, payload),
     );
     if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
 
@@ -481,28 +467,7 @@ export async function duplicateInvoiceAction(params: {
     }
 
     const { error: lineInsertError } = await admin.from("invoice_lines").insert(
-      payload.snapshot.lines.map((line, index) => ({
-        tenant_id: params.tenantId,
-        invoice_id: created.id,
-        sort_order: index,
-        line_no: index + 1,
-        line_type: line.lineType,
-        item_id: line.itemId,
-        description: line.description,
-        quantity: line.quantity,
-        unit_snapshot: line.unitSnapshot,
-        unit_price: line.unitPrice,
-        discount_type: line.discountType,
-        discount_value: line.discountValue,
-        tax_profile_id: line.taxProfileId,
-        tax_rate: line.taxRate,
-        line_subtotal: payload.calculatedLines[index].lineSubtotal,
-        line_discount_amount: payload.calculatedLines[index].lineDiscountAmount,
-        line_tax_amount: payload.calculatedLines[index].lineTaxAmount,
-        line_total: payload.calculatedLines[index].lineTotal,
-        source_inventory_location_id: line.sourceInventoryLocationId ?? null,
-        metadata: line.metadata ?? {},
-      })),
+      toLineRows(params.tenantId, created.id, payload),
     );
 
     if (lineInsertError) {
