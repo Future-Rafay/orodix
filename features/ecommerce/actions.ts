@@ -26,6 +26,7 @@ import {
   getPublicStorefrontByCode,
   getStorefrontById,
 } from "@/features/ecommerce/server/repository";
+import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
@@ -67,6 +68,7 @@ export async function createStorefrontAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/storefronts"));
   }
 
+  await requireTenantRole(tenantId, managerRoles);
   const admin = createSupabaseAdminClient();
   await admin.from("storefronts").insert({
     tenant_id: tenantId,
@@ -108,7 +110,12 @@ export async function updateStorefrontThemeAction(formData: FormData) {
   }
 
   const admin = createSupabaseAdminClient();
-  await admin.from("storefronts").update({ theme_config: parsed.data }).eq("id", storefrontId);
+  const { data: themeStorefront } = await admin.from("storefronts").select("tenant_id").eq("id", storefrontId).maybeSingle();
+  if (!themeStorefront) {
+    redirect(buildLocalePath(locale, "/storefronts"));
+  }
+  await requireTenantRole(themeStorefront.tenant_id, managerRoles);
+  await admin.from("storefronts").update({ theme_config: parsed.data }).eq("id", storefrontId).eq("tenant_id", themeStorefront.tenant_id);
   revalidatePath(buildLocalePath(locale, `/storefronts/${storefrontId}`));
   revalidatePath(buildLocalePath(locale, `/storefronts/${storefrontId}/theme`));
   redirect(buildLocalePath(locale, `/storefronts/${storefrontId}/theme`));
@@ -134,7 +141,19 @@ export async function publishStorefrontItemAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/storefronts"));
   }
 
+  await requireTenantRole(storefront.tenant_id, managerRoles);
   const admin = createSupabaseAdminClient();
+  // The item must belong to the same tenant, or one shop could publish another tenant's catalog.
+  const { data: ownItem } = await admin
+    .from("catalog_items")
+    .select("id")
+    .eq("id", parsed.data.itemId)
+    .eq("tenant_id", storefront.tenant_id)
+    .maybeSingle();
+  if (!ownItem) {
+    redirect(buildLocalePath(locale, `/storefronts/${parsed.data.storefrontId}/products`));
+  }
+
   const { data: existing } = await admin
     .from("storefront_item_publications")
     .select("id")
@@ -187,6 +206,10 @@ export async function saveStorefrontNavigationAction(formData: FormData) {
     redirect(buildLocalePath(locale, "/storefronts"));
   }
 
+  await requireTenantRole(tenantId, managerRoles);
+  if (!(await getStorefrontById(tenantId, parsed.data.storefrontId))) {
+    redirect(buildLocalePath(locale, "/storefronts"));
+  }
   const admin = createSupabaseAdminClient();
   const { data: inserted, error } = await admin
     .from("storefront_navigation_nodes")
@@ -335,16 +358,25 @@ export async function updateCartAction(formData: FormData) {
     redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
   }
 
+  const storefront = await getPublicStorefrontByCode(parsed.data.storefrontCode);
+  if (!storefront) {
+    redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
+  }
+  // Only lines in the shopper's own cart (from their cookie) may be changed.
+  const cart = await getOrCreateCart({ storefront, sessionKey: await getOrCreateCartSessionKey(parsed.data.storefrontCode), locale });
+
   const admin = createSupabaseAdminClient();
   for (const line of parsed.data.lines) {
     if (line.quantity <= 0) {
-      await admin.from("cart_lines").delete().eq("id", line.lineId);
+      await admin.from("cart_lines").delete().eq("id", line.lineId).eq("cart_id", cart.id);
     } else {
       const { data: existing } = await admin
         .from("cart_lines")
         .select("preview_unit_price, publication:storefront_item_publications(id, item:catalog_items(tax_profile_id))")
         .eq("id", line.lineId)
+        .eq("cart_id", cart.id)
         .maybeSingle();
+      if (!existing) continue;
 
       const publication = Array.isArray(existing?.publication) ? existing.publication[0] : existing?.publication;
       const item = Array.isArray(publication?.item) ? publication.item[0] : publication?.item;
@@ -375,12 +407,18 @@ export async function updateCartAction(formData: FormData) {
           preview_tax_amount: preview.lineTaxAmount,
           preview_line_total: preview.lineTotal,
         })
-        .eq("id", line.lineId);
+        .eq("id", line.lineId)
+        .eq("cart_id", cart.id);
     }
   }
 
   revalidatePath(buildLocalePath(locale, `/store/${parsed.data.storefrontCode}/cart`));
   redirect(buildLocalePath(locale, `/store/${parsed.data.storefrontCode}/cart`));
+}
+
+// The shipping fields are optional but always submitted as "": an all-empty address means "same as billing".
+function optionalAddress(fields: Record<string, FormDataEntryValue | null>) {
+  return Object.values(fields).some((value) => value?.toString().trim()) ? fields : undefined;
 }
 
 export async function createCheckoutSessionAction(formData: FormData) {
@@ -402,13 +440,13 @@ export async function createCheckoutSessionAction(formData: FormData) {
         city: formData.get("billingCity"),
         country: formData.get("billingCountry"),
       },
-      shippingAddress: {
+      shippingAddress: optionalAddress({
         line1: formData.get("shippingLine1"),
         line2: formData.get("shippingLine2"),
         postalCode: formData.get("shippingPostalCode"),
         city: formData.get("shippingCity"),
         country: formData.get("shippingCountry"),
-      },
+      }),
       orderNote: formData.get("orderNote"),
     },
   });
@@ -466,7 +504,6 @@ export async function createEcommerceOrderAction(formData: FormData) {
     locale,
     checkoutSessionId: formData.get("checkoutSessionId"),
     paymentProvider: formData.get("paymentProvider"),
-    paymentStatus: formData.get("paymentStatus"),
     providerReference: formData.get("providerReference"),
   });
 
@@ -476,7 +513,7 @@ export async function createEcommerceOrderAction(formData: FormData) {
 
   const storefront = await getPublicStorefrontByCode(parsed.data.storefrontCode);
   const checkoutSession = await getCheckoutSessionById(parsed.data.checkoutSessionId);
-  if (!storefront || !checkoutSession) {
+  if (!storefront || !checkoutSession || checkoutSession.storefront_id !== storefront.id) {
     redirect(buildLocalePath(locale, `/store/${storefrontCode}/checkout`));
   }
 
@@ -535,7 +572,8 @@ export async function createEcommerceOrderAction(formData: FormData) {
   const customerPayload = (checkoutSession.payload.customer ?? {}) as Record<string, unknown>;
   const paymentPayload = {
     provider: parsed.data.paymentProvider,
-    status: parsed.data.paymentStatus,
+    // Never trust a payment status from the browser: only a payment provider callback may mark an order paid.
+    status: "initiated",
     provider_reference: parsed.data.providerReference || null,
   };
 

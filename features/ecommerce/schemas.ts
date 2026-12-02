@@ -94,7 +94,6 @@ export const createEcommerceOrderSchema = z.object({
   locale: z.enum(["en", "de", "fr"]).default("en"),
   checkoutSessionId: z.string().uuid(),
   paymentProvider: z.string().trim().min(1).max(80),
-  paymentStatus: z.enum(["initiated", "authorized", "captured", "failed", "canceled"]).default("initiated"),
   providerReference: z.string().trim().max(160).optional().default(""),
 });
 

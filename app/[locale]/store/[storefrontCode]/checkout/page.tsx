@@ -88,7 +88,6 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
                   <input type="hidden" name="checkoutSessionId" value={session} />
                   <Input name="paymentProvider" defaultValue="manual_invoice" />
                   <Input name="providerReference" placeholder={t("fields.providerReference")} />
-                  <input type="hidden" name="paymentStatus" value="initiated" />
                   <Button type="submit" size="lg">{t("placeOrder")}</Button>
                 </form>
               ) : (
