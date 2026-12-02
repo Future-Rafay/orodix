@@ -1,6 +1,7 @@
 import { cache } from "react";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ilikeValue } from "@/lib/postgrest";
 import type { BranchSummary } from "@/features/tenant/types";
 import type { ItemRecord } from "@/features/catalog/types";
 import type {
@@ -86,7 +87,7 @@ export async function listInventoryLocations(params: {
 
   if (params.search?.trim()) {
     const term = params.search.trim();
-    query = query.or(`code.ilike.%${term}%,name.ilike.%${term}%,description.ilike.%${term}%`);
+    query = query.or(`code.ilike.${ilikeValue(term)},name.ilike.${ilikeValue(term)},description.ilike.${ilikeValue(term)}`);
   }
 
   const { data, error } = await query;
@@ -124,7 +125,7 @@ export async function listInventoryAdjustments(params: {
 
   if (params.search?.trim()) {
     const term = params.search.trim();
-    query = query.or(`metadata->>reason.ilike.%${term}%,unit_snapshot.ilike.%${term}%`);
+    query = query.or(`metadata->>reason.ilike.${ilikeValue(term)},unit_snapshot.ilike.${ilikeValue(term)}`);
   }
 
   const { data, error } = await query;

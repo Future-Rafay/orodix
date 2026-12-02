@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ilikeValue } from "@/lib/postgrest";
 import type { ItemRecord } from "@/features/catalog/types";
 import type { ProductGroupItemRecord, ProductGroupRecord } from "@/features/ecommerce/types";
 
@@ -24,7 +25,7 @@ export async function listProductGroups(params: {
 
   if (params.search?.trim()) {
     const term = params.search.trim();
-    query = query.or(`code.ilike.%${term}%,name.ilike.%${term}%`);
+    query = query.or(`code.ilike.${ilikeValue(term)},name.ilike.${ilikeValue(term)}`);
   }
 
   const { data, error } = await query;

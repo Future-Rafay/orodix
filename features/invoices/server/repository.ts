@@ -1,6 +1,7 @@
 import { cache } from "react";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ilikeValue } from "@/lib/postgrest";
 import type { CustomerRecord } from "@/features/customers/types";
 import type {
   ActivityLogRecord,
@@ -208,7 +209,7 @@ export async function listInvoices(params: {
   if (params.search?.trim()) {
     const term = params.search.trim();
     query = query.or(
-      `document_number.ilike.%${term}%,reference_number.ilike.%${term}%`,
+      `document_number.ilike.${ilikeValue(term)},reference_number.ilike.${ilikeValue(term)}`,
     );
   }
 

@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ilikeValue } from "@/lib/postgrest";
 import type {
   CustomerGroupItemPriceRecord,
   CustomerGroupRecord,
@@ -82,7 +83,7 @@ export async function listCustomers(params: {
   if (params.search?.trim()) {
     const term = params.search.trim();
     query = query.or(
-      `customer_code.ilike.%${term}%,display_name.ilike.%${term}%,legal_name.ilike.%${term}%,email.ilike.%${term}%,phone.ilike.%${term}%`,
+      `customer_code.ilike.${ilikeValue(term)},display_name.ilike.${ilikeValue(term)},legal_name.ilike.${ilikeValue(term)},email.ilike.${ilikeValue(term)},phone.ilike.${ilikeValue(term)}`,
     );
   }
 
@@ -184,7 +185,7 @@ export async function listPaymentTerms(params: {
 
   if (params.search?.trim()) {
     const term = params.search.trim();
-    query = query.or(`name.ilike.%${term}%,description.ilike.%${term}%`);
+    query = query.or(`name.ilike.${ilikeValue(term)},description.ilike.${ilikeValue(term)}`);
   }
 
   const { data, error } = await query;

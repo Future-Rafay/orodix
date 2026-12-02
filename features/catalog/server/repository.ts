@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getItemSearchScore } from "@/features/catalog/display";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ilikeValue } from "@/lib/postgrest";
 import type { TaxProfileRecord, CatalogCategoryRecord, ItemRecord } from "@/features/catalog/types";
 import type { PaymentTermRecord, CustomerGroupRecord } from "@/features/customers/types";
 
@@ -158,7 +159,7 @@ export async function listTaxProfiles(params: {
 
   if (params.search?.trim()) {
     const term = params.search.trim();
-    query = query.or(`name.ilike.%${term}%,code.ilike.%${term}%`);
+    query = query.or(`name.ilike.${ilikeValue(term)},code.ilike.${ilikeValue(term)}`);
   }
 
   const { data, error } = await query;
@@ -235,7 +236,7 @@ export async function listItems(params: {
     const term = params.search.trim();
     const localeKey = params.locale;
     query = query.or(
-      `sku.ilike.%${term}%,barcode.ilike.%${term}%,name_translations->>${localeKey}.ilike.%${term}%,name_translations->>en.ilike.%${term}%,name_translations->>de.ilike.%${term}%,name_translations->>fr.ilike.%${term}%`,
+      `sku.ilike.${ilikeValue(term)},barcode.ilike.${ilikeValue(term)},name_translations->>${localeKey}.ilike.${ilikeValue(term)},name_translations->>en.ilike.${ilikeValue(term)},name_translations->>de.ilike.${ilikeValue(term)},name_translations->>fr.ilike.${ilikeValue(term)}`,
     );
   }
 
