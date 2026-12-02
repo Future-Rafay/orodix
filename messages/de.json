@@ -35,8 +35,8 @@
         "confirmation-required": "Ihr Konto wurde erstellt. Bestätigen Sie Ihre E-Mail, falls Ihr Supabase-Projekt eine Verifizierung verlangt.",
         "recovery-sent": "Anweisungen zur Passwortwiederherstellung wurden an Ihre E-Mail-Adresse gesendet.",
         "invalid-credentials": "E-Mail oder Passwort sind nicht korrekt.",
-        "email-not-confirmed": "Best?tigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
-        "email-in-use": "F?r diese E-Mail-Adresse existiert bereits ein Konto.",
+        "email-not-confirmed": "Bestätigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
+        "email-in-use": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
         "forbidden": "Melden Sie sich an, um fortzufahren.",
         "already-onboarded": "Dieser Benutzer hat bereits eine aktive Mandantenmitgliedschaft.",
         "onboarding-failed": "Der Arbeitsbereich konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
@@ -65,9 +65,9 @@
       "title": "Mandanten-Arbeitsbereich anlegen",
       "description": "Registrieren Sie Ihr Firmenkonto und richten Sie den ersten Mandanten, die Mitgliedschaft und die Standardfiliale ein.",
       "form": {
-        "fullName": "Vollst?ndiger Name",
+        "fullName": "Vollständiger Name",
         "fullNamePlaceholder": "Alex Morgan",
-        "fullNameError": "Geben Sie Ihren vollst?ndigen Namen ein.",
+        "fullNameError": "Geben Sie Ihren vollständigen Namen ein.",
         "companyName": "Firmenname",
         "companyNamePlaceholder": "Alpine Retail Group",
         "companyNameError": "Geben Sie einen Firmennamen ein.",
@@ -1225,6 +1225,7 @@
       "messages": {
         "validation": "Prufen Sie die erforderlichen Firmendaten und versuchen Sie es erneut.",
         "save-failed": "Die Firmeneinstellungen konnten nicht gespeichert werden.",
+        "forbidden": "Nur Inhaber und Admins können die Firmeneinstellungen ändern.",
         "saved": "Firmeneinstellungen gespeichert."
       }
     }
@@ -1237,17 +1238,17 @@
   "Onboarding": {
     "eyebrow": "Ersteinrichtung",
     "title": "Ersten Arbeitsbereich erstellen",
-    "description": "Schlie?en Sie die Mandanteneinrichtung ab, bevor Sie ins Dashboard wechseln.",
+    "description": "Schliessen Sie die Mandanteneinrichtung ab, bevor Sie ins Dashboard wechseln.",
     "form": {
       "companyName": "Rechtlicher Firmenname",
       "branchName": "Name der ersten Filiale",
       "country": "Land",
-      "defaultCurrency": "Standardw?hrung",
+      "defaultCurrency": "Standardwährung",
       "defaultLocale": "Standardsprache",
       "localeOptions": {
         "en": "Englisch",
         "de": "Deutsch",
-        "fr": "Franz?sisch"
+        "fr": "Französisch"
       },
       "submit": "Arbeitsbereich erstellen",
       "submitting": "Arbeitsbereich wird erstellt..."

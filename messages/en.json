@@ -1288,6 +1288,7 @@
       "messages": {
         "validation": "Review the required company fields and try again.",
         "save-failed": "The company settings could not be saved.",
+        "forbidden": "Only owners and admins can change company settings.",
         "saved": "Company settings saved."
       }
     }

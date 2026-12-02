@@ -1,6 +1,6 @@
 {
   "Shell": {
-    "sidebarDescription": "GÃ©rez la facturation, le catalogue, la clientÃ¨le et les opÃ©rations de succursale depuis un espace unifiÃ©.",
+    "sidebarDescription": "Gérez la facturation, le catalogue, la clientèle et les opérations de succursale depuis un espace unifié.",
     "workspace": "Espace actif",
     "workspaceName": "Alpine Retail Group",
     "branch": "Succursale",
@@ -13,15 +13,15 @@
     "options": {
       "en": "English",
       "de": "Deutsch",
-      "fr": "FranÃ§ais"
+      "fr": "Français"
     }
   },
   "AuthLayout": {
     "eyebrow": "Orodix Suite",
-    "title": "Une plateforme pour la facturation, le stock, le POS et les opÃ©rations commerciales.",
-    "description": "Les flux multilingues, les opÃ©rations par succursale et le contrÃ´le dâ€™accÃ¨s sÃ»r pour chaque tenant sont intÃ©grÃ©s dÃ¨s la base.",
-    "panelOne": "Les documents Ã©mis restent historiquement exacts grÃ¢ce au rendu par instantanÃ©.",
-    "panelTwo": "Le stock reste fondÃ© sur un ledger afin que chaque mouvement soit traÃ§able.",
+    "title": "Une plateforme pour la facturation, le stock, le POS et les opérations commerciales.",
+    "description": "Les flux multilingues, les opérations par succursale et le contrôle d’accès sûr pour chaque tenant sont intégrés dès la base.",
+    "panelOne": "Les documents émis restent historiquement exacts grâce au rendu par instantané.",
+    "panelTwo": "Le stock reste fondé sur un ledger afin que chaque mouvement soit traçable.",
     "links": {
       "login": "Connexion",
       "register": "Inscription"
@@ -30,98 +30,98 @@
   "Auth": {
     "common": {
       "messages": {
-        "validation": "VÃ©rifiez les champs mis en Ã©vidence puis rÃ©essayez.",
-        "missing-user": "Le compte nâ€™a pas pu Ãªtre initialisÃ©. Veuillez rÃ©essayer.",
-        "confirmation-required": "Votre compte a Ã©tÃ© crÃ©Ã©. Confirmez votre e-mail si votre projet Supabase exige une vÃ©rification.",
-        "recovery-sent": "Les instructions de rÃ©cupÃ©ration du mot de passe ont Ã©tÃ© envoyÃ©es Ã  votre adresse e-mail.",
+        "validation": "Vérifiez les champs mis en évidence puis réessayez.",
+        "missing-user": "Le compte n’a pas pu être initialisé. Veuillez réessayer.",
+        "confirmation-required": "Votre compte a été créé. Confirmez votre e-mail si votre projet Supabase exige une vérification.",
+        "recovery-sent": "Les instructions de récupération du mot de passe ont été envoyées à votre adresse e-mail.",
         "invalid-credentials": "L'e-mail ou le mot de passe est incorrect.",
         "email-not-confirmed": "Confirmez votre adresse e-mail avant de vous connecter.",
-        "email-in-use": "Un compte existe d?j? pour cette adresse e-mail.",
+        "email-in-use": "Un compte existe déjà pour cette adresse e-mail.",
         "forbidden": "Connectez-vous pour continuer.",
-        "already-onboarded": "Cet utilisateur a d?j? une adh?sion tenant active.",
-        "onboarding-failed": "L'espace de travail n'a pas pu ?tre cr??. Veuillez r?essayer."
+        "already-onboarded": "Cet utilisateur a déjà une adhésion tenant active.",
+        "onboarding-failed": "L'espace de travail n'a pas pu être créé. Veuillez réessayer."
       }
     },
     "login": {
-      "eyebrow": "AccÃ¨s",
-      "title": "Se connecter Ã  lâ€™espace de travail",
-      "description": "Utilisez votre compte dâ€™entreprise pour accÃ©der au tableau de bord opÃ©rationnel multilingue.",
+      "eyebrow": "Accès",
+      "title": "Se connecter à l’espace de travail",
+      "description": "Utilisez votre compte d’entreprise pour accéder au tableau de bord opérationnel multilingue.",
       "form": {
         "email": "E-mail professionnel",
         "emailPlaceholder": "nom@entreprise.ch",
         "emailError": "Saisissez une adresse e-mail professionnelle valide.",
         "password": "Mot de passe",
         "passwordPlaceholder": "Saisissez votre mot de passe",
-        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
-        "forgotLink": "Mot de passe oubliÃ© ?",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractères.",
+        "forgotLink": "Mot de passe oublié ?",
         "submit": "Se connecter",
         "submitting": "Connexion en cours...",
         "footer": "Pas encore de compte ?",
-        "registerLink": "CrÃ©er un espace"
+        "registerLink": "Créer un espace"
       }
     },
     "register": {
       "eyebrow": "Onboarding",
-      "title": "CrÃ©er lâ€™espace tenant",
-      "description": "Enregistrez le compte de votre sociÃ©tÃ© et provisionnez le tenant initial, lâ€™adhÃ©sion et la succursale par dÃ©faut.",
+      "title": "Créer l’espace tenant",
+      "description": "Enregistrez le compte de votre société et provisionnez le tenant initial, l’adhésion et la succursale par défaut.",
       "form": {
         "fullName": "Nom complet",
         "fullNamePlaceholder": "Alex Morgan",
         "fullNameError": "Saisissez votre nom complet.",
-        "companyName": "Nom de la sociÃ©tÃ©",
+        "companyName": "Nom de la société",
         "companyNamePlaceholder": "Alpine Retail Group",
-        "companyNameError": "Saisissez un nom de sociÃ©tÃ©.",
+        "companyNameError": "Saisissez un nom de société.",
         "email": "E-mail professionnel",
         "emailPlaceholder": "nom@entreprise.ch",
         "emailError": "Saisissez une adresse e-mail professionnelle valide.",
         "password": "Mot de passe",
-        "passwordPlaceholder": "CrÃ©ez un mot de passe",
-        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
+        "passwordPlaceholder": "Créez un mot de passe",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractères.",
         "confirmPassword": "Confirmer le mot de passe",
-        "confirmPasswordPlaceholder": "RÃ©pÃ©tez le mot de passe",
+        "confirmPasswordPlaceholder": "Répétez le mot de passe",
         "confirmPasswordError": "Les mots de passe doivent correspondre.",
-        "submit": "CrÃ©er lâ€™espace",
-        "submitting": "CrÃ©ation de lâ€™espace...",
-        "footer": "Vous avez dÃ©jÃ  un compte ?",
+        "submit": "Créer l’espace",
+        "submitting": "Création de l’espace...",
+        "footer": "Vous avez déjà un compte ?",
         "loginLink": "Se connecter"
       }
     },
     "forgotPassword": {
-      "eyebrow": "RÃ©cupÃ©ration",
-      "title": "RÃ©initialiser le mot de passe",
-      "description": "Demandez un lien sÃ©curisÃ© de rÃ©cupÃ©ration pour votre compte dâ€™espace de travail.",
+      "eyebrow": "Récupération",
+      "title": "Réinitialiser le mot de passe",
+      "description": "Demandez un lien sécurisé de récupération pour votre compte d’espace de travail.",
       "form": {
         "email": "E-mail professionnel",
         "emailPlaceholder": "nom@entreprise.ch",
         "emailError": "Saisissez une adresse e-mail professionnelle valide.",
         "submit": "Envoyer le lien",
         "submitting": "Envoi du lien...",
-        "backToLogin": "Retour Ã  la connexion"
+        "backToLogin": "Retour à la connexion"
       }
     },
     "resetPassword": {
-      "eyebrow": "SÃ©curitÃ©",
+      "eyebrow": "Sécurité",
       "title": "Choisir un nouveau mot de passe",
-      "description": "DÃ©finissez un nouveau mot de passe aprÃ¨s la vÃ©rification de rÃ©cupÃ©ration.",
+      "description": "Définissez un nouveau mot de passe après la vérification de récupération.",
       "form": {
         "password": "Nouveau mot de passe",
         "passwordPlaceholder": "Saisissez un nouveau mot de passe",
-        "passwordError": "Le mot de passe doit contenir au moins 8 caractÃ¨res.",
+        "passwordError": "Le mot de passe doit contenir au moins 8 caractères.",
         "confirmPassword": "Confirmer le nouveau mot de passe",
-        "confirmPasswordPlaceholder": "RÃ©pÃ©tez le nouveau mot de passe",
+        "confirmPasswordPlaceholder": "Répétez le nouveau mot de passe",
         "confirmPasswordError": "Les mots de passe doivent correspondre.",
-        "submit": "Mettre Ã  jour le mot de passe",
-        "submitting": "Mise Ã  jour du mot de passe..."
+        "submit": "Mettre à jour le mot de passe",
+        "submitting": "Mise à jour du mot de passe..."
       }
     }
   },
   "Dashboard": {
-    "title": "Vue opÃ©rationnelle",
-    "description": "Suivez le pipeline de revenus, les relances en retard et lâ€™activitÃ© des succursales.",
+    "title": "Vue opérationnelle",
+    "description": "Suivez le pipeline de revenus, les relances en retard et l’activité des succursales.",
     "status": "Espace actif",
     "pipeline": {
       "title": "Pipeline des factures",
-      "description": "Volume actuel par Ã©tape opÃ©rationnelle.",
+      "description": "Volume actuel par étape opérationnelle.",
       "drafts": "Brouillons",
       "awaiting": "En attente de paiement",
       "overdue": "En retard"
@@ -160,7 +160,7 @@
       "customers": "Clients",
       "inventory": "Stock",
       "reports": "Rapports",
-      "settings": "ParamÃ¨tres",
+      "settings": "Paramètres",
       "subscription": "Abonnement"
     },
     "dashboard": {
@@ -197,11 +197,11 @@
       "tax": "Taxes"
     },
     "settings": {
-      "company": "SociÃ©tÃ©",
+      "company": "Société",
       "branches": "Succursales",
       "taxes": "Taxes",
       "paymentTerms": "Conditions de paiement",
-      "templates": "ModÃ¨les",
+      "templates": "Modèles",
       "usersRoles": "Utilisateurs & roles",
       "languages": "Langues",
       "emailSettings": "Parametres e-mail",
@@ -217,10 +217,10 @@
   "Status": {
     "active": "Actif",
     "draft": "Brouillon",
-    "paid": "PayÃ©",
+    "paid": "Payé",
     "warning": "Attention requise",
     "info": "Information",
-    "error": "ProblÃ¨me"
+    "error": "Problème"
   },
   "Invoices": {
     "common": {
@@ -908,102 +908,102 @@
   },
   "Stub": {
     "invoices": {
-      "description": "CrÃ©er des brouillons, Ã©mettre des factures et prÃ©parer des flux de paiement multilingues.",
-      "action": "CrÃ©er une facture",
+      "description": "Créer des brouillons, émettre des factures et préparer des flux de paiement multilingues.",
+      "action": "Créer une facture",
       "emptyTitle": "Aucune facture",
-      "emptyDescription": "CrÃ©ez le premier brouillon de facture pour ce tenant et dÃ©marrez le flux dâ€™Ã©mission.",
+      "emptyDescription": "Créez le premier brouillon de facture pour ce tenant et démarrez le flux d’émission.",
       "search": "Rechercher des factures"
     },
     "payments": {
-      "description": "ContrÃ´lez les paiements entrants, les affectations et les synthÃ¨ses par succursale.",
+      "description": "Contrôlez les paiements entrants, les affectations et les synthèses par succursale.",
       "action": "Enregistrer un paiement",
-      "emptyTitle": "Aucun paiement enregistrÃ©",
-      "emptyDescription": "Les paiements apparaÃ®tront ici dÃ¨s que les affectations et les imports seront connectÃ©s.",
+      "emptyTitle": "Aucun paiement enregistré",
+      "emptyDescription": "Les paiements apparaîtront ici dès que les affectations et les imports seront connectés.",
       "search": "Rechercher des paiements"
     },
     "reminders": {
-      "description": "PrÃ©parez les relances et surveillez les soldes en retard avant lâ€™automatisation.",
-      "action": "CrÃ©er une campagne de relance",
-      "emptyTitle": "Aucune relance gÃ©nÃ©rÃ©e",
-      "emptyDescription": "Les dossiers en retard apparaÃ®tront ici une fois les politiques configurÃ©es.",
+      "description": "Préparez les relances et surveillez les soldes en retard avant l’automatisation.",
+      "action": "Créer une campagne de relance",
+      "emptyTitle": "Aucune relance générée",
+      "emptyDescription": "Les dossiers en retard apparaîtront ici une fois les politiques configurées.",
       "search": "Rechercher des relances"
     },
     "items": {
-      "description": "GÃ©rez les articles, traductions, prix et comportements liÃ©s au stock.",
+      "description": "Gérez les articles, traductions, prix et comportements liés au stock.",
       "action": "Ajouter un article",
       "emptyTitle": "Aucun article",
-      "emptyDescription": "Ajoutez le premier article vendable pour la facturation, le POS et lâ€™eCommerce.",
+      "emptyDescription": "Ajoutez le premier article vendable pour la facturation, le POS et l’eCommerce.",
       "search": "Rechercher des articles"
     },
     "categories": {
       "description": "Structurez le catalogue pour les factures, le POS et la vitrine en ligne.",
-      "action": "Ajouter une catÃ©gorie",
-      "emptyTitle": "Aucune catÃ©gorie configurÃ©e",
-      "emptyDescription": "CrÃ©ez des catÃ©gories pour organiser le catalogue multilingue.",
-      "search": "Rechercher des catÃ©gories"
+      "action": "Ajouter une catégorie",
+      "emptyTitle": "Aucune catégorie configurée",
+      "emptyDescription": "Créez des catégories pour organiser le catalogue multilingue.",
+      "search": "Rechercher des catégories"
     },
     "customers": {
-      "description": "Conservez les profils de facturation, les prÃ©fÃ©rences de langue et les modalitÃ©s client.",
+      "description": "Conservez les profils de facturation, les préférences de langue et les modalités client.",
       "action": "Ajouter un client",
       "emptyTitle": "Aucun client",
       "emptyDescription": "Les fiches client alimenteront la livraison des factures et les relances.",
       "search": "Rechercher des clients"
     },
     "inventory": {
-      "description": "Examinez les mouvements de stock, les signaux dâ€™alerte et lâ€™attribution par canal.",
+      "description": "Examinez les mouvements de stock, les signaux d’alerte et l’attribution par canal.",
       "action": "Enregistrer un mouvement",
       "emptyTitle": "Aucun mouvement de stock",
-      "emptyDescription": "Les mouvements basÃ©s sur un ledger apparaÃ®tront ici lorsque les flux seront connectÃ©s.",
+      "emptyDescription": "Les mouvements basés sur un ledger apparaîtront ici lorsque les flux seront connectés.",
       "search": "Rechercher dans le stock"
     },
     "reports": {
-      "description": "Suivez les ventes, lâ€™encaissement et la performance des succursales avec une base localisÃ©e.",
-      "action": "CrÃ©er un rapport",
-      "emptyTitle": "Aucun rapport crÃ©Ã©",
-      "emptyDescription": "Les rapports opÃ©rationnels enregistrÃ©s apparaÃ®tront ici quand lâ€™analytique sera reliÃ©e.",
+      "description": "Suivez les ventes, l’encaissement et la performance des succursales avec une base localisée.",
+      "action": "Créer un rapport",
+      "emptyTitle": "Aucun rapport créé",
+      "emptyDescription": "Les rapports opérationnels enregistrés apparaîtront ici quand l’analytique sera reliée.",
       "search": "Rechercher des rapports"
     },
     "company": {
-      "description": "GÃ©rez le profil central du tenant, les paramÃ¨tres de facturation et lâ€™identitÃ© documentaire.",
-      "action": "Mettre Ã  jour la sociÃ©tÃ©",
-      "emptyTitle": "ParamÃ¨tres sociÃ©tÃ© en attente",
-      "emptyDescription": "ComplÃ©tez les informations sociÃ©tÃ© pour activer une facturation conforme.",
-      "search": "Rechercher dans les paramÃ¨tres sociÃ©tÃ©"
+      "description": "Gérez le profil central du tenant, les paramètres de facturation et l’identité documentaire.",
+      "action": "Mettre à jour la société",
+      "emptyTitle": "Paramètres société en attente",
+      "emptyDescription": "Complétez les informations société pour activer une facturation conforme.",
+      "search": "Rechercher dans les paramètres société"
     },
     "branches": {
       "description": "Configurez les succursales pour le POS, la facturation, le stock et les rapports.",
       "action": "Ajouter une succursale",
-      "emptyTitle": "Aucune succursale configurÃ©e",
-      "emptyDescription": "CrÃ©ez des succursales pour sÃ©parer les opÃ©rations et conserver lâ€™attribution des sources.",
+      "emptyTitle": "Aucune succursale configurée",
+      "emptyDescription": "Créez des succursales pour séparer les opérations et conserver l’attribution des sources.",
       "search": "Rechercher des succursales"
     },
     "taxes": {
-      "description": "GÃ©rez les profils et taux de taxes pour les documents multilingues et les futurs canaux.",
+      "description": "Gérez les profils et taux de taxes pour les documents multilingues et les futurs canaux.",
       "action": "Ajouter un profil fiscal",
-      "emptyTitle": "Aucun profil fiscal configurÃ©",
-      "emptyDescription": "Ajoutez les rÃ¨gles fiscales avant dâ€™Ã©mettre des documents commerciaux.",
+      "emptyTitle": "Aucun profil fiscal configuré",
+      "emptyDescription": "Ajoutez les règles fiscales avant d’émettre des documents commerciaux.",
       "search": "Rechercher des taxes"
     },
     "paymentTerms": {
-      "description": "DÃ©finissez les Ã©chÃ©ances de paiement et le calendrier des relances.",
+      "description": "Définissez les échéances de paiement et le calendrier des relances.",
       "action": "Ajouter une condition de paiement",
       "emptyTitle": "Aucune condition de paiement",
-      "emptyDescription": "CrÃ©ez des conditions rÃ©utilisables pour standardiser les flux de facturation.",
+      "emptyDescription": "Créez des conditions réutilisables pour standardiser les flux de facturation.",
       "search": "Rechercher des conditions de paiement"
     },
     "templates": {
-      "description": "Choisissez des modÃ¨les guidÃ©s par schÃ©ma pour les factures et futures relances.",
-      "action": "CrÃ©er un modÃ¨le",
-      "emptyTitle": "Aucun modÃ¨le configurÃ©",
-      "emptyDescription": "Les modÃ¨les documentaires apparaÃ®tront ici lorsque les modules de mise en page seront branchÃ©s.",
-      "search": "Rechercher des modÃ¨les"
+      "description": "Choisissez des modèles guidés par schéma pour les factures et futures relances.",
+      "action": "Créer un modèle",
+      "emptyTitle": "Aucun modèle configuré",
+      "emptyDescription": "Les modèles documentaires apparaîtront ici lorsque les modules de mise en page seront branchés.",
+      "search": "Rechercher des modèles"
     },
     "subscription": {
       "description": "Suivez les limites du plan, les droits par succursale et la consommation fonctionnelle.",
       "action": "Consulter le plan",
       "emptyTitle": "Vue abonnement indisponible",
-      "emptyDescription": "Les dÃ©tails de plan et dâ€™usage apparaÃ®tront ici une fois la facturation intÃ©grÃ©e.",
-      "search": "Rechercher dans lâ€™abonnement"
+      "emptyDescription": "Les détails de plan et d’usage apparaîtront ici une fois la facturation intégrée.",
+      "search": "Rechercher dans l’abonnement"
     },
     "taxProfiles": {
       "description": "Gerez les profils fiscaux reutilisables pour les documents et rapports.",
@@ -1225,32 +1225,33 @@
       "messages": {
         "validation": "Verifiez les champs obligatoires de l'entreprise puis reessayez.",
         "save-failed": "Les reglages de l'entreprise n'ont pas pu etre enregistres.",
+        "forbidden": "Seuls les propriétaires et les admins peuvent modifier les réglages de l'entreprise.",
         "saved": "Reglages de l'entreprise enregistres."
       }
     }
   },
   "NotFound": {
     "title": "Page introuvable",
-    "description": "La route demandÃ©e nâ€™existe pas dans lâ€™espace de travail actuel.",
+    "description": "La route demandée n’existe pas dans l’espace de travail actuel.",
     "action": "Retour au dashboard"
   },
   "Onboarding": {
     "eyebrow": "Configuration initiale",
-    "title": "Cr?er votre premier espace",
+    "title": "Créer votre premier espace",
     "description": "Terminez la configuration du tenant avant d'ouvrir le tableau de bord.",
     "form": {
       "companyName": "Raison sociale",
-      "branchName": "Nom de la premi?re succursale",
+      "branchName": "Nom de la première succursale",
       "country": "Pays",
-      "defaultCurrency": "Devise par d?faut",
-      "defaultLocale": "Langue par d?faut",
+      "defaultCurrency": "Devise par défaut",
+      "defaultLocale": "Langue par défaut",
       "localeOptions": {
         "en": "Anglais",
         "de": "Allemand",
-        "fr": "Fran?ais"
+        "fr": "Français"
       },
-      "submit": "Cr?er l'espace",
-      "submitting": "Cr?ation de l'espace..."
+      "submit": "Créer l'espace",
+      "submitting": "Création de l'espace..."
     }
   }
 }

@@ -7,7 +7,8 @@
       "customers": "Kundschaft",
       "inventory": "Lager",
       "reports": "Berichte",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "operations": "Betrieb"
     },
     "dashboard": "Dashboard",
     "sales": {
@@ -29,6 +30,15 @@
       "paymentTerms": "Zahlungsbedingungen",
       "templates": "Vorlagen",
       "subscription": "Abonnement"
+    },
+    "operations": {
+      "overview": "Übersicht",
+      "fulfillment": "Auftragsabwicklung",
+      "reservations": "Reservierungen",
+      "transfers": "Umlagerungen",
+      "returns": "Retouren",
+      "promotions": "Aktionen",
+      "notifications": "Benachrichtigungen"
     }
   }
 }

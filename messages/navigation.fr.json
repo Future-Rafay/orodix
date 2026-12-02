@@ -7,7 +7,8 @@
       "customers": "Clients",
       "inventory": "Stock",
       "reports": "Rapports",
-      "settings": "Parametres"
+      "settings": "Parametres",
+      "operations": "Opérations"
     },
     "dashboard": "Dashboard",
     "sales": {
@@ -29,6 +30,15 @@
       "paymentTerms": "Conditions de paiement",
       "templates": "Modeles",
       "subscription": "Abonnement"
+    },
+    "operations": {
+      "overview": "Vue d’ensemble",
+      "fulfillment": "Préparation des commandes",
+      "reservations": "Réservations",
+      "transfers": "Transferts",
+      "returns": "Retours",
+      "promotions": "Promotions",
+      "notifications": "Notifications"
     }
   }
 }
