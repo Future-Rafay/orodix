@@ -8,6 +8,7 @@ import type {
   TaxMode,
 } from "@/features/invoices/types";
 import type { Locale } from "@/lib/i18n";
+import { todayIn } from "@/lib/dates";
 
 export type PricingPriorityInput = {
   manualUnitPrice?: boolean;
@@ -81,7 +82,7 @@ export function deriveInvoiceStatus(input: {
   dueDate: string;
   today?: string;
 }) {
-  const today = input.today ?? new Date().toISOString().slice(0, 10);
+  const today = input.today ?? todayIn();
   const balanceAmount = roundMoney(
     typeof input.balanceAmount === "number" ? input.balanceAmount : input.totalAmount - input.paidAmount,
   );

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { todayIn } from "@/lib/dates";
 
 type PaymentFormProps = {
   tenantId: string;
@@ -28,7 +29,7 @@ export function PaymentForm({ tenantId, invoiceId }: PaymentFormProps) {
   const form = useForm<PaymentFormValues>({
     resolver: zodResolver(paymentSchema),
     defaultValues: {
-      paymentDate: new Date().toISOString().slice(0, 10),
+      paymentDate: todayIn(),
       method: "bank_transfer",
       amount: 0,
       reference: "",

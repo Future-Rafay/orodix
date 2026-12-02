@@ -4,6 +4,7 @@ import {
   resolveReminderLocale,
 } from "@/features/invoices/server/engine";
 import type { InvoiceStatus } from "@/features/invoices/types";
+import { todayIn } from "@/lib/dates";
 
 type ReminderEligibilityInput = {
   status: InvoiceStatus;
@@ -59,7 +60,7 @@ export function canSendReminder(input: ReminderEligibilityInput) {
   }
 
   if (input.lastReminderAt) {
-    const today = input.today ?? new Date().toISOString().slice(0, 10);
+    const today = input.today ?? todayIn();
     const nextEligibleDate = getNextReminderEligibleDate(input.lastReminderAt, input.intervalDays);
 
     if (toDateOnly(today) < toDateOnly(nextEligibleDate)) {

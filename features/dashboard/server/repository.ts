@@ -3,6 +3,7 @@ import "server-only";
 import { countLowStock, summarizeInvoices, type DashboardInvoiceRow } from "@/features/dashboard/server/summary";
 import { getStockOnHand } from "@/features/inventory/server/repository";
 import type { InvoiceStatus } from "@/features/invoices/types";
+import { todayIn } from "@/lib/dates";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type RecentInvoice = {
@@ -18,7 +19,7 @@ export type RecentInvoice = {
 
 export async function getDashboardSummary(tenantId: string) {
   const supabase = await createSupabaseServerClient();
-  const monthStart = new Date().toISOString().slice(0, 8) + "01";
+  const monthStart = todayIn().slice(0, 8) + "01";
 
   // shortcut: pulls every invoice's 4 summary columns and sums in Node; move to a SQL aggregate RPC once a tenant has tens of thousands of invoices.
   const [tenant, invoices, payments, recent, stock] = await Promise.all([

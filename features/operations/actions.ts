@@ -26,6 +26,7 @@ import { managerRoles, memberRoles, requireTenantRole } from "@/features/_shared
 import { buildLocalePath } from "@/lib/auth/paths";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Locale } from "@/lib/i18n";
+import { todayIn } from "@/lib/dates";
 
 async function logActivity(params: {
   tenantId: string;
@@ -536,7 +537,7 @@ export async function completeReturnAction(formData: FormData) {
       .insert({
         tenant_id: tenantId,
         invoice_id: returnRow.source_sales_document_id,
-        payment_date: new Date().toISOString().slice(0, 10),
+        payment_date: todayIn(),
         payment_method: "refund",
         amount: -Math.abs(parsed.data.refundAmount),
         reference: `return:${parsed.data.returnId}`,

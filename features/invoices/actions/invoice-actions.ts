@@ -25,6 +25,7 @@ import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { todayIn } from "@/lib/dates";
 
 type ActionError = { status: "error"; message: string };
 
@@ -435,7 +436,7 @@ export async function duplicateInvoiceAction(params: {
     const duplicatedValues: InvoiceDraftInput = {
       branchId: invoice.branch_id,
       customerId: invoice.customer_id,
-      issueDate: new Date().toISOString().slice(0, 10),
+      issueDate: todayIn(),
       dueDate: invoice.due_date,
       paymentTermsId: invoice.payment_terms_id,
       locale: invoice.document_locale,
@@ -464,7 +465,7 @@ export async function duplicateInvoiceAction(params: {
       source: duplicatedValues,
       options: params.options,
       refreshed: {
-        issueDate: new Date().toISOString().slice(0, 10),
+        issueDate: todayIn(),
       },
     });
 

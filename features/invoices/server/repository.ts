@@ -27,6 +27,7 @@ import type {
   PaymentTermRecord,
 } from "@/features/customers/types";
 import { filterInvoiceSelectableItems } from "@/features/invoices/server/item-selector";
+import { todayIn } from "@/lib/dates";
 
 function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
   if (Array.isArray(value)) {
@@ -183,7 +184,7 @@ export async function listInvoices(params: {
   if (params.overdueOnly) {
     query = query
       .in("status", ["issued", "partially_paid", "overdue"])
-      .lt("due_date", new Date().toISOString().slice(0, 10));
+      .lt("due_date", todayIn());
   }
 
   if (params.branchId) {

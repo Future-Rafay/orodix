@@ -1,6 +1,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/i18n";
 import type { BusinessReportKey } from "@/features/reports/content";
+import { todayIn } from "@/lib/dates";
 
 export type BusinessReportFilters = {
   branchId?: string;
@@ -116,7 +117,7 @@ function monthKey(date: string) {
 }
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return todayIn();
 }
 
 function dateKeyToUtcTime(date: string) {

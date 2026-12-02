@@ -24,6 +24,7 @@ import { resolvePrice } from "@/features/pricing/resolver";
 import type { BranchSummary } from "@/features/tenant/types";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { todayIn } from "@/lib/dates";
 
 type InvoiceEditorProps = {
   tenantId: string;
@@ -50,7 +51,7 @@ type InvoiceEditorProps = {
 };
 
 function todayDate() {
-  return new Date().toISOString().slice(0, 10);
+  return todayIn();
 }
 
 function roundDays(dateValue: string, daysDue: number) {
