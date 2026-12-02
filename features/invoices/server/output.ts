@@ -113,7 +113,9 @@ export function buildInvoiceCsv(params: {
       .map((column) => {
         const value = row[column.key];
         const normalized = value == null ? "" : String(value);
-        const escaped = normalized.replace(/"/g, '""');
+        // Text starting with = + - @ (e.g. a shopper's name "=HYPERLINK(...)") would run as a formula in Excel.
+        const safe = typeof value === "string" && /^[=+\-@\t\r]/.test(normalized) && Number.isNaN(Number(normalized)) ? `'${normalized}` : normalized;
+        const escaped = safe.replace(/"/g, '""');
         return `"${escaped}"`;
       })
       .join(","),
