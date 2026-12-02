@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalNonNegativeNumber } from "@/lib/schemas";
+
 const translatedNameSchema = z.object({
   en: z.string().trim().min(1),
   de: z.string().trim().optional(),
@@ -31,10 +33,10 @@ export const itemSchema = z.object({
   unitOfMeasure: z.string().trim().min(1).max(24),
   taxProfileId: z.string().uuid(),
   basePrice: z.coerce.number().min(0),
-  costPrice: z.union([z.coerce.number().min(0), z.nan()]).optional(),
+  costPrice: optionalNonNegativeNumber,
   trackInventory: z.boolean(),
   allowNegativeStock: z.boolean(),
-  reorderLevel: z.union([z.coerce.number().min(0), z.nan()]).optional(),
+  reorderLevel: optionalNonNegativeNumber,
   isActive: z.boolean(),
   showInPos: z.boolean().default(true),
   isPosFavorite: z.boolean().default(false),

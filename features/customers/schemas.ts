@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { locales } from "@/lib/i18n";
+import { optionalNonNegativeNumber } from "@/lib/schemas";
 
 const addressSchema = z.object({
   company: z.string().trim().optional(),
@@ -23,7 +24,7 @@ export const customerSchema = z.object({
   customerGroupId: z.string().uuid(),
   defaultPaymentTermId: z.string().uuid(),
   defaultDiscountPercent: z.coerce.number().min(0).max(100),
-  reminderFeeOverride: z.union([z.coerce.number().min(0), z.nan()]).optional(),
+  reminderFeeOverride: optionalNonNegativeNumber,
   remindersDisabled: z.boolean(),
   preferredLocale: z.enum(locales),
   isActive: z.boolean(),
@@ -46,7 +47,7 @@ export const paymentTermSchema = z.object({
   isActive: z.boolean(),
 });
 
-const optionalPricingNumber = z.union([z.coerce.number().min(0), z.nan()]).optional();
+const optionalPricingNumber = optionalNonNegativeNumber;
 
 export const customerItemPriceSchema = z
   .object({
