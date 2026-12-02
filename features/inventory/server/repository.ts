@@ -12,14 +12,8 @@ import type {
   StockOnHandRow,
   TaxReportRow,
 } from "@/features/inventory/types";
+import { takeSingle } from "@/lib/utils";
 
-function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value ?? undefined;
-}
 
 export const getInventoryLookups = cache(async function getInventoryLookups(tenantId: string) {
   const supabase = await createSupabaseServerClient();

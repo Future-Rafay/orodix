@@ -36,16 +36,10 @@ import {
   resolvePosLayoutByPriority,
 } from "@/features/pos/server/engine";
 import { CATALOG_ITEM_SELECT } from "@/features/catalog/server/repository";
+import { takeSingle } from "@/lib/utils";
 
 const POS_ITEM_SELECT = CATALOG_ITEM_SELECT;
 
-function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value ?? undefined;
-}
 
 export const getPosLaunchContext = cache(async function getPosLaunchContext(
   tenantId: string,

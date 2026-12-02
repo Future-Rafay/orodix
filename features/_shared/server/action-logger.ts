@@ -72,3 +72,17 @@ export function logActionError(context: LogContext) {
 export function logSupabaseError(context: LogContext & { supabaseError: Partial<PostgrestError> }) {
   log("error", "supabase-error", context);
 }
+
+export function makeDebug(params: Partial<ActionDebugInfo> & { action: string }): ActionDebugInfo {
+  return {
+    action: params.action,
+    tenantId: params.tenantId,
+    userId: params.userId,
+    inputSummary: params.inputSummary,
+    dbOperation: params.dbOperation,
+    table: params.table,
+    rowCount: params.rowCount,
+    insertedId: params.insertedId,
+    timestamp: new Date().toISOString(),
+  };
+}

@@ -28,14 +28,8 @@ import type {
 } from "@/features/customers/types";
 import { filterInvoiceSelectableItems } from "@/features/invoices/server/item-selector";
 import { todayIn } from "@/lib/dates";
+import { takeSingle } from "@/lib/utils";
 
-function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value ?? undefined;
-}
 
 export const getInvoiceLookups = cache(async function getInvoiceLookups(
   tenantId: string,

@@ -11,14 +11,8 @@ import type {
   ReturnLineRecord,
   ReturnRecord,
 } from "@/features/operations/types";
+import { takeSingle } from "@/lib/utils";
 
-function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value ?? undefined;
-}
 
 export const getOperationsLookups = cache(async function getOperationsLookups(tenantId: string) {
   const supabase = await createSupabaseServerClient();

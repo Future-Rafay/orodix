@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import type { PostgrestError } from "@supabase/supabase-js";
 
-import { logActionError, logActionStart, logActionSuccess, logSupabaseError } from "@/features/_shared/server/action-logger";
+import { logActionError, logActionStart, logActionSuccess, logSupabaseError, makeDebug } from "@/features/_shared/server/action-logger";
 import type { ActionDebugInfo, ActionResult } from "@/features/_shared/types/action-result";
 import { productGroupItemSchema, productGroupSchema, type ProductGroupItemValues, type ProductGroupValues } from "@/features/ecommerce/schemas";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -24,19 +24,6 @@ type MutationContext =
   | { result: ActionResult<never> }
   | { supabase: SupabaseServerClient; user: { id: string }; debug: ActionDebugInfo };
 
-function makeDebug(params: Partial<ActionDebugInfo> & { action: string }): ActionDebugInfo {
-  return {
-    action: params.action,
-    tenantId: params.tenantId,
-    userId: params.userId,
-    inputSummary: params.inputSummary,
-    dbOperation: params.dbOperation,
-    table: params.table,
-    rowCount: params.rowCount,
-    insertedId: params.insertedId,
-    timestamp: new Date().toISOString(),
-  };
-}
 
 function supabaseFailure(debug: ActionDebugInfo, error: PostgrestError): ActionResult<never> {
   logSupabaseError({ ...debug, supabaseError: error });

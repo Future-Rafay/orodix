@@ -27,17 +27,11 @@ import type {
   StorefrontRecord,
 } from "@/features/ecommerce/types";
 import type { ItemRecord } from "@/features/catalog/types";
+import { takeSingle } from "@/lib/utils";
 
 const STOREFRONT_PAGE_LIMITS = [20, 40, 60, 100] as const;
 export type StorefrontPageLimit = (typeof STOREFRONT_PAGE_LIMITS)[number];
 
-function takeSingle<T>(value: T | T[] | null | undefined): T | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value ?? undefined;
-}
 
 export function normalizeStorefrontPageLimit(value: number | string | null | undefined): StorefrontPageLimit {
   const numericValue = typeof value === "number" ? value : Number(value);
