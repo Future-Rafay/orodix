@@ -38,17 +38,15 @@ Open http://localhost:3000. After registering, the onboarding screen creates you
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Browser-safe key; every query goes through RLS |
 | `SUPABASE_SERVICE_ROLE_KEY` | yes | Server-only key that bypasses RLS. Never expose it to the browser |
 | `APP_BASE_URL` | yes | Public base URL, e.g. `http://localhost:3000` |
-| `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SUPPORTED_LOCALES`, `APP_DEFAULT_LOCALE` | yes | Locale defaults (`en`, `en,de,fr`) |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `EMAIL_REPLY_TO` | for email | Invoice email delivery |
-| `SUPABASE_STORAGE_BUCKET_*` | for uploads | Storage bucket names (tenant assets, product media, document exports) |
-| `SENTRY_DSN`, `POSTHOG_KEY`, `PDF_ENGINE_URL`, `CRON_SECRET` | no | Reserved; not used by the code yet |
+| `MARKETING_EMAIL_FROM` | for campaigns | Sender address for email campaigns; falls back to `EMAIL_FROM` |
+| `MARKETING_UNSUBSCRIBE_SECRET` | no | Signs unsubscribe links; falls back to the service role key |
 
 `.env*` files are git-ignored except `.env.example`.
 
 ## Database
 
 - Migrations are plain SQL in [`sql/`](sql), numbered and written to be idempotent (`if not exists`, `drop ... if exists`). Apply new files in numeric order with the Supabase SQL editor, pgAdmin or `psql`.
-- `db/migrations/` is an older partial copy. Treat `sql/` as the source of truth.
 - Every tenant-owned table has `tenant_id` and RLS policies based on `is_tenant_member()` and `has_any_tenant_role()`. Roles: `owner`, `admin`, `manager`, `staff`.
 - Do not change tables by hand in the Supabase dashboard. Put every change in a new numbered file so the database never drifts from the code.
 - Storage paths are tenant-scoped, for example `tenant-assets/{tenant_id}/logos/{file}`.
