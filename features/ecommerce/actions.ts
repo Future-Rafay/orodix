@@ -26,6 +26,7 @@ import {
   getPublicStorefrontByCode,
   getStorefrontById,
 } from "@/features/ecommerce/server/repository";
+import { logActionError } from "@/features/_shared/server/action-logger";
 import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -552,8 +553,9 @@ export async function createEcommerceOrderAction(formData: FormData) {
       .eq("id", item.tax_profile_id)
       .maybeSingle();
 
+    // Skipping the line would place an order with fewer items than the shopper saw and paid for.
     if (!taxProfile) {
-      continue;
+      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
     }
 
     resolvedLines.push(
@@ -577,7 +579,7 @@ export async function createEcommerceOrderAction(formData: FormData) {
     provider_reference: parsed.data.providerReference || null,
   };
 
-  const { data: invoiceId } = await admin.rpc("create_ecommerce_order", {
+  const { data: invoiceId, error: orderError } = await admin.rpc("create_ecommerce_order", {
     p_tenant_id: storefront.tenant_id,
     p_storefront_id: storefront.id,
     p_checkout_session_id: parsed.data.checkoutSessionId,
@@ -614,7 +616,8 @@ export async function createEcommerceOrderAction(formData: FormData) {
     p_payment_payload: paymentPayload,
   });
 
-  if (!invoiceId) {
+  if (orderError || !invoiceId) {
+    logActionError({ action: "createEcommerceOrder", tenantId: storefront.tenant_id, error: orderError?.message ?? "no-order-id" });
     redirect(buildLocalePath(locale, `/store/${storefrontCode}/checkout`));
   }
 
