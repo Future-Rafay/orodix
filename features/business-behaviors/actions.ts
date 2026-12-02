@@ -42,6 +42,7 @@ export async function updateTenantBusinessBehaviorAction(input: {
   const { data: membership, error: membershipError } = await supabase
     .from("tenant_memberships")
     .select("role")
+    .eq("is_active", true)
     .eq("tenant_id", parsed.data.tenantId)
     .eq("user_id", user.id)
     .maybeSingle();

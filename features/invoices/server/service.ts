@@ -33,6 +33,7 @@ export async function assertInvoiceMutationAccess(tenantId: string, userId: stri
   const { data, error } = await supabase
     .from("tenant_memberships")
     .select("role")
+    .eq("is_active", true)
     .eq("tenant_id", tenantId)
     .eq("user_id", userId)
     .maybeSingle();

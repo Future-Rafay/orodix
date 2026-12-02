@@ -81,6 +81,7 @@ async function getMutationContext(action: string, tenantId: string, inputSummary
   const { data: membership, error: membershipError } = await supabase
     .from("tenant_memberships")
     .select("tenant_id, role")
+    .eq("is_active", true)
     .eq("tenant_id", tenantId)
     .eq("user_id", user.id)
     .maybeSingle();

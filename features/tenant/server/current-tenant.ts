@@ -43,6 +43,7 @@ export async function loadCurrentUserMembership() {
   const { data, error } = await supabase
     .from("tenant_memberships")
     .select("tenant_id, role")
+    .eq("is_active", true)
     .eq("user_id", user.id)
     .order("created_at", { ascending: true })
     .limit(1)
@@ -74,6 +75,7 @@ export async function loadCurrentTenantContext(): Promise<CurrentTenantContextVa
   const { data: membership, error: membershipError } = await supabase
     .from("tenant_memberships")
     .select("role, tenant_id, tenant:tenants(id, name, slug, default_locale)")
+    .eq("is_active", true)
     .eq("user_id", user.id)
     .order("created_at", { ascending: true })
     .limit(1)

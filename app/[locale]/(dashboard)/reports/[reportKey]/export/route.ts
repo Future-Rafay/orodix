@@ -41,6 +41,7 @@ export async function GET(request: Request, context: RouteContext) {
   const tenantMembership = await supabase
     .from("tenant_memberships")
     .select("tenant_id")
+    .eq("is_active", true)
     .eq("user_id", user.id)
     // Same choice as loadCurrentTenantContext, so the export matches the tenant shown on screen.
     .order("created_at", { ascending: true })

@@ -242,6 +242,7 @@ async function getPosActionContext(
   const { data: membership, error: membershipError } = await supabase
     .from("tenant_memberships")
     .select("role")
+    .eq("is_active", true)
     .eq("tenant_id", tenantId)
     .eq("user_id", user.id)
     .maybeSingle();
@@ -292,6 +293,7 @@ async function requireActor(tenantId: string) {
   const { data: membership, error: membershipError } = await supabase
     .from("tenant_memberships")
     .select("role")
+    .eq("is_active", true)
     .eq("tenant_id", tenantId)
     .eq("user_id", user.id)
     .maybeSingle();

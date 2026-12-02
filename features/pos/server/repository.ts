@@ -74,6 +74,7 @@ export const getPosLaunchContext = cache(async function getPosLaunchContext(
     supabase
       .from("tenant_memberships")
       .select("role")
+      .eq("is_active", true)
       .eq("tenant_id", tenantId)
       .eq("user_id", userId)
       .maybeSingle(),
