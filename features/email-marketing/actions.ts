@@ -190,6 +190,9 @@ export async function sendCampaignAction(params: {
   const filters = audienceSchema.safeParse(params.filters);
   if (!filters.success) return { ok: false, error: "validation" };
 
+  // Set while the campaign is claimed but has no recipients yet: a failure then must put it back to draft,
+  // otherwise it stays "sending" with nobody to send to and a later resume marks it "sent".
+  let releaseClaim: (() => PromiseLike<unknown>) | null = null;
   try {
     const { supabase } = await requireManager(params.tenantId);
     const { context } = await buildSendContext(supabase, params.tenantId, params.campaignId);
@@ -204,10 +207,12 @@ export async function sendCampaignAction(params: {
       .select("id");
     if (claimError) throw claimError;
     if (!claimed?.length) return { ok: false, error: "campaign-not-draft" };
+    releaseClaim = () =>
+      supabase.from("marketing_campaigns").update({ status: "draft" }).eq("tenant_id", params.tenantId).eq("id", params.campaignId);
 
     const audience = await loadAudience(supabase, params.tenantId, filters.data);
     if (!audience.length) {
-      await supabase.from("marketing_campaigns").update({ status: "draft" }).eq("tenant_id", params.tenantId).eq("id", params.campaignId);
+      await releaseClaim();
       return { ok: false, error: "no-recipients" };
     }
 
@@ -223,12 +228,14 @@ export async function sendCampaignAction(params: {
       { onConflict: "campaign_id,email", ignoreDuplicates: true },
     );
     if (insertError) throw insertError;
+    releaseClaim = null;
 
     const counts = await deliverPendingRecipients(context, createRecipientStore(supabase, params.tenantId, params.campaignId), sendResendBatch);
     await finishSending(supabase, params.tenantId, params.campaignId);
     revalidateCampaigns(params.locale, params.campaignId);
     return { ok: true, data: counts };
   } catch (error) {
+    if (releaseClaim) await releaseClaim();
     revalidateCampaigns(params.locale, params.campaignId);
     return failure("sendCampaign", error);
   }

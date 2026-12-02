@@ -46,7 +46,7 @@ export function buildUnsubscribeUrls(appBaseUrl: string, locale: Locale, token: 
   const encoded = encodeURIComponent(token);
   return {
     page: `${base}/${locale}/unsubscribe?token=${encoded}`,
-    oneClick: `${base}/api/marketing/unsubscribe?token=${encoded}`,
+    oneClick: `${base}/api/marketing/unsubscribe?token=${encoded}&locale=${locale}`,
   };
 }
 
