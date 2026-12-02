@@ -2224,14 +2224,19 @@ export async function resumeHeldPosSaleAction(params: {
       return { status: "error", message: "held-sale-not-found" } satisfies MutationError;
     }
 
-    const { error } = await admin
+    const { data: claimed, error } = await admin
       .from("pos_held_sales")
       .update({ status: "resumed", resumed_at: new Date().toISOString() })
       .eq("id", heldSale.id)
-      .eq("status", "held");
+      .eq("status", "held")
+      .select("id");
 
     if (error) {
       return { status: "error", message: "resume-held-sale-failed" } satisfies MutationError;
+    }
+    // Another terminal resumed it first: resuming again would ring the same sale up twice.
+    if (!claimed?.length) {
+      return { status: "error", message: "held-sale-not-found" } satisfies MutationError;
     }
 
     await admin.from("activity_log").insert({
@@ -2534,22 +2539,41 @@ export async function completePosReturnAction(params: {
     const returnableByLine = new Map(
       lookup.lines.map((line) => [line.sourceLineId, line]),
     );
+    // Validate the total per sale line, so the same line listed twice cannot exceed what was sold.
+    const requestedBySourceLine = new Map<string, number>();
     for (const line of parsed.data.lines) {
-      const sourceLine = returnableByLine.get(line.sourceSalesDocumentLineId);
+      requestedBySourceLine.set(
+        line.sourceSalesDocumentLineId,
+        (requestedBySourceLine.get(line.sourceSalesDocumentLineId) ?? 0) + line.quantity,
+      );
+    }
+    for (const [sourceLineId, requestedQuantity] of requestedBySourceLine) {
       const validation = validateReturnQuantity({
-        requestedQuantity: line.quantity,
-        maxReturnable: sourceLine?.maxReturnable ?? 0,
+        requestedQuantity,
+        maxReturnable: returnableByLine.get(sourceLineId)?.maxReturnable ?? 0,
       });
       if (!validation.valid) {
         return { status: "error", message: validation.reason } satisfies MutationError;
       }
     }
+    // Item and refund price come from the original sale line (after discounts and tax), never from the client.
+    const lines = parsed.data.lines.map((line) => {
+      const sourceLine = returnableByLine.get(line.sourceSalesDocumentLineId)!;
+      return {
+        ...line,
+        itemId: sourceLine.itemId,
+        unitPrice:
+          sourceLine.quantitySold > 0
+            ? Math.round((sourceLine.lineTotal / sourceLine.quantitySold) * 100) / 100
+            : 0,
+      };
+    });
 
     const refundAmount =
       parsed.data.refundMethod === "no_refund" ||
       parsed.data.refundMethod === "exchange"
         ? 0
-        : parsed.data.lines.reduce(
+        : lines.reduce(
             (sum, line) => sum + line.quantity * line.unitPrice,
             0,
           );
@@ -2579,7 +2603,7 @@ export async function completePosReturnAction(params: {
     }
 
     await admin.from("return_lines").insert(
-      parsed.data.lines.map((line) => ({
+      lines.map((line) => ({
         tenant_id: params.tenantId,
         return_id: returnRow.id,
         source_sales_document_line_id: line.sourceSalesDocumentLineId,
@@ -2598,14 +2622,14 @@ export async function completePosReturnAction(params: {
       })),
     );
 
-    const itemIds = parsed.data.lines.map((line) => line.itemId);
+    const itemIds = lines.map((line) => line.itemId);
     const { data: items } = await admin
       .from("catalog_items")
       .select("id, track_inventory, unit_of_measure")
       .eq("tenant_id", params.tenantId)
       .in("id", itemIds);
     const itemById = new Map((items ?? []).map((item) => [item.id, item]));
-    const inventoryRows = parsed.data.lines
+    const inventoryRows = lines
       .filter((line) => {
         const item = itemById.get(line.itemId);
         return item?.track_inventory && shouldRestockSellable(line.restockCondition);
@@ -2644,7 +2668,7 @@ export async function completePosReturnAction(params: {
         reason: parsed.data.reason || null,
         processed_by: actor.user.id,
         payload: {
-          line_count: parsed.data.lines.length,
+          line_count: lines.length,
         },
       })
       .select("id")
@@ -2691,7 +2715,7 @@ export async function completePosReturnAction(params: {
       refundMethod: parsed.data.refundMethod,
       refundAmount,
       reason: parsed.data.reason || null,
-      lines: parsed.data.lines.map((line) => {
+      lines: lines.map((line) => {
         const sourceLine = returnableByLine.get(line.sourceSalesDocumentLineId);
         return {
           description: sourceLine?.description ?? line.itemId,
