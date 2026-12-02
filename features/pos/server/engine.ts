@@ -23,10 +23,10 @@ type BuildPosLineArgs = {
   items: ItemRecord[];
   taxes: TaxProfileRecord[];
   customer: CustomerRecord | null;
-  customerItemPrices: Array<{ item_id: string; fixed_price: number | string }>;
+  customerItemPrices: Array<{ item_id: string; fixed_price: number | string | null }>;
   customerGroupItemPrices: Array<{
     item_id: string;
-    fixed_price: number | string;
+    fixed_price: number | string | null;
   }>;
   discountRules: Array<{
     scope: string;
@@ -398,18 +398,15 @@ export function buildPosResolvedLines(
 ): PosResolvedCartLine[] {
   const itemMap = new Map(args.items.map((item) => [item.id, item]));
   const taxMap = new Map(args.taxes.map((tax) => [tax.id, tax]));
-  const customerPriceMap = new Map(
-    args.customerItemPrices.map((entry) => [
-      entry.item_id,
-      Number(entry.fixed_price),
-    ]),
-  );
-  const customerGroupPriceMap = new Map(
-    args.customerGroupItemPrices.map((entry) => [
-      entry.item_id,
-      Number(entry.fixed_price),
-    ]),
-  );
+  // A percent-only rule has no fixed_price; Number(null) is 0, which sold the item for free.
+  const fixedPrices = (entries: typeof args.customerItemPrices) =>
+    new Map(
+      entries
+        .filter((entry) => entry.fixed_price !== null && entry.fixed_price !== undefined)
+        .map((entry) => [entry.item_id, Number(entry.fixed_price)]),
+    );
+  const customerPriceMap = fixedPrices(args.customerItemPrices);
+  const customerGroupPriceMap = fixedPrices(args.customerGroupItemPrices);
 
   return args.lines.map((line) => {
     const item = itemMap.get(line.itemId);

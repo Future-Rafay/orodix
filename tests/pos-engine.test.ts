@@ -580,4 +580,19 @@ describe("POS sale line resolution", () => {
       total: 10.8,
     });
   });
+
+  it("ignores customer prices without a fixed price instead of selling for 0", () => {
+    const lines = buildPosResolvedLines({
+      lines: [{ itemId: "item-1", quantity: 1 }],
+      items: [posItem],
+      taxes: [inclusiveTax],
+      customer: null,
+      customerItemPrices: [{ item_id: "item-1", fixed_price: null }],
+      customerGroupItemPrices: [{ item_id: "item-1", fixed_price: null }],
+      discountRules: [],
+      locale: "en",
+    });
+
+    expect(calculatePosTotals(lines).summary.total).toBe(10.8);
+  });
 });
