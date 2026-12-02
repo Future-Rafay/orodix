@@ -12,8 +12,10 @@ import { CampaignEditor } from "@/features/email-marketing/components/campaign-e
 import { CampaignSendPanel } from "@/features/email-marketing/components/campaign-send-panel";
 import { DeleteCampaignButton } from "@/features/email-marketing/components/delete-campaign-button";
 import { audienceSchema } from "@/features/email-marketing/schemas";
-import { getAudiencePreview, getCampaign, getRecipientCounts, listProblemRecipients } from "@/features/email-marketing/server/repository";
-import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { DuplicateCampaignButton, ExcludeRecipientButton } from "@/features/email-marketing/components/campaign-actions";
+import { formatPostalAddress, pickTranslation, renderCampaignEmail } from "@/features/email-marketing/content";
+import { getAudiencePreview, getCampaign, getRecipientCounts, getTenantSenderInfo, listRecipients } from "@/features/email-marketing/server/repository";
+import { loadCurrentTenantContext, requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { formatDate, formatNumber } from "@/lib/format";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 
@@ -32,8 +34,39 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
   const { currentTenant, currentMembershipRole } = await requireCurrentTenantContext(locale);
   const canManage = ["owner", "admin", "manager"].includes(currentMembershipRole);
 
-  const campaign = await getCampaign(currentTenant.id, id);
+  const [campaign, senderTenant, { currentUserName, currentUserEmail }] = await Promise.all([
+    getCampaign(currentTenant.id, id),
+    getTenantSenderInfo(currentTenant.id),
+    loadCurrentTenantContext(),
+  ]);
   if (!campaign) notFound();
+
+  // Preview uses the viewer's own name and email in the personal fields, like the test email.
+  const previewTranslation = pickTranslation(campaign.translations, locale, campaign.defaultLocale);
+  const preview = previewTranslation
+    ? renderCampaignEmail({
+        translation: previewTranslation,
+        recipient: { name: currentUserName ?? null, email: currentUserEmail ?? "" },
+        sender: { tenantName: senderTenant?.name ?? currentTenant.name, postalAddress: senderTenant ? formatPostalAddress(senderTenant) : null },
+        unsubscribeUrl: "#",
+      })
+    : null;
+  const previewCard = (
+    <Card className="border-white/70 bg-white/88">
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <CardTitle>{t("detail.preview")}</CardTitle>
+          <CardDescription>{preview ? t("detail.previewHint", { subject: preview.subject }) : t("detail.previewEmpty")}</CardDescription>
+        </div>
+        {canManage ? <DuplicateCampaignButton tenantId={currentTenant.id} campaignId={campaign.id} /> : null}
+      </CardHeader>
+      {preview ? (
+        <CardContent>
+          <iframe title={t("detail.preview")} srcDoc={preview.html} sandbox="" className="h-[560px] w-full rounded-2xl border bg-white" />
+        </CardContent>
+      ) : null}
+    </Card>
+  );
 
   const header = (
     <PageHeader
@@ -58,7 +91,11 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
           initialDefaultLocale={campaign.defaultLocale}
           initialTranslations={campaign.translations}
           readOnly={!canManage}
+          tenantName={senderTenant?.name ?? currentTenant.name}
+          shopUrl={senderTenant?.website ?? ""}
         />
+
+        {previewCard}
 
         <Card className="border-white/70 bg-white/88">
           <CardHeader>
@@ -113,7 +150,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
     );
   }
 
-  const [counts, problems] = await Promise.all([getRecipientCounts(currentTenant.id, campaign.id), listProblemRecipients(currentTenant.id, campaign.id)]);
+  const [counts, recipients] = await Promise.all([getRecipientCounts(currentTenant.id, campaign.id), listRecipients(currentTenant.id, campaign.id)]);
   const countKeys = ["sent", "pending", "failed", "cancelled"] as const;
 
   return (
@@ -144,8 +181,8 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
               <CampaignSendPanel tenantId={currentTenant.id} campaignId={campaign.id} mode="resume" />
             </>
           ) : null}
-          {problems.length === 0 ? (
-            <p className="text-sm text-[var(--muted-foreground)]">{t("results.noProblems")}</p>
+          {recipients.length === 0 ? (
+            <p className="text-sm text-[var(--muted-foreground)]">{t("results.noRecipients")}</p>
           ) : (
             <TableWrapper>
               <Table>
@@ -154,14 +191,23 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
                     <TableHeaderCell>{t("results.columns.email")}</TableHeaderCell>
                     <TableHeaderCell>{t("results.columns.status")}</TableHeaderCell>
                     <TableHeaderCell>{t("results.columns.reason")}</TableHeaderCell>
+                    <TableHeaderCell>{t("results.columns.actions")}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {problems.map((recipient) => (
+                  {recipients.map((recipient) => (
                     <TableRow key={recipient.id}>
-                      <TableCell>{recipient.email}</TableCell>
-                      <TableCell>{t(`results.${recipient.status as "failed" | "cancelled"}`)}</TableCell>
-                      <TableCell>{t.has(`reasons.${recipient.error}`) ? t(`reasons.${recipient.error}`) : (recipient.error ?? "-")}</TableCell>
+                      <TableCell>
+                        <div className="font-medium">{recipient.name ?? "-"}</div>
+                        <div className="text-sm text-[var(--muted-foreground)]">{recipient.email}</div>
+                      </TableCell>
+                      <TableCell>{t(`results.${recipient.status as "sent" | "pending" | "failed" | "cancelled"}`)}</TableCell>
+                      <TableCell>{recipient.error ? (t.has(`reasons.${recipient.error}`) ? t(`reasons.${recipient.error}`) : recipient.error) : "-"}</TableCell>
+                      <TableCell>
+                        {canManage && recipient.status === "failed" ? (
+                          <ExcludeRecipientButton tenantId={currentTenant.id} campaignId={campaign.id} recipientId={recipient.id} email={recipient.email} />
+                        ) : null}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -171,14 +217,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
         </CardContent>
       </Card>
 
-      <CampaignEditor
-        tenantId={currentTenant.id}
-        campaignId={campaign.id}
-        initialName={campaign.name}
-        initialDefaultLocale={campaign.defaultLocale}
-        initialTranslations={campaign.translations}
-        readOnly
-      />
+      {previewCard}
     </div>
   );
 }

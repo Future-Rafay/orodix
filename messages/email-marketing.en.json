@@ -1,7 +1,15 @@
 {
   "EmailMarketing": {
-    "localeOptions": { "en": "English", "de": "German", "fr": "French" },
-    "status": { "draft": "Draft", "sending": "Sending", "sent": "Sent" },
+    "localeOptions": {
+      "en": "English",
+      "de": "German",
+      "fr": "French"
+    },
+    "status": {
+      "draft": "Draft",
+      "sending": "Sending",
+      "sent": "Sent"
+    },
     "list": {
       "title": "Email campaigns",
       "description": "Send newsletters and offers to customers who agreed to receive marketing emails.",
@@ -12,7 +20,13 @@
       "summary": "{count, plural, one {# campaign} other {# campaigns}}",
       "emptyTitle": "No campaigns yet",
       "emptyDescription": "Create a campaign, write it in one or more languages, then send it to customers who gave marketing consent.",
-      "columns": { "name": "Campaign", "status": "Status", "languages": "Languages", "recipients": "Recipients", "date": "Date" }
+      "columns": {
+        "name": "Campaign",
+        "status": "Status",
+        "languages": "Languages",
+        "recipients": "Recipients",
+        "date": "Date"
+      }
     },
     "editor": {
       "titleNew": "New email campaign",
@@ -26,12 +40,19 @@
       "languagesHint": "Leave a language empty to skip it. The default language must have a subject and text.",
       "subject": "Subject",
       "body": "Text",
-      "bodyHint": "Plain text. A blank line starts a new paragraph and web addresses become links.",
+      "bodyHint": "Use headings, colours, links and images. Use “Insert field” to personalise each email. Content is checked for safety when saved.",
       "save": "Save draft",
       "saving": "Saving...",
-      "saved": "Draft saved."
+      "saved": "Draft saved.",
+      "templates": "Start from a template"
     },
-    "detail": { "description": "Edit the draft, choose who receives it, send a test, then send." },
+    "detail": {
+      "description": "Edit the draft, choose who receives it, send a test, then send.",
+      "preview": "Preview",
+      "previewHint": "Shown with your own name in the personal fields. Subject: {subject}",
+      "previewEmpty": "Add a subject and text to see the preview.",
+      "duplicate": "Duplicate"
+    },
     "audience": {
       "title": "Recipients",
       "consentNote": "{consented} of {active} active customers agreed to receive marketing emails. Record consent on the customer form.",
@@ -66,12 +87,22 @@
       "failed": "Failed",
       "cancelled": "Skipped",
       "noProblems": "No failed or skipped recipients.",
-      "columns": { "email": "Email", "status": "Status", "reason": "Reason" }
+      "columns": {
+        "email": "Email",
+        "status": "Status",
+        "reason": "Reason",
+        "actions": "Actions"
+      },
+      "exclude": "Exclude",
+      "excludeTitle": "Exclude this recipient?",
+      "excludeDescription": "{email} will be skipped when you retry failed emails.",
+      "noRecipients": "No recipients yet."
     },
     "reasons": {
       "NOT_IN_AUDIENCE": "No longer consented or inactive",
       "OPTED_OUT": "Unsubscribed",
-      "UNDELIVERABLE_ADDRESS": "Address cannot receive email"
+      "UNDELIVERABLE_ADDRESS": "Address cannot receive email",
+      "EXCLUDED_BY_MANAGER": "Excluded by a manager"
     },
     "danger": {
       "title": "Delete draft",
@@ -91,7 +122,9 @@
       "campaign-not-resumable": "This campaign is still sending. Try again in a few minutes.",
       "campaign-has-no-content": "Add a subject and text first.",
       "missing-user-email": "Your account has no email address for the test.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "campaign-not-found": "This campaign no longer exists.",
+      "recipient-not-excludable": "Only failed recipients can be excluded."
     },
     "unsubscribe": {
       "confirmTitle": "Unsubscribe from marketing emails",
@@ -101,6 +134,38 @@
       "doneDescription": "You will not receive marketing emails from this company any more.",
       "invalidTitle": "This link is not valid",
       "invalidDescription": "The unsubscribe link is incomplete or has expired. Use the link from the latest email or contact the company."
+    },
+    "toolbar": {
+      "label": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "bulletList": "Bullet list",
+      "numberedList": "Numbered list",
+      "quote": "Quote",
+      "link": "Link",
+      "undo": "Undo",
+      "redo": "Redo",
+      "color": "Text colour",
+      "insertField": "Insert field",
+      "fieldName": "Full name",
+      "fieldFirstName": "First name",
+      "fieldEmail": "Email",
+      "image": "Image",
+      "linkPrompt": "Link address",
+      "imagePrompt": "Image address (must start with https://)",
+      "imageAltPrompt": "Describe the image for screen readers"
+    },
+    "templates": {
+      "blank": "Blank",
+      "announcement": "Announcement",
+      "promotion": "Promotion",
+      "newArrivals": "New arrivals",
+      "seasonalSale": "Seasonal sale",
+      "backInStock": "Back in stock",
+      "newsletter": "Newsletter",
+      "thankYou": "Thank you"
     }
   }
 }

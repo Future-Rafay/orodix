@@ -81,6 +81,30 @@ describe("renderCampaignEmail", () => {
   });
 });
 
+describe("HTML campaign bodies", () => {
+  it("strips scripts, event handlers and non-https images, escapes merged names, and styles tags inline", () => {
+    const email = renderCampaignEmail({
+      translation: {
+        locale: "en",
+        subject: "Hi",
+        body: '<h1>Sale</h1><p onclick="x()">Dear {{name}}</p><script>alert(1)</script><img src="http://x.ch/a.png"><img src="https://x.ch/b.png" alt="b"><p><span style="color:#ff0000;position:fixed">red</span></p>',
+      },
+      recipient: { name: "<b>Ada</b>", email: "ada@x.ch" },
+      sender: { tenantName: "Shop", postalAddress: null },
+      unsubscribeUrl: "https://app.ch/en/unsubscribe?token=t",
+    });
+    expect(email.html).not.toContain("<script");
+    expect(email.html).not.toContain("onclick");
+    expect(email.html).not.toContain("http://x.ch/a.png");
+    expect(email.html).toContain('src="https://x.ch/b.png"');
+    expect(email.html).toContain("Dear &lt;b&gt;Ada&lt;/b&gt;");
+    expect(email.html).toContain('<h1 style="');
+    expect(email.html).toContain("color:#ff0000");
+    expect(email.html).not.toContain("position:fixed");
+    expect(email.text).toContain("Sale");
+  });
+});
+
 describe("helpers", () => {
   it("flags reserved domains as undeliverable", () => {
     expect(isUndeliverableEmail("a@example.com")).toBe(true);

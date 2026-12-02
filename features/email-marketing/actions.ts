@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logActionError } from "@/features/_shared/server/action-logger";
-import { formatPostalAddress, verifyUnsubscribeToken } from "@/features/email-marketing/content";
+import { formatPostalAddress, isHtmlBody, sanitizeCampaignHtml, verifyUnsubscribeToken } from "@/features/email-marketing/content";
 import { audienceSchema, campaignDraftSchema, type AudienceFilters, type CampaignDraftValues } from "@/features/email-marketing/schemas";
 import { buildMessage, deliverPendingRecipients, type SendContext, type SendCounts } from "@/features/email-marketing/server/engine";
 import { createRecipientStore, getCampaign, getSenderTenant, loadAudience } from "@/features/email-marketing/server/repository";
@@ -91,7 +91,7 @@ export async function saveCampaignDraftAction(params: {
         campaign_id: campaignId,
         locale: entry.locale,
         subject: entry.subject,
-        body: entry.body,
+        body: isHtmlBody(entry.body) ? sanitizeCampaignHtml(entry.body) : entry.body,
       })),
       { onConflict: "campaign_id,locale" },
     );
@@ -314,4 +314,51 @@ export async function unsubscribeFormAction(formData: FormData) {
     logActionError({ action: "unsubscribe", error: error instanceof Error ? error.message : "unsubscribe-failed" });
   }
   redirect(`${buildLocalePath(locale, "/unsubscribe")}?status=${ok ? "done" : "invalid"}`);
+}
+
+export async function duplicateCampaignAction(params: { locale: Locale; tenantId: string; campaignId: string }): Promise<Result> {
+  let newId: string;
+  try {
+    const { supabase, user } = await requireManager(params.tenantId);
+    const source = await getCampaign(params.tenantId, params.campaignId, supabase);
+    if (!source) return { ok: false, error: "campaign-not-found" };
+    const { data, error } = await supabase
+      .from("marketing_campaigns")
+      .insert({ tenant_id: params.tenantId, name: `${source.name} (copy)`.slice(0, 160), default_locale: source.defaultLocale, created_by: user.id })
+      .select("id")
+      .single();
+    if (error) throw error;
+    newId = data.id as string;
+    if (source.translations.length) {
+      const { error: copyError } = await supabase.from("marketing_campaign_translations").insert(
+        source.translations.map((entry) => ({ tenant_id: params.tenantId, campaign_id: newId, locale: entry.locale, subject: entry.subject, body: entry.body })),
+      );
+      if (copyError) throw copyError;
+    }
+  } catch (error) {
+    return failure("duplicateCampaign", error);
+  }
+  revalidateCampaigns(params.locale);
+  redirect(buildLocalePath(params.locale, `${campaignsPath}/${newId}`));
+}
+
+/** Takes a failed address out of the campaign so "Retry failed" stops sending to it. */
+export async function excludeRecipientAction(params: { locale: Locale; tenantId: string; campaignId: string; recipientId: string }): Promise<Result> {
+  try {
+    const { supabase } = await requireManager(params.tenantId);
+    const { data, error } = await supabase
+      .from("marketing_campaign_recipients")
+      .update({ status: "cancelled", error: "EXCLUDED_BY_MANAGER" })
+      .eq("tenant_id", params.tenantId)
+      .eq("campaign_id", params.campaignId)
+      .eq("id", params.recipientId)
+      .eq("status", "failed")
+      .select("id");
+    if (error) throw error;
+    if (!data?.length) return { ok: false, error: "recipient-not-excludable" };
+    revalidateCampaigns(params.locale, params.campaignId);
+    return { ok: true };
+  } catch (error) {
+    return failure("excludeRecipient", error);
+  }
 }

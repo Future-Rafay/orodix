@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { saveCampaignDraftAction } from "@/features/email-marketing/actions";
+import { RichEmailEditor } from "@/features/email-marketing/components/rich-email-editor";
 import type { CampaignTranslation } from "@/features/email-marketing/content";
+import { starterTemplate, starterTemplateKeys, type StarterTemplateKey } from "@/features/email-marketing/templates";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { locales, type Locale } from "@/lib/i18n";
 
@@ -22,9 +23,18 @@ type CampaignEditorProps = {
   initialDefaultLocale?: Locale;
   initialTranslations?: CampaignTranslation[];
   readOnly?: boolean;
+  tenantName?: string;
+  shopUrl?: string;
 };
 
-export function CampaignEditor({ tenantId, campaignId, initialName = "", initialDefaultLocale, initialTranslations = [], readOnly }: CampaignEditorProps) {
+const escapeText = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Drafts saved before the rich editor are plain text: show them as paragraphs.
+const toEditorHtml = (body: string) =>
+  /<[a-z][\s\S]*>/i.test(body) || !body
+    ? body
+    : body.split(/\n{2,}/).map((part) => `<p>${escapeText(part).replace(/\n/g, "<br>")}</p>`).join("");
+
+export function CampaignEditor({ tenantId, campaignId, initialName = "", initialDefaultLocale, initialTranslations = [], readOnly, tenantName = "", shopUrl = "" }: CampaignEditorProps) {
   const locale = useLocale() as Locale;
   const t = useTranslations("EmailMarketing");
   const router = useRouter();
@@ -42,6 +52,16 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
   );
 
   const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t("errors.generic"));
+
+  // Remounts the editors so a template replaces their content.
+  const [editorVersion, setEditorVersion] = useState(0);
+
+  function applyTemplate(key: StarterTemplateKey) {
+    const template = starterTemplate(key, tenantName, shopUrl);
+    if (!name.trim() || name === initialName) setName(t(`templates.${key}`));
+    setContent((current) => ({ ...current, [defaultLocale]: { subject: template.subject, body: template.body } }));
+    setEditorVersion((current) => current + 1);
+  }
 
   function update(entry: Locale, field: "subject" | "body", value: string) {
     setContent((current) => ({ ...current, [entry]: { ...current[entry], [field]: value } }));
@@ -90,6 +110,19 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
           </div>
         </div>
 
+        {readOnly ? null : (
+          <div className="space-y-2">
+            <p className="text-sm font-medium">{t("editor.templates")}</p>
+            <div className="flex flex-wrap gap-2">
+              {starterTemplateKeys.map((key) => (
+                <Button key={key} type="button" size="sm" variant="outline" onClick={() => applyTemplate(key)}>
+                  {t(`templates.${key}`)}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <p className="text-sm text-[var(--muted-foreground)]">{t("editor.languagesHint")}</p>
 
         {locales.map((entry) => (
@@ -104,7 +137,13 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor={`body-${entry}`}>{t("editor.body")}</label>
-              <Textarea id={`body-${entry}`} rows={8} value={content[entry].body} disabled={readOnly} onChange={(event) => update(entry, "body", event.target.value)} />
+              <RichEmailEditor
+                key={`${entry}-${editorVersion}`}
+                id={`body-${entry}`}
+                value={toEditorHtml(content[entry].body)}
+                disabled={readOnly}
+                onChange={(html) => update(entry, "body", html === "<p></p>" ? "" : html)}
+              />
               <p className="text-xs text-[var(--muted-foreground)]">{t("editor.bodyHint")}</p>
             </div>
           </div>

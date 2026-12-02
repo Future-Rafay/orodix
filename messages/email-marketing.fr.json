@@ -1,7 +1,15 @@
 {
   "EmailMarketing": {
-    "localeOptions": { "en": "Anglais", "de": "Allemand", "fr": "Français" },
-    "status": { "draft": "Brouillon", "sending": "Envoi en cours", "sent": "Envoyée" },
+    "localeOptions": {
+      "en": "Anglais",
+      "de": "Allemand",
+      "fr": "Français"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "sending": "Envoi en cours",
+      "sent": "Envoyée"
+    },
     "list": {
       "title": "Campagnes e-mail",
       "description": "Envoyez newsletters et offres aux clients qui ont accepté de recevoir des e-mails marketing.",
@@ -12,7 +20,13 @@
       "summary": "{count, plural, one {# campagne} other {# campagnes}}",
       "emptyTitle": "Aucune campagne pour l’instant",
       "emptyDescription": "Créez une campagne dans une ou plusieurs langues, puis envoyez-la aux clients ayant donné leur accord marketing.",
-      "columns": { "name": "Campagne", "status": "Statut", "languages": "Langues", "recipients": "Destinataires", "date": "Date" }
+      "columns": {
+        "name": "Campagne",
+        "status": "Statut",
+        "languages": "Langues",
+        "recipients": "Destinataires",
+        "date": "Date"
+      }
     },
     "editor": {
       "titleNew": "Nouvelle campagne e-mail",
@@ -26,12 +40,19 @@
       "languagesHint": "Laissez une langue vide pour l’ignorer. La langue par défaut doit avoir un objet et un texte.",
       "subject": "Objet",
       "body": "Texte",
-      "bodyHint": "Texte brut. Une ligne vide commence un nouveau paragraphe et les adresses web deviennent des liens.",
+      "bodyHint": "Utilisez titres, couleurs, liens et images. « Insérer un champ » personnalise chaque e-mail. Le contenu est vérifié à l’enregistrement.",
       "save": "Enregistrer le brouillon",
       "saving": "Enregistrement...",
-      "saved": "Brouillon enregistré."
+      "saved": "Brouillon enregistré.",
+      "templates": "Partir d’un modèle"
     },
-    "detail": { "description": "Modifiez le brouillon, choisissez les destinataires, envoyez un test, puis envoyez." },
+    "detail": {
+      "description": "Modifiez le brouillon, choisissez les destinataires, envoyez un test, puis envoyez.",
+      "preview": "Aperçu",
+      "previewHint": "Affiché avec votre propre nom dans les champs personnels. Objet : {subject}",
+      "previewEmpty": "Ajoutez un objet et un texte pour voir l’aperçu.",
+      "duplicate": "Dupliquer"
+    },
     "audience": {
       "title": "Destinataires",
       "consentNote": "{consented} clients actifs sur {active} ont accepté les e-mails marketing. Enregistrez l’accord dans la fiche client.",
@@ -66,12 +87,22 @@
       "failed": "Échecs",
       "cancelled": "Ignorés",
       "noProblems": "Aucun destinataire en échec ou ignoré.",
-      "columns": { "email": "E-mail", "status": "Statut", "reason": "Motif" }
+      "columns": {
+        "email": "E-mail",
+        "status": "Statut",
+        "reason": "Motif",
+        "actions": "Actions"
+      },
+      "exclude": "Exclure",
+      "excludeTitle": "Exclure ce destinataire ?",
+      "excludeDescription": "{email} sera ignoré lors du renvoi des e-mails en échec.",
+      "noRecipients": "Aucun destinataire pour l’instant."
     },
     "reasons": {
       "NOT_IN_AUDIENCE": "Plus d’accord ou inactif",
       "OPTED_OUT": "Désabonné",
-      "UNDELIVERABLE_ADDRESS": "Adresse ne pouvant pas recevoir d’e-mails"
+      "UNDELIVERABLE_ADDRESS": "Adresse ne pouvant pas recevoir d’e-mails",
+      "EXCLUDED_BY_MANAGER": "Exclu par un manager"
     },
     "danger": {
       "title": "Supprimer le brouillon",
@@ -91,7 +122,9 @@
       "campaign-not-resumable": "Cette campagne est encore en cours d’envoi. Réessayez dans quelques minutes.",
       "campaign-has-no-content": "Ajoutez d’abord un objet et un texte.",
       "missing-user-email": "Votre compte n’a pas d’adresse e-mail pour le test.",
-      "generic": "Une erreur s’est produite. Veuillez réessayer."
+      "generic": "Une erreur s’est produite. Veuillez réessayer.",
+      "campaign-not-found": "Cette campagne n’existe plus.",
+      "recipient-not-excludable": "Seuls les destinataires en échec peuvent être exclus."
     },
     "unsubscribe": {
       "confirmTitle": "Se désabonner des e-mails marketing",
@@ -101,6 +134,38 @@
       "doneDescription": "Vous ne recevrez plus d’e-mails marketing de cette entreprise.",
       "invalidTitle": "Ce lien n’est pas valide",
       "invalidDescription": "Le lien de désabonnement est incomplet ou a expiré. Utilisez le lien du dernier e-mail ou contactez l’entreprise."
+    },
+    "toolbar": {
+      "label": "Mise en forme",
+      "bold": "Gras",
+      "italic": "Italique",
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "bulletList": "Liste à puces",
+      "numberedList": "Liste numérotée",
+      "quote": "Citation",
+      "link": "Lien",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "color": "Couleur du texte",
+      "insertField": "Insérer un champ",
+      "fieldName": "Nom complet",
+      "fieldFirstName": "Prénom",
+      "fieldEmail": "E-mail",
+      "image": "Image",
+      "linkPrompt": "Adresse du lien",
+      "imagePrompt": "Adresse de l’image (doit commencer par https://)",
+      "imageAltPrompt": "Décrivez l’image pour les lecteurs d’écran"
+    },
+    "templates": {
+      "blank": "Vide",
+      "announcement": "Annonce",
+      "promotion": "Promotion",
+      "newArrivals": "Nouveautés",
+      "seasonalSale": "Soldes de saison",
+      "backInStock": "De retour en stock",
+      "newsletter": "Newsletter",
+      "thankYou": "Merci"
     }
   }
 }

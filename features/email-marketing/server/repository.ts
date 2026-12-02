@@ -105,16 +105,17 @@ export async function getRecipientCounts(tenantId: string, campaignId: string) {
   return counts;
 }
 
-export async function listProblemRecipients(tenantId: string, campaignId: string) {
+// shortcut: shows the first 500 recipients (failed first); add paging when campaigns go past that.
+export async function listRecipients(tenantId: string, campaignId: string) {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("marketing_campaign_recipients")
     .select("id, email, name, status, error, updated_at")
     .eq("tenant_id", tenantId)
     .eq("campaign_id", campaignId)
-    .in("status", ["failed", "cancelled"])
-    .order("updated_at", { ascending: false })
-    .limit(50);
+    .order("status")
+    .order("email")
+    .limit(500);
   if (error) throw error;
   return data ?? [];
 }
@@ -237,4 +238,16 @@ export function createRecipientStore(supabase: SupabaseClient, tenantId: string,
       fail(error);
     },
   };
+}
+
+/** Tenant name, address and website for the preview footer and template links. */
+export async function getTenantSenderInfo(tenantId: string) {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("tenants")
+    .select("name, website, address_line1, address_line2, postal_code, city, country")
+    .eq("id", tenantId)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
 }

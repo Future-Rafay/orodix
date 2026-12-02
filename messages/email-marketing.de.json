@@ -1,7 +1,15 @@
 {
   "EmailMarketing": {
-    "localeOptions": { "en": "Englisch", "de": "Deutsch", "fr": "Französisch" },
-    "status": { "draft": "Entwurf", "sending": "Wird gesendet", "sent": "Gesendet" },
+    "localeOptions": {
+      "en": "Englisch",
+      "de": "Deutsch",
+      "fr": "Französisch"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "sending": "Wird gesendet",
+      "sent": "Gesendet"
+    },
     "list": {
       "title": "E-Mail-Kampagnen",
       "description": "Senden Sie Newsletter und Angebote an Kunden, die Marketing-E-Mails zugestimmt haben.",
@@ -12,7 +20,13 @@
       "summary": "{count, plural, one {# Kampagne} other {# Kampagnen}}",
       "emptyTitle": "Noch keine Kampagnen",
       "emptyDescription": "Erstellen Sie eine Kampagne in einer oder mehreren Sprachen und senden Sie sie an Kunden mit Marketing-Einwilligung.",
-      "columns": { "name": "Kampagne", "status": "Status", "languages": "Sprachen", "recipients": "Empfänger", "date": "Datum" }
+      "columns": {
+        "name": "Kampagne",
+        "status": "Status",
+        "languages": "Sprachen",
+        "recipients": "Empfänger",
+        "date": "Datum"
+      }
     },
     "editor": {
       "titleNew": "Neue E-Mail-Kampagne",
@@ -26,12 +40,19 @@
       "languagesHint": "Lassen Sie eine Sprache leer, um sie auszulassen. Die Standardsprache braucht Betreff und Text.",
       "subject": "Betreff",
       "body": "Text",
-      "bodyHint": "Reiner Text. Eine Leerzeile beginnt einen neuen Absatz, Webadressen werden zu Links.",
+      "bodyHint": "Nutzen Sie Überschriften, Farben, Links und Bilder. Mit «Feld einfügen» personalisieren Sie jede E-Mail. Der Inhalt wird beim Speichern auf Sicherheit geprüft.",
       "save": "Entwurf speichern",
       "saving": "Wird gespeichert...",
-      "saved": "Entwurf gespeichert."
+      "saved": "Entwurf gespeichert.",
+      "templates": "Mit einer Vorlage beginnen"
     },
-    "detail": { "description": "Entwurf bearbeiten, Empfänger wählen, Test senden und dann versenden." },
+    "detail": {
+      "description": "Entwurf bearbeiten, Empfänger wählen, Test senden und dann versenden.",
+      "preview": "Vorschau",
+      "previewHint": "Mit Ihrem eigenen Namen in den persönlichen Feldern. Betreff: {subject}",
+      "previewEmpty": "Fügen Sie Betreff und Text hinzu, um die Vorschau zu sehen.",
+      "duplicate": "Duplizieren"
+    },
     "audience": {
       "title": "Empfänger",
       "consentNote": "{consented} von {active} aktiven Kunden haben Marketing-E-Mails zugestimmt. Die Einwilligung erfassen Sie im Kundenformular.",
@@ -66,12 +87,22 @@
       "failed": "Fehlgeschlagen",
       "cancelled": "Übersprungen",
       "noProblems": "Keine fehlgeschlagenen oder übersprungenen Empfänger.",
-      "columns": { "email": "E-Mail", "status": "Status", "reason": "Grund" }
+      "columns": {
+        "email": "E-Mail",
+        "status": "Status",
+        "reason": "Grund",
+        "actions": "Aktionen"
+      },
+      "exclude": "Ausschliessen",
+      "excludeTitle": "Diesen Empfänger ausschliessen?",
+      "excludeDescription": "{email} wird beim erneuten Senden fehlgeschlagener E-Mails übersprungen.",
+      "noRecipients": "Noch keine Empfänger."
     },
     "reasons": {
       "NOT_IN_AUDIENCE": "Keine Einwilligung mehr oder inaktiv",
       "OPTED_OUT": "Abgemeldet",
-      "UNDELIVERABLE_ADDRESS": "Adresse kann keine E-Mails empfangen"
+      "UNDELIVERABLE_ADDRESS": "Adresse kann keine E-Mails empfangen",
+      "EXCLUDED_BY_MANAGER": "Von einem Manager ausgeschlossen"
     },
     "danger": {
       "title": "Entwurf löschen",
@@ -91,7 +122,9 @@
       "campaign-not-resumable": "Diese Kampagne wird noch gesendet. Versuchen Sie es in einigen Minuten erneut.",
       "campaign-has-no-content": "Fügen Sie zuerst Betreff und Text hinzu.",
       "missing-user-email": "Ihr Konto hat keine E-Mail-Adresse für den Test.",
-      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "campaign-not-found": "Diese Kampagne existiert nicht mehr.",
+      "recipient-not-excludable": "Nur fehlgeschlagene Empfänger können ausgeschlossen werden."
     },
     "unsubscribe": {
       "confirmTitle": "Von Marketing-E-Mails abmelden",
@@ -101,6 +134,38 @@
       "doneDescription": "Sie erhalten keine Marketing-E-Mails dieser Firma mehr.",
       "invalidTitle": "Dieser Link ist ungültig",
       "invalidDescription": "Der Abmeldelink ist unvollständig oder abgelaufen. Verwenden Sie den Link aus der neuesten E-Mail oder kontaktieren Sie die Firma."
+    },
+    "toolbar": {
+      "label": "Formatierung",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "heading1": "Überschrift 1",
+      "heading2": "Überschrift 2",
+      "bulletList": "Aufzählung",
+      "numberedList": "Nummerierte Liste",
+      "quote": "Zitat",
+      "link": "Link",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "color": "Textfarbe",
+      "insertField": "Feld einfügen",
+      "fieldName": "Vollständiger Name",
+      "fieldFirstName": "Vorname",
+      "fieldEmail": "E-Mail",
+      "image": "Bild",
+      "linkPrompt": "Linkadresse",
+      "imagePrompt": "Bildadresse (muss mit https:// beginnen)",
+      "imageAltPrompt": "Bild für Screenreader beschreiben"
+    },
+    "templates": {
+      "blank": "Leer",
+      "announcement": "Ankündigung",
+      "promotion": "Aktion",
+      "newArrivals": "Neuheiten",
+      "seasonalSale": "Saisonverkauf",
+      "backInStock": "Wieder verfügbar",
+      "newsletter": "Newsletter",
+      "thankYou": "Dankeschön"
     }
   }
 }
