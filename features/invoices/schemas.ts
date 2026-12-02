@@ -28,7 +28,8 @@ export const invoiceDraftSchema = z.object({
   locale: z.enum(locales),
   currencyCode: z.string().trim().min(1).default("CHF"),
   invoiceDiscountType: z.enum(["percent", "fixed"]).nullable().optional(),
-  invoiceDiscountValue: z.coerce.number().min(0).optional(),
+  // shortcut: invoice-level discount is not built yet (VAT would be charged before the discount); only 0 is accepted until it is.
+  invoiceDiscountValue: z.coerce.number().min(0).max(0, "invoice-discount-not-supported").optional(),
   referenceNumber: z.string().trim().optional(),
   customerNote: z.string().trim().optional(),
   internalNote: z.string().trim().optional(),
