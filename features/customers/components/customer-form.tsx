@@ -48,6 +48,7 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
       remindersDisabled: customer?.reminders_disabled ?? false,
       preferredLocale: customer?.preferred_locale ?? locale,
       isActive: customer?.is_active ?? true,
+      marketingConsent: Boolean(customer?.marketing_consent_at) && !customer?.marketing_opt_out_at,
       billingAddress: customer?.billing_address ?? {
         company: "",
         contactName: "",
@@ -73,6 +74,8 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
 
   const remindersDisabledValue = useWatch({ control: form.control, name: "remindersDisabled" });
   const isActiveValue = useWatch({ control: form.control, name: "isActive" });
+  const marketingConsentValue = useWatch({ control: form.control, name: "marketingConsent" });
+  const optedOutAt = customer?.marketing_opt_out_at ?? null;
   const isDirty = form.formState.isDirty;
 
   function onSubmit(values: CustomerFormValues) {
@@ -194,6 +197,19 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
             <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
               <Checkbox checked={isActiveValue} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("isActive")}
+            </label>
+            <label className="flex items-start gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+              <Checkbox
+                checked={Boolean(marketingConsentValue)}
+                disabled={Boolean(optedOutAt)}
+                onChange={(event) => form.setValue("marketingConsent", event.target.checked, { shouldDirty: true })}
+              />
+              <span>
+                {t("marketingConsent")}
+                <span className="mt-1 block text-xs text-[var(--muted-foreground)]">
+                  {optedOutAt ? t("marketingOptedOut", { date: new Date(optedOutAt).toLocaleDateString(locale) }) : t("marketingConsentHint")}
+                </span>
+              </span>
             </label>
           </div>
         </CardContent>

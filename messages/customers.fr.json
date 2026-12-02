@@ -165,6 +165,9 @@
       },
       "remindersDisabled": "Desactiver les relances pour ce client",
       "isActive": "Le client est actif",
+      "marketingConsent": "Le client a accepté de recevoir des e-mails marketing",
+      "marketingConsentHint": "Cochez uniquement si le client a donné son accord. Chaque e-mail contient un lien de désabonnement.",
+      "marketingOptedOut": "Désabonné le {date}. Seul le client peut se réabonner.",
       "selectPlaceholder": "Selectionner une option",
       "billingAddress": {
         "title": "Adresse de facturation",

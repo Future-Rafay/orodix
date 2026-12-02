@@ -114,7 +114,7 @@ export async function getCustomerById(tenantId: string, customerId: string) {
   const { data, error } = await supabase
     .from("customers")
     .select(
-      "id, tenant_id, customer_code, display_name, legal_name, email, phone, tax_number, customer_group_id, default_payment_terms_id, default_discount_percent, reminder_fee_override, reminders_disabled, preferred_locale, billing_address, shipping_address, is_active, created_at, updated_at",
+      "id, tenant_id, customer_code, display_name, legal_name, email, phone, tax_number, customer_group_id, default_payment_terms_id, default_discount_percent, reminder_fee_override, reminders_disabled, preferred_locale, billing_address, shipping_address, is_active, marketing_consent_at, marketing_opt_out_at, created_at, updated_at",
     )
     .eq("tenant_id", tenantId)
     .eq("id", customerId)

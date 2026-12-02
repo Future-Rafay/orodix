@@ -27,6 +27,7 @@ export const customerSchema = z.object({
   remindersDisabled: z.boolean(),
   preferredLocale: z.enum(locales),
   isActive: z.boolean(),
+  marketingConsent: z.boolean().optional(),
   billingAddress: addressSchema,
   shippingAddress: addressSchema,
 });

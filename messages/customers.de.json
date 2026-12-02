@@ -165,6 +165,9 @@
       },
       "remindersDisabled": "Mahnungen fur diesen Kunden deaktivieren",
       "isActive": "Kunde ist aktiv",
+      "marketingConsent": "Kunde hat dem Erhalt von Marketing-E-Mails zugestimmt",
+      "marketingConsentHint": "Nur ankreuzen, wenn die Einwilligung vorliegt. Jede E-Mail enthält einen Abmeldelink.",
+      "marketingOptedOut": "Abgemeldet am {date}. Nur der Kunde kann sich wieder anmelden.",
       "selectPlaceholder": "Option auswahlen",
       "billingAddress": {
         "title": "Rechnungsadresse",

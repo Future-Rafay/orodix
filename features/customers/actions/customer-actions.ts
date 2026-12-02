@@ -167,6 +167,18 @@ async function verifyVisibleById(params: {
   return { ok: true, data, debug: { ...debug, rowCount: 1 } } satisfies ActionResult<unknown>;
 }
 
+// Keeps the original consent time, and never re-subscribes a customer who unsubscribed themselves.
+async function resolveMarketingConsent(supabase: SupabaseServerClient, tenantId: string, customerId: string | undefined, wantsConsent: boolean) {
+  const { data: existing } = customerId
+    ? await supabase.from("customers").select("marketing_consent_at, marketing_opt_out_at").eq("tenant_id", tenantId).eq("id", customerId).maybeSingle()
+    : { data: null };
+
+  if (existing?.marketing_opt_out_at) return {};
+  if (!wantsConsent) return { marketing_consent_at: null, marketing_consent_source: null };
+  if (existing?.marketing_consent_at) return {};
+  return { marketing_consent_at: new Date().toISOString(), marketing_consent_source: "admin" };
+}
+
 export async function saveCustomerAction(params: {
   locale: Locale;
   tenantId: string;
@@ -197,6 +209,7 @@ export async function saveCustomerAction(params: {
     is_active: parsed.data.isActive,
     billing_address: parsed.data.billingAddress,
     shipping_address: parsed.data.shippingAddress,
+    ...(await resolveMarketingConsent(supabase, params.tenantId, params.customerId, parsed.data.marketingConsent ?? false)),
   };
 
   const query = params.customerId

@@ -165,6 +165,9 @@
       },
       "remindersDisabled": "Disable reminders for this customer",
       "isActive": "Customer is active",
+      "marketingConsent": "Customer agreed to receive marketing emails",
+      "marketingConsentHint": "Only tick this when the customer gave consent. Every email includes an unsubscribe link.",
+      "marketingOptedOut": "Unsubscribed on {date}. Only the customer can subscribe again.",
       "selectPlaceholder": "Select an option",
       "billingAddress": {
         "title": "Billing address",
