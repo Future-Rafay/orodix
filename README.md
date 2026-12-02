@@ -18,6 +18,15 @@ Project rules for humans and AI tools live in [AGENTS.md](AGENTS.md). Read it be
 
 There is no ORM. Data access uses the Supabase client; the schema lives in hand-written SQL files.
 
+## Modules
+
+Invoicing (draft, issue, PDF, email, payments, reminders), catalog, customers and price lists, ledger-based inventory, POS (terminals, register sessions, returns, layout designer), online storefronts with cart and checkout, operations (fulfillment, reservations, transfers, returns, promotions), reports, subscription limits, and **email campaigns** (Customers > Email Campaigns):
+
+- Rich editor per language (en/de/fr) with eight starter templates, live preview, test send and duplicate.
+- Sent only to active customers with marketing consent (checkbox on the customer form), each in their own language.
+- Resend batch API, 100 per call with idempotency keys; resumable, failed recipients can be retried or excluded.
+- Signed unsubscribe page plus RFC 8058 one-click endpoint (`app/api/marketing/unsubscribe`); HTML is sanitized on save and send.
+
 ## Getting started
 
 Requirements: Node.js 20.9 or later, npm, and access to a Supabase project.
@@ -50,6 +59,10 @@ Open http://localhost:3000. After registering, the onboarding screen creates you
 - Every tenant-owned table has `tenant_id` and RLS policies based on `is_tenant_member()` and `has_any_tenant_role()`. Roles: `owner`, `admin`, `manager`, `staff`.
 - Do not change tables by hand in the Supabase dashboard. Put every change in a new numbered file so the database never drifts from the code.
 - Storage paths are tenant-scoped, for example `tenant-assets/{tenant_id}/logos/{file}`.
+- **`.env.local` points at the production Supabase project.** Anything created locally is real data.
+- Production was created from an older schema, so some early migrations never applied fully. `sql/029`–`035` (applied 2026-12-02) add the missing columns and tables, re-point legacy foreign keys, lock privileged functions to the service role and fix the POS role checks. See [the audit report](docs/reports/2026-12-02-platform-report.md).
+- Apply a new migration in one transaction with smoke tests inside a savepoint, and commit only if they pass (`psql -f`, `begin; ... commit;`). Prefer additive changes.
+- SECURITY DEFINER functions that the server calls with the service-role client must be revoked from `public, anon, authenticated` (see `sql/032`).
 
 ## Project structure
 
@@ -59,10 +72,13 @@ app/[locale]/(dashboard)/   admin: sales, catalog, customers, inventory, operati
 app/[locale]/store/         public storefront
 app/[locale]/               public site, pricing, help
 features/<module>/          domain logic: actions/, server/, components/, schemas.ts, types.ts
+features/email-marketing/   campaigns: content.ts (render, sanitize, tokens), server/engine.ts (batch sending), actions.ts
+features/_shared/server/    action logger, requireTenantRole() tenant/role guard
 components/layout/          page shells, data table, headers
 components/ui/              Button, Card, Input, Modal, Select, Table, ...
-lib/                        Supabase clients, env parsing, routes, navigation, email
-messages/                   translations (en, de, fr)
+lib/                        Supabase clients, env parsing, routes, navigation, email,
+                            postgrest.ts (search quoting, paging past 1,000 rows), dates.ts (Swiss local dates)
+messages/                   translations (en, de, fr), one file per module, deep-merged in i18n/request.ts
 sql/                        migrations and RLS policies
 docs/                       product specs, domain model, Supabase architecture, screens
 proxy.ts                    Next.js 16 request proxy (formerly middleware): locale and auth redirects

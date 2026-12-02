@@ -95,3 +95,20 @@ Every implemented feature must include:
 - permissions checks
 - localization hooks/messages
 - basic tests for critical business logic
+
+## Codebase Conventions (learned from the 2026-12-02 audit)
+- Any server action that writes with the admin (service-role) client must first call `requireTenantRole(tenantId, roles)` from `features/_shared/server/tenant-access.ts`. A tenantId from form data is never trusted on its own.
+- Never take prices, totals or payment status from the client. Recompute them on the server from the database.
+- A `"use server"` file may only export async functions, or `next build` fails.
+- `redirect()` throws: call it after `try/catch`, or call `unstable_rethrow(error)` first in the `catch`.
+- Supabase errors are plain objects, not `Error` instances: log them with `logActionError` instead of relying on `instanceof Error`.
+- User search text inside PostgREST `.or()` filters must go through `ilikeValue()` from `lib/postgrest.ts`.
+- Supabase returns at most 1,000 rows per query: use `fetchAllRows()` for anything that can grow, and `chunk()` for long `.in()` lists.
+- "Today" means Swiss local time: use `todayIn()` from `lib/dates.ts`, not `toISOString().slice(0, 10)`.
+- Translations live in per-module files (`messages/<module>.{en,de,fr}.json`) registered in `i18n/request.ts`. Add every key in all three locales. Never put `{{` in a message: next-intl reads `{` as a placeholder.
+- Email campaigns go only to customers with `marketing_consent_at` set and `marketing_opt_out_at` empty. Staff can never re-subscribe a customer who unsubscribed.
+
+## Production Database
+- Local `.env.local` uses the production Supabase project: test data created locally is real.
+- Production schema drifted from `sql/`; `029`-`035` align it. Check the live schema before assuming a `sql/` file was applied.
+- Run new migrations as a single transaction with smoke tests in a savepoint, commit only when they pass, and keep them additive unless the owner approves a structural change.
