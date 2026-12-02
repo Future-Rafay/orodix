@@ -80,8 +80,6 @@ Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dash
 
 Still open:
 1. **Walk-in POS sales are booked to the oldest customer.** This needs a product decision (a "Walk-in" customer).
-2. **The POS preview price differs from the server price for customers with special pricing.**
-3. **Storefront stock is never checked.**
 
 ## 5. Manual steps
 - **Real email sending:** add `RESEND_API_KEY` and `MARKETING_EMAIL_FROM` to the environment, and verify the sending domain in Resend.
