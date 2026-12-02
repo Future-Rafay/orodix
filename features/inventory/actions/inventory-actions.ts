@@ -8,6 +8,7 @@ import {
   type InventoryLocationFormValues,
   type StockAdjustmentFormValues,
 } from "@/features/inventory/schemas";
+import { logActionError } from "@/features/_shared/server/action-logger";
 import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -149,8 +150,8 @@ export async function postInventoryAdjustmentAction(params: {
     p_notes: parsed.data.notes || null,
   });
 
-    if (error) {
-        console.log("createSupabaseServerClient: " + error)
+  if (error) {
+    logActionError({ action: "postInventoryAdjustment", tenantId: params.tenantId, error: error.message, supabaseError: error });
     return { status: "error", message: "save-failed" } satisfies MutationResponse;
   }
 
