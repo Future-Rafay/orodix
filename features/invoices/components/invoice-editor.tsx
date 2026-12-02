@@ -105,6 +105,7 @@ export function InvoiceEditor({
           quantity: Number(line.quantity),
           unitSnapshot: line.unit_snapshot,
           unitPrice: Number(line.unit_price),
+          manualUnitPrice: line.metadata?.price_source === "manual_override",
           discountType: line.discount_type,
           discountValue: Number(line.discount_value),
           taxProfileId: line.tax_profile_id,
@@ -142,7 +143,8 @@ export function InvoiceEditor({
   const calculated = useMemo(() => {
     const sourceLines = watchedLines ?? [];
     const calcLines = sourceLines.map((line) => {
-      const taxRate = Number(taxProfiles.find((entry) => entry.id === line.taxProfileId)?.rate_percent ?? 0);
+      const taxProfile = taxProfiles.find((entry) => entry.id === line.taxProfileId);
+      const taxRate = Number(taxProfile?.rate_percent ?? 0);
 
       return calculateInvoiceLine({
         lineType: line.lineType ?? "item",
@@ -157,7 +159,8 @@ export function InvoiceEditor({
         manualDiscount: line.manualDiscount,
         taxProfileId: line.taxProfileId,
         taxRate,
-        taxMode: line.taxMode ?? "exclusive",
+        // Same mode as the server, which follows the tax profile (inclusive profiles must not add tax on top).
+        taxMode: line.taxMode ?? taxProfile?.mode ?? "exclusive",
         sourceInventoryLocationId: line.sourceInventoryLocationId ?? null,
         metadata: line.metadata ?? {},
       });
@@ -276,6 +279,7 @@ export function InvoiceEditor({
     );
     form.setValue(`lines.${index}.unitSnapshot`, item.unit_of_measure, { shouldDirty: true });
     form.setValue(`lines.${index}.unitPrice`, Number(pricing.finalPrice), { shouldDirty: true });
+    form.setValue(`lines.${index}.manualUnitPrice`, false, { shouldDirty: true });
     form.setValue(`lines.${index}.taxProfileId`, item.tax_profile_id, { shouldDirty: true });
   }
 
@@ -480,7 +484,14 @@ export function InvoiceEditor({
 
                     <div className="space-y-2 lg:col-span-1">
                       <label className="text-sm font-medium">{t("line.unitPrice")}</label>
-                      <Input type="number" step="0.01" {...form.register(`lines.${index}.unitPrice`)} />
+                      <Input
+                        type="number"
+                        step="0.01"
+                        {...form.register(`lines.${index}.unitPrice`, {
+                          // A typed price must survive saving; without this the server replaces it with the list price.
+                          onChange: () => form.setValue(`lines.${index}.manualUnitPrice`, true, { shouldDirty: true }),
+                        })}
+                      />
                       <FieldError message={form.formState.errors.lines?.[index]?.unitPrice?.message} />
                     </div>
 

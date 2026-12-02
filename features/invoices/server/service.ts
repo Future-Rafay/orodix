@@ -307,8 +307,9 @@ export async function buildInvoiceDraftPayload(tenantId: string, values: Invoice
       sourceInventoryLocationId: line.sourceInventoryLocationId ?? null,
       metadata: {
         ...(line.metadata ?? {}),
-        price_source: line.priceSource,
-        discount_source: line.discountSource,
+        // A pinned line (issuing a saved draft) keeps the source it was priced from when the draft was saved.
+        price_source: (line.manualUnitPrice && line.metadata?.price_source) || line.priceSource,
+        discount_source: (line.manualDiscount && line.metadata?.discount_source) || line.discountSource,
       },
     }),
   );
@@ -477,8 +478,11 @@ export async function issueInvoiceServerSide(params: {
       quantity: Number(line.quantity),
       unitSnapshot: line.unit_snapshot,
       unitPrice: Number(line.unit_price),
+      // Issue exactly what the manager saw and saved, not prices recalculated from today's price lists.
+      manualUnitPrice: true,
       discountType: line.discount_type,
       discountValue: Number(line.discount_value),
+      manualDiscount: true,
       taxProfileId: line.tax_profile_id,
       sourceInventoryLocationId: line.source_inventory_location_id,
       metadata: (line.metadata as Record<string, unknown> | null) ?? undefined,
