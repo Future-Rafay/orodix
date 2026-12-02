@@ -62,6 +62,7 @@ const iconMap = {
   customers: Users,
   customerGroups: UsersRound,
   pricingRules: Tags,
+  emailCampaigns: Mail,
   stockOverview: Warehouse,
   adjustments: PackagePlus,
   locations: MapPinned,

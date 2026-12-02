@@ -1,0 +1,106 @@
+{
+  "EmailMarketing": {
+    "localeOptions": { "en": "English", "de": "German", "fr": "French" },
+    "status": { "draft": "Draft", "sending": "Sending", "sent": "Sent" },
+    "list": {
+      "title": "Email campaigns",
+      "description": "Send newsletters and offers to customers who agreed to receive marketing emails.",
+      "create": "New campaign",
+      "searchPlaceholder": "Search campaigns",
+      "apply": "Search",
+      "reset": "Reset",
+      "summary": "{count, plural, one {# campaign} other {# campaigns}}",
+      "emptyTitle": "No campaigns yet",
+      "emptyDescription": "Create a campaign, write it in one or more languages, then send it to customers who gave marketing consent.",
+      "columns": { "name": "Campaign", "status": "Status", "languages": "Languages", "recipients": "Recipients", "date": "Date" }
+    },
+    "editor": {
+      "titleNew": "New email campaign",
+      "description": "Write the email once per language. Each customer receives it in their preferred language, or in the default language.",
+      "contentTitle": "Campaign content",
+      "mergeHint": "Personalise with {fields}. The footer with your company address and an unsubscribe link is added automatically.",
+      "name": "Internal name",
+      "namePlaceholder": "e.g. Spring offer 2027",
+      "defaultLocale": "Default language",
+      "defaultBadge": "default",
+      "languagesHint": "Leave a language empty to skip it. The default language must have a subject and text.",
+      "subject": "Subject",
+      "body": "Text",
+      "bodyHint": "Plain text. A blank line starts a new paragraph and web addresses become links.",
+      "save": "Save draft",
+      "saving": "Saving...",
+      "saved": "Draft saved."
+    },
+    "detail": { "description": "Edit the draft, choose who receives it, send a test, then send." },
+    "audience": {
+      "title": "Recipients",
+      "consentNote": "{consented} of {active} active customers agreed to receive marketing emails. Record consent on the customer form.",
+      "allGroups": "All customer groups",
+      "allLanguages": "All languages",
+      "apply": "Update recipients",
+      "count": "{count, plural, =0 {No customers match these filters.} one {# customer will receive this campaign.} other {# customers will receive this campaign.}}",
+      "more": "and {count} more"
+    },
+    "send": {
+      "test": "Send test to me",
+      "testSent": "Test email sent to {email}.",
+      "send": "{count, plural, =0 {Send campaign} other {Send to # customers}}",
+      "sending": "Sending...",
+      "confirmTitle": "Send this campaign now?",
+      "confirmDescription": "{count, plural, one {# customer} other {# customers}} will receive this email. A sent campaign cannot be recalled or edited.",
+      "confirm": "Send now",
+      "cancel": "Cancel",
+      "result": "Sent: {sent}. Failed: {failed}. Skipped: {cancelled}.",
+      "resume": "Retry failed and resume",
+      "resumeTitle": "Retry failed recipients?",
+      "resumeDescription": "Recipients who already received the email are not emailed again.",
+      "resumeHint": "Some recipients failed or were not reached yet. Fix the cause (for example the sender setup), then retry.",
+      "notManager": "Only owners, admins and managers can send campaigns."
+    },
+    "results": {
+      "title": "Delivery",
+      "sentOn": "Sent on {date}.",
+      "inProgress": "Sending is in progress or was interrupted.",
+      "sent": "Sent",
+      "pending": "Waiting",
+      "failed": "Failed",
+      "cancelled": "Skipped",
+      "noProblems": "No failed or skipped recipients.",
+      "columns": { "email": "Email", "status": "Status", "reason": "Reason" }
+    },
+    "reasons": {
+      "NOT_IN_AUDIENCE": "No longer consented or inactive",
+      "OPTED_OUT": "Unsubscribed",
+      "UNDELIVERABLE_ADDRESS": "Address cannot receive email"
+    },
+    "danger": {
+      "title": "Delete draft",
+      "description": "Deleting removes this draft and its texts. Sent campaigns cannot be deleted.",
+      "delete": "Delete draft",
+      "confirmTitle": "Delete this draft?",
+      "confirmDescription": "This cannot be undone.",
+      "confirm": "Delete"
+    },
+    "errors": {
+      "validation": "Check the name, the default language, and that each language you use has both a subject and text.",
+      "campaign-not-draft": "This campaign was already sent, so it can no longer be changed.",
+      "no-recipients": "No customers match. Record marketing consent on customers or change the filters.",
+      "missing-email-configuration": "Email sending is not set up. Add RESEND_API_KEY and MARKETING_EMAIL_FROM (or EMAIL_FROM) to the environment.",
+      "missing-unsubscribe-secret": "Unsubscribe links cannot be signed. Set MARKETING_UNSUBSCRIBE_SECRET.",
+      "forbidden": "You do not have permission to do this.",
+      "campaign-not-resumable": "This campaign is still sending. Try again in a few minutes.",
+      "campaign-has-no-content": "Add a subject and text first.",
+      "missing-user-email": "Your account has no email address for the test.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "unsubscribe": {
+      "confirmTitle": "Unsubscribe from marketing emails",
+      "confirmDescription": "Confirm and you will no longer receive newsletters and offers from this company. Invoices and order emails are not affected.",
+      "confirm": "Unsubscribe",
+      "doneTitle": "You are unsubscribed",
+      "doneDescription": "You will not receive marketing emails from this company any more.",
+      "invalidTitle": "This link is not valid",
+      "invalidDescription": "The unsubscribe link is incomplete or has expired. Use the link from the latest email or contact the company."
+    }
+  }
+}

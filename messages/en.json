@@ -186,7 +186,8 @@
       "customers": "Customers",
       "customerGroups": "Customer Groups",
       "paymentTerms": "Payment Terms",
-      "pricingRules": "Pricing Rules"
+      "pricingRules": "Pricing Rules",
+      "emailCampaigns": "Email Campaigns"
     },
     "inventory": {
       "stockOverview": "Stock Overview",

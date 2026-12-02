@@ -49,6 +49,12 @@ export const navigationGroups = [
         href: appRoutePaths.customerPricingRules,
         icon: "pricingRules",
       },
+      {
+        key: "emailCampaigns",
+        labelKey: "Navigation.customers.emailCampaigns",
+        href: "/customers/campaigns",
+        icon: "emailCampaigns",
+      },
     ],
   },
   {

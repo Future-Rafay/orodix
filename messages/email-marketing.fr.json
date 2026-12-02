@@ -1,0 +1,106 @@
+{
+  "EmailMarketing": {
+    "localeOptions": { "en": "Anglais", "de": "Allemand", "fr": "Français" },
+    "status": { "draft": "Brouillon", "sending": "Envoi en cours", "sent": "Envoyée" },
+    "list": {
+      "title": "Campagnes e-mail",
+      "description": "Envoyez newsletters et offres aux clients qui ont accepté de recevoir des e-mails marketing.",
+      "create": "Nouvelle campagne",
+      "searchPlaceholder": "Rechercher des campagnes",
+      "apply": "Rechercher",
+      "reset": "Réinitialiser",
+      "summary": "{count, plural, one {# campagne} other {# campagnes}}",
+      "emptyTitle": "Aucune campagne pour l’instant",
+      "emptyDescription": "Créez une campagne dans une ou plusieurs langues, puis envoyez-la aux clients ayant donné leur accord marketing.",
+      "columns": { "name": "Campagne", "status": "Statut", "languages": "Langues", "recipients": "Destinataires", "date": "Date" }
+    },
+    "editor": {
+      "titleNew": "Nouvelle campagne e-mail",
+      "description": "Rédigez l’e-mail une fois par langue. Chaque client le reçoit dans sa langue préférée ou dans la langue par défaut.",
+      "contentTitle": "Contenu de la campagne",
+      "mergeHint": "Personnalisez avec {fields}. Le pied de page avec l’adresse de l’entreprise et un lien de désabonnement est ajouté automatiquement.",
+      "name": "Nom interne",
+      "namePlaceholder": "p. ex. Offre de printemps 2027",
+      "defaultLocale": "Langue par défaut",
+      "defaultBadge": "par défaut",
+      "languagesHint": "Laissez une langue vide pour l’ignorer. La langue par défaut doit avoir un objet et un texte.",
+      "subject": "Objet",
+      "body": "Texte",
+      "bodyHint": "Texte brut. Une ligne vide commence un nouveau paragraphe et les adresses web deviennent des liens.",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement...",
+      "saved": "Brouillon enregistré."
+    },
+    "detail": { "description": "Modifiez le brouillon, choisissez les destinataires, envoyez un test, puis envoyez." },
+    "audience": {
+      "title": "Destinataires",
+      "consentNote": "{consented} clients actifs sur {active} ont accepté les e-mails marketing. Enregistrez l’accord dans la fiche client.",
+      "allGroups": "Tous les groupes de clients",
+      "allLanguages": "Toutes les langues",
+      "apply": "Mettre à jour les destinataires",
+      "count": "{count, plural, =0 {Aucun client ne correspond à ces filtres.} one {# client recevra cette campagne.} other {# clients recevront cette campagne.}}",
+      "more": "et {count} de plus"
+    },
+    "send": {
+      "test": "M’envoyer un test",
+      "testSent": "E-mail de test envoyé à {email}.",
+      "send": "{count, plural, =0 {Envoyer la campagne} other {Envoyer à # clients}}",
+      "sending": "Envoi...",
+      "confirmTitle": "Envoyer cette campagne maintenant ?",
+      "confirmDescription": "{count, plural, one {# client recevra} other {# clients recevront}} cet e-mail. Une campagne envoyée ne peut être ni rappelée ni modifiée.",
+      "confirm": "Envoyer maintenant",
+      "cancel": "Annuler",
+      "result": "Envoyés : {sent}. Échecs : {failed}. Ignorés : {cancelled}.",
+      "resume": "Réessayer les échecs",
+      "resumeTitle": "Réessayer les destinataires en échec ?",
+      "resumeDescription": "Les destinataires qui ont déjà reçu l’e-mail ne le recevront pas une seconde fois.",
+      "resumeHint": "Certains destinataires sont en échec ou pas encore atteints. Corrigez la cause (par exemple la configuration de l’expéditeur), puis réessayez.",
+      "notManager": "Seuls les propriétaires, admins et managers peuvent envoyer des campagnes."
+    },
+    "results": {
+      "title": "Distribution",
+      "sentOn": "Envoyée le {date}.",
+      "inProgress": "L’envoi est en cours ou a été interrompu.",
+      "sent": "Envoyés",
+      "pending": "En attente",
+      "failed": "Échecs",
+      "cancelled": "Ignorés",
+      "noProblems": "Aucun destinataire en échec ou ignoré.",
+      "columns": { "email": "E-mail", "status": "Statut", "reason": "Motif" }
+    },
+    "reasons": {
+      "NOT_IN_AUDIENCE": "Plus d’accord ou inactif",
+      "OPTED_OUT": "Désabonné",
+      "UNDELIVERABLE_ADDRESS": "Adresse ne pouvant pas recevoir d’e-mails"
+    },
+    "danger": {
+      "title": "Supprimer le brouillon",
+      "description": "Supprime ce brouillon et ses textes. Les campagnes envoyées ne peuvent pas être supprimées.",
+      "delete": "Supprimer le brouillon",
+      "confirmTitle": "Supprimer ce brouillon ?",
+      "confirmDescription": "Cette action est irréversible.",
+      "confirm": "Supprimer"
+    },
+    "errors": {
+      "validation": "Vérifiez le nom, la langue par défaut et que chaque langue utilisée a un objet et un texte.",
+      "campaign-not-draft": "Cette campagne a déjà été envoyée et ne peut plus être modifiée.",
+      "no-recipients": "Aucun client ne correspond. Enregistrez l’accord marketing des clients ou modifiez les filtres.",
+      "missing-email-configuration": "L’envoi d’e-mails n’est pas configuré. Définissez RESEND_API_KEY et MARKETING_EMAIL_FROM (ou EMAIL_FROM).",
+      "missing-unsubscribe-secret": "Les liens de désabonnement ne peuvent pas être signés. Définissez MARKETING_UNSUBSCRIBE_SECRET.",
+      "forbidden": "Vous n’avez pas l’autorisation de faire cela.",
+      "campaign-not-resumable": "Cette campagne est encore en cours d’envoi. Réessayez dans quelques minutes.",
+      "campaign-has-no-content": "Ajoutez d’abord un objet et un texte.",
+      "missing-user-email": "Votre compte n’a pas d’adresse e-mail pour le test.",
+      "generic": "Une erreur s’est produite. Veuillez réessayer."
+    },
+    "unsubscribe": {
+      "confirmTitle": "Se désabonner des e-mails marketing",
+      "confirmDescription": "Après confirmation, vous ne recevrez plus de newsletters ni d’offres de cette entreprise. Les factures et e-mails de commande ne sont pas concernés.",
+      "confirm": "Se désabonner",
+      "doneTitle": "Vous êtes désabonné",
+      "doneDescription": "Vous ne recevrez plus d’e-mails marketing de cette entreprise.",
+      "invalidTitle": "Ce lien n’est pas valide",
+      "invalidDescription": "Le lien de désabonnement est incomplet ou a expiré. Utilisez le lien du dernier e-mail ou contactez l’entreprise."
+    }
+  }
+}

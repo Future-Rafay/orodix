@@ -182,7 +182,8 @@
       "customers": "Clients",
       "customerGroups": "Groupes clients",
       "paymentTerms": "Conditions de paiement",
-      "pricingRules": "Regles tarifaires"
+      "pricingRules": "Regles tarifaires",
+      "emailCampaigns": "Campagnes e-mail"
     },
     "inventory": {
       "stockOverview": "Vue du stock",

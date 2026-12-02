@@ -52,6 +52,30 @@ export function getResendEnv() {
   });
 }
 
+const marketingEmailEnvSchema = z.object({
+  RESEND_API_KEY: z.string().min(1),
+  MARKETING_EMAIL_FROM: z.email(),
+  EMAIL_REPLY_TO: z.email().optional(),
+  APP_BASE_URL: z.url(),
+});
+
+// Marketing may use its own sending address (ideally a separate subdomain) so campaign complaints never hurt invoice delivery.
+export function getMarketingEmailEnv() {
+  return marketingEmailEnvSchema.parse({
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    MARKETING_EMAIL_FROM: process.env.MARKETING_EMAIL_FROM || process.env.EMAIL_FROM,
+    EMAIL_REPLY_TO: process.env.EMAIL_REPLY_TO || undefined,
+    APP_BASE_URL: process.env.APP_BASE_URL,
+  });
+}
+
+// Signs unsubscribe links. Falls back to the server-only service role key so no extra setup is needed; the token only carries an HMAC of it.
+export function getUnsubscribeSecret() {
+  const secret = process.env.MARKETING_UNSUBSCRIBE_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!secret) throw new Error("missing-unsubscribe-secret");
+  return secret;
+}
+
 export function getInvoiceEmailEnv() {
   return invoiceEmailEnvSchema.parse({
     RESEND_API_KEY: process.env.RESEND_API_KEY,

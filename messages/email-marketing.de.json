@@ -1,0 +1,106 @@
+{
+  "EmailMarketing": {
+    "localeOptions": { "en": "Englisch", "de": "Deutsch", "fr": "Französisch" },
+    "status": { "draft": "Entwurf", "sending": "Wird gesendet", "sent": "Gesendet" },
+    "list": {
+      "title": "E-Mail-Kampagnen",
+      "description": "Senden Sie Newsletter und Angebote an Kunden, die Marketing-E-Mails zugestimmt haben.",
+      "create": "Neue Kampagne",
+      "searchPlaceholder": "Kampagnen suchen",
+      "apply": "Suchen",
+      "reset": "Zurücksetzen",
+      "summary": "{count, plural, one {# Kampagne} other {# Kampagnen}}",
+      "emptyTitle": "Noch keine Kampagnen",
+      "emptyDescription": "Erstellen Sie eine Kampagne in einer oder mehreren Sprachen und senden Sie sie an Kunden mit Marketing-Einwilligung.",
+      "columns": { "name": "Kampagne", "status": "Status", "languages": "Sprachen", "recipients": "Empfänger", "date": "Datum" }
+    },
+    "editor": {
+      "titleNew": "Neue E-Mail-Kampagne",
+      "description": "Schreiben Sie die E-Mail einmal pro Sprache. Jeder Kunde erhält sie in seiner bevorzugten Sprache oder in der Standardsprache.",
+      "contentTitle": "Inhalt der Kampagne",
+      "mergeHint": "Personalisieren mit {fields}. Die Fusszeile mit Firmenadresse und Abmeldelink wird automatisch hinzugefügt.",
+      "name": "Interner Name",
+      "namePlaceholder": "z. B. Frühlingsangebot 2027",
+      "defaultLocale": "Standardsprache",
+      "defaultBadge": "Standard",
+      "languagesHint": "Lassen Sie eine Sprache leer, um sie auszulassen. Die Standardsprache braucht Betreff und Text.",
+      "subject": "Betreff",
+      "body": "Text",
+      "bodyHint": "Reiner Text. Eine Leerzeile beginnt einen neuen Absatz, Webadressen werden zu Links.",
+      "save": "Entwurf speichern",
+      "saving": "Wird gespeichert...",
+      "saved": "Entwurf gespeichert."
+    },
+    "detail": { "description": "Entwurf bearbeiten, Empfänger wählen, Test senden und dann versenden." },
+    "audience": {
+      "title": "Empfänger",
+      "consentNote": "{consented} von {active} aktiven Kunden haben Marketing-E-Mails zugestimmt. Die Einwilligung erfassen Sie im Kundenformular.",
+      "allGroups": "Alle Kundengruppen",
+      "allLanguages": "Alle Sprachen",
+      "apply": "Empfänger aktualisieren",
+      "count": "{count, plural, =0 {Keine Kunden entsprechen diesen Filtern.} one {# Kunde erhält diese Kampagne.} other {# Kunden erhalten diese Kampagne.}}",
+      "more": "und {count} weitere"
+    },
+    "send": {
+      "test": "Test an mich senden",
+      "testSent": "Test-E-Mail an {email} gesendet.",
+      "send": "{count, plural, =0 {Kampagne senden} other {An # Kunden senden}}",
+      "sending": "Wird gesendet...",
+      "confirmTitle": "Kampagne jetzt senden?",
+      "confirmDescription": "{count, plural, one {# Kunde erhält} other {# Kunden erhalten}} diese E-Mail. Eine gesendete Kampagne kann nicht zurückgerufen oder bearbeitet werden.",
+      "confirm": "Jetzt senden",
+      "cancel": "Abbrechen",
+      "result": "Gesendet: {sent}. Fehlgeschlagen: {failed}. Übersprungen: {cancelled}.",
+      "resume": "Fehlgeschlagene erneut senden",
+      "resumeTitle": "Fehlgeschlagene Empfänger erneut versuchen?",
+      "resumeDescription": "Empfänger, die die E-Mail bereits erhalten haben, werden nicht erneut angeschrieben.",
+      "resumeHint": "Einige Empfänger sind fehlgeschlagen oder noch nicht erreicht. Beheben Sie die Ursache (z. B. die Absendereinrichtung) und versuchen Sie es erneut.",
+      "notManager": "Nur Inhaber, Admins und Manager können Kampagnen senden."
+    },
+    "results": {
+      "title": "Zustellung",
+      "sentOn": "Gesendet am {date}.",
+      "inProgress": "Der Versand läuft oder wurde unterbrochen.",
+      "sent": "Gesendet",
+      "pending": "Wartend",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Übersprungen",
+      "noProblems": "Keine fehlgeschlagenen oder übersprungenen Empfänger.",
+      "columns": { "email": "E-Mail", "status": "Status", "reason": "Grund" }
+    },
+    "reasons": {
+      "NOT_IN_AUDIENCE": "Keine Einwilligung mehr oder inaktiv",
+      "OPTED_OUT": "Abgemeldet",
+      "UNDELIVERABLE_ADDRESS": "Adresse kann keine E-Mails empfangen"
+    },
+    "danger": {
+      "title": "Entwurf löschen",
+      "description": "Löscht diesen Entwurf mit allen Texten. Gesendete Kampagnen können nicht gelöscht werden.",
+      "delete": "Entwurf löschen",
+      "confirmTitle": "Diesen Entwurf löschen?",
+      "confirmDescription": "Dies kann nicht rückgängig gemacht werden.",
+      "confirm": "Löschen"
+    },
+    "errors": {
+      "validation": "Prüfen Sie den Namen, die Standardsprache und dass jede verwendete Sprache Betreff und Text hat.",
+      "campaign-not-draft": "Diese Kampagne wurde bereits gesendet und kann nicht mehr geändert werden.",
+      "no-recipients": "Keine passenden Kunden. Erfassen Sie Marketing-Einwilligungen oder ändern Sie die Filter.",
+      "missing-email-configuration": "Der E-Mail-Versand ist nicht eingerichtet. Setzen Sie RESEND_API_KEY und MARKETING_EMAIL_FROM (oder EMAIL_FROM).",
+      "missing-unsubscribe-secret": "Abmeldelinks können nicht signiert werden. Setzen Sie MARKETING_UNSUBSCRIBE_SECRET.",
+      "forbidden": "Sie haben keine Berechtigung dafür.",
+      "campaign-not-resumable": "Diese Kampagne wird noch gesendet. Versuchen Sie es in einigen Minuten erneut.",
+      "campaign-has-no-content": "Fügen Sie zuerst Betreff und Text hinzu.",
+      "missing-user-email": "Ihr Konto hat keine E-Mail-Adresse für den Test.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "unsubscribe": {
+      "confirmTitle": "Von Marketing-E-Mails abmelden",
+      "confirmDescription": "Nach der Bestätigung erhalten Sie keine Newsletter und Angebote dieser Firma mehr. Rechnungen und Bestell-E-Mails sind nicht betroffen.",
+      "confirm": "Abmelden",
+      "doneTitle": "Sie sind abgemeldet",
+      "doneDescription": "Sie erhalten keine Marketing-E-Mails dieser Firma mehr.",
+      "invalidTitle": "Dieser Link ist ungültig",
+      "invalidDescription": "Der Abmeldelink ist unvollständig oder abgelaufen. Verwenden Sie den Link aus der neuesten E-Mail oder kontaktieren Sie die Firma."
+    }
+  }
+}
