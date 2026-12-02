@@ -75,16 +75,15 @@ Every change was dry-run in a transaction with smoke tests and committed only wh
 | `033`, `034` | Movement types, re-pointed foreign keys |
 | `035` | POS functions check the server-verified user |
 
-## 4. Remaining issues (not fixed)
-1. **Dates use UTC, not Swiss time.** Sales after midnight in Zurich land on the previous day. Fixing this needs changes in the SQL functions and about 14 code places.
-2. **Reports stop at 1,000 rows, and the payments report can fail.** Reports should total in SQL.
-3. **The invoice editor preview and the saved invoice can differ.** This affects typed prices and tax-inclusive profiles. A pricing test is also needed.
-4. **Walk-in POS sales are booked to the oldest customer.** This needs a product decision (a "Walk-in" customer).
-5. **Anonymous checkout overwrites an existing customer's details when the email matches.** This is in the `create_ecommerce_order` function.
-6. **The POS preview price differs from the server price for customers with special pricing.**
-7. **Storefront stock is never checked.**
-8. **Some older function bodies in production are stale:** `apply_invoice_payment`, `log_invoice_reminder` and `finalize_invoice_issue`. They are safe now because only the server can call them.
-9. **Lean items:** the tenant membership check is copied in about 17 places, plus duplicate helpers and 7 unused POS wrapper actions.
+## 4. Remaining issues
+Fixed after this report (3 Dec): Swiss local dates (`sql/036`), reports and dashboard stopping at 1,000 rows, the invoice editor and the saved invoice showing different totals, and guest checkout overwriting existing customers (`sql/037`). All are live and pushed.
+
+Still open:
+1. **Walk-in POS sales are booked to the oldest customer.** This needs a product decision (a "Walk-in" customer).
+2. **The POS preview price differs from the server price for customers with special pricing.**
+3. **Storefront stock is never checked.**
+4. **Some older function bodies in production are stale:** `apply_invoice_payment`, `log_invoice_reminder` and `finalize_invoice_issue`. They are safe now because only the server can call them.
+5. **Lean items:** the tenant membership check is copied in about 17 places, plus duplicate helpers and 7 unused POS wrapper actions.
 
 ## 5. Manual steps
 - **Real email sending:** add `RESEND_API_KEY` and `MARKETING_EMAIL_FROM` to the environment, and verify the sending domain in Resend.
