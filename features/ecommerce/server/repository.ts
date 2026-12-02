@@ -260,6 +260,27 @@ export async function listStorefrontNavPublic(storefrontCode: string, locale: Lo
   return [...byId.values()].sort((left, right) => left.sortOrder - right.sortOrder);
 }
 
+/** Stock that can still be sold (on hand minus reservations) per item, for the storefront's default branch or all branches. */
+// shortcut: recomputes the whole tenant's stock per request; move to a per-item query once tenants have thousands of stock items.
+export async function getStorefrontAvailability(storefront: Pick<StorefrontRecord, "tenant_id" | "checkout_config">) {
+  const branchId = typeof storefront.checkout_config?.default_branch_id === "string" ? storefront.checkout_config.default_branch_id : null;
+  const { data, error } = await createSupabaseAdminClient().rpc("get_available_to_sell", {
+    p_tenant_id: storefront.tenant_id,
+    p_branch_id: branchId,
+  });
+  if (error) throw error;
+  const available = new Map<string, number>();
+  for (const row of (data ?? []) as Array<{ item_id: string; quantity_available_to_sell: number | string }>) {
+    available.set(row.item_id, (available.get(row.item_id) ?? 0) + Number(row.quantity_available_to_sell));
+  }
+  return available;
+}
+
+/** Untracked items are always in stock; tracked items need enough sellable stock for the quantity. */
+export function hasSellableStock(item: { id: string; track_inventory: boolean }, available: Map<string, number>, quantity = 1) {
+  return !item.track_inventory || (available.get(item.id) ?? 0) >= quantity;
+}
+
 export async function getStorefrontCatalog(params: {
   storefrontCode: string;
   locale: Locale;
@@ -301,6 +322,7 @@ export async function getStorefrontCatalog(params: {
     translationsByPublication.set(row.publication_id, existing);
   }
 
+  const available = await getStorefrontAvailability(storefront);
   let cards = rows.map((row) => {
     const publicationId = String(row.publication_id);
     const item = {
@@ -347,7 +369,7 @@ export async function getStorefrontCatalog(params: {
       defaultLocale: storefront.default_locale,
     });
 
-    const inStock = item.track_inventory ? item.allow_negative_stock !== true : true;
+    const inStock = hasSellableStock(item, available);
 
     return {
       publicationId,
@@ -557,6 +579,7 @@ export async function getCartSummary(params: { storefrontCode: string; sessionKe
   }
 
   const cart = await getOrCreateCart({ storefront, sessionKey: params.sessionKey, locale: params.locale });
+  const available = await getStorefrontAvailability(storefront);
   const admin = createSupabaseAdminClient();
   const { data: lines, error: lineError } = await admin
     .from("cart_lines")
@@ -649,11 +672,11 @@ export async function getCartSummary(params: { storefrontCode: string; sessionKe
       currencyCode: storefront.currency_code,
       imagePath: resolved.heroImagePath ?? entity?.item.image_path ?? null,
       availabilityLabel: buildAvailabilityLabel({
-        inStock: entity?.item.track_inventory ? !entity.item.allow_negative_stock : true,
+        inStock: entity ? hasSellableStock(entity.item, available, Number(line.quantity)) : true,
         allowBackorder: entity?.item.allow_negative_stock,
         locale: params.locale,
       }),
-      isInStock: entity?.item.track_inventory ? !entity.item.allow_negative_stock : true,
+      isInStock: entity ? hasSellableStock(entity.item, available, Number(line.quantity)) : true,
     };
   });
 

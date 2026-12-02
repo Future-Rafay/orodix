@@ -24,7 +24,9 @@ import {
   getCheckoutSessionById,
   getOrCreateCart,
   getPublicStorefrontByCode,
+  getStorefrontAvailability,
   getStorefrontById,
+  hasSellableStock,
 } from "@/features/ecommerce/server/repository";
 import { logActionError } from "@/features/_shared/server/action-logger";
 import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
@@ -276,7 +278,7 @@ export async function addToCartAction(formData: FormData) {
   }
 
   const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
-  const inStock = item.track_inventory ? item.allow_negative_stock !== true : true;
+  const inStock = hasSellableStock(item, await getStorefrontAvailability(storefront), parsed.data.quantity);
 
   if (
     publication.storefront_id !== storefront.id ||
@@ -531,10 +533,12 @@ export async function createEcommerceOrderAction(formData: FormData) {
   }
 
   const resolvedLines = [] as ReturnType<typeof resolveEcommerceLine>[];
+  // Checked again at order time: stock may have sold out since the item went into the cart.
+  const available = await getStorefrontAvailability(storefront);
   for (const line of cartLines as Array<Record<string, unknown>>) {
     const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
     const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
-    const inStock = item.track_inventory ? item.allow_negative_stock !== true : true;
+    const inStock = hasSellableStock(item, available, Number(line.quantity));
 
     if (
       !isStorefrontItemPurchasable({
