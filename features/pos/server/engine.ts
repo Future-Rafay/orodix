@@ -23,10 +23,11 @@ type BuildPosLineArgs = {
   items: ItemRecord[];
   taxes: TaxProfileRecord[];
   customer: CustomerRecord | null;
-  customerItemPrices: Array<{ item_id: string; fixed_price: number | string | null }>;
+  customerItemPrices: Array<{ item_id: string; fixed_price: number | string | null; discount_percent?: number | string | null }>;
   customerGroupItemPrices: Array<{
     item_id: string;
     fixed_price: number | string | null;
+    discount_percent?: number | string | null;
   }>;
   discountRules: Array<{
     scope: string;
@@ -407,6 +408,15 @@ export function buildPosResolvedLines(
     );
   const customerPriceMap = fixedPrices(args.customerItemPrices);
   const customerGroupPriceMap = fixedPrices(args.customerGroupItemPrices);
+  // Same as invoices: a per-item discount_percent lowers the unit price (customer first, then group).
+  const discountPercents = (entries: typeof args.customerItemPrices) =>
+    new Map(
+      entries
+        .filter((entry) => Number(entry.discount_percent ?? 0) > 0)
+        .map((entry) => [entry.item_id, Number(entry.discount_percent)]),
+    );
+  const customerPercentMap = discountPercents(args.customerItemPrices);
+  const customerGroupPercentMap = discountPercents(args.customerGroupItemPrices);
 
   return args.lines.map((line) => {
     const item = itemMap.get(line.itemId);
@@ -462,7 +472,14 @@ export function buildPosResolvedLines(
         ): value is { scope: "customer" | "customer-group"; amount: number } =>
           Boolean(value),
       ),
-      discountRules: [],
+      discountRules: [
+        customerPercentMap.has(item.id)
+          ? { scope: "customer" as const, type: "percent" as const, value: customerPercentMap.get(item.id)!, priority: 0 }
+          : null,
+        customerGroupPercentMap.has(item.id)
+          ? { scope: "customer-group" as const, type: "percent" as const, value: customerGroupPercentMap.get(item.id)!, priority: 1 }
+          : null,
+      ].filter((rule) => rule !== null),
     });
 
     const discountResolution = resolveLineDiscount({

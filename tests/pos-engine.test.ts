@@ -595,4 +595,19 @@ describe("POS sale line resolution", () => {
 
     expect(calculatePosTotals(lines).summary.total).toBe(10.8);
   });
+
+  it("applies a customer's per-item discount percent, like invoices", () => {
+    const lines = buildPosResolvedLines({
+      lines: [{ itemId: "item-1", quantity: 1 }],
+      items: [posItem],
+      taxes: [inclusiveTax],
+      customer: null,
+      customerItemPrices: [{ item_id: "item-1", fixed_price: null, discount_percent: 10 }],
+      customerGroupItemPrices: [],
+      discountRules: [],
+      locale: "en",
+    });
+
+    expect(lines[0].unitPrice).toBe(9.72);
+  });
 });

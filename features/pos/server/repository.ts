@@ -384,7 +384,7 @@ export async function getPosPricingLookups(params: {
     params.customerId
       ? supabase
           .from("customer_item_prices")
-          .select("item_id, fixed_price")
+          .select("item_id, fixed_price, discount_percent")
           .eq("tenant_id", params.tenantId)
           .eq("customer_id", params.customerId)
           .in("item_id", uniqueItemIds)
@@ -392,7 +392,7 @@ export async function getPosPricingLookups(params: {
     customer?.customer_group_id
       ? supabase
           .from("customer_group_item_prices")
-          .select("item_id, fixed_price")
+          .select("item_id, fixed_price, discount_percent")
           .eq("tenant_id", params.tenantId)
           .eq("customer_group_id", customer.customer_group_id)
           .in("item_id", uniqueItemIds)
@@ -418,11 +418,13 @@ export async function getPosPricingLookups(params: {
     taxes: (taxes ?? []) as TaxProfileRecord[],
     customerItemPrices: (customerItemPrices ?? []) as Array<{
       item_id: string;
-      fixed_price: number | string;
+      fixed_price: number | string | null;
+      discount_percent: number | string | null;
     }>,
     customerGroupItemPrices: (customerGroupItemPrices ?? []) as Array<{
       item_id: string;
-      fixed_price: number | string;
+      fixed_price: number | string | null;
+      discount_percent: number | string | null;
     }>,
     discountRules: (discountRules ?? []) as Array<{
       scope: string;
