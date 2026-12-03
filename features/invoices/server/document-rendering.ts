@@ -151,7 +151,7 @@ const defaultLabels: Record<Locale, Required<SnapshotLabels>> = {
   de: {
     document_title: "Rechnung",
     issue_date: "Rechnungsdatum",
-    due_date: "Faelligkeitsdatum",
+    due_date: "Fälligkeitsdatum",
     customer: "Kunde",
     reference_number: "Referenznummer",
     description: "Beschreibung",
@@ -164,27 +164,27 @@ const defaultLabels: Record<Locale, Required<SnapshotLabels>> = {
     balance: "Offen",
     payment_terms: "Zahlungsbedingung",
     notes: "Hinweise",
-    tax_summary: "Steueruebersicht",
+    tax_summary: "Steuerübersicht",
     line_total: "Zeilensumme",
     print: "Drucken",
   },
   fr: {
     document_title: "Facture",
-    issue_date: "Date d'emission",
-    due_date: "Date d'echeance",
+    issue_date: "Date d'émission",
+    due_date: "Date d'échéance",
     customer: "Client",
-    reference_number: "Numero de reference",
+    reference_number: "Numéro de référence",
     description: "Description",
-    quantity: "Quantite",
+    quantity: "Quantité",
     unit_price: "Prix unitaire",
     total: "Total",
     subtotal: "Sous-total",
     tax: "Taxe",
-    paid: "Paye",
+    paid: "Payé",
     balance: "Solde",
     payment_terms: "Conditions de paiement",
     notes: "Notes",
-    tax_summary: "Resume des taxes",
+    tax_summary: "Résumé des taxes",
     line_total: "Total ligne",
     print: "Imprimer",
   },
@@ -257,7 +257,7 @@ export function buildInvoiceDocumentModel(params: {
     };
   });
 
-  const taxSummary = snapshot.tax_summary?.length
+  const taxEntries = snapshot.tax_summary?.length
     ? snapshot.tax_summary.map((entry) => ({
         taxName: entry.taxName ?? `${Number(entry.taxRate ?? 0).toFixed(2)}%`,
         taxRate: Number(entry.taxRate ?? 0),
@@ -268,6 +268,15 @@ export function buildInvoiceDocumentModel(params: {
         taxRate: line.taxRate,
         taxAmount: line.lineTaxAmount,
       }));
+  // The snapshot stores one entry per line; the document shows one row per tax rate.
+  const taxGroups = new Map<string, { taxName: string; taxRate: number; taxAmount: number }>();
+  for (const entry of taxEntries) {
+    const key = `${entry.taxName}|${entry.taxRate}`;
+    const group = taxGroups.get(key);
+    if (group) group.taxAmount = Math.round((group.taxAmount + entry.taxAmount) * 100) / 100;
+    else taxGroups.set(key, { ...entry });
+  }
+  const taxSummary = [...taxGroups.values()];
 
   const customerName =
     snapshot.customer?.legalName ??
@@ -298,8 +307,9 @@ export function buildInvoiceDocumentModel(params: {
     subtotal: Number(snapshot.totals?.subtotal ?? params.invoice.subtotal_amount ?? 0),
     tax: Number(snapshot.totals?.tax ?? params.invoice.tax_amount ?? 0),
     total: Number(snapshot.totals?.total ?? params.invoice.total_amount ?? 0),
-    paid: Number(snapshot.totals?.paid ?? params.invoice.paid_amount ?? 0),
-    balance: Number(snapshot.totals?.balance ?? params.invoice.balance_amount ?? 0),
+    // Payments arrive after issue, so paid/balance come from the live invoice, not the issue-time snapshot.
+    paid: Number(params.invoice.paid_amount ?? snapshot.totals?.paid ?? 0),
+    balance: Number(params.invoice.balance_amount ?? snapshot.totals?.balance ?? 0),
     lines,
     taxSummary,
   };
@@ -340,7 +350,7 @@ export function buildInvoicePdf(params: {
     buildPdfObject(1, "<< /Type /Catalog /Pages 2 0 R >>"),
     buildPdfObject(2, "<< /Type /Pages /Count 1 /Kids [3 0 R] >>"),
     buildPdfObject(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>"),
-    buildPdfObject(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"),
+    buildPdfObject(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),
     buildPdfObject(5, `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`),
   ];
 

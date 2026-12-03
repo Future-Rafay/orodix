@@ -398,6 +398,31 @@ describe("invoice output logging", () => {
     expect(pdf.byteLength).toBeGreaterThan(200);
   });
 
+  it("shows live paid and balance amounts and one tax row per rate", () => {
+    const model = buildInvoiceDocumentModel({
+      invoice: {
+        ...invoice,
+        paid_amount: 50,
+        balance_amount: 12.5,
+        snapshot_data: {
+          ...(invoice.snapshot_data as Record<string, unknown>),
+          tax_summary: [
+            { taxName: "Standard VAT", taxRate: 8.1, taxAmount: 1.1 },
+            { taxName: "Standard VAT", taxRate: 8.1, taxAmount: 2.2 },
+            { taxName: "Reduced VAT", taxRate: 2.6, taxAmount: 0.5 },
+          ],
+        },
+      },
+      lines,
+    });
+    expect(model.paid).toBe(50);
+    expect(model.balance).toBe(12.5);
+    expect(model.taxSummary).toEqual([
+      { taxName: "Standard VAT", taxRate: 8.1, taxAmount: 3.3 },
+      { taxName: "Reduced VAT", taxRate: 2.6, taxAmount: 0.5 },
+    ]);
+  });
+
   it("builds the document model from the issued snapshot first", () => {
     const model = buildInvoiceDocumentModel({
       invoice: {
