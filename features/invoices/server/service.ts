@@ -359,9 +359,9 @@ export async function buildInvoiceDraftPayload(tenantId: string, values: Invoice
         document_title:
           resolvedLocale === "de" ? "Rechnung" : resolvedLocale === "fr" ? "Facture" : "Invoice",
         issue_date:
-          resolvedLocale === "de" ? "Rechnungsdatum" : resolvedLocale === "fr" ? "Date d'emission" : "Issue Date",
+          resolvedLocale === "de" ? "Rechnungsdatum" : resolvedLocale === "fr" ? "Date d'émission" : "Issue Date",
         due_date:
-          resolvedLocale === "de" ? "Faelligkeitsdatum" : resolvedLocale === "fr" ? "Date d'echeance" : "Due Date",
+          resolvedLocale === "de" ? "Fälligkeitsdatum" : resolvedLocale === "fr" ? "Date d'échéance" : "Due Date",
       },
       locale: resolvedLocale,
       locale_code: resolvedLocale,
