@@ -238,8 +238,7 @@
   "Invoices": {
     "new": {
       "new": "New",
-      "title": "Create invoice",
-      "description": "Prepare a draft invoice before issuing the final snapshot document."
+      "title": "Create invoice"
     },
     "common": {
       "messages": {
@@ -265,7 +264,6 @@
     },
     "list": {
       "title": "Invoices",
-      "summary": "Summary",
       "description": "Filter draft and issued invoices, then jump into payment, reminder, and print actions.",
       "create": "New invoice",
       "searchPlaceholder": "Search number or reference",
@@ -273,9 +271,7 @@
       "emptyTitle": "No invoices found",
       "emptyDescription": "Create a draft invoice or widen the current filters.",
       "draftNumber": "Draft",
-      "reminderSent": "Reminder sent",
       "columns": {
-        "number": "Number",
         "customer": "Customer",
         "branch": "Branch",
         "issueDate": "Issue date",
@@ -286,7 +282,8 @@
         "balance": "Balance",
         "lastReminder": "Last reminder",
         "status": "Status",
-        "actions": "Actions"
+        "actions": "Actions",
+        "number": "Number"
       },
       "filters": {
         "allStatuses": "All statuses",
@@ -314,7 +311,8 @@
         "recordPayment": "Record payment",
         "send": "Send reminder",
         "print": "Print"
-      }
+      },
+      "reminderSent": "Reminder sent"
     },
     "editor": {
       "branch": "Branch",
@@ -330,55 +328,32 @@
       "selectPlaceholder": "Select an option",
       "summaryTitle": "Totals",
       "save": "Save draft",
-      "submitHint": "Submit Hint",
       "saving": "Saving...",
-      "provisionalTotals": "Provisional Totals",
-      "paymentTerms": "Payment Terms",
-      "paymentTermsApplied": "Payment Terms Applied",
       "localeOptions": {
         "en": "English",
         "de": "German",
         "fr": "French"
       },
-      "entitySearch": {
-        "typeToSearch": "Type to search",
-        "placeholder": "Search items"
-      },
+      "entitySearch": {},
       "sections": {
         "header": {
-          "title": "Document header",
-          "description": "Choose branch, customer, language and dates."
+          "title": "Document header"
         },
-        "lines": {
-          "description": "Search items by SKU, barcode or translated name and build the lines."
-        },
-        "notes": {
-          "title": "Notes",
-          "description": "Keep customer notes and internal draft context."
-        }
+        "lines": {},
+        "notes": {}
       },
-      "dirtyState": {
-        "pristine": "Pristine",
-        "dirty": "Dirty"
-      },
+      "dirtyState": {},
       "sidebar": {
         "documentLocaleLabel": "Document",
-        "localeTitle": "Language and reminder context",
-        "notIssued": "Not Issued",
-        "issueStatusLabel": "Issue Status",
-        "notUpdated": "Not Updated",
         "updatedLabel": "Updated",
-        "notCreated": "Not Created",
         "createdLabel": "Created",
         "metadataTitle": "Metadata",
         "paymentSummaryTitle": "Payment Summary",
-        "snapshotNote": "Snapshot Notes",
         "paymentTermLabel": "Payment Term",
         "customerLocaleLabel": "Customer Locale"
       },
       "discountTypes": {
-        "percent": "Percent",
-        "fixed": "Fixed"
+        "percent": "Percent"
       },
       "line": {
         "item": "Item",
@@ -432,8 +407,7 @@
         "description": "Description",
         "quantity": "Qty",
         "unit": "Unit",
-        "unitPrice": "Unit price",
-        "total": "Total"
+        "unitPrice": "Unit price"
       },
       "summary": {
         "subtotal": "Subtotal",
@@ -467,7 +441,6 @@
       "openInvoices": "Open invoices",
       "unissued": "Unissued invoice",
       "columns": {
-        "date": "Date",
         "invoice": "Invoice",
         "method": "Method",
         "amount": "Amount"
