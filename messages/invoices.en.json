@@ -42,8 +42,8 @@
         "branch": "Branch",
         "issueDate": "Issue date",
         "dueDate": "Due date",
-          "channel": "Channel",
-          "locale": "Locale",
+        "channel": "Channel",
+        "locale": "Locale",
         "paid": "Paid",
         "total": "Total",
         "balance": "Balance",
@@ -57,8 +57,8 @@
         "overdueOnly": "Overdue only",
         "allBranches": "All branches",
         "allCustomers": "All customers",
-          "allChannels": "All channels",
-          "reset": "Reset"
+        "allChannels": "All channels",
+        "reset": "Reset"
       },
       "channels": {
         "invoice": "Invoice",
@@ -238,7 +238,14 @@
       "reference": "Reference",
       "notes": "Notes",
       "submit": "Record payment",
-      "submitting": "Recording payment..."
+      "submitting": "Recording payment...",
+      "methods": {
+        "bank_transfer": "Bank transfer",
+        "cash": "Cash",
+        "card": "Card",
+        "twint": "TWINT",
+        "other": "Other"
+      }
     },
     "deliveryDialog": {
       "sendTitle": "Send invoice email",

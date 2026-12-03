@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { todayIn } from "@/lib/dates";
 
@@ -57,7 +58,11 @@ export function PaymentForm({ tenantId, invoiceId }: PaymentFormProps) {
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">{t("method")}</label>
-            <Input {...form.register("method")} />
+            <Select {...form.register("method")}>
+              {(["bank_transfer", "cash", "card", "twint", "other"] as const).map((method) => (
+                <option key={method} value={method}>{t(`methods.${method}`)}</option>
+              ))}
+            </Select>
             <FieldError message={form.formState.errors.method?.message} />
           </div>
           <div className="space-y-2">

@@ -42,8 +42,8 @@
         "branch": "Succursale",
         "issueDate": "Date d'emission",
         "dueDate": "Echeance",
-          "channel": "Canal",
-          "locale": "Langue",
+        "channel": "Canal",
+        "locale": "Langue",
         "paid": "Paye",
         "total": "Total",
         "balance": "Solde",
@@ -57,8 +57,8 @@
         "overdueOnly": "En retard uniquement",
         "allBranches": "Toutes les succursales",
         "allCustomers": "Tous les clients",
-          "allChannels": "Tous les canaux",
-          "reset": "Reinitialiser"
+        "allChannels": "Tous les canaux",
+        "reset": "Reinitialiser"
       },
       "channels": {
         "invoice": "Facture",
@@ -238,7 +238,14 @@
       "reference": "Reference",
       "notes": "Notes",
       "submit": "Enregistrer le paiement",
-      "submitting": "Enregistrement du paiement..."
+      "submitting": "Enregistrement du paiement...",
+      "methods": {
+        "bank_transfer": "Virement bancaire",
+        "cash": "Espèces",
+        "card": "Carte",
+        "twint": "TWINT",
+        "other": "Autre"
+      }
     },
     "deliveryDialog": {
       "sendTitle": "Envoyer la facture par e-mail",
