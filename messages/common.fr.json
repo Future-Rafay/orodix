@@ -5,7 +5,9 @@
     "workspaceName": "Alpine Retail Group",
     "tenant": "Tenant",
     "branch": "Succursale",
-    "user": "Utilisateur"
+    "user": "Utilisateur",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "LocaleSwitcher": {
     "label": "Choisir la langue",

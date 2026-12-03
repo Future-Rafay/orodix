@@ -15,9 +15,10 @@ import type { Locale } from "@/lib/i18n";
 
 type TopBarProps = {
   locale: Locale;
+  onOpenMenu?: () => void;
 };
 
-export function TopBar({ locale }: TopBarProps) {
+export function TopBar({ locale, onOpenMenu }: TopBarProps) {
   const t = useTranslations("Shell");
   const { currentBranch, currentTenant } = useCurrentTenant();
 
@@ -25,9 +26,14 @@ export function TopBar({ locale }: TopBarProps) {
     <header className="no-print sticky top-0 z-20 border-b border-white/65 bg-[var(--topbar)] px-4 py-4 surface-blur md:px-8">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-2xl border bg-white/80 md:hidden">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label={t("openMenu")}
+            className="flex size-11 shrink-0 items-center justify-center rounded-2xl border bg-white/80 md:hidden"
+          >
             <MenuSquare className="size-5 text-[var(--muted-foreground)]" />
-          </div>
+          </button>
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
               {t("workspace")}
