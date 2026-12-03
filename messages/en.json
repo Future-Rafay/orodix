@@ -225,7 +225,6 @@
       "reservations": "Reservations",
       "fulfillment": "Fulfillment",
       "overview": "Overview"
-
     }
   },
   "Status": {
@@ -239,8 +238,8 @@
   "Invoices": {
     "new": {
       "new": "New",
-      "description": "Description",
-      "title": "Title"
+      "title": "Create invoice",
+      "description": "Prepare a draft invoice before issuing the final snapshot document."
     },
     "common": {
       "messages": {
@@ -343,36 +342,35 @@
       },
       "entitySearch": {
         "typeToSearch": "Type to search",
-        "placeholder": "Place Holder"
+        "placeholder": "Search items"
       },
       "sections": {
-        "notes": {
-          "description": "Description",
-          "title": "Title"
+        "header": {
+          "title": "Document header",
+          "description": "Choose branch, customer, language and dates."
         },
         "lines": {
-          "description": "Description"
+          "description": "Search items by SKU, barcode or translated name and build the lines."
         },
-        "header": {
-          "description": "Description",
-          "title": "Title"
+        "notes": {
+          "title": "Notes",
+          "description": "Keep customer notes and internal draft context."
         }
       },
       "dirtyState": {
         "pristine": "Pristine",
         "dirty": "Dirty"
       },
-
       "sidebar": {
         "documentLocaleLabel": "Document",
-        "localeTitle": "Title",
+        "localeTitle": "Language and reminder context",
         "notIssued": "Not Issued",
         "issueStatusLabel": "Issue Status",
         "notUpdated": "Not Updated",
         "updatedLabel": "Updated",
         "notCreated": "Not Created",
         "createdLabel": "Created",
-        "metadataTitle": "Meta Deta",
+        "metadataTitle": "Metadata",
         "paymentSummaryTitle": "Payment Summary",
         "snapshotNote": "Snapshot Notes",
         "paymentTermLabel": "Payment Term",
