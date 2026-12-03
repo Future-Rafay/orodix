@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { ContextHelpLink } from "@/components/help/context-help-link";
 import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import {
   Table,
@@ -118,24 +119,9 @@ export default async function InvoicesPage({ params, searchParams }: InvoicesPag
               <option value="">{t("filters.allChannels")}</option>
               <option value="invoice">{t("channels.invoice")}</option>
             </Select>
-            <input
-              type="date"
-              name="from"
-              defaultValue={from ?? ""}
-              className="min-h-10 rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-sm"
-            />
-            <input
-              type="date"
-              name="to"
-              defaultValue={to ?? ""}
-              className="min-h-10 rounded-2xl border border-[var(--border)] bg-white px-3 py-2 text-sm"
-            />
+            <Input type="date" name="from" defaultValue={from ?? ""} />
+            <Input type="date" name="to" defaultValue={to ?? ""} />
           </>
-        }
-        actions={
-          <Link href={buildLocalePath(locale, "/sales/invoices/new") as Route} className={buttonVariants()}>
-            {t("create")}
-          </Link>
         }
       />
       {invoices.length === 0 ? (
