@@ -738,6 +738,7 @@ export function PosRegister({
     if (cartLines.length === 0) return;
     if (window.confirm(t("confirmClearSale"))) {
       setCartLines([]);
+      setSelectedCustomerId("");
       setPaymentAmount("");
       setTenderedAmount("");
       setMessage(null);
@@ -1166,6 +1167,8 @@ export function PosRegister({
         customerName: selectedCustomer?.display_name ?? null,
       });
       setCartLines([]);
+      // The next sale starts as walk-in; keeping the customer booked it to the previous buyer.
+      setSelectedCustomerId("");
       setActiveRestaurantOrderId(null);
       setPaymentAmount("");
       setTenderedAmount("");
@@ -1206,7 +1209,12 @@ export function PosRegister({
         return;
       }
 
+      if (result?.status === "success" && result.heldSale) {
+        const heldSale = result.heldSale;
+        setLocalHeldSales((current) => [heldSale, ...current]);
+      }
       setCartLines([]);
+      setSelectedCustomerId("");
       setHoldNote("");
       setMobilePanel("cart");
       setMessage(t("saleHeld"));

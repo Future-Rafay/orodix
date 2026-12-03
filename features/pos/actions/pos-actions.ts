@@ -65,7 +65,7 @@ import type { Locale } from "@/lib/i18n";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { ItemRecord } from "@/features/catalog/types";
-import type { PosReturnReceiptPayload } from "@/features/pos/types";
+import type { PosHeldSaleRecord, PosReturnReceiptPayload } from "@/features/pos/types";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { logActionError, logActionStart, logActionSuccess, logSupabaseError, makeDebug } from "@/features/_shared/server/action-logger";
 import type { ActionDebugInfo, ActionResult } from "@/features/_shared/types/action-result";
@@ -2161,7 +2161,7 @@ export async function holdPosSaleAction(params: {
         },
         status: "held",
       })
-      .select("id")
+      .select("id, tenant_id, branch_id, terminal_id, register_session_id, held_by, customer_id, note, cart_payload, status, held_at, resumed_at, canceled_at")
       .single();
 
     if (error || !data) {
@@ -2182,7 +2182,7 @@ export async function holdPosSaleAction(params: {
     });
 
     revalidatePath(buildLocalePath(params.locale, `/pos/terminal/${terminal.id}`));
-    return { status: "success" as const, heldSaleId: data.id };
+    return { status: "success" as const, heldSaleId: data.id, heldSale: data as PosHeldSaleRecord };
   } catch (error) {
     return {
       status: "error",
