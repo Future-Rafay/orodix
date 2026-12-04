@@ -52,7 +52,6 @@ import {
   buildCashDrawerInstruction,
   calculateMaxReturnable,
   requiresManagerOverrideForSensitivePosAction,
-  shouldRestockSellable,
   shouldOpenCashDrawerOnCashSale,
   validateReturnQuantity,
   validateSinglePosPayment,
@@ -2488,7 +2487,8 @@ export async function completePosReturnAction(params: {
       return { status: "error", message: "validation" } satisfies MutationError;
 
     const actor = await requireActor(params.tenantId);
-    if (parsed.data.refundMethod === "cash") {
+    // Any refund that pays money out (cash, card or store credit) needs refund permission; returns without a refund do not.
+    if (parsed.data.refundMethod !== "no_refund" && parsed.data.refundMethod !== "exchange") {
       const permission = await requireManagerPermission({
         tenantId: params.tenantId,
         action: "cash_refund",
@@ -2559,163 +2559,38 @@ export async function completePosReturnAction(params: {
       };
     });
 
-    const refundAmount =
-      parsed.data.refundMethod === "no_refund" ||
-      parsed.data.refundMethod === "exchange"
-        ? 0
-        : lines.reduce(
-            (sum, line) => sum + line.quantity * line.unitPrice,
-            0,
-          );
-
-    const { data: returnRow, error: returnError } = await admin
-      .from("returns")
-      .insert({
-        tenant_id: params.tenantId,
-        source_sales_document_id: parsed.data.sourceSalesDocumentId,
-        source_channel: "pos",
-        branch_id: terminal.branch_id,
-        return_method:
-          parsed.data.refundMethod === "exchange"
-            ? "exchange"
-            : parsed.data.refundMethod === "store_credit"
-              ? "store_credit"
-              : "restock_and_refund",
-        status: "completed",
-        reason_code: parsed.data.reason || null,
-        created_by: actor.user.id,
-        notes: parsed.data.reason || null,
-      })
-      .select("id, created_at")
-      .single();
-    if (returnError || !returnRow) {
-      return { status: "error", message: "return-failed" } satisfies MutationError;
-    }
-
-    const { error: returnLinesError } = await admin.from("return_lines").insert(
-      lines.map((line) => ({
-        tenant_id: params.tenantId,
-        return_id: returnRow.id,
-        source_sales_document_line_id: line.sourceSalesDocumentLineId,
-        item_id: line.itemId,
-        quantity_returned: line.quantity,
-        quantity_restocked: shouldRestockSellable(line.restockCondition)
-          ? line.quantity
-          : 0,
-        refund_amount:
-          parsed.data.refundMethod === "no_refund" ||
-          parsed.data.refundMethod === "exchange"
-            ? 0
-            : line.quantity * line.unitPrice,
+    // One transaction in the database: return, lines, restock, refund and cash movement are all written
+    // or none is, and the sale is locked so two tills cannot return the same line twice.
+    const { data: result, error: returnError } = await admin.rpc("complete_pos_return", {
+      p_tenant_id: params.tenantId,
+      p_actor_id: actor.user.id,
+      p_source_sales_document_id: parsed.data.sourceSalesDocumentId,
+      p_terminal_id: terminal.id,
+      p_register_session_id: parsed.data.registerSessionId ?? null,
+      p_refund_method: parsed.data.refundMethod,
+      p_reason: parsed.data.reason || null,
+      p_lines: parsed.data.lines.map((line) => ({
+        source_line_id: line.sourceSalesDocumentLineId,
+        quantity: line.quantity,
         restock_condition: line.restockCondition,
-        reason_code: parsed.data.reason || null,
       })),
-    );
-    if (returnLinesError) {
-      // The return has no lines yet, so removing it leaves nothing half-recorded.
-      await admin.from("returns").delete().eq("tenant_id", params.tenantId).eq("id", returnRow.id);
-      logActionError({ action: "completePosReturn", tenantId: params.tenantId, error: returnLinesError.message });
-      return { status: "error", message: "return-failed" } satisfies MutationError;
-    }
-
-    const itemIds = lines.map((line) => line.itemId);
-    const { data: items } = await admin
-      .from("catalog_items")
-      .select("id, track_inventory, unit_of_measure")
-      .eq("tenant_id", params.tenantId)
-      .in("id", itemIds);
-    const itemById = new Map((items ?? []).map((item) => [item.id, item]));
-    const inventoryRows = lines
-      .filter((line) => {
-        const item = itemById.get(line.itemId);
-        return item?.track_inventory && shouldRestockSellable(line.restockCondition);
-      })
-      .map((line) => ({
-        tenant_id: params.tenantId,
-        branch_id: terminal.branch_id,
-        item_id: line.itemId,
-        movement_type: "return_in",
-        channel: "pos",
-        quantity_delta: line.quantity,
-        unit_snapshot: itemById.get(line.itemId)?.unit_of_measure ?? "pc",
-        source_document_type: "return",
-        source_document_id: returnRow.id,
-        metadata: {
-          source_sales_document_id: parsed.data.sourceSalesDocumentId,
-          restock_condition: line.restockCondition,
-        },
-        created_by: actor.user.id,
-      }));
-    if (inventoryRows.length) {
-      const { error: movementError } = await admin.from("inventory_movements").insert(inventoryRows);
-      if (movementError) {
-        logActionError({ action: "completePosReturn:restock", tenantId: params.tenantId, error: movementError.message });
-      }
-    }
-
-    const { data: refundRow, error: refundError } = await admin
-      .from("refunds")
-      .insert({
-        tenant_id: params.tenantId,
-        return_id: returnRow.id,
-        source_sales_document_id: parsed.data.sourceSalesDocumentId,
-        branch_id: terminal.branch_id,
-        terminal_id: terminal.id,
-        register_session_id: parsed.data.registerSessionId ?? null,
-        refund_method: parsed.data.refundMethod,
-        amount: refundAmount,
-        reason: parsed.data.reason || null,
-        processed_by: actor.user.id,
-        payload: {
-          line_count: lines.length,
-        },
-      })
-      .select("id")
-      .single();
-    if (refundError || !refundRow) {
-      return { status: "error", message: "refund-failed" } satisfies MutationError;
-    }
-
-    if (parsed.data.refundMethod === "cash" && refundAmount > 0) {
-      const { error: cashError } = await admin.from("pos_cash_movements").insert({
-        tenant_id: params.tenantId,
-        branch_id: terminal.branch_id,
-        terminal_id: terminal.id,
-        register_session_id: parsed.data.registerSessionId ?? null,
-        movement_type: "cash_refund",
-        amount: refundAmount,
-        currency_code: "CHF",
-        performed_by: actor.user.id,
-        reason: parsed.data.reason || "POS return refund",
-        source_document_id: parsed.data.sourceSalesDocumentId,
-      });
-      if (cashError) {
-        logActionError({ action: "completePosReturn:cash", tenantId: params.tenantId, error: cashError.message });
-      }
-    }
-
-    await admin.from("activity_log").insert({
-      tenant_id: params.tenantId,
-      entity_type: "return",
-      entity_id: returnRow.id,
-      action_type: "pos_return_completed",
-      actor_id: actor.user.id,
-      metadata: {
-        refund_id: refundRow.id,
-        refund_method: parsed.data.refundMethod,
-        refund_amount: refundAmount,
-        source_sales_document_id: parsed.data.sourceSalesDocumentId,
-      },
     });
+    if (returnError || !result) {
+      logActionError({ action: "completePosReturn", tenantId: params.tenantId, error: returnError?.message ?? "no-result" });
+      const known = ["return-quantity-exceeds-sold", "open-session-required", "sale-not-found", "terminal-not-found"];
+      const message = known.find((code) => returnError?.message === code) ?? "return-failed";
+      return { status: "error", message } satisfies MutationError;
+    }
+    const returnRow = result as { return_id: string; created_at: string; refund_id: string; refund_amount: number };
 
     const sourceSale = lookup.sale;
     const receipt = buildReturnReceiptPayload({
-      returnId: returnRow.id,
+      returnId: returnRow.return_id,
       originalReceiptNumber: sourceSale.document_number,
       createdAt: returnRow.created_at,
       cashierUserId: actor.user.id,
       refundMethod: parsed.data.refundMethod,
-      refundAmount,
+      refundAmount: Number(returnRow.refund_amount),
       reason: parsed.data.reason || null,
       lines: lines.map((line) => {
         const sourceLine = returnableByLine.get(line.sourceSalesDocumentLineId);
@@ -2733,7 +2608,7 @@ export async function completePosReturnAction(params: {
     });
 
     revalidatePath(buildLocalePath(params.locale, `/pos/terminal/${terminal.id}`));
-    return { status: "success" as const, returnId: returnRow.id, receipt };
+    return { status: "success" as const, returnId: returnRow.return_id, receipt };
   } catch (error) {
     return {
       status: "error",

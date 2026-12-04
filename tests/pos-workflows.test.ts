@@ -627,11 +627,22 @@ describe("POS workflow rules", () => {
     );
 
     expect(source).toContain("completePosReturnAction");
-    expect(source).toContain(".from(\"refunds\")");
-    expect(source).toContain("movement_type: \"cash_refund\"");
-    expect(source).toContain("refund-failed");
+    // Return, restock, refund and cash movement are written in one database transaction.
+    expect(source).toContain('admin.rpc("complete_pos_return"');
+    expect(source).not.toContain('.from("refunds")');
     expect(source).toContain("terminal.require_open_session || parsed.data.refundMethod === \"cash\"");
-    expect(source).toContain("source_sales_document_id");
+
+    const sql = readFileSync(join(process.cwd(), "sql/043_complete_pos_return.sql"), "utf8");
+    expect(sql).toContain("for update");
+    expect(sql).toContain("'cash_refund'");
+    expect(sql).toContain("return-quantity-exceeds-sold");
+  });
+
+  it("requires refund permission for every refund that pays money out", () => {
+    const source = readFileSync(join(process.cwd(), "features/pos/actions/pos-actions.ts"), "utf8");
+    expect(source).toContain(
+      'if (parsed.data.refundMethod !== "no_refund" && parsed.data.refundMethod !== "exchange") {',
+    );
   });
 
   it("return UI carries active session and exchange placeholder", () => {
