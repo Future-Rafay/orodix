@@ -1,13 +1,15 @@
 {
   "Shell": {
-    "sidebarDescription": "Manage invoicing, catalog, customers, and branch operations from one shared workspace.",
-    "workspace": "Current workspace",
-    "workspaceName": "Alpine Retail Group",
-    "tenant": "Tenant",
     "branch": "Branch",
     "user": "User",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "help": "Help",
+    "search": "Search",
+    "searchPlaceholder": "Search pages…",
+    "noResults": "No matching pages.",
+    "account": "Account",
+    "breadcrumb": "Breadcrumb",
+    "mainNavigation": "Main navigation"
   },
   "LocaleSwitcher": {
     "label": "Choose language",

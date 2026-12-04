@@ -1,12 +1,13 @@
 "use client";
 
-import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type PropsWithChildren } from "react";
+import { useState, type PropsWithChildren } from "react";
 
+import { CommandMenu } from "@/components/layout/command-menu";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { TopBar } from "@/components/layout/top-bar";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { CurrentTenantProvider } from "@/features/tenant/components/current-tenant-provider";
 import type { CurrentTenantContextValue } from "@/features/tenant/types";
 import type { Locale } from "@/lib/i18n";
@@ -16,52 +17,39 @@ type AppShellProps = PropsWithChildren<{
   tenantContext: CurrentTenantContextValue;
 }>;
 
+/**
+ * Admin frame: fixed sidebar from lg (1024px), a slide-in drawer below it,
+ * one sticky top bar, and one content width for every page.
+ */
 export function AppShell({ children, locale, tenantContext }: AppShellProps) {
   const t = useTranslations("Shell");
   const pathname = usePathname();
-  // The phone menu stays open only on the page it was opened on, so navigating closes it.
+  // The drawer stays open only on the page it was opened on, so navigating closes it.
   const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
-  const menuOpen = menuOpenOn === pathname;
-  const setMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpenOn(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <CurrentTenantProvider value={tenantContext}>
-      <div className="min-h-screen">
-        <div className="mx-auto grid min-h-screen max-w-[1680px] md:grid-cols-[292px_1fr]">
-          <aside className="no-print hidden border-r border-white/70 bg-[var(--sidebar)] px-5 py-5 surface-blur md:block">
-            <SidebarNav locale={locale} />
-          </aside>
-          <div className="min-w-0">
-            <TopBar locale={locale} onOpenMenu={() => setMenuOpen(true)} />
-            <main className="px-4 pb-8 pt-6 print:px-0 print:py-0 md:px-8">
-              <div className="mx-auto max-w-7xl print:max-w-none">{children}</div>
-            </main>
-          </div>
+      <div className="min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+        <aside className="no-print sticky top-0 hidden h-dvh border-r border-border bg-sidebar lg:block">
+          <SidebarNav locale={locale} />
+        </aside>
+        <div className="min-w-0">
+          <TopBar locale={locale} onOpenMenu={() => setMenuOpenOn(pathname)} onOpenSearch={() => setSearchOpen(true)} />
+          <main className="px-4 pt-6 pb-10 print:p-0 md:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl print:max-w-none">{children}</div>
+          </main>
         </div>
       </div>
-      {menuOpen ? (
-        <div className="no-print fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label={t("openMenu")}>
-          <button type="button" className="absolute inset-0 bg-black/30" aria-label={t("closeMenu")} onClick={() => setMenuOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[86vw] max-w-[320px] overflow-y-auto border-r border-white/70 bg-[var(--sidebar)] px-5 pb-5 pt-14 shadow-panel">
-            <button
-              type="button"
-              className="absolute right-3 top-3 inline-flex size-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white"
-              aria-label={t("closeMenu")}
-              onClick={() => setMenuOpen(false)}
-            >
-              <X className="size-4" />
-            </button>
-            <SidebarNav locale={locale} />
-          </aside>
-        </div>
-      ) : null}
+
+      <Sheet open={menuOpenOn === pathname} onOpenChange={(open) => setMenuOpenOn(open ? pathname : null)}>
+        <SheetContent side="left" className="gap-0 p-0 lg:hidden">
+          <SheetTitle className="sr-only">{t("mainNavigation")}</SheetTitle>
+          <SheetDescription className="sr-only">{t("openMenu")}</SheetDescription>
+          <SidebarNav locale={locale} />
+        </SheetContent>
+      </Sheet>
+      <CommandMenu locale={locale} open={searchOpen} onOpenChange={setSearchOpen} />
     </CurrentTenantProvider>
   );
 }

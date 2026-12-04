@@ -1,11 +1,7 @@
 {
   "Shell": {
-    "sidebarDescription": "Gérez la facturation, le catalogue, la clientèle et les opérations de succursale depuis un espace unifié.",
-    "workspace": "Espace actif",
-    "workspaceName": "Alpine Retail Group",
     "branch": "Succursale",
     "user": "Utilisateur",
-    "tenant": "Tenant",
     "logout": "Se deconnecter"
   },
   "LocaleSwitcher": {
@@ -17,7 +13,6 @@
     }
   },
   "AuthLayout": {
-    "eyebrow": "Orodix Suite",
     "title": "Une plateforme pour la facturation, le stock, le POS et les opérations commerciales.",
     "description": "Les flux multilingues, les opérations par succursale et le contrôle d’accès sûr pour chaque tenant sont intégrés dès la base.",
     "panelOne": "Les documents émis restent historiquement exacts grâce au rendu par instantané.",

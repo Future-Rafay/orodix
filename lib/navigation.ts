@@ -143,3 +143,18 @@ export const navigationGroups = [
     ],
   },
 ] as const;
+
+export type NavigationGroup = (typeof navigationGroups)[number];
+export type NavigationItem = NavigationGroup["items"][number];
+
+/** The nav entry a page belongs to: the longest href that matches, so only one item is ever active. */
+export function findActiveNavItem(pathnameWithoutLocale: string) {
+  let best: { group: NavigationGroup; item: NavigationItem } | null = null;
+  for (const group of navigationGroups) {
+    for (const item of group.items) {
+      const matches = pathnameWithoutLocale === item.href || pathnameWithoutLocale.startsWith(`${item.href}/`);
+      if (matches && (!best || item.href.length > best.item.href.length)) best = { group, item };
+    }
+  }
+  return best;
+}

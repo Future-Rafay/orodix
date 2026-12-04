@@ -1,9 +1,5 @@
 {
   "Shell": {
-    "sidebarDescription": "Verwalten Sie Rechnungen, Katalog, Kundschaft und Filialbetrieb in einem gemeinsamen Arbeitsbereich.",
-    "workspace": "Aktueller Arbeitsbereich",
-    "workspaceName": "Alpine Retail Group",
-    "tenant": "Mandant",
     "branch": "Filiale",
     "user": "Benutzer",
     "logout": "Abmelden"
@@ -17,7 +13,6 @@
     }
   },
   "AuthLayout": {
-    "eyebrow": "Orodix Suite",
     "title": "Eine Plattform für Rechnungen, Lager, POS und Commerce-Abläufe.",
     "description": "Mehrsprachige Abläufe, filialbezogene Prozesse und mandantensichere Zugriffe sind von Anfang an im Fundament verankert.",
     "panelOne": "Ausgestellte Dokumente bleiben durch Snapshot-Rendering historisch korrekt.",

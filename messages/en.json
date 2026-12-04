@@ -1,9 +1,5 @@
 {
   "Shell": {
-    "sidebarDescription": "Manage invoicing, catalog, customers, and branch operations from one shared workspace.",
-    "workspace": "Current workspace",
-    "workspaceName": "Alpine Retail Group",
-    "tenant": "Tenant",
     "branch": "Branch",
     "user": "User",
     "logout": "Logout"
@@ -17,7 +13,6 @@
     }
   },
   "AuthLayout": {
-    "eyebrow": "Orodix Suite",
     "title": "One platform for invoicing, inventory, POS, and commerce operations.",
     "description": "Multilingual workflows, branch-aware operations, and tenant-safe access control are built into the foundation from the start.",
     "panelOne": "Issued documents stay historically accurate through snapshot-based rendering.",

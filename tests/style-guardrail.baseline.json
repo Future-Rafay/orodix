@@ -1,7 +1,6 @@
 {
   "app/[locale]/(auth)/layout.tsx": {
-    "rawPalette": 2,
-    "arbitraryRadius": 2
+    "arbitraryRadius": 1
   },
   "app/[locale]/(dashboard)/catalog/items/page.tsx": {
     "rawPalette": 12,
@@ -108,11 +107,5 @@
   },
   "components/layout/page-shell.tsx": {
     "arbitraryRadius": 1
-  },
-  "components/marketing/public-site-footer.tsx": {
-    "hexColor": 1
-  },
-  "components/marketing/public-site-header.tsx": {
-    "hexColor": 1
   }
 }

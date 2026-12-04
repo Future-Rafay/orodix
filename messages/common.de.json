@@ -1,13 +1,15 @@
 {
   "Shell": {
-    "sidebarDescription": "Verwalten Sie Rechnungen, Katalog, Kundschaft und Filialbetrieb in einem gemeinsamen Arbeitsbereich.",
-    "workspace": "Aktueller Arbeitsbereich",
-    "workspaceName": "Alpine Retail Group",
-    "tenant": "Mandant",
     "branch": "Filiale",
     "user": "Benutzer",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schliessen"
+    "help": "Hilfe",
+    "search": "Suchen",
+    "searchPlaceholder": "Seiten suchen…",
+    "noResults": "Keine passenden Seiten.",
+    "account": "Konto",
+    "breadcrumb": "Brotkrumen",
+    "mainNavigation": "Hauptnavigation"
   },
   "LocaleSwitcher": {
     "label": "Sprache wahlen",
