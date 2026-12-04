@@ -3,7 +3,7 @@ import { cache } from "react";
 import { getItemSearchScore } from "@/features/catalog/display";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ilikeValue } from "@/lib/postgrest";
+import { fetchAllRows, ilikeValue } from "@/lib/postgrest";
 import type { TaxProfileRecord, CatalogCategoryRecord, ItemRecord } from "@/features/catalog/types";
 import type { PaymentTermRecord, CustomerGroupRecord } from "@/features/customers/types";
 
@@ -199,72 +199,70 @@ export async function listItems(params: {
   sort?: string;
 }) {
   const supabase = await createSupabaseServerClient();
-  let query = supabase
-    .from("catalog_items")
-    .select(CATALOG_ITEM_SELECT)
-    .eq("tenant_id", params.tenantId);
+  const buildQuery = () => {
+    let query = supabase
+      .from("catalog_items")
+      .select(CATALOG_ITEM_SELECT)
+      .eq("tenant_id", params.tenantId);
 
-  if (params.categoryId) {
-    query = query.eq("category_id", params.categoryId);
-  }
+    if (params.categoryId) {
+      query = query.eq("category_id", params.categoryId);
+    }
 
-  if (params.subcategoryId) {
-    query = query.eq("subcategory_id", params.subcategoryId);
-  }
+    if (params.subcategoryId) {
+      query = query.eq("subcategory_id", params.subcategoryId);
+    }
 
-  if (params.activeState === "active") {
-    query = query.eq("is_active", true);
-  }
+    if (params.activeState === "active") {
+      query = query.eq("is_active", true);
+    }
 
-  if (params.activeState === "inactive") {
-    query = query.eq("is_active", false);
-  }
+    if (params.activeState === "inactive") {
+      query = query.eq("is_active", false);
+    }
 
-  if (params.itemType) {
-    query = query.eq("item_type", params.itemType);
-  }
+    if (params.itemType) {
+      query = query.eq("item_type", params.itemType);
+    }
 
-  if (params.inventory === "tracked") {
-    query = query.eq("track_inventory", true);
-  }
+    if (params.inventory === "tracked") {
+      query = query.eq("track_inventory", true);
+    }
 
-  if (params.inventory === "untracked") {
-    query = query.eq("track_inventory", false);
-  }
+    if (params.inventory === "untracked") {
+      query = query.eq("track_inventory", false);
+    }
 
-  if (params.search) {
-    const term = params.search.trim();
-    const localeKey = params.locale;
-    query = query.or(
-      `sku.ilike.${ilikeValue(term)},barcode.ilike.${ilikeValue(term)},name_translations->>${localeKey}.ilike.${ilikeValue(term)},name_translations->>en.ilike.${ilikeValue(term)},name_translations->>de.ilike.${ilikeValue(term)},name_translations->>fr.ilike.${ilikeValue(term)}`,
-    );
-  }
+    if (params.search) {
+      const term = params.search.trim();
+      const localeKey = params.locale;
+      query = query.or(
+        `sku.ilike.${ilikeValue(term)},barcode.ilike.${ilikeValue(term)},name_translations->>${localeKey}.ilike.${ilikeValue(term)},name_translations->>en.ilike.${ilikeValue(term)},name_translations->>de.ilike.${ilikeValue(term)},name_translations->>fr.ilike.${ilikeValue(term)}`,
+      );
+    }
 
-  switch (params.sort) {
-    case "name-asc":
-      query = query.order(`name_translations->>${params.locale}`, { ascending: true });
-      break;
-    case "name-desc":
-      query = query.order(`name_translations->>${params.locale}`, { ascending: false });
-      break;
-    case "price-asc":
-      query = query.order("base_price", { ascending: true });
-      break;
-    case "price-desc":
-      query = query.order("base_price", { ascending: false });
-      break;
-    default:
-      query = query.order("created_at", { ascending: false });
-      break;
-  }
+    switch (params.sort) {
+      case "name-asc":
+        query = query.order(`name_translations->>${params.locale}`, { ascending: true });
+        break;
+      case "name-desc":
+        query = query.order(`name_translations->>${params.locale}`, { ascending: false });
+        break;
+      case "price-asc":
+        query = query.order("base_price", { ascending: true });
+        break;
+      case "price-desc":
+        query = query.order("base_price", { ascending: false });
+        break;
+      default:
+        query = query.order("created_at", { ascending: false });
+        break;
+    }
 
-  const { data, error } = await query;
+    return query.order("id");
+  };
 
-  if (error) {
-    throw error;
-  }
-
-  const items = (data ?? []) as ItemRecord[];
+  const items = (await fetchAllRows((from, to) => buildQuery().range(from, to))) as ItemRecord[];
 
   if (!params.search?.trim()) {
     return items;
@@ -295,6 +293,22 @@ export async function getItemById(tenantId: string, itemId: string) {
   }
 
   return data as ItemRecord | null;
+}
+
+/** Signs many image paths in one storage call; returns path -> signed URL (failed paths are left out). */
+export async function getSignedProductImageUrls(paths: Array<string | null>) {
+  const unique = [...new Set(paths.filter((path): path is string => Boolean(path)))];
+  const urls = new Map<string, string>();
+  if (unique.length === 0) return urls;
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.storage.from("product-media").createSignedUrls(unique, 3600);
+  if (error) return urls;
+
+  for (const entry of data ?? []) {
+    if (entry.path && entry.signedUrl) urls.set(entry.path, entry.signedUrl);
+  }
+  return urls;
 }
 
 export async function getSignedProductImageUrl(path: string | null) {

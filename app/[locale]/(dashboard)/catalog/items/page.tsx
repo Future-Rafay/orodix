@@ -12,7 +12,7 @@ import { Select } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { ItemRowActions } from "@/features/catalog/components/item-row-actions";
 import { getItemDisplayName } from "@/features/catalog/display";
-import { getCatalogLookups, getSignedProductImageUrl, listItems } from "@/features/catalog/server/repository";
+import { getCatalogLookups, getSignedProductImageUrls, listItems } from "@/features/catalog/server/repository";
 import type { CatalogCategoryRecord } from "@/features/catalog/types";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -74,12 +74,11 @@ export default async function ItemsPage({ params, searchParams }: ItemsPageProps
     (entry) => entry.level === "subcategory" && (!category || entry.parent_id === category),
   );
   const hasActiveFilters = Boolean(q || category || subcategory || active || type || inventory || (sort && sort !== "recent"));
-  const itemRows = await Promise.all(
-    items.map(async (item) => ({
-      item,
-      imageUrl: await getSignedProductImageUrl(item.image_path),
-    })),
-  );
+  const imageUrls = await getSignedProductImageUrls(items.map((item) => item.image_path));
+  const itemRows = items.map((item) => ({
+    item,
+    imageUrl: (item.image_path && imageUrls.get(item.image_path)) || null,
+  }));
 
   return (
     <div className="space-y-6">
