@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { receiveTransferAction, sendTransferAction } from "@/features/operations/actions";
 import { getTransferById } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type TransferDetailPageProps = {
@@ -28,7 +29,11 @@ export default async function TransferDetailPage({ params }: TransferDetailPageP
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("detailTitle")} description={t("detailDescription", { id: transfer.id })} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/operations/transfers"), label: t("title") }}
+        title={t("detailTitle")}
+        description={t("detailDescription", { id: transfer.id })}
+      />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card><CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader><CardContent>{transfer.status}</CardContent></Card>
         <Card><CardHeader><CardTitle>{t("columns.from")}</CardTitle></CardHeader><CardContent>{transfer.from_branch_id}</CardContent></Card>
@@ -36,28 +41,16 @@ export default async function TransferDetailPage({ params }: TransferDetailPageP
         <Card><CardHeader><CardTitle>{t("notes")}</CardTitle></CardHeader><CardContent>{transfer.notes || "-"}</CardContent></Card>
       </div>
 
-      <TableWrapper>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-              <TableHeaderCell>{t("quantityRequested")}</TableHeaderCell>
-              <TableHeaderCell>{t("quantitySent")}</TableHeaderCell>
-              <TableHeaderCell>{t("quantityReceived")}</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {lines.map((line) => (
-              <TableRow key={line.id}>
-                <TableCell>{Array.isArray(line.item) ? line.item[0]?.sku : line.item_id}</TableCell>
-                <TableCell>{line.quantity_requested}</TableCell>
-                <TableCell>{line.quantity_sent}</TableCell>
-                <TableCell>{line.quantity_received}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableWrapper>
+      <DataTable
+        data={lines}
+        rowKey={(line) => line.id}
+        columns={[
+          { key: "item", header: t("columns.item"), mobile: "title", cell: (line) => Array.isArray(line.item) ? line.item[0]?.sku : line.item_id },
+          { key: "quantityRequested", header: t("quantityRequested"), align: "right", cell: (line) => line.quantity_requested },
+          { key: "quantitySent", header: t("quantitySent"), align: "right", cell: (line) => line.quantity_sent },
+          { key: "quantityReceived", header: t("quantityReceived"), align: "right", cell: (line) => line.quantity_received },
+        ]}
+      />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

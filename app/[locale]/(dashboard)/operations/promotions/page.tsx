@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { Select } from "@/components/ui/select";
 import { createCouponCodeAction, createPromotionAction } from "@/features/operations/actions";
 import { listCouponCodes, listPromotions } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -41,14 +42,14 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
               <Input name="name" placeholder={t("name")} />
               <Input name="code" placeholder={t("code")} />
               <Input name="priority" type="number" min="0" defaultValue="100" />
-              <select name="exclusivityMode" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+              <Select name="exclusivityMode">
                 <option value="combinable">combinable</option>
                 <option value="exclusive">exclusive</option>
-              </select>
-              <select name="discountType" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+              </Select>
+              <Select name="discountType">
                 <option value="percent">percent</option>
                 <option value="fixed">fixed</option>
-              </select>
+              </Select>
               <Input name="discountValue" type="number" min="0.01" step="0.01" placeholder={t("discountValue")} />
               <Input name="minSubtotal" type="number" min="0" step="0.01" placeholder={t("minSubtotal")} />
               <div className="flex items-center gap-3 text-sm">
@@ -70,11 +71,11 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
             <form action={createCouponCodeAction} className="grid gap-4 md:grid-cols-2">
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="tenantId" value={currentTenant.id} />
-              <select name="promotionId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+              <Select name="promotionId">
                 {promotions.map((promotion) => (
                   <option key={promotion.id} value={promotion.id}>{promotion.name}</option>
                 ))}
-              </select>
+              </Select>
               <Input name="code" placeholder={t("couponCode")} />
               <Input name="usageLimit" type="number" min="1" placeholder={t("usageLimit")} />
               <Input name="perCustomerLimit" type="number" min="1" placeholder={t("perCustomerLimit")} />
@@ -84,42 +85,27 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
         </Card>
       </div>
 
-      {promotions.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.name")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.scope")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.priority")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.mode")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {promotions.map((promotion) => (
-                <TableRow key={promotion.id}>
-                  <TableCell>{promotion.name}</TableCell>
-                  <TableCell>{promotion.channel_scope.join(", ")}</TableCell>
-                  <TableCell>{promotion.priority}</TableCell>
-                  <TableCell>{promotion.exclusivity_mode}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={promotions}
+        rowKey={(promotion) => promotion.id}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "name", header: t("columns.name"), mobile: "title", cell: (promotion) => promotion.name },
+          { key: "scope", header: t("columns.scope"), cell: (promotion) => promotion.channel_scope.join(", ") },
+          { key: "priority", header: t("columns.priority"), cell: (promotion) => promotion.priority },
+          { key: "mode", header: t("columns.mode"), cell: (promotion) => promotion.exclusivity_mode },
+        ]}
+      />
 
       <Card>
         <CardHeader><CardTitle>{t("couponListTitle")}</CardTitle></CardHeader>
         <CardContent>
           {coupons.length === 0 ? (
-            <p className="text-sm text-[var(--muted-foreground)]">{t("couponEmpty")}</p>
+            <p className="text-sm text-muted-foreground">{t("couponEmpty")}</p>
           ) : (
             <div className="space-y-2">
               {coupons.map((coupon) => (
-                <div key={coupon.id} className="rounded-2xl border border-[var(--border)] px-4 py-3 text-sm">
+                <div key={coupon.id} className="rounded-md border border-border px-4 py-3 text-sm">
                   {coupon.code}
                 </div>
               ))}

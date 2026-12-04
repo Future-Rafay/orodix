@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import { createNotificationTemplateAction, triggerNotificationEventAction } from "@/features/operations/actions";
 import { listNotificationDeliveries, listNotificationTemplates } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -41,17 +42,17 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="tenantId" value={currentTenant.id} />
               <Input name="eventKey" placeholder={t("eventKey")} />
-              <select name="templateLocale" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+              <Select name="templateLocale">
                 <option value="en">en</option>
                 <option value="de">de</option>
                 <option value="fr">fr</option>
-              </select>
-              <select name="channel" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+              </Select>
+              <Select name="channel">
                 <option value="email">email</option>
                 <option value="internal">internal</option>
                 <option value="sms">sms</option>
                 <option value="webhook">webhook</option>
-              </select>
+              </Select>
               <Input name="subject" placeholder={t("subject")} />
               <Textarea name="body" placeholder={t("body")} className="md:col-span-2" />
               <Button type="submit">{t("createTemplateAction")}</Button>
@@ -81,32 +82,17 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
           <CardTitle>{t("templatesTitle")}</CardTitle>
         </CardHeader>
         <CardContent>
-          {templates.length === 0 ? (
-            <EmptyState title={t("emptyTemplates")} description={t("templateDescription")} />
-          ) : (
-            <TableWrapper>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableHeaderCell>{t("columns.event")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.locale")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.channel")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.subject")}</TableHeaderCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {templates.map((template) => (
-                    <TableRow key={template.id}>
-                      <TableCell>{template.event_key}</TableCell>
-                      <TableCell>{template.locale}</TableCell>
-                      <TableCell>{template.channel}</TableCell>
-                      <TableCell>{template.subject || "-"}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableWrapper>
-          )}
+          <DataTable
+            data={templates}
+            rowKey={(template) => template.id}
+            emptyState={<EmptyState title={t("emptyTemplates")} description={t("templateDescription")} />}
+            columns={[
+              { key: "event", header: t("columns.event"), mobile: "title", cell: (template) => template.event_key },
+              { key: "locale", header: t("columns.locale"), cell: (template) => template.locale },
+              { key: "channel", header: t("columns.channel"), cell: (template) => template.channel },
+              { key: "subject", header: t("columns.subject"), cell: (template) => template.subject || "-" },
+            ]}
+          />
         </CardContent>
       </Card>
 
@@ -115,32 +101,17 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
           <CardTitle>{t("logTitle")}</CardTitle>
         </CardHeader>
         <CardContent>
-          {deliveries.length === 0 ? (
-            <EmptyState title={t("emptyDeliveries")} description={t("eventDescription")} />
-          ) : (
-            <TableWrapper>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableHeaderCell>{t("columns.channel")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.recipient")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                    <TableHeaderCell>{t("columns.created")}</TableHeaderCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {deliveries.map((delivery) => (
-                    <TableRow key={delivery.id}>
-                      <TableCell>{delivery.channel}</TableCell>
-                      <TableCell>{delivery.recipient || "-"}</TableCell>
-                      <TableCell>{delivery.status}</TableCell>
-                      <TableCell>{new Date(delivery.created_at).toLocaleString(locale)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableWrapper>
-          )}
+          <DataTable
+            data={deliveries}
+            rowKey={(delivery) => delivery.id}
+            emptyState={<EmptyState title={t("emptyDeliveries")} description={t("eventDescription")} />}
+            columns={[
+              { key: "channel", header: t("columns.channel"), mobile: "title", cell: (delivery) => delivery.channel },
+              { key: "recipient", header: t("columns.recipient"), cell: (delivery) => delivery.recipient || "-" },
+              { key: "status", header: t("columns.status"), cell: (delivery) => delivery.status },
+              { key: "created", header: t("columns.created"), cell: (delivery) => new Date(delivery.created_at).toLocaleString(locale) },
+            ]}
+          />
         </CardContent>
       </Card>
     </div>

@@ -2,12 +2,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { Select } from "@/components/ui/select";
 import { createTransferAction } from "@/features/operations/actions";
 import { getOperationsLookups, listTransfers } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -40,23 +41,23 @@ export default async function TransfersPage({ params }: TransfersPageProps) {
           <form action={createTransferAction} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="tenantId" value={currentTenant.id} />
-            <select name="fromBranchId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            <Select name="fromBranchId">
               {lookups.branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
-            </select>
-            <select name="toBranchId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="toBranchId">
               {lookups.branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
-            </select>
-            <select name="fromLocationId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="fromLocationId">
               <option value="">{t("unassigned")}</option>
               {lookups.locations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
-            </select>
-            <select name="toLocationId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="toLocationId">
               <option value="">{t("unassigned")}</option>
               {lookups.locations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
-            </select>
-            <select name="itemId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="itemId">
               {lookups.items.map((item) => <option key={item.id} value={item.id}>{item.sku}</option>)}
-            </select>
+            </Select>
             <Input name="quantityRequested" type="number" min="0.001" step="0.001" placeholder={t("quantityRequested")} />
             <Input name="notes" placeholder={t("notes")} />
             <Button type="submit">{t("createAction")}</Button>
@@ -64,39 +65,21 @@ export default async function TransfersPage({ params }: TransfersPageProps) {
         </CardContent>
       </Card>
 
-      {transfers.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.from")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.to")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.open")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {transfers.map((transfer) => (
-                <TableRow key={transfer.id}>
-                  <TableCell>{Array.isArray(transfer.from_branch) ? transfer.from_branch[0]?.name : ""}</TableCell>
-                  <TableCell>{Array.isArray(transfer.to_branch) ? transfer.to_branch[0]?.name : ""}</TableCell>
-                  <TableCell>{transfer.status}</TableCell>
-                  <TableCell>
-                    <Link
-                      href={buildLocalePath(locale, `/operations/transfers/${transfer.id}`) as Route}
-                      className={buttonVariants({ variant: "secondary" })}
-                    >
-                      {t("open")}
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={transfers}
+        rowKey={(transfer) => transfer.id}
+        rowActions={(transfer) => (
+          <Link href={buildLocalePath(locale, `/operations/transfers/${transfer.id}`) as Route} className={buttonVariants({ variant: "outline", size: "sm" })}>
+            {t("open")}
+          </Link>
+        )}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "from", header: t("columns.from"), mobile: "title", cell: (transfer) => Array.isArray(transfer.from_branch) ? transfer.from_branch[0]?.name : "" },
+          { key: "to", header: t("columns.to"), cell: (transfer) => Array.isArray(transfer.to_branch) ? transfer.to_branch[0]?.name : "" },
+          { key: "status", header: t("columns.status"), cell: (transfer) => transfer.status },
+        ]}
+      />
     </div>
   );
 }

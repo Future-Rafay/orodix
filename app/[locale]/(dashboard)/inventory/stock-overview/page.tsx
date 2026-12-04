@@ -1,17 +1,18 @@
 import { getTranslations } from "next-intl/server";
+import { Boxes } from "lucide-react";
 
 import { ContextHelpLink } from "@/components/help/context-help-link";
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
+import { StatCard } from "@/components/layout/stat-card";
 import { StatusBadge } from "@/components/layout/status-badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getInventoryLookups, getStockOnHand } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatNumber } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type StockOverviewPageProps = {
@@ -52,30 +53,15 @@ export default async function StockOverviewPage({ params, searchParams }: StockO
         action={
           <div className="flex flex-wrap items-center gap-2">
             <ContextHelpLink locale={locale} articleSlug="inventory-stock-movements" />
-            <span className="rounded-full border bg-[var(--muted)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
-              {t("summary", { count: rows.length })}
-            </span>
           </div>
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-4">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.rows")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.quantity")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{totalQuantity}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.lowStock")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{lowStockCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.locations")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{locationCount}</CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard label={t("cards.rows")} value={formatNumber(rows.length, locale)} />
+        <StatCard label={t("cards.quantity")} value={formatNumber(totalQuantity, locale)} />
+        <StatCard label={t("cards.lowStock")} value={formatNumber(lowStockCount, locale)} tone={lowStockCount > 0 ? "warning" : "default"} />
+        <StatCard label={t("cards.locations")} value={formatNumber(locationCount, locale)} />
       </div>
 
       <DataTableToolbar
@@ -83,8 +69,8 @@ export default async function StockOverviewPage({ params, searchParams }: StockO
         searchValue={q}
         submitLabel={t("filters.apply")}
         summary={t("summary", { count: rows.length })}
-        resetHref={buildLocalePath(locale, "/inventory/stock-overview")}
-        resetLabel={t("filters.reset")}
+        resetHref={q || branch ? buildLocalePath(locale, "/inventory/stock-overview") : undefined}
+        resetLabel={q || branch ? t("filters.reset") : undefined}
         filters={
           <Select name="branch" defaultValue={branch ?? ""}>
             <option value="">{t("filters.allBranches")}</option>
@@ -97,50 +83,44 @@ export default async function StockOverviewPage({ params, searchParams }: StockO
         }
       />
 
-      {rows.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.location")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.quantity")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.reorderLevel")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.lastMovement")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row) => {
-                const lowStock = Number(row.reorder_level ?? 0) > 0 && Number(row.quantity_on_hand ?? 0) <= Number(row.reorder_level ?? 0);
-
-                return (
-                  <TableRow key={`${row.item_id}-${row.location_id ?? "none"}-${row.branch_id}`}>
-                    <TableCell>
-                      <div className="font-medium">{getItemLabel(row, locale)}</div>
-                      <div className="text-sm text-[var(--muted-foreground)]">{row.sku}</div>
-                    </TableCell>
-                    <TableCell>{row.branch_name}</TableCell>
-                    <TableCell>{row.location_name}</TableCell>
-                    <TableCell className="numeric-cell">{Number(row.quantity_on_hand ?? 0)}</TableCell>
-                    <TableCell className="numeric-cell">{Number(row.reorder_level ?? 0)}</TableCell>
-                    <TableCell>
-                      <StatusBadge
-                        status={lowStock ? "low-stock" : "active"}
-                        label={lowStock ? t("statuses.lowStock") : t("statuses.inStock")}
-                      />
-                    </TableCell>
-                    <TableCell>{row.last_movement_at ? formatDate(row.last_movement_at, locale) : "-"}</TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={rows}
+        rowKey={(row) => `${row.item_id}-${row.location_id ?? "none"}-${row.branch_id}`}
+        emptyState={<EmptyState icon={<Boxes />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "item",
+            header: t("columns.item"),
+            mobile: "title",
+            cell: (row) => (
+              <div className="min-w-0">
+                <div className="font-medium">{getItemLabel(row, locale)}</div>
+                <div className="text-sm font-normal text-muted-foreground">{row.sku}</div>
+              </div>
+            ),
+          },
+          { key: "branch", header: t("columns.branch"), cell: (row) => row.branch_name ?? "-" },
+          { key: "location", header: t("columns.location"), cell: (row) => row.location_name ?? "-" },
+          { key: "quantity", header: t("columns.quantity"), align: "right", cell: (row) => formatNumber(Number(row.quantity_on_hand ?? 0), locale) },
+          { key: "reorderLevel", header: t("columns.reorderLevel"), align: "right", className: "hidden xl:table-cell", cell: (row) => formatNumber(Number(row.reorder_level ?? 0), locale) },
+          {
+            key: "status",
+            header: t("columns.status"),
+            mobile: "badge",
+            cell: (row) => {
+              const lowStock = Number(row.reorder_level ?? 0) > 0 && Number(row.quantity_on_hand ?? 0) <= Number(row.reorder_level ?? 0);
+              return <StatusBadge status={lowStock ? "low-stock" : "active"} label={lowStock ? t("statuses.lowStock") : t("statuses.inStock")} />;
+            },
+          },
+          {
+            key: "lastMovement",
+            header: t("columns.lastMovement"),
+            className: "hidden lg:table-cell whitespace-nowrap",
+            mobile: "hidden",
+            cell: (row) => (row.last_movement_at ? formatDate(row.last_movement_at, locale) : "-"),
+          },
+        ]}
+      />
     </div>
   );
 }

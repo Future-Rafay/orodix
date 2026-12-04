@@ -2,9 +2,9 @@ import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { buttonVariants } from "@/components/ui/button";
 import { listFulfillments } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -25,41 +25,22 @@ export default async function FulfillmentQueuePage({ params }: FulfillmentQueueP
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
-      {fulfillments.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.document")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.channel")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.method")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.open")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {fulfillments.map((fulfillment) => (
-                <TableRow key={fulfillment.id}>
-                  <TableCell>{fulfillment.sales_document_id}</TableCell>
-                  <TableCell>{fulfillment.channel}</TableCell>
-                  <TableCell>{fulfillment.fulfillment_method}</TableCell>
-                  <TableCell>{fulfillment.status}</TableCell>
-                  <TableCell>
-                    <Link
-                      href={buildLocalePath(locale, `/operations/fulfillment/${fulfillment.id}`) as Route}
-                      className={buttonVariants({ variant: "secondary" })}
-                    >
-                      {t("open")}
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={fulfillments}
+        rowKey={(fulfillment) => fulfillment.id}
+        rowActions={(fulfillment) => (
+          <Link href={buildLocalePath(locale, `/operations/fulfillment/${fulfillment.id}`) as Route} className={buttonVariants({ variant: "outline", size: "sm" })}>
+            {t("open")}
+          </Link>
+        )}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "document", header: t("columns.document"), mobile: "title", cell: (fulfillment) => fulfillment.sales_document_id },
+          { key: "channel", header: t("columns.channel"), cell: (fulfillment) => fulfillment.channel },
+          { key: "method", header: t("columns.method"), cell: (fulfillment) => fulfillment.fulfillment_method },
+          { key: "status", header: t("columns.status"), cell: (fulfillment) => fulfillment.status },
+        ]}
+      />
     </div>
   );
 }

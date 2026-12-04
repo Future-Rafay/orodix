@@ -117,7 +117,7 @@ export function StockAdjustmentForm({
           </div>
         </div>
 
-        {serverMessage ? <p className="text-sm text-[var(--danger)]">{common(`messages.${serverMessage}`)}</p> : null}
+        {serverMessage ? <p className="text-sm text-danger">{common(`messages.${serverMessage}`)}</p> : null}
 
         <Button
           type="button"

@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getFulfillmentById } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type FulfillmentDetailPageProps = {
@@ -24,7 +25,11 @@ export default async function FulfillmentDetailPage({ params }: FulfillmentDetai
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("detailTitle")} description={t("detailDescription", { id: fulfillment.id })} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/operations/fulfillment"), label: t("title") }}
+        title={t("detailTitle")}
+        description={t("detailDescription", { id: fulfillment.id })}
+      />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader><CardTitle>{t("columns.document")}</CardTitle></CardHeader>

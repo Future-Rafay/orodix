@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
+import { ArrowLeftRight } from "lucide-react";
 
 import { ContextHelpLink } from "@/components/help/context-help-link";
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { StockAdjustmentForm } from "@/features/inventory/components/stock-adjustment-form";
 import { getInventoryLookups, listInventoryAdjustments } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -46,9 +47,6 @@ export default async function InventoryAdjustmentsPage({ params, searchParams }:
         action={
           <div className="flex flex-wrap items-center gap-2">
             <ContextHelpLink locale={locale} articleSlug="inventory-stock-movements" />
-            <span className="rounded-full border bg-[var(--muted)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
-              {t("summary", { count: adjustments.length })}
-            </span>
           </div>
         }
       />
@@ -66,8 +64,8 @@ export default async function InventoryAdjustmentsPage({ params, searchParams }:
         searchValue={q}
         submitLabel={t("filters.apply")}
         summary={t("summary", { count: adjustments.length })}
-        resetHref={buildLocalePath(locale, "/inventory/adjustments")}
-        resetLabel={t("filters.reset")}
+        resetHref={q || branch || location ? buildLocalePath(locale, "/inventory/adjustments") : undefined}
+        resetLabel={q || branch || location ? t("filters.reset") : undefined}
         filters={
           <>
             <Select name="branch" defaultValue={branch ?? ""}>
@@ -90,39 +88,40 @@ export default async function InventoryAdjustmentsPage({ params, searchParams }:
         }
       />
 
-      {adjustments.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.location")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.reason")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.quantity")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.postedAt")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {adjustments.map((adjustment) => (
-                <TableRow key={adjustment.id}>
-                  <TableCell>
-                    <div className="font-medium">{adjustment.item?.name_translations?.[locale] || adjustment.item?.name_translations?.en || adjustment.item?.sku || "-"}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{adjustment.item?.sku ?? adjustment.unit_snapshot}</div>
-                  </TableCell>
-                  <TableCell>{adjustment.branch?.name ?? "-"}</TableCell>
-                  <TableCell>{adjustment.location?.name ?? t("form.unassigned")}</TableCell>
-                  <TableCell>{String(adjustment.metadata?.reason ?? "-")}</TableCell>
-                  <TableCell className="numeric-cell">{getSignedQuantity(Number(adjustment.quantity_delta))}</TableCell>
-                  <TableCell>{formatDate(adjustment.created_at, locale)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={adjustments}
+        rowKey={(adjustment) => adjustment.id}
+        emptyState={<EmptyState icon={<ArrowLeftRight />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "item",
+            header: t("columns.item"),
+            mobile: "title",
+            cell: (adjustment) => (
+              <div className="min-w-0">
+                <div className="font-medium">
+                  {adjustment.item?.name_translations?.[locale] || adjustment.item?.name_translations?.en || adjustment.item?.sku || "-"}
+                </div>
+                <div className="text-sm font-normal text-muted-foreground">{adjustment.item?.sku ?? adjustment.unit_snapshot}</div>
+              </div>
+            ),
+          },
+          { key: "branch", header: t("columns.branch"), className: "hidden lg:table-cell", cell: (adjustment) => adjustment.branch?.name ?? "-" },
+          { key: "location", header: t("columns.location"), cell: (adjustment) => adjustment.location?.name ?? t("form.unassigned") },
+          { key: "reason", header: t("columns.reason"), cell: (adjustment) => String(adjustment.metadata?.reason ?? "-") },
+          {
+            key: "quantity",
+            header: t("columns.quantity"),
+            align: "right",
+            mobile: "badge",
+            cell: (adjustment) => {
+              const delta = Number(adjustment.quantity_delta);
+              return <span className={delta < 0 ? "font-medium text-danger tabular-nums" : "font-medium text-success tabular-nums"}>{getSignedQuantity(delta)}</span>;
+            },
+          },
+          { key: "postedAt", header: t("columns.postedAt"), className: "whitespace-nowrap", cell: (adjustment) => formatDate(adjustment.created_at, locale) },
+        ]}
+      />
     </div>
   );
 }

@@ -74,7 +74,7 @@ export function InventoryLocationForm({ tenantId, branches, defaultBranchId }: I
           </label>
         </div>
 
-        {serverMessage ? <p className="text-sm text-[var(--danger)]">{common(`messages.${serverMessage}`)}</p> : null}
+        {serverMessage ? <p className="text-sm text-danger">{common(`messages.${serverMessage}`)}</p> : null}
 
         <Button
           type="button"

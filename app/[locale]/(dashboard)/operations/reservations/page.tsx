@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { Select } from "@/components/ui/select";
 import { createReservationAction, releaseReservationAction } from "@/features/operations/actions";
 import { getOperationsLookups, listReservations } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -38,22 +39,22 @@ export default async function ReservationPage({ params }: ReservationPageProps) 
           <form action={createReservationAction} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="tenantId" value={currentTenant.id} />
-            <select name="itemId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            <Select name="itemId">
               {lookups.items.map((item) => (
                 <option key={item.id} value={item.id}>{item.sku}</option>
               ))}
-            </select>
-            <select name="branchId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="branchId">
               {lookups.branches.map((branch) => (
                 <option key={branch.id} value={branch.id}>{branch.name}</option>
               ))}
-            </select>
-            <select name="locationId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="locationId">
               <option value="">{t("unassigned")}</option>
               {lookups.locations.map((location) => (
                 <option key={location.id} value={location.id}>{location.name}</option>
               ))}
-            </select>
+            </Select>
             <Input name="reservedQuantity" type="number" min="0.001" step="0.001" placeholder={t("reservedQuantity")} />
             <Input name="sourceType" defaultValue="ecommerce_order" placeholder={t("sourceType")} />
             <Input name="expiresAt" type="datetime-local" />
@@ -63,44 +64,27 @@ export default async function ReservationPage({ params }: ReservationPageProps) 
         </CardContent>
       </Card>
 
-      {reservations.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.source")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.quantity")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.release")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {reservations.map((reservation) => (
-                <TableRow key={reservation.id}>
-                  <TableCell>{Array.isArray(reservation.item) ? reservation.item[0]?.sku : ""}</TableCell>
-                  <TableCell>{Array.isArray(reservation.branch) ? reservation.branch[0]?.name : ""}</TableCell>
-                  <TableCell>{reservation.source_type}</TableCell>
-                  <TableCell>{reservation.reserved_quantity}</TableCell>
-                  <TableCell>{reservation.status}</TableCell>
-                  <TableCell>
-                    <form action={releaseReservationAction} className="flex items-center gap-2">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="tenantId" value={currentTenant.id} />
-                      <input type="hidden" name="reservationId" value={reservation.id} />
-                      <Input name="releaseQuantity" type="number" min="0.001" step="0.001" className="max-w-28" />
-                      <Button type="submit" size="sm">{t("releaseAction")}</Button>
-                    </form>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={reservations}
+        rowKey={(reservation) => reservation.id}
+        rowActions={(reservation) => (
+          <form action={releaseReservationAction} className="flex items-center gap-2">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="tenantId" value={currentTenant.id} />
+            <input type="hidden" name="reservationId" value={reservation.id} />
+            <Input name="releaseQuantity" type="number" min="0.001" step="0.001" className="max-w-28" />
+            <Button type="submit" size="sm">{t("releaseAction")}</Button>
+          </form>
+        )}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "item", header: t("columns.item"), mobile: "title", cell: (reservation) => Array.isArray(reservation.item) ? reservation.item[0]?.sku : "" },
+          { key: "branch", header: t("columns.branch"), cell: (reservation) => Array.isArray(reservation.branch) ? reservation.branch[0]?.name : "" },
+          { key: "source", header: t("columns.source"), cell: (reservation) => reservation.source_type },
+          { key: "quantity", header: t("columns.quantity"), cell: (reservation) => reservation.reserved_quantity },
+          { key: "status", header: t("columns.status"), cell: (reservation) => reservation.status },
+        ]}
+      />
     </div>
   );
 }

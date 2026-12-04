@@ -2,12 +2,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { Select } from "@/components/ui/select";
 import { createReturnAction } from "@/features/operations/actions";
 import { getOperationsLookups, listReturns } from "@/features/operations/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -40,29 +41,29 @@ export default async function ReturnsPage({ params }: ReturnsPageProps) {
           <form action={createReturnAction} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="tenantId" value={currentTenant.id} />
-            <select name="sourceSalesDocumentId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            <Select name="sourceSalesDocumentId">
               {lookups.invoices.map((invoice) => (
                 <option key={invoice.id} value={invoice.id}>{invoice.document_number || invoice.id}</option>
               ))}
-            </select>
-            <select name="sourceChannel" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="sourceChannel">
               <option value="invoice">invoice</option>
               <option value="pos">pos</option>
               <option value="ecommerce">ecommerce</option>
-            </select>
-            <select name="branchId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="branchId">
               <option value="">{t("unassigned")}</option>
               {lookups.branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
-            </select>
-            <select name="itemId" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="itemId">
               {lookups.items.map((item) => <option key={item.id} value={item.id}>{item.sku}</option>)}
-            </select>
-            <select name="returnMethod" className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm">
+            </Select>
+            <Select name="returnMethod">
               <option value="refund_only">refund_only</option>
               <option value="restock_and_refund">restock_and_refund</option>
               <option value="exchange">exchange</option>
               <option value="store_credit">store_credit</option>
-            </select>
+            </Select>
             <Input name="quantityReturned" type="number" min="0.001" step="0.001" placeholder={t("quantityReturned")} />
             <Input name="refundAmount" type="number" min="0" step="0.01" placeholder={t("refundAmount")} />
             <Input name="reasonCode" placeholder={t("reasonCode")} />
@@ -72,41 +73,22 @@ export default async function ReturnsPage({ params }: ReturnsPageProps) {
         </CardContent>
       </Card>
 
-      {returns.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.sourceDocument")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.channel")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.method")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.open")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {returns.map((returnRow) => (
-                <TableRow key={returnRow.id}>
-                  <TableCell>{returnRow.source_sales_document_id}</TableCell>
-                  <TableCell>{returnRow.source_channel}</TableCell>
-                  <TableCell>{returnRow.return_method}</TableCell>
-                  <TableCell>{returnRow.status}</TableCell>
-                  <TableCell>
-                    <Link
-                      href={buildLocalePath(locale, `/operations/returns/${returnRow.id}`) as Route}
-                      className={buttonVariants({ variant: "secondary" })}
-                    >
-                      {t("open")}
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={returns}
+        rowKey={(returnRow) => returnRow.id}
+        rowActions={(returnRow) => (
+          <Link href={buildLocalePath(locale, `/operations/returns/${returnRow.id}`) as Route} className={buttonVariants({ variant: "outline", size: "sm" })}>
+            {t("open")}
+          </Link>
+        )}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "sourceDocument", header: t("columns.sourceDocument"), mobile: "title", cell: (returnRow) => returnRow.source_sales_document_id },
+          { key: "channel", header: t("columns.channel"), cell: (returnRow) => returnRow.source_channel },
+          { key: "method", header: t("columns.method"), cell: (returnRow) => returnRow.return_method },
+          { key: "status", header: t("columns.status"), cell: (returnRow) => returnRow.status },
+        ]}
+      />
     </div>
   );
 }

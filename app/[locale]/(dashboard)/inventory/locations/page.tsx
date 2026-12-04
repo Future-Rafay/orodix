@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
+import { MapPin } from "lucide-react";
 
 import { ContextHelpLink } from "@/components/help/context-help-link";
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { InventoryLocationForm } from "@/features/inventory/components/inventory-location-form";
 import { getInventoryLookups, listInventoryLocations } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -43,9 +44,6 @@ export default async function InventoryLocationsPage({ params, searchParams }: I
         action={
           <div className="flex flex-wrap items-center gap-2">
             <ContextHelpLink locale={locale} articleSlug="inventory-stock-movements" />
-            <span className="rounded-full border bg-[var(--muted)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
-              {t("summary", { count: locations.length })}
-            </span>
           </div>
         }
       />
@@ -57,8 +55,8 @@ export default async function InventoryLocationsPage({ params, searchParams }: I
         searchValue={q}
         submitLabel={t("filters.apply")}
         summary={t("summary", { count: locations.length })}
-        resetHref={buildLocalePath(locale, "/inventory/locations")}
-        resetLabel={t("filters.reset")}
+        resetHref={q || branch || active ? buildLocalePath(locale, "/inventory/locations") : undefined}
+        resetLabel={q || branch || active ? t("filters.reset") : undefined}
         filters={
           <>
             <Select name="branch" defaultValue={branch ?? ""}>
@@ -78,49 +76,42 @@ export default async function InventoryLocationsPage({ params, searchParams }: I
         }
       />
 
-      {locations.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.location")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.description")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.default")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.state")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.updatedAt")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {locations.map((location) => (
-                <TableRow key={location.id}>
-                  <TableCell>
-                    <div className="font-medium">{location.name}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{location.code}</div>
-                  </TableCell>
-                  <TableCell>{location.branch?.name ?? "-"}</TableCell>
-                  <TableCell>{location.description || "-"}</TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={location.is_default ? "active" : "inactive"}
-                      label={location.is_default ? t("defaults.default") : t("defaults.secondary")}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={location.is_active ? "active" : "inactive"}
-                      label={location.is_active ? t("states.active") : t("states.inactive")}
-                    />
-                  </TableCell>
-                  <TableCell>{formatDate(location.updated_at, locale)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={locations}
+        rowKey={(location) => location.id}
+        emptyState={<EmptyState icon={<MapPin />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "location",
+            header: t("columns.location"),
+            mobile: "title",
+            cell: (location) => (
+              <div className="min-w-0">
+                <div className="font-medium">{location.name}</div>
+                <div className="text-sm font-normal text-muted-foreground">{location.code}</div>
+              </div>
+            ),
+          },
+          { key: "branch", header: t("columns.branch"), cell: (location) => location.branch?.name ?? "-" },
+          { key: "description", header: t("columns.description"), className: "hidden xl:table-cell", mobile: "hidden", cell: (location) => location.description || "-" },
+          {
+            key: "default",
+            header: t("columns.default"),
+            cell: (location) => (
+              <StatusBadge status={location.is_default ? "active" : "inactive"} label={location.is_default ? t("defaults.default") : t("defaults.secondary")} />
+            ),
+          },
+          {
+            key: "state",
+            header: t("columns.state"),
+            mobile: "badge",
+            cell: (location) => (
+              <StatusBadge status={location.is_active ? "active" : "inactive"} label={location.is_active ? t("states.active") : t("states.inactive")} />
+            ),
+          },
+          { key: "updatedAt", header: t("columns.updatedAt"), className: "hidden lg:table-cell whitespace-nowrap", mobile: "hidden", cell: (location) => formatDate(location.updated_at, locale) },
+        ]}
+      />
     </div>
   );
 }
