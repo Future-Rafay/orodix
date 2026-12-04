@@ -80,10 +80,10 @@ export function PaymentTermManager({ tenantId, paymentTerms }: PaymentTermManage
         <CardContent className="space-y-3">
           {paymentTerms.length ? (
             paymentTerms.map((term) => (
-              <div key={term.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+              <div key={term.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                 <div>
                   <div className="font-medium">{term.name}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">
+                  <div className="text-sm text-muted-foreground">
                     {t("daysDueLabel", { days: term.days_due })}
                     {term.description ? ` · ${term.description}` : ""}
                   </div>
@@ -120,7 +120,7 @@ export function PaymentTermManager({ tenantId, paymentTerms }: PaymentTermManage
               </div>
             ))
           ) : (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+            <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
               {t("empty")}
             </div>
           )}
@@ -149,19 +149,19 @@ export function PaymentTermManager({ tenantId, paymentTerms }: PaymentTermManage
               <Input id="payment-term-description" {...form.register("description")} />
               <FieldError message={form.formState.errors.description?.message} />
             </div>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isDefault} onChange={(event) => form.setValue("isDefault", event.target.checked, { shouldDirty: true })} />
               {t("fields.isDefault")}
             </label>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isActive} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("fields.isActive")}
             </label>
             {actionResult && !actionResult.ok ? (
-              <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+              <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                 {actionResult.code === "validation" ? common("messages.validation") : actionResult.error}
                 {process.env.NODE_ENV === "development" ? (
-                  <span className="mt-2 block whitespace-pre-wrap text-xs text-slate-800">{JSON.stringify(actionResult, null, 2)}</span>
+                  <span className="mt-2 block whitespace-pre-wrap text-xs text-foreground">{JSON.stringify(actionResult, null, 2)}</span>
                 ) : null}
               </p>
             ) : null}

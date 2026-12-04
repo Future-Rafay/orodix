@@ -115,8 +115,8 @@ export function CustomerGroupPricingManager({
                 ))}
               </Select>
             </div>
-            <div className="rounded-2xl border bg-[var(--muted)] px-4 py-3">
-              <div className="text-sm text-[var(--muted-foreground)]">{t("fields.groupDefaultDiscount")}</div>
+            <div className="rounded-md border bg-muted px-4 py-3">
+              <div className="text-sm text-muted-foreground">{t("fields.groupDefaultDiscount")}</div>
               <div className="mt-1 font-medium">
                 {t("groupDefaultDiscountLabel", {
                   percent: activeGroups.find((group) => group.id === currentGroupId)?.default_discount_percent ?? 0,
@@ -129,10 +129,10 @@ export function CustomerGroupPricingManager({
               const item = items.find((entry) => entry.id === rule.item_id);
               const group = groups.find((entry) => entry.id === rule.customer_group_id);
               return (
-                <div key={rule.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+                <div key={rule.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                   <div>
                     <div className="font-medium">{item ? getItemLabel(item, locale) : rule.item_id}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">
+                    <div className="text-sm text-muted-foreground">
                       {(group?.name ?? "-")} · {(item?.sku ?? "-")}
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export function CustomerGroupPricingManager({
               );
             })
           ) : (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+            <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
               {t("empty")}
             </div>
           )}
@@ -220,7 +220,7 @@ export function CustomerGroupPricingManager({
               <FieldError message={form.formState.errors.discountPercent?.message} />
             </div>
             {serverMessage ? (
-              <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+              <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                 {common(`messages.${serverMessage}`)}
               </p>
             ) : null}

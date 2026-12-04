@@ -1,18 +1,23 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { FileText } from "lucide-react";
 
-import { PageHeader } from "@/components/layout/page-header";
+import { DataTable } from "@/components/layout/data-table";
+import { EmptyState } from "@/components/layout/empty-state";
+import { PageShell } from "@/components/layout/page-shell";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCustomerLookups } from "@/features/catalog/server/repository";
 import { CustomerPricingOverridesManager } from "@/features/customers/components/customer-pricing-overrides-manager";
 import { getCustomerById } from "@/features/customers/server/repository";
+import { isInvoiceOverdue } from "@/features/invoices/server/rules";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatDate } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -65,7 +70,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
       supabase.from("discount_rules").select("id").eq("tenant_id", currentTenant.id).eq("customer_id", id),
       supabase
         .from("invoices")
-        .select("id, document_number, status, total_amount, balance_amount, issue_date")
+        .select("id, document_number, status, total_amount, balance_amount, issue_date, due_date, currency_code")
         .eq("tenant_id", currentTenant.id)
         .eq("customer_id", id)
         .order("issue_date", { ascending: false })
@@ -90,14 +95,6 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
     notFound();
   }
 
-  const sections = [
-    { id: "overview", label: t("tabs.overview") },
-    { id: "addresses", label: t("tabs.addresses") },
-    { id: "pricing-overrides", label: t("tabs.pricingOverrides") },
-    { id: "invoices", label: t("tabs.invoices") },
-    { id: "payments", label: t("tabs.payments") },
-    { id: "settings", label: t("tabs.settings") },
-  ];
   const customerGroupName = customerGroups.find((entry) => entry.id === customer.customer_group_id)?.name ?? "-";
   const paymentTermName = paymentTerms.find((entry) => entry.id === customer.default_payment_terms_id)?.name ?? "-";
   const customerGroupPrices = (groupPriceResult.data ?? []).filter(
@@ -107,135 +104,171 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
   const invoiceIds = new Set((invoiceResult.data ?? []).map((entry) => entry.id));
   const payments = (paymentResult.data ?? []).filter((entry) => invoiceIds.has(entry.invoice_id));
 
+  const listT = await getTranslations("Customers.list");
+  const invoiceT = await getTranslations("Invoices.list");
+  const methodT = await getTranslations("Invoices.paymentForm");
+  const invoices = invoiceResult.data ?? [];
+  const invoiceCurrency = new Map(invoices.map((invoice) => [invoice.id, invoice.currency_code]));
+  const reminderFee = customer.reminder_fee_override ? formatCurrency(customer.reminder_fee_override, locale, "CHF") : "-";
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title={customer.display_name}
-        description={customer.email}
-        action={
-          <Link href={buildLocalePath(locale, `/customers/${customer.id}/edit`) as Route} className={buttonVariants()}>
-            {t("edit")}
-          </Link>
-        }
-      />
-      <nav className="flex flex-wrap gap-2 rounded-lg border border-border bg-card p-3">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
-          >
-            {section.label}
-          </a>
-        ))}
-      </nav>
-      <div className="grid gap-6">
-        <Card id="overview">
-          <CardHeader>
-            <CardTitle>{t("tabs.overview")}</CardTitle>
-            <CardDescription>{t("overviewDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.code")}</div><div className="font-medium">{customer.customer_code}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.email")}</div><div className="font-medium">{customer.email}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.phone")}</div><div className="font-medium">{customer.phone}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.group")}</div><div className="font-medium">{customerGroupName}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.paymentTerm")}</div><div className="font-medium">{paymentTermName}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.locale")}</div><div className="font-medium">{customer.preferred_locale.toUpperCase()}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.discount")}</div><div className="font-medium">{customer.default_discount_percent}%</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.reminderFee")}</div><div className="font-medium">{customer.reminder_fee_override ? formatCurrency(customer.reminder_fee_override, locale, "CHF") : "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.status")}</div><div className="font-medium"><StatusBadge status={customer.is_active ? "active" : "warning"} label={customer.is_active ? t("states.active") : t("states.inactive")} /></div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.taxNumber")}</div><div className="font-medium">{customer.tax_number || "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.legalName")}</div><div className="font-medium">{customer.legal_name || "-"}</div></div>
-          </CardContent>
-        </Card>
-        <Card id="addresses">
-          <CardHeader>
-            <CardTitle>{t("tabs.addresses")}</CardTitle>
-            <CardDescription>{t("addressDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-2">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.billingAddress")}</div><div className="font-medium">{renderAddress(customer.billing_address as Record<string, string | undefined>)}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.shippingAddress")}</div><div className="font-medium">{renderAddress(customer.shipping_address as Record<string, string | undefined>)}</div></div>
-          </CardContent>
-        </Card>
-        <Card id="pricing-overrides">
-          <CardHeader>
-            <CardTitle>{t("tabs.pricingOverrides")}</CardTitle>
-            <CardDescription>{t("pricingOverridesDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border bg-[var(--muted)] p-4"><div className="text-sm text-[var(--muted-foreground)]">{t("fields.customerItemPrices")}</div><div className="mt-2 text-2xl font-semibold">{customerPriceResult.data?.length ?? 0}</div></div>
-            <div className="rounded-2xl border bg-[var(--muted)] p-4"><div className="text-sm text-[var(--muted-foreground)]">{t("fields.customerGroupPrices")}</div><div className="mt-2 text-2xl font-semibold">{customerGroupPrices.length}</div></div>
-            <div className="rounded-2xl border bg-[var(--muted)] p-4"><div className="text-sm text-[var(--muted-foreground)]">{t("fields.discountRules")}</div><div className="mt-2 text-2xl font-semibold">{discountRuleResult.data?.length ?? 0}</div></div>
-            <div className="md:col-span-3">
-              <CustomerPricingOverridesManager
-                tenantId={currentTenant.id}
-                customerId={customer.id}
-                items={pricingItemsResult.data ?? []}
-                priceRules={customerPriceRules}
-              />
-            </div>
-          </CardContent>
-        </Card>
-        <Card id="invoices">
-          <CardHeader>
-            <CardTitle>{t("tabs.invoices")}</CardTitle>
-            <CardDescription>{t("invoicesDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {invoiceResult.data?.length ? invoiceResult.data.map((invoice) => (
-              <div key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
-                <div>
-                  <div className="font-medium">{invoice.document_number || invoice.id}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">{invoice.issue_date}</div>
-                </div>
-                <div className="text-sm">{invoice.status}</div>
-                <div className="text-right text-sm">
-                  <div>{formatCurrency(Number(invoice.total_amount), locale, "CHF")}</div>
-                  <div className="text-[var(--muted-foreground)]">{t("fields.balance")}: {formatCurrency(Number(invoice.balance_amount), locale, "CHF")}</div>
-                </div>
+    <PageShell
+      back={{ href: buildLocalePath(locale, "/customers"), label: listT("title") }}
+      title={customer.display_name}
+      meta={<StatusBadge status={customer.is_active ? "active" : "warning"} label={customer.is_active ? t("states.active") : t("states.inactive")} />}
+      description={customer.email || undefined}
+      primaryAction={
+        <Link href={buildLocalePath(locale, `/customers/${customer.id}/edit`) as Route} className={buttonVariants()}>
+          {t("edit")}
+        </Link>
+      }
+      aside={
+        <>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">{t("tabs.settings")}</CardTitle>
+              <CardDescription>{t("settingsDescription")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <dl className="grid gap-4">
+                <Field label={t("fields.reminderFee")} value={reminderFee} />
+                <Field label={t("fields.remindersDisabled")} value={customer.reminders_disabled ? t("yes") : t("no")} />
+              </dl>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">{t("tabs.payments")}</CardTitle>
+              <CardDescription>{t("paymentsDescription")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {payments.length ? (
+                <ul className="divide-y divide-border">
+                  {payments.map((payment) => (
+                    <li key={payment.id} className="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium">
+                          {methodT.has(`methods.${payment.payment_method}`) ? methodT(`methods.${payment.payment_method}`) : payment.payment_method}
+                        </p>
+                        <p className="text-xs text-muted-foreground">{formatDate(payment.payment_date, locale)}</p>
+                      </div>
+                      <span className="text-sm font-medium tabular-nums">
+                        {formatCurrency(Number(payment.amount), locale, invoiceCurrency.get(payment.invoice_id) ?? "CHF")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">{t("emptyPayments")}</p>
+              )}
+            </CardContent>
+          </Card>
+        </>
+      }
+    >
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("tabs.overview")}</CardTitle>
+          <CardDescription>{t("overviewDescription")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <Field label={t("fields.code")} value={customer.customer_code} />
+            <Field label={t("fields.legalName")} value={customer.legal_name || "-"} />
+            <Field label={t("fields.email")} value={customer.email || "-"} />
+            <Field label={t("fields.phone")} value={customer.phone || "-"} />
+            <Field label={t("fields.group")} value={customerGroupName} />
+            <Field label={t("fields.paymentTerm")} value={paymentTermName} />
+            <Field label={t("fields.locale")} value={customer.preferred_locale.toUpperCase()} />
+            <Field label={t("fields.discount")} value={`${customer.default_discount_percent}%`} />
+            <Field label={t("fields.taxNumber")} value={customer.tax_number || "-"} />
+          </dl>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("tabs.addresses")}</CardTitle>
+          <CardDescription>{t("addressDescription")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid gap-4 sm:grid-cols-2">
+            <Field label={t("fields.billingAddress")} value={renderAddress(customer.billing_address as Record<string, string | undefined>) || "-"} />
+            <Field label={t("fields.shippingAddress")} value={renderAddress(customer.shipping_address as Record<string, string | undefined>) || "-"} />
+          </dl>
+        </CardContent>
+      </Card>
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-base font-semibold">{t("tabs.invoices")}</h2>
+          <p className="text-sm text-muted-foreground">{t("invoicesDescription")}</p>
+        </div>
+        <DataTable
+          data={invoices}
+          rowKey={(invoice) => invoice.id}
+          emptyState={<EmptyState icon={<FileText />} title={t("emptyInvoices")} description="" />}
+          columns={[
+            {
+              key: "number",
+              header: invoiceT("columns.number"),
+              mobile: "title",
+              cell: (invoice) => (
+                <Link href={buildLocalePath(locale, `/sales/invoices/${invoice.id}`) as Route} className="font-medium hover:underline">
+                  {invoice.document_number || invoiceT("draftNumber")}
+                </Link>
+              ),
+            },
+            { key: "date", header: invoiceT("columns.issueDate"), className: "whitespace-nowrap", cell: (invoice) => (invoice.issue_date ? formatDate(invoice.issue_date, locale) : "-") },
+            {
+              key: "status",
+              header: invoiceT("columns.status"),
+              mobile: "badge",
+              cell: (invoice) => {
+                const overdue = isInvoiceOverdue({ status: invoice.status, balanceAmount: Number(invoice.balance_amount), dueDate: invoice.due_date });
+                const statusKey = overdue ? "overdue" : invoice.status;
+                const tone = invoice.status === "paid" ? "paid" : invoice.status === "draft" ? "draft" : overdue ? "overdue" : "issued";
+                return <StatusBadge status={tone} label={invoiceT.has(`statuses.${statusKey}`) ? invoiceT(`statuses.${statusKey}`) : statusKey} />;
+              },
+            },
+            { key: "total", header: invoiceT("columns.total"), align: "right", cell: (invoice) => formatCurrency(Number(invoice.total_amount), locale, invoice.currency_code) },
+            { key: "balance", header: t("fields.balance"), align: "right", cell: (invoice) => formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code) },
+          ]}
+        />
+      </section>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("tabs.pricingOverrides")}</CardTitle>
+          <CardDescription>{t("pricingOverridesDescription")}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { key: "customerItemPrices", value: customerPriceResult.data?.length ?? 0 },
+              { key: "customerGroupPrices", value: customerGroupPrices.length },
+              { key: "discountRules", value: discountRuleResult.data?.length ?? 0 },
+            ].map((entry) => (
+              <div key={entry.key} className="rounded-md bg-muted/60 p-4">
+                <div className="text-sm text-muted-foreground">{t(`fields.${entry.key}`)}</div>
+                <div className="mt-1 text-2xl font-semibold tabular-nums">{entry.value}</div>
               </div>
-            )) : (
-              <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
-                {t("emptyInvoices")}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-        <Card id="payments">
-          <CardHeader>
-            <CardTitle>{t("tabs.payments")}</CardTitle>
-            <CardDescription>{t("paymentsDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {payments.length ? payments.map((payment) => (
-              <div key={payment.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
-                <div>
-                  <div className="font-medium">{payment.payment_method}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">{payment.payment_date}</div>
-                </div>
-                <div className="font-medium">{formatCurrency(Number(payment.amount), locale, "CHF")}</div>
-              </div>
-            )) : (
-              <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
-                {t("emptyPayments")}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-        <Card id="settings">
-          <CardHeader>
-            <CardTitle>{t("tabs.settings")}</CardTitle>
-            <CardDescription>{t("settingsDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-3">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.reminderFee")}</div><div className="font-medium">{customer.reminder_fee_override ? formatCurrency(customer.reminder_fee_override, locale, "CHF") : "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.remindersDisabled")}</div><div className="font-medium">{customer.reminders_disabled ? t("yes") : t("no")}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.status")}</div><div className="font-medium">{customer.is_active ? t("states.active") : t("states.inactive")}</div></div>
-          </CardContent>
-        </Card>
-      </div>
+            ))}
+          </div>
+          <CustomerPricingOverridesManager
+            tenantId={currentTenant.id}
+            customerId={customer.id}
+            items={pricingItemsResult.data ?? []}
+            priceRules={customerPriceRules}
+          />
+        </CardContent>
+      </Card>
+    </PageShell>
+  );
+}
+
+function Field({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="font-medium break-words">{value}</dd>
     </div>
   );
 }

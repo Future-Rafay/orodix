@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { FieldError } from "@/components/form/field-error";
+import { FormActions } from "@/components/layout/form-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -97,9 +98,6 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
-        {isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}
-      </div>
 
       <Card>
         <CardHeader>
@@ -190,15 +188,15 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
             <FieldError message={form.formState.errors.preferredLocale?.message} />
           </div>
           <div className="space-y-3 xl:col-span-2">
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={remindersDisabledValue} onChange={(event) => form.setValue("remindersDisabled", event.target.checked, { shouldDirty: true })} />
               {t("remindersDisabled")}
             </label>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isActiveValue} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("isActive")}
             </label>
-            <label className="flex items-start gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-start gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox
                 checked={Boolean(marketingConsentValue)}
                 disabled={Boolean(optedOutAt)}
@@ -206,7 +204,7 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
               />
               <span>
                 {t("marketingConsent")}
-                <span className="mt-1 block text-xs text-[var(--muted-foreground)]">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   {optedOutAt ? t("marketingOptedOut", { date: new Date(optedOutAt).toLocaleDateString(locale) }) : t("marketingConsentHint")}
                 </span>
               </span>
@@ -248,17 +246,16 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
       </Card>
 
       {serverMessage ? (
-        <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+        <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
           {common(`messages.${serverMessage}`)}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <FormActions status={isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}>
         <Button type="submit" disabled={isPending}>
           {isPending ? t("submitting") : t("submit")}
         </Button>
-        <span className="text-sm text-[var(--muted-foreground)]">{t("submitHint")}</span>
-      </div>
+      </FormActions>
     </form>
   );
 }

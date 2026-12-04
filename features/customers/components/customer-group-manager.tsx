@@ -80,9 +80,9 @@ export function CustomerGroupManager({ tenantId, groups }: CustomerGroupManagerP
         <CardContent className="space-y-3">
           {groups.length ? (
             groups.map((group) => (
-              <div key={group.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+              <div key={group.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                 <div className="font-medium">{group.name}</div>
-                <div className="text-sm text-[var(--muted-foreground)]">{t("defaultDiscountLabel", { percent: group.default_discount_percent ?? 0 })}</div>
+                <div className="text-sm text-muted-foreground">{t("defaultDiscountLabel", { percent: group.default_discount_percent ?? 0 })}</div>
                 <div className="flex flex-wrap items-center gap-3">
                   <StatusBadge
                     status={group.is_active ? "active" : "warning"}
@@ -114,7 +114,7 @@ export function CustomerGroupManager({ tenantId, groups }: CustomerGroupManagerP
               </div>
             ))
           ) : (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+            <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
               {t("empty")}
             </div>
           )}
@@ -137,14 +137,14 @@ export function CustomerGroupManager({ tenantId, groups }: CustomerGroupManagerP
               <label className="text-sm font-medium" htmlFor="customer-group-discount">{t("fields.defaultDiscountPercent")}</label>
               <Input id="customer-group-discount" type="number" step="0.01" {...form.register("defaultDiscountPercent")} />
               <FieldError message={form.formState.errors.defaultDiscountPercent?.message} />
-              <p className="text-xs text-[var(--muted-foreground)]">{t("defaultDiscountLabel", { percent: Number(defaultDiscountPercent ?? 0) })}</p>
+              <p className="text-xs text-muted-foreground">{t("defaultDiscountLabel", { percent: Number(defaultDiscountPercent ?? 0) })}</p>
             </div>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isActive} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("fields.isActive")}
             </label>
             {serverMessage ? (
-              <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+              <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                 {common(`messages.${serverMessage}`)}
               </p>
             ) : null}

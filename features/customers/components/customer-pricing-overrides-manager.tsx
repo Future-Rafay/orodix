@@ -94,10 +94,10 @@ export function CustomerPricingOverridesManager({
             priceRules.map((rule) => {
               const item = items.find((entry) => entry.id === rule.item_id);
               return (
-                <div key={rule.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+                <div key={rule.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                   <div>
                     <div className="font-medium">{item ? getItemLabel(item, locale) : rule.item_id}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{item?.sku ?? "-"}</div>
+                    <div className="text-sm text-muted-foreground">{item?.sku ?? "-"}</div>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     <span>{t("fixedPriceLabel", { value: rule.fixed_price ?? "-" })}</span>
@@ -129,7 +129,7 @@ export function CustomerPricingOverridesManager({
               );
             })
           ) : (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+            <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
               {t("empty")}
             </div>
           )}
@@ -165,7 +165,7 @@ export function CustomerPricingOverridesManager({
               <FieldError message={form.formState.errors.discountPercent?.message} />
             </div>
             {serverMessage ? (
-              <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+              <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                 {common(`messages.${serverMessage}`)}
               </p>
             ) : null}

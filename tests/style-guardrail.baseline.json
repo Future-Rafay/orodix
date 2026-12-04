@@ -26,9 +26,6 @@
   "app/[locale]/store/[storefrontCode]/product/[slug]/page.tsx": {
     "hexColor": 7
   },
-  "features/customers/components/payment-term-manager.tsx": {
-    "rawPalette": 1
-  },
   "features/email-marketing/components/rich-email-editor.tsx": {
     "hexColor": 1
   },
