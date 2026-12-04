@@ -35,7 +35,10 @@ export function PageHeader({ title, description, action, meta, back }: PageHeade
           </div>
           {description ? <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{description}</p> : null}
         </div>
-        {action ? <div className="flex flex-wrap items-center gap-2 md:shrink-0 md:justify-end">{action}</div> : null}
+        {/* Children may shrink, so a long help link truncates instead of widening the page on phones. */}
+        {action ? (
+          <div className="flex min-w-0 flex-wrap items-center gap-2 md:shrink-0 md:justify-end [&>*]:min-w-0 [&>*]:max-w-full">{action}</div>
+        ) : null}
       </div>
     </div>
   );

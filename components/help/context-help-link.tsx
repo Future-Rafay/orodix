@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getHelpArticleTitle } from "@/features/help/content";
 import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 type ContextHelpLinkProps = {
   locale: Locale;
@@ -25,10 +26,12 @@ export function ContextHelpLink({
   return (
     <Link
       href={buildLocalePath(locale, `/help/${articleSlug}`) as Route}
-      className={buttonVariants({ variant, size: "sm" })}
+      title={title}
+      // Article titles are full sentences: truncate instead of pushing the header past a phone screen.
+      className={cn(buttonVariants({ variant, size: "sm" }), "max-w-full shrink")}
     >
       <CircleHelp className="size-4" />
-      {title}
+      <span className="truncate">{title}</span>
     </Link>
   );
 }
