@@ -46,17 +46,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-// Candidate brand accents (Phase 1 decision). Applied to :root so the whole shell previews it.
+// Brand is teal (globals.css). Others are previews only, applied to :root so the whole shell shows them.
 const accents = [
+  { name: "Teal (brand)", value: "oklch(0.5 0.1 195)" },
   { name: "Ink blue", value: "oklch(0.48 0.17 262)" },
-  { name: "Teal", value: "oklch(0.5 0.1 195)" },
   { name: "Violet", value: "oklch(0.48 0.19 290)" },
   { name: "Graphite", value: "oklch(0.3 0.015 262)" },
 ];
 
 const swatches = [
   "background", "card", "muted", "border", "border-strong", "foreground", "muted-foreground",
-  "primary", "accent", "success", "success-soft", "warning", "warning-soft", "danger", "danger-soft",
+  "primary", "accent", "info", "info-soft", "success", "success-soft", "warning", "warning-soft", "danger", "danger-soft",
 ];
 
 const rows = [
@@ -81,9 +81,10 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function UiKitchenSink() {
-  const [accent, setAccent] = useState(accents[0].value);
+  const [accent, setAccent] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!accent) return;
     const root = document.documentElement;
     root.style.setProperty("--brand", accent);
     return () => {
@@ -103,7 +104,7 @@ export function UiKitchenSink() {
           {accents.map((option) => (
             <Button
               key={option.name}
-              variant={accent === option.value ? "default" : "outline"}
+              variant={(accent ?? accents[0].value) === option.value ? "default" : "outline"}
               size="sm"
               onClick={() => setAccent(option.value)}
             >

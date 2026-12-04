@@ -10,7 +10,8 @@
  * aliases until every page is migrated (ui-revamp-plan Phase 10).
  */
 :root {
-  --brand: oklch(0.48 0.17 262);
+  /* Teal: calm and trustworthy for money, and distinct from success green, warning amber, danger red and info blue. */
+  --brand: oklch(0.5 0.1 195);
 
   --background: oklch(0.982 0.002 260);
   --foreground: oklch(0.22 0.012 262);
@@ -25,12 +26,14 @@
   --accent: color-mix(in oklab, var(--brand) 9%, white);
   --accent-foreground: color-mix(in oklab, var(--brand) 80%, black);
 
-  --success: oklch(0.5 0.12 155);
+  --success: oklch(0.5 0.13 150);
   --success-soft: oklch(0.96 0.035 155);
   --warning: oklch(0.52 0.12 65);
   --warning-soft: oklch(0.965 0.05 85);
   --danger: oklch(0.52 0.19 27);
   --danger-soft: oklch(0.962 0.025 25);
+  --info: oklch(0.5 0.14 255);
+  --info-soft: oklch(0.96 0.025 255);
 
   --shadow-xs: 0 1px 2px oklch(0.2 0.01 262 / 0.05);
   --shadow-overlay: 0 12px 32px oklch(0.2 0.01 262 / 0.14), 0 2px 6px oklch(0.2 0.01 262 / 0.06);
@@ -48,7 +51,7 @@
   --muted-foreground: oklch(0.7 0.012 262);
   --border: oklch(1 0 0 / 10%);
   --border-strong: oklch(1 0 0 / 18%);
-  --brand: oklch(0.66 0.15 262);
+  --brand: oklch(0.72 0.11 195);
   --primary-foreground: oklch(0.15 0.01 262);
   --accent: color-mix(in oklab, var(--brand) 18%, var(--card));
   --accent-foreground: oklch(0.85 0.08 262);
@@ -58,6 +61,8 @@
   --warning-soft: oklch(0.32 0.05 75);
   --danger: oklch(0.72 0.17 25);
   --danger-soft: oklch(0.3 0.06 25);
+  --info: oklch(0.76 0.11 255);
+  --info-soft: oklch(0.3 0.06 255);
 }
 
 /* Derived tokens: declared on both scopes so they re-resolve inside .dark. */
@@ -72,8 +77,6 @@
   --primary-hover: color-mix(in oklab, var(--brand) 88%, black);
   --ring: color-mix(in oklab, var(--brand) 35%, transparent);
   --destructive: var(--danger);
-  --info: var(--accent-foreground);
-  --info-soft: var(--accent);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --topbar: var(--card);
@@ -109,6 +112,7 @@
   --color-destructive: var(--destructive);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-sidebar: var(--sidebar);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --shadow-xs: var(--shadow-xs);
