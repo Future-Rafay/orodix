@@ -29,5 +29,13 @@
     "title": "Seite nicht gefunden",
     "description": "Die angeforderte Route existiert im aktuellen Arbeitsbereich nicht.",
     "action": "Zuruck zum Dashboard"
+  },
+  "Ui": {
+    "close": "Schliessen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "actions": "Aktionen",
+    "moreActions": "Weitere Aktionen",
+    "loading": "Wird geladen…"
   }
 }

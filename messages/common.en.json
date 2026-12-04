@@ -29,5 +29,13 @@
     "title": "Page not found",
     "description": "The requested route does not exist in the current workspace.",
     "action": "Return to dashboard"
+  },
+  "Ui": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "actions": "Actions",
+    "moreActions": "More actions",
+    "loading": "Loading…"
   }
 }

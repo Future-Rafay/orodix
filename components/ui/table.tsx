@@ -8,12 +8,15 @@ export function Table({ className, ...props }: TableHTMLAttributes<HTMLTableElem
 
 export function TableWrapper({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("overflow-x-auto rounded-[24px] border border-white/70 bg-white/88", className)} {...props} />
+    <div
+      className={cn("overflow-x-auto rounded-lg border border-border bg-card shadow-xs", className)}
+      {...props}
+    />
   );
 }
 
 export function TableHead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn("bg-[var(--muted)]", className)} {...props} />;
+  return <thead className={cn("bg-muted/60", className)} {...props} />;
 }
 
 export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
@@ -21,14 +24,19 @@ export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSecti
 }
 
 export function TableRow({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn("border-b border-[var(--border)] last:border-b-0", className)} {...props} />;
+  return (
+    <tr
+      className={cn("border-b border-border transition-colors last:border-b-0 hover:bg-muted/40", className)}
+      {...props}
+    />
+  );
 }
 
 export function TableHeaderCell({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       className={cn(
-        "px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]",
+        "h-10 px-4 text-left text-xs font-medium tracking-wide whitespace-nowrap text-muted-foreground uppercase",
         className,
       )}
       {...props}
@@ -37,5 +45,5 @@ export function TableHeaderCell({ className, ...props }: ThHTMLAttributes<HTMLTa
 }
 
 export function TableCell({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-4 py-4 align-top", className)} {...props} />;
+  return <td className={cn("px-4 py-3 align-middle", className)} {...props} />;
 }

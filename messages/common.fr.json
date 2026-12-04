@@ -29,5 +29,13 @@
     "title": "Page introuvable",
     "description": "La route demandee n'existe pas dans l'espace de travail actuel.",
     "action": "Retour au dashboard"
+  },
+  "Ui": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "actions": "Actions",
+    "moreActions": "Plus d’actions",
+    "loading": "Chargement…"
   }
 }
