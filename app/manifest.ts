@@ -9,11 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/en/pos",
     scope: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#0f172a",
+    background_color: "#f9fafb",
+    theme_color: "#007475",
     icons: [
       {
-        src: "/pos-icon.svg",
+        src: "/orodix-mark.svg",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "maskable",

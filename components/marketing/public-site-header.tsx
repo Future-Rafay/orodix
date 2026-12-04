@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 
+import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { buttonVariants } from "@/components/ui/button";
 import { logoutAction } from "@/features/auth/actions/auth-actions";
@@ -18,11 +19,8 @@ export function PublicSiteHeader({ locale, nav, isAuthenticated }: PublicSiteHea
   return (
     <header className="sticky top-0 z-30 border-b border-white/70 bg-white/86 px-4 py-4 surface-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        <Link href={buildLocalePath(locale, "/") as Route} className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-[#10263f] text-sm font-bold text-white">
-            OX
-          </span>
-          <span className="text-lg font-semibold tracking-tight">Orodix</span>
+        <Link href={buildLocalePath(locale, "/") as Route} aria-label="Orodix">
+          <Logo />
         </Link>
 
         <div className="hidden items-center gap-6 text-sm font-medium text-[var(--muted-foreground)] md:flex">

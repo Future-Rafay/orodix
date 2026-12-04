@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 
+import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import type { marketingContent } from "@/features/marketing/content";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -17,12 +18,7 @@ export function PublicSiteFooter({ locale, footer, nav }: PublicSiteFooterProps)
     <footer className="border-t border-white/70 bg-white/70 px-4 py-10">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-2xl bg-[#10263f] text-sm font-bold text-white">
-              OX
-            </span>
-            <span className="text-lg font-semibold">Orodix</span>
-          </div>
+          <Logo />
           <p className="max-w-sm text-sm leading-6 text-[var(--muted-foreground)]">
             Unified commerce operations for invoicing, POS, ecommerce, inventory, and reporting.
           </p>

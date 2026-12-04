@@ -1,6 +1,5 @@
 {
   "AuthLayout": {
-    "eyebrow": "Orodix Suite",
     "title": "Une plateforme pour la facturation, le stock, le POS et les operations commerciales.",
     "description": "Les flux multilingues, les operations par succursale et le controle d'acces sur pour chaque tenant sont integres des la base."
   },
