@@ -19,6 +19,7 @@ import {
   issueInvoiceServerSide,
 } from "@/features/invoices/server/service";
 import { buildDuplicateDraftInput } from "@/features/invoices/server/engine";
+import { logActionError } from "@/features/_shared/server/action-logger";
 import { canSendReminder, resolveReminderFee } from "@/features/invoices/server/rules";
 import type { InvoiceDraftInput } from "@/features/invoices/types";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -77,7 +78,8 @@ function buildDraftInvoicePayload(
 type DraftPayload = Awaited<ReturnType<typeof buildInvoiceDraftPayload>>;
 
 // Single source for invoice_lines rows, so saved, created and duplicated invoices always store the same columns.
-function toLineRows(tenantId: string, invoiceId: string, payload: DraftPayload) {
+// invoiceId is null for a new draft: save_invoice_draft fills it in.
+function toLineRows(tenantId: string, invoiceId: string | null, payload: DraftPayload) {
   return payload.snapshot.lines.map((line, index) => ({
     tenant_id: tenantId,
     invoice_id: invoiceId,
@@ -109,7 +111,7 @@ export async function saveInvoiceDraftAction(params: {
   values: InvoiceDraftValues;
 }) {
   try {
-    await assertInvoiceMutationAccess(params.tenantId);
+    const actorId = await assertInvoiceMutationAccess(params.tenantId);
 
     const parsed = invoiceDraftSchema.safeParse(params.values);
     if (!parsed.success) return { status: "error", message: "validation" } satisfies ActionError;
@@ -117,65 +119,22 @@ export async function saveInvoiceDraftAction(params: {
     const admin = createSupabaseAdminClient();
     const payload = await buildInvoiceDraftPayload(params.tenantId, parsed.data);
 
-    const invoicePayload = buildDraftInvoicePayload(params.tenantId, parsed.data, payload);
-
-    if (params.invoiceId) {
-      const { data: current, error: currentError } = await admin
-        .from("invoices")
-        .select("id, status")
-        .eq("tenant_id", params.tenantId)
-        .eq("id", params.invoiceId)
-        .maybeSingle();
-      if (currentError || !current) return { status: "error", message: "save-failed" } satisfies ActionError;
-      if (current.status !== "draft") return { status: "error", message: "issued-readonly" } satisfies ActionError;
-
-      // The status filter makes the write a no-op if the invoice was issued since the check above.
-      const { data: updated, error } = await admin
-        .from("invoices")
-        .update(invoicePayload)
-        .eq("tenant_id", params.tenantId)
-        .eq("id", params.invoiceId)
-        .eq("status", "draft")
-        .select("id");
-      if (error) return { status: "error", message: "save-failed" } satisfies ActionError;
-      if (!updated?.length) return { status: "error", message: "issued-readonly" } satisfies ActionError;
-
-      // Insert the new lines before removing the old ones, so a failed insert never leaves the draft empty.
-      const { data: newLines, error: lineError } = await admin
-        .from("invoice_lines")
-        .insert(toLineRows(params.tenantId, params.invoiceId, payload))
-        .select("id");
-      if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
-
-      let staleLines = admin
-        .from("invoice_lines")
-        .delete()
-        .eq("tenant_id", params.tenantId)
-        .eq("invoice_id", params.invoiceId);
-      if (newLines?.length) {
-        staleLines = staleLines.not("id", "in", `(${newLines.map((line) => line.id).join(",")})`);
-      }
-      const { error: deleteError } = await staleLines;
-      if (deleteError) return { status: "error", message: "save-failed" } satisfies ActionError;
-
-      revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
-      redirect(buildLocalePath(params.locale, `/sales/invoices/${params.invoiceId}`));
+    // One transaction: header and lines are saved together or not at all, and only while still a draft.
+    const { data: invoiceId, error } = await admin.rpc("save_invoice_draft", {
+      p_tenant_id: params.tenantId,
+      p_actor_id: actorId,
+      p_invoice_id: params.invoiceId ?? null,
+      p_header: buildDraftInvoicePayload(params.tenantId, parsed.data, payload),
+      p_lines: toLineRows(params.tenantId, params.invoiceId ?? null, payload),
+    });
+    if (error?.message === "issued-readonly") return { status: "error", message: "issued-readonly" } satisfies ActionError;
+    if (error || !invoiceId) {
+      logActionError({ action: "saveInvoiceDraft", tenantId: params.tenantId, error: error?.message ?? "no-invoice-id", supabaseError: error });
+      return { status: "error", message: "save-failed" } satisfies ActionError;
     }
 
-    const { data: created, error } = await admin
-      .from("invoices")
-      .insert(invoicePayload)
-      .select("id")
-      .single();
-    if (error || !created) return { status: "error", message: "save-failed" } satisfies ActionError;
-
-    const { error: lineError } = await admin.from("invoice_lines").insert(
-      toLineRows(params.tenantId, created.id, payload),
-    );
-    if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
-
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
-    redirect(buildLocalePath(params.locale, `/sales/invoices/${created.id}`));
+    redirect(buildLocalePath(params.locale, `/sales/invoices/${invoiceId}`));
   } catch (error) {
     unstable_rethrow(error);
     if (error instanceof Error) {
@@ -401,7 +360,7 @@ export async function duplicateInvoiceAction(params: {
   };
 }) {
   try {
-    await assertInvoiceMutationAccess(params.tenantId);
+    const actorId = await assertInvoiceMutationAccess(params.tenantId);
 
     const admin = createSupabaseAdminClient();
     const [
@@ -463,26 +422,22 @@ export async function duplicateInvoiceAction(params: {
     });
 
     const payload = await buildInvoiceDraftPayload(params.tenantId, duplicateInput);
-    const { data: created, error: createError } = await admin
-      .from("invoices")
-      .insert(buildDraftInvoicePayload(params.tenantId, duplicateInput as InvoiceDraftValues, payload))
-      .select("id")
-      .single();
+    // Same one-transaction save as a new draft, so a failure never leaves a copy without lines.
+    const { data: createdId, error: createError } = await admin.rpc("save_invoice_draft", {
+      p_tenant_id: params.tenantId,
+      p_actor_id: actorId,
+      p_invoice_id: null,
+      p_header: buildDraftInvoicePayload(params.tenantId, duplicateInput as InvoiceDraftValues, payload),
+      p_lines: toLineRows(params.tenantId, null, payload),
+    });
 
-    if (createError || !created) {
-      return { status: "error", message: "save-failed" } satisfies ActionError;
-    }
-
-    const { error: lineInsertError } = await admin.from("invoice_lines").insert(
-      toLineRows(params.tenantId, created.id, payload),
-    );
-
-    if (lineInsertError) {
+    if (createError || !createdId) {
+      logActionError({ action: "duplicateInvoice", tenantId: params.tenantId, error: createError?.message ?? "no-invoice-id", supabaseError: createError });
       return { status: "error", message: "save-failed" } satisfies ActionError;
     }
 
     revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
-    redirect(buildLocalePath(params.locale, `/sales/invoices/${created.id}`));
+    redirect(buildLocalePath(params.locale, `/sales/invoices/${createdId}`));
   } catch (error) {
     unstable_rethrow(error);
     if (error instanceof Error) {

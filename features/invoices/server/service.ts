@@ -29,7 +29,7 @@ function nullableNumber(value: unknown) {
 }
 
 export async function assertInvoiceMutationAccess(tenantId: string) {
-  await requireTenantRole(tenantId, managerRoles);
+  return (await requireTenantRole(tenantId, managerRoles)).userId;
 }
 
 export async function buildInvoiceDraftPayload(tenantId: string, values: InvoiceDraftInput) {
