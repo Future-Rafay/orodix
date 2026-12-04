@@ -1,8 +1,16 @@
 "use client";
 
-import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { MoreHorizontal, Pencil, Plus, Receipt, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { DataTable, TableSkeleton, type DataTableColumn } from "@/components/layout/data-table";
+import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
+import { EmptyState } from "@/components/layout/empty-state";
+import { FormActions } from "@/components/layout/form-actions";
+import { FormSection } from "@/components/layout/form-section";
+import { PageHeader } from "@/components/layout/page-header";
+import { Pagination } from "@/components/layout/pagination";
+import { StatCard } from "@/components/layout/stat-card";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -70,6 +78,30 @@ const statusBadge = {
   overdue: <Badge variant="warning">Overdue</Badge>,
   draft: <Badge variant="soft">Draft</Badge>,
 };
+
+type Row = (typeof rows)[number];
+
+function RowMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button size="icon-sm" variant="ghost" aria-label="More actions"><MoreHorizontal /></Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem><Pencil />Edit</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive"><Trash2 />Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+const columns: Array<DataTableColumn<Row>> = [
+  { key: "number", header: "Number", cell: (row) => row.number, mobile: "title", className: "font-medium" },
+  { key: "customer", header: "Customer", cell: (row) => row.customer },
+  { key: "amount", header: "Amount (CHF)", cell: (row) => row.amount, align: "right" },
+  { key: "status", header: "Status", cell: (row) => statusBadge[row.status], mobile: "badge" },
+];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -330,6 +362,89 @@ export function UiKitchenSink() {
           <TabsContent value="payments" className="text-sm text-muted-foreground">Payments</TabsContent>
           <TabsContent value="history" className="text-sm text-muted-foreground">History</TabsContent>
         </Tabs>
+      </Section>
+
+      <Section title="Template: page header">
+        <Card>
+          <CardContent className="pt-5">
+            <PageHeader
+              back={{ href: "#", label: "Invoices" }}
+              title="INV-2026-0142"
+              meta={<Badge variant="warning">Overdue</Badge>}
+              description="Bäckerei Müller AG · issued 3 Nov 2026 · due 3 Dec 2026"
+              action={
+                <>
+                  <Button variant="outline">Print</Button>
+                  <Button>Record payment</Button>
+                </>
+              }
+            />
+          </CardContent>
+        </Card>
+      </Section>
+
+      <Section title="Template: list (filter bar + responsive table + pagination)">
+        <DataTableToolbar
+          placeholder="Search number or reference"
+          submitLabel="Apply filters"
+          resetHref="#"
+          resetLabel="Reset"
+          summary="3 invoices"
+          filters={
+            <>
+              <Select defaultValue=""><option value="">All statuses</option></Select>
+              <Select defaultValue=""><option value="">All branches</option></Select>
+              <Select defaultValue=""><option value="">All customers</option></Select>
+              <Input type="date" />
+            </>
+          }
+        />
+        <DataTable
+          columns={columns}
+          data={[...rows]}
+          rowKey={(row) => row.customer}
+          rowActions={() => <RowMenu />}
+          footer={<Pagination page={2} pageSize={25} total={142} hrefFor={(page) => `?page=${page}`} />}
+        />
+        <p className="text-xs text-muted-foreground">Below 768px the table turns into cards: title, status badge, label/value fields.</p>
+      </Section>
+
+      <Section title="Empty, loading and error states">
+        <EmptyState
+          icon={<Receipt />}
+          title="No invoices yet"
+          description="Create your first invoice; it stays a draft until you issue it."
+          action={<Button><Plus />New invoice</Button>}
+        />
+        <TableSkeleton columns={4} rows={3} />
+      </Section>
+
+      <Section title="Template: stat cards (dashboard, reports)">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard label="Open receivables" value="CHF 18’240.00" hint="12 invoices" />
+          <StatCard label="Overdue" value="CHF 494.12" hint="2 invoices past due" tone="warning" />
+          <StatCard label="Paid this month" value="CHF 1’072.38" hint="+8% vs last month" tone="success" />
+          <StatCard label="Low stock" value="7" hint="Below reorder level" tone="danger" />
+        </div>
+      </Section>
+
+      <Section title="Template: editor / settings (form sections + sticky actions)">
+        <div className="space-y-4">
+          <FormSection title="Company details" description="Printed on invoices and shown to customers.">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2"><Label htmlFor="ks-legal">Legal name</Label><Input id="ks-legal" defaultValue="Alhamd Battery Service" /></div>
+              <div className="space-y-2"><Label htmlFor="ks-vat">VAT number</Label><Input id="ks-vat" placeholder="CHE-123.456.789 MWST" /></div>
+            </div>
+          </FormSection>
+          <FormSection tone="danger" title="Danger zone" description="Separated from routine settings on purpose.">
+            <Button variant="destructive-outline" className="w-fit"><Trash2 />Delete branch</Button>
+          </FormSection>
+          <FormActions status="Unsaved changes">
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Save draft</Button>
+            <Button>Save</Button>
+          </FormActions>
+        </div>
       </Section>
 
       <Section title="Loading">

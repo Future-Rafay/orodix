@@ -62,6 +62,7 @@ The spec already exists (`docs/01-ux-principles.md`, `docs/components/*`). The c
 - Done when: shell works at 375 / 768 / 1280 with keyboard and screen reader; no hardcoded strings.
 
 ## Phase 4: Page templates (the five patterns from `docs/01-ux-principles.md`)
+- Built (2026-12-05) as one `PageShell` (props: `back`, `meta`, `primaryAction`, `secondaryActions`, `filtersSlot`, `aside`) instead of five components; `PageHeader` restyled in place for its 40 callers. Parts: `DataTableToolbar`, `DataTable` (cards below md), `Pagination`, `EmptyState`, `StatCard`, `FormSection`, `FormActions`, dashboard `loading.tsx` + `error.tsx`. Settings sub-nav skipped: the sidebar already lists every settings page.
 - `ListPage`: header (title, description, primary action) → filter bar (search, filters in URL params) → `DataTable` → pagination. Table becomes stacked cards below `md`. Row actions in a `DropdownMenu`.
 - `DetailPage`: header with identifier + status badge + actions, summary stat cards, `Tabs` for related data, optional right column.
 - `EditorPage`: form sections + sticky bottom action bar (Cancel · Save draft · primary), inline errors, danger zone separated at the bottom.
