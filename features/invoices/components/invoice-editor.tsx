@@ -6,8 +6,8 @@ import { useMemo, useState, useTransition } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 
 import { FieldError } from "@/components/form/field-error";
-import { StatusBadge } from "@/components/layout/status-badge";
 import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/layout/form-actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -79,7 +79,6 @@ export function InvoiceEditor({
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const currencyCode = invoice?.currency_code ?? "CHF";
-  const selectedDraftStatus = invoice?.status === "draft" ? "draft" : null;
   const defaultPaymentTerm = paymentTerms.find((entry) => entry.is_default) ?? paymentTerms[0] ?? null;
   const defaultIssueDate = invoice?.issue_date ?? todayDate();
 
@@ -302,25 +301,13 @@ export function InvoiceEditor({
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-5 py-4">
-        <div className="space-y-1">
-          <div className="text-sm text-[var(--muted-foreground)]">{form.formState.isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}</div>
-          {selectedPaymentTerm ? (
-            <div className="text-sm text-[var(--muted-foreground)]">
-              {t("paymentTermsApplied", { name: selectedPaymentTerm.name, days: selectedPaymentTerm.days_due })}
-            </div>
-          ) : null}
-        </div>
-        {selectedDraftStatus ? <StatusBadge status="draft" label={t("statuses.draft")} /> : null}
-      </div>
-
       {serverMessage ? (
-        <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+        <p role="alert" className="rounded-md border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
           {common(`messages.${serverMessage}`)}
         </p>
       ) : null}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.65fr)_360px]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <Card>
             <CardHeader>
@@ -446,7 +433,7 @@ export function InvoiceEditor({
             </CardHeader>
             <CardContent className="space-y-4">
               {fields.map((field, index) => (
-                <Card key={field.id} className="border bg-[var(--muted)]">
+                <Card key={field.id} className="bg-muted/40 shadow-none">
                   <CardContent className="grid gap-4 p-4 lg:grid-cols-12">
                     <div className="flex items-center text-sm font-medium text-[var(--muted-foreground)] lg:col-span-1">
                       {index + 1}
@@ -527,7 +514,14 @@ export function InvoiceEditor({
                           {formatCurrency(calculated.lines[index]?.lineTotal ?? 0, currentLocale, currencyCode)}
                         </span>
                       </div>
-                      <Button type="button" variant="ghost" onClick={() => remove(index)} disabled={fields.length <= 1}>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="text-danger hover:bg-danger-soft"
+                        onClick={() => remove(index)}
+                        disabled={fields.length <= 1}
+                      >
                         {t("removeLine")}
                       </Button>
                     </div>
@@ -558,13 +552,13 @@ export function InvoiceEditor({
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-6 xl:sticky xl:top-20">
           <Card>
             <CardHeader>
               <CardTitle>{t("summaryTitle")}</CardTitle>
               <CardDescription>{t("provisionalTotals")}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-3 tabular-nums">
               <div className="flex items-center justify-between text-sm"><span>{t("summary.subtotal")}</span><span className="font-medium">{formatCurrency(calculated.summary.subtotal, currentLocale, currencyCode)}</span></div>
               <div className="flex items-center justify-between text-sm"><span>{t("summary.discount")}</span><span className="font-medium">{formatCurrency(calculated.summary.discount, currentLocale, currencyCode)}</span></div>
               <div className="flex items-center justify-between text-sm"><span>{t("summary.tax")}</span><span className="font-medium">{formatCurrency(calculated.summary.tax, currentLocale, currencyCode)}</span></div>
@@ -572,22 +566,6 @@ export function InvoiceEditor({
               <div className="flex items-center justify-between border-t pt-3 text-sm"><span>{t("summary.total")}</span><span className="text-base font-semibold">{formatCurrency(calculated.summary.total, currentLocale, currencyCode)}</span></div>
               <div className="flex items-center justify-between text-sm"><span>{t("summary.paid")}</span><span className="font-medium">{formatCurrency(calculated.summary.paid, currentLocale, currencyCode)}</span></div>
               <div className="flex items-center justify-between text-sm"><span>{t("summary.balance")}</span><span className="font-medium">{formatCurrency(calculated.summary.balance, currentLocale, currencyCode)}</span></div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("sidebar.paymentSummaryTitle")}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm text-[var(--muted-foreground)]">
-              <div className="flex items-center justify-between">
-                <span>{t("summary.paid")}</span>
-                <span className="font-medium text-[var(--foreground)]">{formatCurrency(Number(invoice?.paid_amount ?? 0), currentLocale, currencyCode)}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>{t("summary.balance")}</span>
-                <span className="font-medium text-[var(--foreground)]">{formatCurrency(calculated.summary.balance, currentLocale, currencyCode)}</span>
-              </div>
             </CardContent>
           </Card>
 
@@ -616,12 +594,24 @@ export function InvoiceEditor({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <FormActions
+        status={
+          <span className="flex flex-col">
+            <span className={form.formState.isDirty ? "font-medium text-warning" : undefined}>
+              {form.formState.isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}
+            </span>
+            <span className="text-xs">
+              {selectedPaymentTerm
+                ? t("paymentTermsApplied", { name: selectedPaymentTerm.name, days: selectedPaymentTerm.days_due })
+                : t("submitHint")}
+            </span>
+          </span>
+        }
+      >
         <Button type="submit" disabled={isPending}>
           {isPending ? t("saving") : t("save")}
         </Button>
-        <span className="text-sm text-[var(--muted-foreground)]">{t("submitHint")}</span>
-      </div>
+      </FormActions>
     </form>
   );
 }
