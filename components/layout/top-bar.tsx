@@ -34,10 +34,15 @@ export function TopBar({ locale, onOpenMenu, onOpenSearch }: TopBarProps) {
       <nav aria-label={t("Shell.breadcrumb")} className="min-w-0 flex-1">
         {active ? (
           <ol className="flex min-w-0 items-center gap-1.5 text-sm">
-            <li className="hidden shrink-0 text-muted-foreground sm:block">{t(active.group.labelKey)}</li>
-            <li aria-hidden className="hidden text-muted-foreground sm:block">
-              <ChevronRight className="size-3.5" />
-            </li>
+            {/* Skip the group when it only repeats the page name (Customers › Customers). */}
+            {t(active.group.labelKey) !== t(active.item.labelKey) ? (
+              <>
+                <li className="hidden shrink-0 text-muted-foreground sm:block">{t(active.group.labelKey)}</li>
+                <li aria-hidden className="hidden text-muted-foreground sm:block">
+                  <ChevronRight className="size-3.5" />
+                </li>
+              </>
+            ) : null}
             <li className="min-w-0 truncate font-medium">
               <Link href={withLocale(locale, active.item.href) as Route} aria-current="page">
                 {t(active.item.labelKey)}
