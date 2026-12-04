@@ -1,40 +1,83 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Orodix design tokens. Every color, radius and shadow in the app comes from here.
+ * Light ships now; .dark is defined so dark mode is a toggle later, not a rewrite.
+ * Legacy names (--danger, --border-strong, --sidebar, --topbar, --shadow) stay as
+ * aliases until every page is migrated (ui-revamp-plan Phase 10).
+ */
 :root {
-  --background: #f4f7fb;
-  --foreground: #142033;
-  --card: #ffffff;
-  --card-foreground: #142033;
-  --muted: #eff4fb;
-  --muted-foreground: #66758c;
-  --border: #d7e1ef;
-  --border-strong: #b9c9dd;
-  --accent: #dff0ff;
-  --accent-foreground: #0c4a6e;
-  --primary: #0f6fda;
-  --primary-foreground: #ffffff;
-  --ring: rgba(15, 111, 218, 0.2);
-  --success: #127654;
-  --success-soft: #e3f7ef;
-  --warning: #9a6700;
-  --warning-soft: #fff3d6;
-  --danger: #b42318;
-  --danger-soft: #fee4e2;
-  --sidebar: rgba(255, 255, 255, 0.9);
-  --sidebar-foreground: #213047;
-  --topbar: rgba(255, 255, 255, 0.86);
-  --shadow: 0 16px 40px rgba(15, 32, 56, 0.08);
-  --font-sans:
-    "Aptos",
-    "Segoe UI Variable",
-    "Segoe UI",
-    "Helvetica Neue",
-    sans-serif;
-  --font-mono:
-    "Cascadia Mono",
-    "SFMono-Regular",
-    "Consolas",
-    monospace;
+  --brand: oklch(0.48 0.17 262);
+
+  --background: oklch(0.982 0.002 260);
+  --foreground: oklch(0.22 0.012 262);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.962 0.004 262);
+  --muted-foreground: oklch(0.5 0.014 262);
+  --border: oklch(0.918 0.006 262);
+  --border-strong: oklch(0.86 0.008 262);
+
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: color-mix(in oklab, var(--brand) 9%, white);
+  --accent-foreground: color-mix(in oklab, var(--brand) 80%, black);
+
+  --success: oklch(0.5 0.12 155);
+  --success-soft: oklch(0.96 0.035 155);
+  --warning: oklch(0.52 0.12 65);
+  --warning-soft: oklch(0.965 0.05 85);
+  --danger: oklch(0.52 0.19 27);
+  --danger-soft: oklch(0.962 0.025 25);
+
+  --shadow-xs: 0 1px 2px oklch(0.2 0.01 262 / 0.05);
+  --shadow-overlay: 0 12px 32px oklch(0.2 0.01 262 / 0.14), 0 2px 6px oklch(0.2 0.01 262 / 0.06);
+
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+.dark {
+  --background: oklch(0.17 0.008 262);
+  --foreground: oklch(0.96 0.004 262);
+  --card: oklch(0.21 0.009 262);
+  --popover: oklch(0.23 0.01 262);
+  --muted: oklch(0.26 0.01 262);
+  --muted-foreground: oklch(0.7 0.012 262);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 18%);
+  --brand: oklch(0.66 0.15 262);
+  --primary-foreground: oklch(0.15 0.01 262);
+  --accent: color-mix(in oklab, var(--brand) 18%, var(--card));
+  --accent-foreground: oklch(0.85 0.08 262);
+  --success: oklch(0.75 0.13 155);
+  --success-soft: oklch(0.3 0.05 155);
+  --warning: oklch(0.8 0.13 80);
+  --warning-soft: oklch(0.32 0.05 75);
+  --danger: oklch(0.72 0.17 25);
+  --danger-soft: oklch(0.3 0.06 25);
+}
+
+/* Derived tokens: declared on both scopes so they re-resolve inside .dark. */
+:root,
+.dark {
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --input: var(--border-strong);
+  --primary: var(--brand);
+  --primary-hover: color-mix(in oklab, var(--brand) 88%, black);
+  --ring: color-mix(in oklab, var(--brand) 35%, transparent);
+  --destructive: var(--danger);
+  --info: var(--accent-foreground);
+  --info-soft: var(--accent);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --topbar: var(--card);
+  --shadow: var(--shadow-xs);
 }
 
 @theme inline {
@@ -42,15 +85,45 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-destructive: var(--destructive);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-overlay: var(--shadow-overlay);
+}
+
+/* Three radii only: 6px controls, 8px buttons/inputs, 12px surfaces. Larger steps collapse to 12px. */
+@theme {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
 }
 
 * {
@@ -63,12 +136,10 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(15, 111, 218, 0.08), transparent 28%),
-    radial-gradient(circle at top right, rgba(86, 184, 118, 0.08), transparent 24%),
-    linear-gradient(180deg, #f8fbff 0%, var(--background) 240px);
+  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
 }
 
 a {
@@ -84,7 +155,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(15, 111, 218, 0.16);
+  background: var(--accent);
 }
 
 .numeric-cell {
@@ -93,7 +164,7 @@ textarea {
 }
 
 .surface-blur {
-  backdrop-filter: blur(16px);
+  /* legacy: glass blur removed in the revamp; class kept until callers migrate */
 }
 
 .shadow-panel {
