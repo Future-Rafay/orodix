@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/i18n";
+import { fetchAllRows } from "@/lib/postgrest";
 import {
   buildAvailabilityLabel,
   getCatalogText,
@@ -258,13 +259,17 @@ export async function listStorefrontNavPublic(storefrontCode: string, locale: Lo
 // shortcut: recomputes the whole tenant's stock per request; move to a per-item query once tenants have thousands of stock items.
 export async function getStorefrontAvailability(storefront: Pick<StorefrontRecord, "tenant_id" | "checkout_config">) {
   const branchId = typeof storefront.checkout_config?.default_branch_id === "string" ? storefront.checkout_config.default_branch_id : null;
-  const { data, error } = await createSupabaseAdminClient().rpc("get_available_to_sell", {
-    p_tenant_id: storefront.tenant_id,
-    p_branch_id: branchId,
-  });
-  if (error) throw error;
+  const admin = createSupabaseAdminClient();
+  // A set-returning RPC is capped at 1,000 rows too: read every page so items past it don't look sold out.
+  const rows = await fetchAllRows<{ item_id: string; quantity_available_to_sell: number | string }>((from, to) =>
+    admin
+      .rpc("get_available_to_sell", { p_tenant_id: storefront.tenant_id, p_branch_id: branchId })
+      .order("item_id")
+      .order("branch_id")
+      .range(from, to),
+  );
   const available = new Map<string, number>();
-  for (const row of (data ?? []) as Array<{ item_id: string; quantity_available_to_sell: number | string }>) {
+  for (const row of rows) {
     available.set(row.item_id, (available.get(row.item_id) ?? 0) + Number(row.quantity_available_to_sell));
   }
   return available;

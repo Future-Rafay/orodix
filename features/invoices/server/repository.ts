@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ilikeValue } from "@/lib/postgrest";
+import { fetchAllRows, ilikeValue } from "@/lib/postgrest";
 import type { CustomerRecord } from "@/features/customers/types";
 import type {
   ActivityLogRecord,
@@ -52,13 +52,17 @@ export const getInvoiceLookups = cache(async function getInvoiceLookups(
       .select("id, code, name, is_default")
       .eq("tenant_id", tenantId)
       .order("name"),
-    supabase
-      .from("customers")
-      .select(
-        "id, tenant_id, customer_code, display_name, legal_name, email, phone, tax_number, customer_group_id, default_payment_terms_id, default_discount_percent, reminder_fee_override, reminders_disabled, preferred_locale, billing_address, shipping_address, is_active, created_at, updated_at",
-      )
-      .eq("tenant_id", tenantId)
-      .order("display_name"),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("customers")
+        .select(
+          "id, tenant_id, customer_code, display_name, legal_name, email, phone, tax_number, customer_group_id, default_payment_terms_id, default_discount_percent, reminder_fee_override, reminders_disabled, preferred_locale, billing_address, shipping_address, is_active, created_at, updated_at",
+        )
+        .eq("tenant_id", tenantId)
+        .order("display_name")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
     supabase
       .from("customer_groups")
       .select(
@@ -67,15 +71,19 @@ export const getInvoiceLookups = cache(async function getInvoiceLookups(
       .eq("tenant_id", tenantId)
       .eq("is_active", true)
       .order("name"),
-    supabase
-      .from("catalog_items")
-      .select(
-        "id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at",
-      )
-      .eq("tenant_id", tenantId)
-      .eq("is_active", true)
-      .eq("allow_sales_invoice", true)
-      .order("sku"),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("catalog_items")
+        .select(
+          "id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at",
+        )
+        .eq("tenant_id", tenantId)
+        .eq("is_active", true)
+        .eq("allow_sales_invoice", true)
+        .order("sku")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
     supabase
       .from("catalog_categories")
       .select(
@@ -103,14 +111,24 @@ export const getInvoiceLookups = cache(async function getInvoiceLookups(
       .eq("is_active", true)
       .order("is_default", { ascending: false })
       .order("days_due"),
-    supabase
-      .from("customer_item_prices")
-      .select("customer_id, item_id, fixed_price, discount_percent")
-      .eq("tenant_id", tenantId),
-    supabase
-      .from("customer_group_item_prices")
-      .select("customer_group_id, item_id, fixed_price, discount_percent")
-      .eq("tenant_id", tenantId),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("customer_item_prices")
+        .select("customer_id, item_id, fixed_price, discount_percent")
+        .eq("tenant_id", tenantId)
+        .order("customer_id")
+        .order("item_id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("customer_group_item_prices")
+        .select("customer_group_id, item_id, fixed_price, discount_percent")
+        .eq("tenant_id", tenantId)
+        .order("customer_group_id")
+        .order("item_id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
   ]);
 
   if (branchError) throw branchError;

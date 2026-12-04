@@ -11,6 +11,7 @@ import type {
   ReturnLineRecord,
   ReturnRecord,
 } from "@/features/operations/types";
+import { fetchAllRows } from "@/lib/postgrest";
 import { takeSingle } from "@/lib/utils";
 
 
@@ -29,12 +30,16 @@ export const getOperationsLookups = cache(async function getOperationsLookups(te
       .eq("tenant_id", tenantId)
       .eq("is_active", true)
       .order("name"),
-    supabase
-      .from("catalog_items")
-      .select("id, sku, name_translations")
-      .eq("tenant_id", tenantId)
-      .eq("is_active", true)
-      .order("sku"),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("catalog_items")
+        .select("id, sku, name_translations")
+        .eq("tenant_id", tenantId)
+        .eq("is_active", true)
+        .order("sku")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
     supabase
       .from("invoices")
       .select("id, document_number, sales_channel, customer:customers(display_name)")

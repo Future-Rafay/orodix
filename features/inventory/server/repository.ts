@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ilikeValue } from "@/lib/postgrest";
+import { fetchAllRows, ilikeValue } from "@/lib/postgrest";
 import type { BranchSummary } from "@/features/tenant/types";
 import type { ItemRecord } from "@/features/catalog/types";
 import type {
@@ -28,13 +28,17 @@ export const getInventoryLookups = cache(async function getInventoryLookups(tena
       .select("id, tenant_id, branch_id, code, name, description, is_active, is_default, created_by, created_at, updated_at")
       .eq("tenant_id", tenantId)
       .order("name"),
-    supabase
-      .from("catalog_items")
-      .select("id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at")
-      .eq("tenant_id", tenantId)
-      .eq("track_inventory", true)
-      .eq("is_active", true)
-      .order("sku"),
+    fetchAllRows((from, to) =>
+      supabase
+        .from("catalog_items")
+        .select("id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at")
+        .eq("tenant_id", tenantId)
+        .eq("track_inventory", true)
+        .eq("is_active", true)
+        .order("sku")
+        .order("id")
+        .range(from, to),
+    ).then((data) => ({ data, error: null })),
   ]);
 
   if (branchError) throw branchError;

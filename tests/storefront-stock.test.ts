@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 const rpc = vi.fn();
+const range = vi.fn();
+// rpc(...).order().order().range() resolves to one page of rows.
+const rpcBuilder = { order: () => rpcBuilder, range };
+rpc.mockImplementation(() => rpcBuilder);
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: () => ({ rpc }) }));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({}) }));
 
@@ -11,7 +15,7 @@ const publication = { status: "published", is_visible: true, available_from: nul
 
 describe("storefront stock", () => {
   it("sums sellable stock across branches and uses the storefront's default branch when set", async () => {
-    rpc.mockResolvedValueOnce({
+    range.mockResolvedValueOnce({
       data: [
         { item_id: "a", quantity_available_to_sell: "2" },
         { item_id: "a", quantity_available_to_sell: 1 },
@@ -21,6 +25,17 @@ describe("storefront stock", () => {
     const available = await getStorefrontAvailability({ tenant_id: "t", checkout_config: { default_branch_id: "b1" } });
     expect(rpc).toHaveBeenCalledWith("get_available_to_sell", { p_tenant_id: "t", p_branch_id: "b1" });
     expect(available.get("a")).toBe(3);
+  });
+
+  it("reads past the 1,000-row page limit so later items are not shown as sold out", async () => {
+    const fullPage = Array.from({ length: 1000 }, (_, index) => ({ item_id: `i${index}`, quantity_available_to_sell: 1 }));
+    range
+      .mockResolvedValueOnce({ data: fullPage, error: null })
+      .mockResolvedValueOnce({ data: [{ item_id: "last", quantity_available_to_sell: 5 }], error: null });
+    const available = await getStorefrontAvailability({ tenant_id: "t", checkout_config: {} });
+    expect(range).toHaveBeenLastCalledWith(1000, 1999);
+    expect(available.get("last")).toBe(5);
+    expect(available.size).toBe(1001);
   });
 
   it("blocks a tracked item without enough stock unless backorders are allowed", () => {
