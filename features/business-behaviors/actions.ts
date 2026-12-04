@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { getBusinessBehaviorModule } from "@/features/business-behaviors/registry";
+import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -30,29 +31,13 @@ export async function updateTenantBusinessBehaviorAction(input: {
     return { status: "error" as const, message: "Unknown behavior module." };
   }
 
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-  if (userError || !user) {
-    return { status: "error" as const, message: "Authentication required." };
-  }
-
-  const { data: membership, error: membershipError } = await supabase
-    .from("tenant_memberships")
-    .select("role")
-    .eq("is_active", true)
-    .eq("tenant_id", parsed.data.tenantId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (membershipError) {
-    return { status: "error" as const, message: membershipError.message };
-  }
-  if (!membership || !["owner", "admin", "manager"].includes(String(membership.role))) {
+  try {
+    await requireTenantRole(parsed.data.tenantId, managerRoles);
+  } catch {
     return { status: "error" as const, message: "Forbidden" };
   }
+
+  const supabase = await createSupabaseServerClient();
 
   const { error } = await supabase.from("tenant_business_behaviors").upsert(
     {

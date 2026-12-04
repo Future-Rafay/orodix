@@ -29,5 +29,5 @@ export async function requireTenantRole(tenantId: string, roles: TenantRole[] = 
   if (error) throw new Error(error.message);
   if (!data || !roles.includes(data.role as TenantRole)) throw new Error("forbidden");
 
-  return { userId: user.id, role: data.role as TenantRole };
+  return { userId: user.id, role: data.role as TenantRole, user };
 }

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { logActionError } from "@/features/_shared/server/action-logger";
+import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { formatPostalAddress, isHtmlBody, sanitizeCampaignHtml, verifyUnsubscribeToken } from "@/features/email-marketing/content";
 import { audienceSchema, campaignDraftSchema, type AudienceFilters, type CampaignDraftValues } from "@/features/email-marketing/schemas";
 import { buildMessage, deliverPendingRecipients, type SendContext, type SendCounts } from "@/features/email-marketing/server/engine";
@@ -18,26 +19,11 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
 const campaignsPath = "/customers/campaigns";
-const managerRoles = ["owner", "admin", "manager"];
 const STALE_SENDING_MS = 10 * 60_000;
 
 async function requireManager(tenantId: string) {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("forbidden");
-
-  const { data: membership, error } = await supabase
-    .from("tenant_memberships")
-    .select("role")
-    .eq("is_active", true)
-    .eq("tenant_id", tenantId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!membership || !managerRoles.includes(membership.role)) throw new Error("forbidden");
-  return { supabase, user };
+  const { user } = await requireTenantRole(tenantId, managerRoles);
+  return { supabase: await createSupabaseServerClient(), user };
 }
 
 function failure(action: string, error: unknown): { ok: false; error: string } {
