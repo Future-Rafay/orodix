@@ -1,0 +1,118 @@
+{
+  "app/[locale]/(auth)/layout.tsx": {
+    "rawPalette": 2,
+    "arbitraryRadius": 2
+  },
+  "app/[locale]/(dashboard)/catalog/items/page.tsx": {
+    "rawPalette": 12,
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/(dashboard)/catalog/items/[id]/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/(dashboard)/customers/[id]/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/(dashboard)/dev/db-smoke-test/page.tsx": {
+    "rawPalette": 1
+  },
+  "app/[locale]/(dashboard)/dev/pos-register-smoke-test/page.tsx": {
+    "rawPalette": 6
+  },
+  "app/[locale]/(dashboard)/dev/route-check/page.tsx": {
+    "rawPalette": 1
+  },
+  "app/[locale]/(dashboard)/settings/subscription/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/(dashboard)/storefronts/[id]/theme/page.tsx": {
+    "hexColor": 2
+  },
+  "app/[locale]/(dashboard)/subscription/usage/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/features/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/help/page.tsx": {
+    "arbitraryRadius": 2
+  },
+  "app/[locale]/help/[slug]/page.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/not-found.tsx": {
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/page.tsx": {
+    "hexColor": 11,
+    "arbitraryRadius": 6
+  },
+  "app/[locale]/store/[storefrontCode]/cart/page.tsx": {
+    "hexColor": 2
+  },
+  "app/[locale]/store/[storefrontCode]/checkout/page.tsx": {
+    "hexColor": 2
+  },
+  "app/[locale]/store/[storefrontCode]/page.tsx": {
+    "hexColor": 21,
+    "arbitraryRadius": 1
+  },
+  "app/[locale]/store/[storefrontCode]/product/[slug]/page.tsx": {
+    "hexColor": 7,
+    "arbitraryRadius": 1
+  },
+  "features/catalog/components/category-form.tsx": {
+    "rawPalette": 2
+  },
+  "features/catalog/components/item-form.tsx": {
+    "rawPalette": 2,
+    "arbitraryRadius": 1
+  },
+  "features/catalog/components/tax-profile-manager.tsx": {
+    "rawPalette": 1
+  },
+  "features/customers/components/customer-form.tsx": {
+    "arbitraryRadius": 1
+  },
+  "features/customers/components/payment-term-manager.tsx": {
+    "rawPalette": 1
+  },
+  "features/ecommerce/components/product-group-manager.tsx": {
+    "rawPalette": 2
+  },
+  "features/email-marketing/components/rich-email-editor.tsx": {
+    "hexColor": 1
+  },
+  "features/invoices/components/invoice-editor.tsx": {
+    "arbitraryRadius": 1
+  },
+  "features/pos/components/action-feedback.tsx": {
+    "rawPalette": 18
+  },
+  "features/pos/components/pos-layout-designer.tsx": {
+    "hexColor": 7
+  },
+  "features/pos/components/pos-register.tsx": {
+    "hexColor": 19,
+    "rawPalette": 14,
+    "arbitraryRadius": 22
+  },
+  "features/pos/templates/template-selection.tsx": {
+    "rawPalette": 1
+  },
+  "components/layout/data-table-toolbar.tsx": {
+    "arbitraryRadius": 1
+  },
+  "components/layout/page-header.tsx": {
+    "arbitraryRadius": 1
+  },
+  "components/layout/page-shell.tsx": {
+    "arbitraryRadius": 1
+  },
+  "components/marketing/public-site-footer.tsx": {
+    "hexColor": 1
+  },
+  "components/marketing/public-site-header.tsx": {
+    "hexColor": 1
+  }
+}

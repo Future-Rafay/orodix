@@ -65,6 +65,9 @@ Supported locales:
 - Use semantic spacing tokens and consistent page shells.
 - Default to neutral, business-grade styling.
 - Avoid novelty UI or marketing-style visuals in the admin area.
+- Design tokens live in `app/globals.css` (colors, 3 radii: `rounded-sm` 6px, `rounded-md` 8px, `rounded-lg` 12px, shadows `shadow-xs` / `shadow-overlay`). Use token utilities (`bg-primary`, `text-muted-foreground`, `bg-danger-soft`), never hex colors, raw palette classes (`bg-red-50`) or `rounded-[..]`. `tests/style-guardrail.test.ts` enforces this; its baseline may only shrink.
+- Primitives live in `components/ui/` (shadcn/ui on Radix). Destructive confirmations use `AlertDialog`, never `window.confirm()`. Menus use `DropdownMenu`, side panels `Sheet`. Form fields stay native (`Input`, `Select`, `Checkbox`) for react-hook-form.
+- `/en/dev/ui` (dev only) shows every primitive; check new UI there first. Revamp phases: `docs/ui-revamp-plan.md`.
 
 ## Data and DB Rules
 - Write migrations in `/sql`.
