@@ -1,7 +1,9 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { ReceiptText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
@@ -10,15 +12,6 @@ import { ContextHelpLink } from "@/components/help/context-help-link";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-  TableWrapper,
-} from "@/components/ui/table";
 import { InvoiceQuickActions } from "@/features/invoices/components/invoice-quick-actions";
 import { listInvoices } from "@/features/invoices/server/repository";
 import { getInvoiceLookups } from "@/features/invoices/server/repository";
@@ -124,126 +117,158 @@ export default async function InvoicesPage({ params, searchParams }: InvoicesPag
           </>
         }
       />
-      {invoices.length === 0 ? (
-        <EmptyState
-          title={t("emptyTitle")}
-          description={t("emptyDescription")}
-          action={
-            <Link
-              href={buildLocalePath(locale, "/sales/invoices/new") as Route}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              {t("create")}
-            </Link>
-          }
-        />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.number")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.customer")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.issueDate")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.dueDate")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.channel")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.locale")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.paid")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.total")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.balance")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.lastReminder")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.actions")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {invoices.map((invoice) => {
-                const lastReminderAt =
-                  (invoice as typeof invoice & { last_reminder_at?: string | null }).last_reminder_at ?? null;
-                const snapshot = (invoice.snapshot_data ?? {}) as {
-                  tenant?: { name?: string | null };
-                  paymentTerms?: { name?: string | null };
-                };
-
-                return (
-                <TableRow key={invoice.id}>
-                  <TableCell>
-                    <Link
-                      href={buildLocalePath(locale, `/sales/invoices/${invoice.id}`) as Route}
-                      className="font-medium text-[var(--primary)]"
-                    >
-                      {invoice.document_number || t("draftNumber")}
-                    </Link>
-                    <div className="text-sm text-[var(--muted-foreground)]">
-                      {invoice.reference_number || invoice.branch?.name}
-                    </div>
-                  </TableCell>
-                  <TableCell>{invoice.customer?.display_name || "-"}</TableCell>
-                  <TableCell>{invoice.branch?.name || "-"}</TableCell>
-                  <TableCell>{formatDate(invoice.issue_date, locale)}</TableCell>
-                  <TableCell>{formatDate(invoice.due_date, locale)}</TableCell>
-                  <TableCell>{t(`channels.${invoice.sales_channel ?? "invoice"}`)}</TableCell>
-                  <TableCell>{invoice.document_locale.toUpperCase()}</TableCell>
-                  <TableCell className="numeric-cell">
-                    {formatCurrency(Number(invoice.paid_amount), locale, invoice.currency_code)}
-                  </TableCell>
-                  <TableCell className="numeric-cell">
-                    {formatCurrency(Number(invoice.total_amount), locale, invoice.currency_code)}
-                  </TableCell>
-                  <TableCell className="numeric-cell">
-                    {formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code)}
-                  </TableCell>
-                  <TableCell>
-                    {lastReminderAt ? formatDate(lastReminderAt, locale) : "-"}
-                  </TableCell>
-                  <TableCell>
-                    {(() => {
-                      const isOverdue = isInvoiceOverdue({
-                        status: invoice.status,
-                        balanceAmount: Number(invoice.balance_amount),
-                        dueDate: invoice.due_date,
-                      });
-                      const badgeStatus =
-                        invoice.status === "paid"
-                          ? "paid"
-                          : invoice.status === "draft"
-                            ? "draft"
-                            : isOverdue
-                              ? "overdue"
-                              : "issued";
-                      const badgeLabel = isOverdue ? t("statuses.overdue") : t(`statuses.${invoice.status}`);
-
-                      return <StatusBadge status={badgeStatus} label={badgeLabel} />;
-                    })()}
-                  </TableCell>
-                  <TableCell>
-                    <InvoiceQuickActions
-                      tenantId={currentTenant.id}
-                      invoiceId={invoice.id}
-                      invoiceNumber={invoice.document_number ?? invoice.id}
-                      companyName={snapshot.tenant?.name ?? currentTenant.name}
-                      customerName={invoice.customer?.display_name || "-"}
-                      documentLocale={invoice.document_locale}
-                      issueDate={invoice.issue_date}
-                      dueDate={invoice.due_date}
-                      totalAmount={Number(invoice.total_amount)}
-                      currencyCode={invoice.currency_code}
-                      paymentTermsName={snapshot.paymentTerms?.name ?? null}
-                      defaultRecipient={invoice.email_recipient_snapshot ?? invoice.customer?.email ?? null}
-                      lastEmailedAt={invoice.last_emailed_at ?? null}
-                      canRecordPayment={invoice.status !== "draft"}
-                      canDeliver={invoice.status !== "draft"}
-                      canManageEmail={canManageEmail}
-                    />
-                  </TableCell>
-                </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={invoices}
+        rowKey={(invoice) => invoice.id}
+        emptyState={
+          <EmptyState
+            icon={<ReceiptText />}
+            title={t("emptyTitle")}
+            description={t("emptyDescription")}
+            action={
+              <Link href={buildLocalePath(locale, "/sales/invoices/new") as Route} className={buttonVariants()}>
+                {t("create")}
+              </Link>
+            }
+          />
+        }
+        columns={[
+          {
+            key: "number",
+            header: t("columns.number"),
+            mobile: "title",
+            className: "whitespace-nowrap",
+            cell: (invoice) => (
+              <div className="min-w-0">
+                <Link
+                  href={buildLocalePath(locale, `/sales/invoices/${invoice.id}`) as Route}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {invoice.document_number || t("draftNumber")}
+                </Link>
+                {invoice.reference_number ? (
+                  <div className="truncate text-xs text-muted-foreground">{invoice.reference_number}</div>
+                ) : null}
+              </div>
+            ),
+          },
+          {
+            key: "customer",
+            header: t("columns.customer"),
+            className: "max-w-56 truncate",
+            cell: (invoice) => invoice.customer?.display_name || "-",
+          },
+          {
+            key: "branch",
+            header: t("columns.branch"),
+            className: "hidden min-[1800px]:table-cell",
+            mobile: "hidden",
+            cell: (invoice) => invoice.branch?.name || "-",
+          },
+          {
+            key: "issueDate",
+            header: t("columns.issueDate"),
+            mobile: "hidden",
+            className: "whitespace-nowrap",
+            cell: (invoice) => formatDate(invoice.issue_date, locale),
+          },
+          {
+            key: "dueDate",
+            header: t("columns.dueDate"),
+            className: "whitespace-nowrap",
+            cell: (invoice) => formatDate(invoice.due_date, locale),
+          },
+          {
+            key: "channel",
+            header: t("columns.channel"),
+            className: "hidden xl:table-cell",
+            mobile: "hidden",
+            cell: (invoice) => t(`channels.${invoice.sales_channel ?? "invoice"}`),
+          },
+          {
+            key: "locale",
+            header: t("columns.locale"),
+            className: "hidden min-[1800px]:table-cell",
+            mobile: "hidden",
+            cell: (invoice) => invoice.document_locale.toUpperCase(),
+          },
+          {
+            key: "paid",
+            header: t("columns.paid"),
+            align: "right",
+            className: "hidden min-[1800px]:table-cell whitespace-nowrap",
+            mobile: "hidden",
+            cell: (invoice) => formatCurrency(Number(invoice.paid_amount), locale, invoice.currency_code),
+          },
+          {
+            key: "total",
+            header: t("columns.total"),
+            align: "right",
+            className: "whitespace-nowrap",
+            cell: (invoice) => formatCurrency(Number(invoice.total_amount), locale, invoice.currency_code),
+          },
+          {
+            key: "balance",
+            header: t("columns.balance"),
+            align: "right",
+            className: "whitespace-nowrap",
+            cell: (invoice) => formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code),
+          },
+          {
+            key: "lastReminder",
+            header: t("columns.lastReminder"),
+            className: "hidden 2xl:table-cell whitespace-nowrap",
+            mobile: "hidden",
+            cell: (invoice) => {
+              const lastReminderAt = (invoice as typeof invoice & { last_reminder_at?: string | null }).last_reminder_at;
+              return lastReminderAt ? formatDate(lastReminderAt, locale) : "-";
+            },
+          },
+          {
+            key: "status",
+            header: t("columns.status"),
+            mobile: "badge",
+            cell: (invoice) => {
+              const isOverdue = isInvoiceOverdue({
+                status: invoice.status,
+                balanceAmount: Number(invoice.balance_amount),
+                dueDate: invoice.due_date,
+              });
+              const badgeStatus =
+                invoice.status === "paid" ? "paid" : invoice.status === "draft" ? "draft" : isOverdue ? "overdue" : "issued";
+              return (
+                <StatusBadge status={badgeStatus} label={isOverdue ? t("statuses.overdue") : t(`statuses.${invoice.status}`)} />
+              );
+            },
+          },
+        ]}
+        rowActions={(invoice) => {
+          const snapshot = (invoice.snapshot_data ?? {}) as {
+            tenant?: { name?: string | null };
+            paymentTerms?: { name?: string | null };
+          };
+          return (
+            <InvoiceQuickActions
+              tenantId={currentTenant.id}
+              invoiceId={invoice.id}
+              invoiceNumber={invoice.document_number ?? invoice.id}
+              companyName={snapshot.tenant?.name ?? currentTenant.name}
+              customerName={invoice.customer?.display_name || "-"}
+              documentLocale={invoice.document_locale}
+              issueDate={invoice.issue_date}
+              dueDate={invoice.due_date}
+              totalAmount={Number(invoice.total_amount)}
+              currencyCode={invoice.currency_code}
+              paymentTermsName={snapshot.paymentTerms?.name ?? null}
+              defaultRecipient={invoice.email_recipient_snapshot ?? invoice.customer?.email ?? null}
+              lastEmailedAt={invoice.last_emailed_at ?? null}
+              canRecordPayment={invoice.status !== "draft"}
+              canDeliver={invoice.status !== "draft"}
+              canManageEmail={canManageEmail}
+            />
+          );
+        }}
+      />
     </div>
   );
 }

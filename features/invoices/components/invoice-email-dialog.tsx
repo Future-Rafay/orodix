@@ -31,6 +31,10 @@ type InvoiceEmailDialogProps = {
   triggerSize?: "sm" | "default";
   triggerClassName?: string;
   canManageEmail: boolean;
+  /** For opening from a menu: start open, render no trigger, and report closing. */
+  defaultOpen?: boolean;
+  hideTrigger?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 function isValidEmail(value: string) {
@@ -56,12 +60,15 @@ export function InvoiceEmailDialog({
   triggerSize = "sm",
   triggerClassName,
   canManageEmail,
+  defaultOpen = false,
+  hideTrigger = false,
+  onOpenChange,
 }: InvoiceEmailDialogProps) {
   const uiLocale = useLocale() as Locale;
   const t = useTranslations("Invoices.deliveryDialog");
   const common = useTranslations("Invoices.common");
   const list = useTranslations("Invoices.list");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [recipient, setRecipient] = useState(defaultRecipient ?? "");
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; key: string } | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -105,6 +112,7 @@ export function InvoiceEmailDialog({
 
   function handleOpenChange(nextOpen: boolean) {
     setOpen(nextOpen);
+    onOpenChange?.(nextOpen);
     if (nextOpen) {
       setRecipient(defaultRecipient ?? "");
       setFeedback(null);
@@ -113,16 +121,18 @@ export function InvoiceEmailDialog({
 
   return (
     <>
-      <Button
-        type="button"
-        variant={triggerVariant}
-        size={triggerSize}
-        className={triggerClassName}
-        disabled={!canManageEmail}
-        onClick={() => handleOpenChange(true)}
-      >
-        {mode === "resend" ? list("actions.resendEmail") : list("actions.sendEmail")}
-      </Button>
+      {hideTrigger ? null : (
+        <Button
+          type="button"
+          variant={triggerVariant}
+          size={triggerSize}
+          className={triggerClassName}
+          disabled={!canManageEmail}
+          onClick={() => handleOpenChange(true)}
+        >
+          {mode === "resend" ? list("actions.resendEmail") : list("actions.sendEmail")}
+        </Button>
+      )}
       <Modal
         open={open}
         onClose={() => handleOpenChange(false)}

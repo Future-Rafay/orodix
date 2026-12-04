@@ -1,14 +1,23 @@
 "use client";
 
+import type { Route } from "next";
 import Link from "next/link";
+import { Bell, Copy, Download, Eye, Mail, MoreHorizontal, Printer, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { duplicateInvoiceAction } from "@/features/invoices/actions/invoice-actions";
 import { InvoiceEmailDialog } from "@/features/invoices/components/invoice-email-dialog";
-import type { Locale } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/auth/paths";
-import { Button } from "@/components/ui/button";
+import type { Locale } from "@/lib/i18n";
 
 type InvoiceQuickActionsProps = {
   tenantId: string;
@@ -29,110 +38,81 @@ type InvoiceQuickActionsProps = {
   canManageEmail: boolean;
 };
 
-export function InvoiceQuickActions({
-  tenantId,
-  invoiceId,
-  invoiceNumber,
-  companyName,
-  customerName,
-  documentLocale,
-  issueDate,
-  dueDate,
-  totalAmount,
-  currencyCode,
-  paymentTermsName,
-  defaultRecipient,
-  lastEmailedAt,
-  canRecordPayment,
-  canDeliver,
-  canManageEmail,
-}: InvoiceQuickActionsProps) {
+/** Row actions for an invoice, in one menu so list rows stay one line high. */
+export function InvoiceQuickActions(props: InvoiceQuickActionsProps) {
+  const { tenantId, invoiceId, canRecordPayment, canDeliver, canManageEmail, lastEmailedAt } = props;
   const locale = useLocale() as Locale;
   const t = useTranslations("Invoices.list");
   const common = useTranslations("Invoices.common");
+  const ui = useTranslations("Ui");
   const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const [emailOpen, setEmailOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const href = (path: string) => buildLocalePath(locale, `/sales/invoices/${invoiceId}${path}`) as Route;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Link
-        href={buildLocalePath(locale, `/sales/invoices/${invoiceId}`)}
-        className="text-sm font-medium text-[var(--primary)]"
-      >
-        {t("actions.open")}
-      </Link>
-      <Button
-        type="button"
-        variant="ghost"
-        className="h-auto px-0 py-0 text-sm font-medium"
-        disabled={isPending}
-        onClick={() =>
-          startTransition(async () => {
-            setServerMessage(null);
-            const result = await duplicateInvoiceAction({ locale, tenantId, invoiceId });
-            if (result?.status === "error") {
-              setServerMessage(result.message);
+    <div className="flex flex-col items-end gap-1">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon-sm" aria-label={ui("moreActions")} disabled={isPending}>
+            <MoreHorizontal />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-52">
+          <DropdownMenuItem asChild>
+            <Link href={href("")}><Eye />{t("actions.open")}</Link>
+          </DropdownMenuItem>
+          {canRecordPayment ? (
+            <>
+              <DropdownMenuItem asChild>
+                <Link href={href("#record-payment")}><Wallet />{t("actions.recordPayment")}</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href={href("#send-reminder")}><Bell />{t("actions.send")}</Link>
+              </DropdownMenuItem>
+            </>
+          ) : null}
+          {canDeliver ? (
+            <>
+              <DropdownMenuItem disabled={!canManageEmail} onSelect={() => setEmailOpen(true)}>
+                <Mail />
+                {lastEmailedAt ? t("actions.resendEmail") : t("actions.sendEmail")}
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href={href("/print")}><Printer />{t("actions.print")}</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href={href("/pdf")}><Download />{t("actions.downloadPdf")}</Link>
+              </DropdownMenuItem>
+            </>
+          ) : null}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onSelect={() =>
+              startTransition(async () => {
+                setServerMessage(null);
+                const result = await duplicateInvoiceAction({ locale, tenantId, invoiceId });
+                if (result?.status === "error") {
+                  setServerMessage(result.message);
+                }
+              })
             }
-          })
-        }
-      >
-        {isPending ? t("actions.duplicating") : t("actions.duplicate")}
-      </Button>
-      {canRecordPayment ? (
-        <Link
-          href={buildLocalePath(locale, `/sales/invoices/${invoiceId}#record-payment`)}
-          className="text-sm font-medium text-[var(--primary)]"
-        >
-          {t("actions.recordPayment")}
-        </Link>
-      ) : null}
-      {canRecordPayment ? (
-        <Link
-          href={buildLocalePath(locale, `/sales/invoices/${invoiceId}#send-reminder`)}
-          className="text-sm font-medium text-[var(--primary)]"
-        >
-          {t("actions.send")}
-        </Link>
-      ) : null}
-      {canDeliver ? (
-        <Link
-          href={buildLocalePath(locale, `/sales/invoices/${invoiceId}/print`)}
-          className="text-sm font-medium text-[var(--primary)]"
-        >
-          {t("actions.print")}
-        </Link>
-      ) : null}
-      {canDeliver ? (
-        <Link
-          href={buildLocalePath(locale, `/sales/invoices/${invoiceId}/pdf`)}
-          className="text-sm font-medium text-[var(--primary)]"
-        >
-          {t("actions.downloadPdf")}
-        </Link>
-      ) : null}
-      {canDeliver ? (
+          >
+            <Copy />
+            {isPending ? t("actions.duplicating") : t("actions.duplicate")}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {emailOpen ? (
         <InvoiceEmailDialog
-          tenantId={tenantId}
-          invoiceId={invoiceId}
-          invoiceNumber={invoiceNumber}
-          companyName={companyName}
-          customerName={customerName}
-          documentLocale={documentLocale}
-          issueDate={issueDate}
-          dueDate={dueDate}
-          totalAmount={totalAmount}
-          currencyCode={currencyCode}
-          paymentTermsName={paymentTermsName}
-          defaultRecipient={defaultRecipient}
-          lastEmailedAt={lastEmailedAt}
-          canManageEmail={canManageEmail}
+          {...props}
           mode={lastEmailedAt ? "resend" : "send"}
-          triggerVariant="ghost"
-          triggerSize="sm"
-          triggerClassName="h-auto px-0 py-0 text-sm font-medium"
+          defaultOpen
+          hideTrigger
+          onOpenChange={(open) => (open ? undefined : setEmailOpen(false))}
         />
       ) : null}
-      {serverMessage ? <p className="basis-full text-sm text-[var(--danger)]">{common(`messages.${serverMessage}`)}</p> : null}
+      {serverMessage ? <p className="text-sm text-danger">{common(`messages.${serverMessage}`)}</p> : null}
     </div>
   );
 }
