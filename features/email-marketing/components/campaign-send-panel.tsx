@@ -70,7 +70,7 @@ export function CampaignSendPanel({ tenantId, campaignId, mode, audienceCount = 
       </div>
 
       {message ? (
-        <p role="status" className={message.tone === "error" ? "rounded-2xl bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]" : "rounded-2xl bg-[var(--muted)] px-4 py-3 text-sm"}>
+        <p role="status" className={message.tone === "error" ? "rounded-md bg-danger-soft px-4 py-3 text-sm text-danger" : "rounded-md bg-muted px-4 py-3 text-sm"}>
           {message.text}
         </p>
       ) : null}

@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { DataTable } from "@/components/layout/data-table";
 import { PageHeader } from "@/components/layout/page-header";
+import { StatCard } from "@/components/layout/stat-card";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getCustomerLookups } from "@/features/catalog/server/repository";
 import { CampaignEditor } from "@/features/email-marketing/components/campaign-editor";
 import { CampaignSendPanel } from "@/features/email-marketing/components/campaign-send-panel";
@@ -16,6 +17,7 @@ import { DuplicateCampaignButton, ExcludeRecipientButton } from "@/features/emai
 import { formatPostalAddress, pickTranslation, renderCampaignEmail } from "@/features/email-marketing/content";
 import { getAudiencePreview, getCampaign, getRecipientCounts, getTenantSenderInfo, listRecipients } from "@/features/email-marketing/server/repository";
 import { loadCurrentTenantContext, requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
 import { formatDate, formatNumber } from "@/lib/format";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 
@@ -24,6 +26,7 @@ type CampaignPageProps = {
   searchParams: Promise<{ group?: string; audienceLocale?: string }>;
 };
 
+const recipientTone = { sent: "paid", pending: "info", failed: "error", cancelled: "draft" } as const;
 const statusTone = { draft: "draft", sending: "info", sent: "paid" } as const;
 
 export default async function CampaignPage({ params, searchParams }: CampaignPageProps) {
@@ -62,7 +65,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
       </CardHeader>
       {preview ? (
         <CardContent>
-          <iframe title={t("detail.preview")} srcDoc={preview.html} sandbox="" className="h-[560px] w-full rounded-2xl border bg-white" />
+          <iframe title={t("detail.preview")} srcDoc={preview.html} sandbox="" className="h-[560px] w-full rounded-md border border-border bg-card" />
         </CardContent>
       ) : null}
     </Card>
@@ -70,9 +73,10 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
 
   const header = (
     <PageHeader
+      back={{ href: buildLocalePath(locale, "/customers/campaigns"), label: t("list.title") }}
       title={campaign.name}
+      meta={<StatusBadge status={statusTone[campaign.status]} label={t(`status.${campaign.status}`)} />}
       description={t("detail.description")}
-      action={<StatusBadge status={statusTone[campaign.status]} label={t(`status.${campaign.status}`)} />}
     />
   );
 
@@ -120,7 +124,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
             </form>
             <p className="text-sm font-medium">{t("audience.count", { count: audience.count })}</p>
             {audience.sample.length ? (
-              <ul className="space-y-1 text-sm text-[var(--muted-foreground)]">
+              <ul className="space-y-1 text-sm text-muted-foreground">
                 {audience.sample.map((customer) => (
                   <li key={customer.id}>{customer.display_name} · {customer.email}</li>
                 ))}
@@ -130,15 +134,15 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
             {canManage ? (
               <CampaignSendPanel tenantId={currentTenant.id} campaignId={campaign.id} mode="draft" audienceCount={audience.count} filters={filters} />
             ) : (
-              <p className="text-sm text-[var(--muted-foreground)]">{t("send.notManager")}</p>
+              <p className="text-sm text-muted-foreground">{t("send.notManager")}</p>
             )}
           </CardContent>
         </Card>
 
         {canManage ? (
-          <Card className="border-[var(--danger-soft)] bg-card">
+          <Card className="border-danger/40">
             <CardHeader>
-              <CardTitle>{t("danger.title")}</CardTitle>
+              <CardTitle className="text-danger">{t("danger.title")}</CardTitle>
               <CardDescription>{t("danger.description")}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -156,14 +160,14 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
   return (
     <div className="space-y-6">
       {header}
-      <section className="grid gap-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {countKeys.map((key) => (
-          <Card key={key}>
-            <CardHeader className="pb-3">
-              <CardDescription>{t(`results.${key}`)}</CardDescription>
-              <CardTitle className="text-3xl font-semibold tracking-tight">{formatNumber(counts[key], locale)}</CardTitle>
-            </CardHeader>
-          </Card>
+          <StatCard
+            key={key}
+            label={t(`results.${key}`)}
+            value={formatNumber(counts[key], locale)}
+            tone={key === "failed" && counts.failed > 0 ? "danger" : "default"}
+          />
         ))}
       </section>
 
@@ -177,42 +181,51 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
         <CardContent className="space-y-4">
           {canManage && (counts.failed > 0 || counts.pending > 0) ? (
             <>
-              <p className="text-sm text-[var(--muted-foreground)]">{t("send.resumeHint")}</p>
+              <p className="text-sm text-muted-foreground">{t("send.resumeHint")}</p>
               <CampaignSendPanel tenantId={currentTenant.id} campaignId={campaign.id} mode="resume" />
             </>
           ) : null}
           {recipients.length === 0 ? (
-            <p className="text-sm text-[var(--muted-foreground)]">{t("results.noRecipients")}</p>
+            <p className="text-sm text-muted-foreground">{t("results.noRecipients")}</p>
           ) : (
-            <TableWrapper>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableHeaderCell>{t("results.columns.email")}</TableHeaderCell>
-                    <TableHeaderCell>{t("results.columns.status")}</TableHeaderCell>
-                    <TableHeaderCell>{t("results.columns.reason")}</TableHeaderCell>
-                    <TableHeaderCell>{t("results.columns.actions")}</TableHeaderCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {recipients.map((recipient) => (
-                    <TableRow key={recipient.id}>
-                      <TableCell>
-                        <div className="font-medium">{recipient.name ?? "-"}</div>
-                        <div className="text-sm text-[var(--muted-foreground)]">{recipient.email}</div>
-                      </TableCell>
-                      <TableCell>{t(`results.${recipient.status as "sent" | "pending" | "failed" | "cancelled"}`)}</TableCell>
-                      <TableCell>{recipient.error ? (t.has(`reasons.${recipient.error}`) ? t(`reasons.${recipient.error}`) : recipient.error) : "-"}</TableCell>
-                      <TableCell>
-                        {canManage && recipient.status === "failed" ? (
-                          <ExcludeRecipientButton tenantId={currentTenant.id} campaignId={campaign.id} recipientId={recipient.id} email={recipient.email} />
-                        ) : null}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableWrapper>
+            <DataTable
+              data={recipients}
+              rowKey={(recipient) => recipient.id}
+              rowActions={(recipient) =>
+                canManage && recipient.status === "failed" ? (
+                  <ExcludeRecipientButton tenantId={currentTenant.id} campaignId={campaign.id} recipientId={recipient.id} email={recipient.email} />
+                ) : null
+              }
+              columns={[
+                {
+                  key: "email",
+                  header: t("results.columns.email"),
+                  mobile: "title",
+                  cell: (recipient) => (
+                    <div className="min-w-0">
+                      <div className="font-medium">{recipient.name ?? "-"}</div>
+                      <div className="truncate text-sm font-normal text-muted-foreground">{recipient.email}</div>
+                    </div>
+                  ),
+                },
+                {
+                  key: "status",
+                  header: t("results.columns.status"),
+                  mobile: "badge",
+                  cell: (recipient) => (
+                    <StatusBadge
+                      status={recipientTone[recipient.status as keyof typeof recipientTone] ?? "draft"}
+                      label={t(`results.${recipient.status as "sent" | "pending" | "failed" | "cancelled"}`)}
+                    />
+                  ),
+                },
+                {
+                  key: "reason",
+                  header: t("results.columns.reason"),
+                  cell: (recipient) => (recipient.error ? (t.has(`reasons.${recipient.error}`) ? t(`reasons.${recipient.error}`) : recipient.error) : "-"),
+                },
+              ]}
+            />
           )}
         </CardContent>
       </Card>

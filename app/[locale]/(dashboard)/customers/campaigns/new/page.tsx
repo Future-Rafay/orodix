@@ -18,7 +18,11 @@ export default async function NewCampaignPage({ params }: { params: Promise<{ lo
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("editor.titleNew")} description={t("editor.description")} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/customers/campaigns"), label: t("list.title") }}
+        title={t("editor.titleNew")}
+        description={t("editor.description")}
+      />
       <CampaignEditor tenantId={currentTenant.id} tenantName={senderTenant?.name ?? currentTenant.name} shopUrl={senderTenant?.website ?? ""} />
     </div>
   );

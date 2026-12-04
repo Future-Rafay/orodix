@@ -1,13 +1,14 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Megaphone } from "lucide-react";
 
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { listCampaigns } from "@/features/email-marketing/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -43,43 +44,35 @@ export default async function CampaignsPage({ params, searchParams }: CampaignsP
         searchValue={q}
         submitLabel={t("list.apply")}
         summary={t("list.summary", { count: campaigns.length })}
-        resetHref={buildLocalePath(locale, "/customers/campaigns")}
-        resetLabel={t("list.reset")}
+        resetHref={q ? buildLocalePath(locale, "/customers/campaigns") : undefined}
+        resetLabel={q ? t("list.reset") : undefined}
       />
-      {campaigns.length === 0 ? (
-        <EmptyState title={t("list.emptyTitle")} description={t("list.emptyDescription")} action={createLink} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("list.columns.name")}</TableHeaderCell>
-                <TableHeaderCell>{t("list.columns.status")}</TableHeaderCell>
-                <TableHeaderCell>{t("list.columns.languages")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("list.columns.recipients")}</TableHeaderCell>
-                <TableHeaderCell>{t("list.columns.date")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {campaigns.map((campaign) => (
-                <TableRow key={campaign.id}>
-                  <TableCell>
-                    <Link href={buildLocalePath(locale, `/customers/campaigns/${campaign.id}`) as Route} className="font-medium text-[var(--primary)]">
-                      {campaign.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge status={statusTone[campaign.status]} label={t(`status.${campaign.status}`)} />
-                  </TableCell>
-                  <TableCell>{campaign.locales.map((entry) => entry.toUpperCase()).join(", ") || "-"}</TableCell>
-                  <TableCell className="numeric-cell">{formatNumber(campaign.recipientCount, locale)}</TableCell>
-                  <TableCell>{formatDate(campaign.sentAt ?? campaign.createdAt, locale)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={campaigns}
+        rowKey={(campaign) => campaign.id}
+        emptyState={<EmptyState icon={<Megaphone />} title={t("list.emptyTitle")} description={t("list.emptyDescription")} action={createLink} />}
+        columns={[
+          {
+            key: "name",
+            header: t("list.columns.name"),
+            mobile: "title",
+            cell: (campaign) => (
+              <Link href={buildLocalePath(locale, `/customers/campaigns/${campaign.id}`) as Route} className="font-medium hover:underline">
+                {campaign.name}
+              </Link>
+            ),
+          },
+          {
+            key: "status",
+            header: t("list.columns.status"),
+            mobile: "badge",
+            cell: (campaign) => <StatusBadge status={statusTone[campaign.status]} label={t(`status.${campaign.status}`)} />,
+          },
+          { key: "languages", header: t("list.columns.languages"), cell: (campaign) => campaign.locales.map((entry) => entry.toUpperCase()).join(", ") || "-" },
+          { key: "recipients", header: t("list.columns.recipients"), align: "right", cell: (campaign) => formatNumber(campaign.recipientCount, locale) },
+          { key: "date", header: t("list.columns.date"), className: "whitespace-nowrap", cell: (campaign) => formatDate(campaign.sentAt ?? campaign.createdAt, locale) },
+        ]}
+      />
     </div>
   );
 }

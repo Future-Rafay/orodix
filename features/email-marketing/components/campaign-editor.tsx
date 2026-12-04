@@ -123,13 +123,13 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
           </div>
         )}
 
-        <p className="text-sm text-[var(--muted-foreground)]">{t("editor.languagesHint")}</p>
+        <p className="text-sm text-muted-foreground">{t("editor.languagesHint")}</p>
 
         {locales.map((entry) => (
-          <div key={entry} className="space-y-3 rounded-2xl border bg-[var(--muted)] p-4">
+          <div key={entry} className="space-y-3 rounded-md border bg-muted p-4">
             <div className="text-sm font-semibold">
               {t(`localeOptions.${entry}`)}
-              {entry === defaultLocale ? <span className="ml-2 font-normal text-[var(--muted-foreground)]">({t("editor.defaultBadge")})</span> : null}
+              {entry === defaultLocale ? <span className="ml-2 font-normal text-muted-foreground">({t("editor.defaultBadge")})</span> : null}
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor={`subject-${entry}`}>{t("editor.subject")}</label>
@@ -144,13 +144,13 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
                 disabled={readOnly}
                 onChange={(html) => update(entry, "body", html === "<p></p>" ? "" : html)}
               />
-              <p className="text-xs text-[var(--muted-foreground)]">{t("editor.bodyHint")}</p>
+              <p className="text-xs text-muted-foreground">{t("editor.bodyHint")}</p>
             </div>
           </div>
         ))}
 
         {message ? (
-          <p className={message.tone === "error" ? "rounded-2xl bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]" : "rounded-2xl bg-[var(--muted)] px-4 py-3 text-sm"}>
+          <p className={message.tone === "error" ? "rounded-md bg-danger-soft px-4 py-3 text-sm text-danger" : "rounded-md bg-muted px-4 py-3 text-sm"}>
             {message.text}
           </p>
         ) : null}

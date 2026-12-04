@@ -32,7 +32,7 @@ export function DuplicateCampaignButton({ tenantId, campaignId }: { tenantId: st
       >
         {t("detail.duplicate")}
       </Button>
-      {error ? <span className="text-sm text-[var(--danger)]">{error}</span> : null}
+      {error ? <span className="text-sm text-danger">{error}</span> : null}
     </>
   );
 }
@@ -46,7 +46,7 @@ export function ExcludeRecipientButton({ tenantId, campaignId, recipientId, emai
 
   return (
     <>
-      <Button type="button" size="sm" variant="outline" className="border-[var(--danger)] text-[var(--danger)]" onClick={() => setOpen(true)}>
+      <Button type="button" size="sm" variant="outline" className="border-danger text-danger" onClick={() => setOpen(true)}>
         {t("results.exclude")}
       </Button>
       <Modal open={open} onClose={() => setOpen(false)} title={t("results.excludeTitle")} description={t("results.excludeDescription", { email })}>
@@ -56,7 +56,7 @@ export function ExcludeRecipientButton({ tenantId, campaignId, recipientId, emai
           </Button>
           <Button
             type="button"
-            className="bg-[var(--danger)] hover:bg-[var(--danger)]"
+            className="bg-danger hover:bg-danger"
             disabled={isPending}
             onClick={() =>
               startTransition(async () => {

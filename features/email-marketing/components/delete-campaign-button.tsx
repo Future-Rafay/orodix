@@ -29,16 +29,16 @@ export function DeleteCampaignButton({ tenantId, campaignId }: { tenantId: strin
 
   return (
     <>
-      <Button type="button" variant="outline" className="border-[var(--danger)] text-[var(--danger)]" onClick={() => setOpen(true)} disabled={isPending}>
+      <Button type="button" variant="destructive-outline" onClick={() => setOpen(true)} disabled={isPending}>
         {t("danger.delete")}
       </Button>
-      {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
       <Modal open={open} onClose={() => setOpen(false)} title={t("danger.confirmTitle")} description={t("danger.confirmDescription")}>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
             {t("send.cancel")}
           </Button>
-          <Button type="button" className="bg-[var(--danger)] hover:bg-[var(--danger)]" onClick={confirmDelete} disabled={isPending}>
+          <Button type="button" variant="destructive" onClick={confirmDelete} disabled={isPending}>
             {t("danger.confirm")}
           </Button>
         </div>

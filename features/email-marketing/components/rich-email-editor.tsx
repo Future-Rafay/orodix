@@ -19,7 +19,7 @@ export function RichEmailEditor({ id, value, onChange, disabled }: { id: string;
     content: value,
     extensions: [StarterKit.configure({ link: { openOnClick: false } }), Image.configure({ allowBase64: false }), TextStyle, Color],
     onUpdate: ({ editor: current }) => onChange(current.getHTML()),
-    editorProps: { attributes: { id, class: "min-h-56 max-w-none p-4 text-sm leading-6 focus:outline-none [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_a]:text-[var(--primary)] [&_a]:underline [&_p]:mb-3" } },
+    editorProps: { attributes: { id, class: "min-h-56 max-w-none p-4 text-sm leading-6 focus:outline-none [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_a]:text-primary [&_a]:underline [&_p]:mb-3" } },
   });
 
   const button = (label: string, active: boolean, run: () => void, icon: ReactNode) => (
@@ -30,7 +30,7 @@ export function RichEmailEditor({ id, value, onChange, disabled }: { id: string;
       aria-pressed={active}
       disabled={disabled || sourceMode}
       onClick={run}
-      className="grid size-9 place-items-center border-r text-[var(--foreground)] hover:bg-[var(--muted)] disabled:opacity-50 aria-pressed:bg-[var(--primary)] aria-pressed:text-[var(--primary-foreground)]"
+      className="grid size-9 place-items-center border-r text-foreground hover:bg-muted disabled:opacity-50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
     >
       {icon}
     </button>
@@ -58,8 +58,8 @@ export function RichEmailEditor({ id, value, onChange, disabled }: { id: string;
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-white focus-within:ring-1 focus-within:ring-[var(--primary)]">
-      <div role="toolbar" aria-label={t("label")} className="flex flex-wrap items-center border-b bg-[var(--muted)]">
+    <div className="overflow-hidden rounded-md border bg-card focus-within:ring-1 focus-within:ring-primary">
+      <div role="toolbar" aria-label={t("label")} className="flex flex-wrap items-center border-b bg-muted">
         {button(t("bold"), editor?.isActive("bold") ?? false, () => editor?.chain().focus().toggleBold().run(), <Bold className="size-4" />)}
         {button(t("italic"), editor?.isActive("italic") ?? false, () => editor?.chain().focus().toggleItalic().run(), <Italic className="size-4" />)}
         {button(t("heading1"), editor?.isActive("heading", { level: 1 }) ?? false, () => editor?.chain().focus().toggleHeading({ level: 1 }).run(), <Heading1 className="size-4" />)}
@@ -89,7 +89,7 @@ export function RichEmailEditor({ id, value, onChange, disabled }: { id: string;
           </select>
         </label>
         {button(t("image"), false, promptImage, <ImagePlus className="size-4" />)}
-        <button type="button" aria-pressed={sourceMode} disabled={disabled} onClick={toggleSource} className="ml-auto inline-flex h-9 items-center gap-2 px-3 text-xs font-semibold hover:bg-white aria-pressed:bg-white">
+        <button type="button" aria-pressed={sourceMode} disabled={disabled} onClick={toggleSource} className="ml-auto inline-flex h-9 items-center gap-2 px-3 text-xs font-semibold hover:bg-card aria-pressed:bg-card">
           <Code2 className="size-4" /> HTML
         </button>
       </div>
