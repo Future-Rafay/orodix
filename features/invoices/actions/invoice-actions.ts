@@ -130,24 +130,34 @@ export async function saveInvoiceDraftAction(params: {
       if (currentError || !current) return { status: "error", message: "save-failed" } satisfies ActionError;
       if (current.status !== "draft") return { status: "error", message: "issued-readonly" } satisfies ActionError;
 
-      const { error } = await admin
+      // The status filter makes the write a no-op if the invoice was issued since the check above.
+      const { data: updated, error } = await admin
         .from("invoices")
         .update(invoicePayload)
         .eq("tenant_id", params.tenantId)
-        .eq("id", params.invoiceId);
+        .eq("id", params.invoiceId)
+        .eq("status", "draft")
+        .select("id");
       if (error) return { status: "error", message: "save-failed" } satisfies ActionError;
+      if (!updated?.length) return { status: "error", message: "issued-readonly" } satisfies ActionError;
 
-      const { error: deleteError } = await admin
+      // Insert the new lines before removing the old ones, so a failed insert never leaves the draft empty.
+      const { data: newLines, error: lineError } = await admin
+        .from("invoice_lines")
+        .insert(toLineRows(params.tenantId, params.invoiceId, payload))
+        .select("id");
+      if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
+
+      let staleLines = admin
         .from("invoice_lines")
         .delete()
         .eq("tenant_id", params.tenantId)
         .eq("invoice_id", params.invoiceId);
+      if (newLines?.length) {
+        staleLines = staleLines.not("id", "in", `(${newLines.map((line) => line.id).join(",")})`);
+      }
+      const { error: deleteError } = await staleLines;
       if (deleteError) return { status: "error", message: "save-failed" } satisfies ActionError;
-
-      const { error: lineError } = await admin.from("invoice_lines").insert(
-        toLineRows(params.tenantId, params.invoiceId, payload),
-      );
-      if (lineError) return { status: "error", message: "save-failed" } satisfies ActionError;
 
       revalidatePath(buildLocalePath(params.locale, "/sales/invoices"));
       redirect(buildLocalePath(params.locale, `/sales/invoices/${params.invoiceId}`));
