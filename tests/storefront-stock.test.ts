@@ -71,4 +71,12 @@ describe("storefront stock", () => {
     expect(action).toContain('orderError?.message === "insufficient-stock"');
     expect(action).toContain("/cart?error=unavailable");
   });
+
+  it("locks the ordered items, not just the storefront, and totals only those items", () => {
+    const sql = readFileSync("sql/047_ecommerce_order_item_lock.sql", "utf8");
+    expect(sql).toContain("order by item.id");
+    expect(sql).toContain("for update");
+    expect(sql).toContain("and movement.item_id = requested.item_id");
+    expect(sql).toContain("and reservation.item_id = requested.item_id");
+  });
 });
