@@ -374,22 +374,16 @@ export async function listDynamicPosProductsAction(input: {
 
     let resultItems = (items ?? []) as ItemRecord[];
     if (parsed.data.smartGroup === "fast_moving") {
-      const { data: posLines, error: posLineError } = await admin
-        .from("invoice_lines")
-        .select("item_id, quantity, invoice:invoices!inner(sales_channel)")
-        .eq("tenant_id", parsed.data.tenantId)
-        .not("item_id", "is", null)
-        .eq("invoice.sales_channel", "pos");
-      if (posLineError) throw posLineError;
-      const salesCountByItemId = new Map<string, number>();
-      for (const line of posLines ?? []) {
-        const itemId = line.item_id as string | null;
-        if (!itemId) continue;
-        salesCountByItemId.set(
-          itemId,
-          (salesCountByItemId.get(itemId) ?? 0) + Number(line.quantity ?? 0),
-        );
-      }
+      // One total per item from the database, only for the candidate items (at most 60).
+      const { data: totals, error: totalsError } = resultItems.length
+        ? await admin
+            .rpc("pos_item_sales_totals", { p_tenant_id: parsed.data.tenantId })
+            .in("item_id", resultItems.map((item) => item.id))
+        : { data: [], error: null };
+      if (totalsError) throw totalsError;
+      const salesCountByItemId = new Map<string, number>(
+        ((totals ?? []) as Array<{ item_id: string; quantity: number | string }>).map((row) => [row.item_id, Number(row.quantity)]),
+      );
       resultItems = resultItems
         .map((item) => ({
           ...item,

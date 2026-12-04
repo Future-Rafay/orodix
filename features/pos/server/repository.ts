@@ -176,12 +176,13 @@ export const getPosLaunchContext = cache(async function getPosLaunchContext(
       .eq("tenant_id", tenantId)
       .eq("status", "open")
       .order("opened_at", { ascending: false }),
-    supabase
-      .from("invoice_lines")
-      .select("item_id, quantity, invoice:invoices!inner(sales_channel)")
-      .eq("tenant_id", tenantId)
-      .not("item_id", "is", null)
-      .eq("invoice.sales_channel", "pos"),
+    // One total per item from the database: reading the sale lines hit the 1,000-row cap.
+    fetchAllRows<{ item_id: string; quantity: number | string }>((from, to) =>
+      supabase.rpc("pos_item_sales_totals", { p_tenant_id: tenantId }).order("item_id").range(from, to),
+    ).then(
+      (data) => ({ data, error: null }),
+      (error: unknown) => ({ data: null, error }),
+    ),
     getPosBehaviorHooks(tenantId),
   ]);
 
@@ -202,14 +203,7 @@ export const getPosLaunchContext = cache(async function getPosLaunchContext(
   if (posLineError) throw posLineError;
 
   const salesCountByItemId = new Map<string, number>();
-  for (const line of posLineRows ?? []) {
-    const itemId = line.item_id as string | null;
-    if (!itemId) continue;
-    salesCountByItemId.set(
-      itemId,
-      (salesCountByItemId.get(itemId) ?? 0) + Number(line.quantity ?? 0),
-    );
-  }
+  for (const row of posLineRows ?? []) salesCountByItemId.set(row.item_id, Number(row.quantity));
 
   return {
     terminals: (terminals ?? []).map((terminal) => ({

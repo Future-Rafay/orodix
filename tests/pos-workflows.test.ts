@@ -749,7 +749,7 @@ describe("POS workflow rules", () => {
     expect(source).toContain("fallbackColor");
     expect(source).toContain("getCategoryImageSource");
     expect(actions).toContain(".eq(\"show_in_pos\", true)");
-    expect(actions).toContain("invoice.sales_channel");
+    expect(actions).toContain('rpc("pos_item_sales_totals"');
   });
 
   it("wires runtime behavior prompts, cart metadata badges, and sale validation", () => {
