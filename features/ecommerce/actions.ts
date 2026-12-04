@@ -551,7 +551,7 @@ export async function createEcommerceOrderAction(formData: FormData) {
   for (const line of cartLines as Array<Record<string, unknown>>) {
     const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
     const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
-    const inStock = hasSellableStock(item, available, requestedByItem.get(item.id) ?? Number(line.quantity));
+    const inStock = hasSellableStock(item, available, requestedByItem.get(item.id));
 
     if (
       !isStorefrontItemPurchasable({

@@ -9,6 +9,7 @@ import {
   getCatalogText,
   resolveStorefrontText,
   summarizeResolvedLines,
+  sumQuantityByItem,
 } from "@/features/ecommerce/server/engine";
 import type {
   CartLineRecord,
@@ -635,8 +636,11 @@ export async function getCartSummary(params: { storefrontCode: string; sessionKe
     }
   }
 
+  // Same total per item as checkout, so the labels agree with the checkout error.
+  const requestedByItem = sumQuantityByItem(cartLines.map((line) => ({ itemId: line.item_id, quantity: Number(line.quantity) })));
   const resolvedLines: EcommerceCartLine[] = cartLines.map((line) => {
     const entity = byPublicationId.get(line.publication_id);
+    const inStock = entity ? hasSellableStock(entity.item, available, requestedByItem.get(line.item_id)) : true;
     const publicationTranslations = translationsByPublication.get(line.publication_id) ?? [];
     const localeTranslation = publicationTranslations.find((entry) => entry.locale === params.locale);
     const defaultTranslation = publicationTranslations.find((entry) => entry.locale === storefront.default_locale);
@@ -671,11 +675,11 @@ export async function getCartSummary(params: { storefrontCode: string; sessionKe
       currencyCode: storefront.currency_code,
       imagePath: resolved.heroImagePath ?? entity?.item.image_path ?? null,
       availabilityLabel: buildAvailabilityLabel({
-        inStock: entity ? hasSellableStock(entity.item, available, Number(line.quantity)) : true,
+        inStock,
         allowBackorder: entity?.item.allow_negative_stock,
         locale: params.locale,
       }),
-      isInStock: entity ? hasSellableStock(entity.item, available, Number(line.quantity)) : true,
+      isInStock: inStock,
     };
   });
 

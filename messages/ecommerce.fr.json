@@ -165,7 +165,7 @@
       "continueShopping": "Continuer mes achats",
       "emptyTitle": "Votre panier est vide",
       "emptyDescription": "Parcourez la boutique et ajoutez des produits à votre panier.",
-      "unavailableError": "Certains articles ne sont plus disponibles dans la quantité choisie. Modifiez les quantités et réessayez.",
+      "unavailableError": "Certains articles ne sont plus disponibles, ou pas dans la quantité choisie. Retirez-les ou modifiez la quantité, puis réessayez.",
       "linesTitle": "Articles",
       "updateCart": "Mettre à jour le panier",
       "summaryTitle": "Récapitulatif de la commande",

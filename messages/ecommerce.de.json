@@ -165,7 +165,7 @@
       "continueShopping": "Weiter einkaufen",
       "emptyTitle": "Ihr Warenkorb ist leer",
       "emptyDescription": "Stöbern Sie im Shop und legen Sie Produkte in den Warenkorb.",
-      "unavailableError": "Einige Artikel sind in der gewählten Menge nicht mehr verfügbar. Passen Sie die Mengen an und versuchen Sie es erneut.",
+      "unavailableError": "Einige Artikel sind nicht mehr verfügbar oder nicht in der gewählten Menge. Entfernen Sie sie oder ändern Sie die Menge und versuchen Sie es erneut.",
       "linesTitle": "Artikel",
       "updateCart": "Warenkorb aktualisieren",
       "summaryTitle": "Bestellübersicht",

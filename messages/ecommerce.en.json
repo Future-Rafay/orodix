@@ -165,7 +165,7 @@
       "continueShopping": "Continue shopping",
       "emptyTitle": "Your cart is empty",
       "emptyDescription": "Browse the shop and add products to your cart to get started.",
-      "unavailableError": "Some items are no longer available in the quantity you chose. Update the quantities and try again.",
+      "unavailableError": "Some items are no longer available, or not in the quantity you chose. Remove them or change the quantity, then try again.",
       "linesTitle": "Items",
       "updateCart": "Update cart",
       "summaryTitle": "Order summary",
