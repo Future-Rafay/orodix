@@ -1,19 +1,12 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { BellRing } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-  TableWrapper,
-} from "@/components/ui/table";
 import { listOverdueInvoices } from "@/features/invoices/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -37,59 +30,63 @@ export default async function RemindersPage({ params }: RemindersPageProps) {
         title={t("title")}
         description={t("description")}
         action={
-          <Link href={buildLocalePath(locale, "/sales/reminders/settings") as Route} className={buttonVariants()}>
+          <Link href={buildLocalePath(locale, "/sales/reminders/settings") as Route} className={buttonVariants({ variant: "outline" })}>
             {t("settings")}
           </Link>
         }
       />
-      {invoices.length === 0 ? (
-        <EmptyState
-          title={t("emptyTitle")}
-          description={t("emptyDescription")}
-          action={
-            <Link
-              href={buildLocalePath(locale, "/sales/invoices") as Route}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              {t("openInvoices")}
-            </Link>
-          }
-        />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.invoice")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.customer")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.dueDate")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.balance")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.open")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {invoices.map((invoice) => (
-                <TableRow key={invoice.id}>
-                  <TableCell>{invoice.document_number || t("draftNumber")}</TableCell>
-                  <TableCell>{invoice.customer?.display_name || "-"}</TableCell>
-                  <TableCell>{formatDate(invoice.due_date, locale)}</TableCell>
-                  <TableCell className="numeric-cell">
-                    {formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code)}
-                  </TableCell>
-                  <TableCell>
-                    <Link
-                      href={buildLocalePath(locale, `/sales/invoices/${invoice.id}`) as Route}
-                      className="font-medium text-[var(--primary)]"
-                    >
-                      {t("view")}
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={invoices}
+        rowKey={(invoice) => invoice.id}
+        emptyState={
+          <EmptyState
+            icon={<BellRing />}
+            title={t("emptyTitle")}
+            description={t("emptyDescription")}
+            action={
+              <Link href={buildLocalePath(locale, "/sales/invoices") as Route} className={buttonVariants({ variant: "secondary" })}>
+                {t("openInvoices")}
+              </Link>
+            }
+          />
+        }
+        columns={[
+          {
+            key: "invoice",
+            header: t("columns.invoice"),
+            mobile: "title",
+            cell: (invoice) => (
+              <Link
+                href={buildLocalePath(locale, `/sales/invoices/${invoice.id}#send-reminder`) as Route}
+                className="font-medium text-primary hover:underline"
+              >
+                {invoice.document_number || t("draftNumber")}
+              </Link>
+            ),
+          },
+          { key: "customer", header: t("columns.customer"), cell: (invoice) => invoice.customer?.display_name || "-" },
+          {
+            key: "dueDate",
+            header: t("columns.dueDate"),
+            className: "whitespace-nowrap",
+            cell: (invoice) => <span className="text-warning">{formatDate(invoice.due_date, locale)}</span>,
+          },
+          {
+            key: "balance",
+            header: t("columns.balance"),
+            align: "right",
+            cell: (invoice) => formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code),
+          },
+        ]}
+        rowActions={(invoice) => (
+          <Link
+            href={buildLocalePath(locale, `/sales/invoices/${invoice.id}#send-reminder`) as Route}
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            {t("view")}
+          </Link>
+        )}
+      />
     </div>
   );
 }

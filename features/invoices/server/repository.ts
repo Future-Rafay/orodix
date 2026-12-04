@@ -451,7 +451,7 @@ export async function listPayments(tenantId: string) {
   const { data, error } = await supabase
     .from("invoice_payments")
     .select(
-      "id, tenant_id, invoice_id, payment_date, payment_method, amount, reference, notes, created_by, created_at, invoice:invoices(document_number)",
+      "id, tenant_id, invoice_id, payment_date, payment_method, amount, reference, notes, created_by, created_at, invoice:invoices(document_number, currency_code)",
     )
     .eq("tenant_id", tenantId)
     .order("payment_date", { ascending: false });
@@ -459,10 +459,10 @@ export async function listPayments(tenantId: string) {
   return (data ?? []).map((payment) => ({
     ...payment,
     invoice: takeSingle(
-      payment.invoice as { document_number: string | null }[] | null,
+      payment.invoice as { document_number: string | null; currency_code: string }[] | null,
     ),
   })) as Array<
-    InvoicePaymentRecord & { invoice?: { document_number: string | null } }
+    InvoicePaymentRecord & { invoice?: { document_number: string | null; currency_code: string } }
   >;
 }
 
