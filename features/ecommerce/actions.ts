@@ -369,38 +369,43 @@ export async function updateCartAction(formData: FormData) {
   const cart = await getOrCreateCart({ storefront, sessionKey: await getOrCreateCartSessionKey(parsed.data.storefrontCode), locale });
 
   const admin = createSupabaseAdminClient();
+  // Read every changed line and its tax profile up front (two queries), not two queries per line.
+  const keptLineIds = parsed.data.lines.filter((line) => line.quantity > 0).map((line) => line.lineId);
+  const { data: existingLines } = keptLineIds.length
+    ? await admin
+        .from("cart_lines")
+        .select("id, preview_unit_price, publication:storefront_item_publications(id, item:catalog_items(tax_profile_id))")
+        .eq("cart_id", cart.id)
+        .in("id", keptLineIds)
+    : { data: [] };
+  const taxProfileIdByLine = new Map<string, string | null>();
+  for (const existing of existingLines ?? []) {
+    const publication = Array.isArray(existing.publication) ? existing.publication[0] : existing.publication;
+    const item = Array.isArray(publication?.item) ? publication.item[0] : publication?.item;
+    taxProfileIdByLine.set(existing.id, item?.tax_profile_id ?? null);
+  }
+  const taxProfileIds = [...new Set([...taxProfileIdByLine.values()].filter((id): id is string => Boolean(id)))];
+  const { data: taxProfiles } = taxProfileIds.length
+    ? await admin.from("tax_profiles").select("id, rate_percent, mode").in("id", taxProfileIds)
+    : { data: [] };
+  const taxProfileById = new Map((taxProfiles ?? []).map((profile) => [profile.id, profile]));
+  const existingById = new Map((existingLines ?? []).map((existing) => [existing.id, existing]));
+
   for (const line of parsed.data.lines) {
     if (line.quantity <= 0) {
       await admin.from("cart_lines").delete().eq("id", line.lineId).eq("cart_id", cart.id);
     } else {
-      const { data: existing } = await admin
-        .from("cart_lines")
-        .select("preview_unit_price, publication:storefront_item_publications(id, item:catalog_items(tax_profile_id))")
-        .eq("id", line.lineId)
-        .eq("cart_id", cart.id)
-        .maybeSingle();
+      const existing = existingById.get(line.lineId);
       if (!existing) continue;
 
-      const publication = Array.isArray(existing?.publication) ? existing.publication[0] : existing?.publication;
-      const item = Array.isArray(publication?.item) ? publication.item[0] : publication?.item;
-      let taxRate = 0;
-      let taxMode: "exclusive" | "inclusive" = "exclusive";
-
-      if (item?.tax_profile_id) {
-        const { data: taxProfile } = await admin
-          .from("tax_profiles")
-          .select("rate_percent, mode")
-          .eq("id", item.tax_profile_id)
-          .maybeSingle();
-        taxRate = Number(taxProfile?.rate_percent ?? 0);
-        taxMode = taxProfile?.mode ?? "exclusive";
-      }
+      const taxProfileId = taxProfileIdByLine.get(line.lineId);
+      const taxProfile = taxProfileId ? taxProfileById.get(taxProfileId) : undefined;
 
       const preview = buildCartPreview({
-        unitPrice: Number(existing?.preview_unit_price ?? 0),
+        unitPrice: Number(existing.preview_unit_price ?? 0),
         quantity: line.quantity,
-        taxRate,
-        taxMode,
+        taxRate: Number(taxProfile?.rate_percent ?? 0),
+        taxMode: taxProfile?.mode ?? "exclusive",
       });
 
       await admin
@@ -535,10 +540,17 @@ export async function createEcommerceOrderAction(formData: FormData) {
   const resolvedLines = [] as ReturnType<typeof resolveEcommerceLine>[];
   // Checked again at order time: stock may have sold out since the item went into the cart.
   const available = await getStorefrontAvailability(storefront);
+  // Stock is checked against the total per item: the same item can sit on more than one cart line.
+  const requestedByItem = new Map<string, number>();
   for (const line of cartLines as Array<Record<string, unknown>>) {
     const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
     const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
-    const inStock = hasSellableStock(item, available, Number(line.quantity));
+    requestedByItem.set(item.id, (requestedByItem.get(item.id) ?? 0) + Number(line.quantity));
+  }
+  for (const line of cartLines as Array<Record<string, unknown>>) {
+    const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
+    const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
+    const inStock = hasSellableStock(item, available, requestedByItem.get(item.id) ?? Number(line.quantity));
 
     if (
       !isStorefrontItemPurchasable({
@@ -622,6 +634,10 @@ export async function createEcommerceOrderAction(formData: FormData) {
 
   if (orderError || !invoiceId) {
     logActionError({ action: "createEcommerceOrder", tenantId: storefront.tenant_id, error: orderError?.message ?? "no-order-id" });
+    // The database re-checks stock under a lock: if another shopper took the last unit, show the cart again.
+    if (orderError?.message === "insufficient-stock") {
+      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
+    }
     redirect(buildLocalePath(locale, `/store/${storefrontCode}/checkout`));
   }
 
