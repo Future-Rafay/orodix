@@ -9,6 +9,7 @@ import {
   type StockAdjustmentFormValues,
 } from "@/features/inventory/schemas";
 import { logActionError } from "@/features/_shared/server/action-logger";
+import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { buildLocalePath } from "@/lib/auth/paths";
 import type { Locale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -19,37 +20,7 @@ type MutationResponse = {
 };
 
 async function assertInventoryMutationAccess(tenantId: string) {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
-  if (userError) {
-    throw userError;
-  }
-
-  if (!user) {
-    throw new Error("forbidden");
-  }
-
-  const { data, error } = await supabase
-    .from("tenant_memberships")
-    .select("role")
-    .eq("is_active", true)
-    .eq("tenant_id", tenantId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    throw error;
-  }
-
-  if (!data || !["owner", "admin", "manager"].includes(data.role)) {
-    throw new Error("forbidden");
-  }
-
-  return user.id;
+  return (await requireTenantRole(tenantId, managerRoles)).userId;
 }
 
 export async function saveInventoryLocationAction(params: {

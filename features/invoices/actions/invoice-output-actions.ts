@@ -36,7 +36,7 @@ export async function sendInvoiceEmailAction(params: {
 }) {
   try {
     const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
     const envResult = getInvoiceEmailEnv();
 
     const [invoice, lines] = await Promise.all([

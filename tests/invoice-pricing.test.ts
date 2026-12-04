@@ -17,6 +17,8 @@ function fakeQuery(table: string) {
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: () => ({ from: fakeQuery }) }));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({ from: fakeQuery }) }));
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined }));
+// The service imports the shared tenant-access check, which is marked server-only.
+vi.mock("server-only", () => ({}));
 
 const { buildInvoiceDraftPayload } = await import("@/features/invoices/server/service");
 

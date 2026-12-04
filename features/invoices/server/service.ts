@@ -11,8 +11,8 @@ import { buildInvoiceInventoryMovements, buildInvoiceIssueAmounts } from "@/feat
 import { getItemInvoiceDescription } from "@/features/catalog/display";
 import type { InvoiceDraftInput } from "@/features/invoices/types";
 import type { Locale } from "@/lib/i18n";
+import { managerRoles, requireTenantRole } from "@/features/_shared/server/tenant-access";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { buildLocalePath } from "@/lib/auth/paths";
 
 function round(value: number) {
@@ -28,19 +28,8 @@ function nullableNumber(value: unknown) {
   return Number.isFinite(numberValue) ? numberValue : null;
 }
 
-export async function assertInvoiceMutationAccess(tenantId: string, userId: string) {
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("tenant_memberships")
-    .select("role")
-    .eq("is_active", true)
-    .eq("tenant_id", tenantId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error) throw error;
-  if (!data || !["owner", "admin", "manager"].includes(data.role)) {
-    throw new Error("forbidden");
-  }
+export async function assertInvoiceMutationAccess(tenantId: string) {
+  await requireTenantRole(tenantId, managerRoles);
 }
 
 export async function buildInvoiceDraftPayload(tenantId: string, values: InvoiceDraftInput) {
@@ -422,7 +411,7 @@ export async function issueInvoiceServerSide(params: {
   actorId: string;
   locale: Locale;
 }) {
-  await assertInvoiceMutationAccess(params.tenantId, params.actorId);
+  await assertInvoiceMutationAccess(params.tenantId);
   const admin = createSupabaseAdminClient();
 
   const { data: invoice, error: invoiceError } = await admin

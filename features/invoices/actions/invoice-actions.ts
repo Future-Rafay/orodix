@@ -109,8 +109,7 @@ export async function saveInvoiceDraftAction(params: {
   values: InvoiceDraftValues;
 }) {
   try {
-    const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
 
     const parsed = invoiceDraftSchema.safeParse(params.values);
     if (!parsed.success) return { status: "error", message: "validation" } satisfies ActionError;
@@ -214,7 +213,7 @@ export async function recordInvoicePaymentAction(params: {
 }) {
   try {
     const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
 
     const parsed = paymentSchema.safeParse(params.values);
     if (!parsed.success) return { status: "error", message: "validation" } satisfies ActionError;
@@ -262,8 +261,7 @@ export async function saveReminderSettingsAction(params: {
   values: ReminderSettingsValues;
 }) {
   try {
-    const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
 
     const parsed = reminderSettingsSchema.safeParse(params.values);
     if (!parsed.success) return { status: "error", message: "validation" } satisfies ActionError;
@@ -301,7 +299,7 @@ export async function sendReminderAction(params: {
 }) {
   try {
     const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
 
     const parsed = reminderSendSchema.safeParse(params.values);
     if (!parsed.success) return { status: "error", message: "validation" } satisfies ActionError;
@@ -403,8 +401,7 @@ export async function duplicateInvoiceAction(params: {
   };
 }) {
   try {
-    const actor = await requireAuthenticatedActor();
-    await assertInvoiceMutationAccess(params.tenantId, actor.id);
+    await assertInvoiceMutationAccess(params.tenantId);
 
     const admin = createSupabaseAdminClient();
     const [
