@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { saveTaxProfileAction, toggleTaxProfileActiveAction } from "@/features/catalog/actions/catalog-actions";
 import { taxProfileSchema, type TaxProfileFormValues } from "@/features/catalog/schemas";
 import type { TaxProfileRecord } from "@/features/catalog/types";
@@ -81,10 +82,10 @@ export function TaxProfileManager({ tenantId, taxProfiles }: TaxProfileManagerPr
         <CardContent className="space-y-3">
           {taxProfiles.length ? (
             taxProfiles.map((profile) => (
-              <div key={profile.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+              <div key={profile.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                 <div>
                   <div className="font-medium">{profile.name}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">
+                  <div className="text-sm text-muted-foreground">
                     {profile.code} · {t("rateLabel", { rate: profile.rate_percent })}
                   </div>
                 </div>
@@ -120,7 +121,7 @@ export function TaxProfileManager({ tenantId, taxProfiles }: TaxProfileManagerPr
               </div>
             ))
           ) : (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+            <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
               {t("empty")}
             </div>
           )}
@@ -151,28 +152,24 @@ export function TaxProfileManager({ tenantId, taxProfiles }: TaxProfileManagerPr
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium" htmlFor="tax-profile-mode">{t("fields.mode")}</label>
-              <select
-                id="tax-profile-mode"
-                className="flex h-11 w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm outline-none transition-shadow focus-visible:ring-4 focus-visible:ring-[var(--ring)]"
-                {...form.register("mode")}
-              >
+              <Select id="tax-profile-mode" {...form.register("mode")}>
                 <option value="exclusive">{t("modes.exclusive")}</option>
                 <option value="inclusive">{t("modes.inclusive")}</option>
-              </select>
+              </Select>
             </div>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isDefault} onChange={(event) => form.setValue("isDefault", event.target.checked, { shouldDirty: true })} />
               {t("fields.isDefault")}
             </label>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isActive} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("fields.isActive")}
             </label>
             {actionResult && !actionResult.ok ? (
-              <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+              <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                 {actionResult.code === "validation" ? common("messages.validation") : actionResult.error}
                 {process.env.NODE_ENV === "development" ? (
-                  <span className="mt-2 block whitespace-pre-wrap text-xs text-slate-800">{JSON.stringify(actionResult, null, 2)}</span>
+                  <span className="mt-2 block whitespace-pre-wrap text-xs text-foreground">{JSON.stringify(actionResult, null, 2)}</span>
                 ) : null}
               </p>
             ) : null}

@@ -1,15 +1,15 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Wand2 } from "lucide-react";
+import { FolderTree, Wand2 } from "lucide-react";
 
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { CategoryRowActions } from "@/features/catalog/components/category-row-actions";
 import { listCategories } from "@/features/catalog/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -47,9 +47,9 @@ export default async function CategoriesPage({ params, searchParams }: Categorie
         description={t("description")}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={appRoutes.posTemplates(locale) as Route} className={buttonVariants({ variant: "secondary" })}>
-              <Wand2 className="size-4" />
-              Start from business template
+            <Link href={appRoutes.posTemplates(locale) as Route} className={buttonVariants({ variant: "outline" })}>
+              <Wand2 />
+              {t("fromTemplate")}
             </Link>
             <Link href={buildLocalePath(locale, "/catalog/categories/new") as Route} className={buttonVariants()}>
               {t("create")}
@@ -78,59 +78,56 @@ export default async function CategoriesPage({ params, searchParams }: Categorie
             </Select>
           </>
         }
-        actions={
-          <Link href={buildLocalePath(locale, "/catalog/categories/new") as Route} className={buttonVariants()}>
-            {t("create")}
-          </Link>
-        }
       />
-      {categories.length === 0 ? (
-        <EmptyState
-          title={t("emptyTitle")}
-          description={t("emptyDescription")}
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Link href={appRoutes.posTemplates(locale) as Route} className={buttonVariants()}>
-                <Wand2 className="size-4" />
-                Start from business template
-              </Link>
-              <Link href={buildLocalePath(locale, "/catalog/categories/new") as Route} className={buttonVariants({ variant: "secondary" })}>
-                {t("create")}
-              </Link>
-            </div>
-          }
-        />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.name")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.level")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.state")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.actions")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {categories.map((category) => (
-                <TableRow key={category.id}>
-                  <TableCell>
-                    <div className="font-medium">{category.name_translations[locale] || category.name_translations.en}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{category.name_translations.en}</div>
-                  </TableCell>
-                  <TableCell>{t(`levels.${category.level}`)}</TableCell>
-                  <TableCell>
-                    <StatusBadge status={category.is_active ? "active" : "warning"} label={category.is_active ? t("states.active") : t("states.inactive")} />
-                  </TableCell>
-                  <TableCell>
-                    <CategoryRowActions tenantId={currentTenant.id} categoryId={category.id} isActive={category.is_active} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={categories}
+        rowKey={(category) => category.id}
+        rowActions={(category) => (
+          <CategoryRowActions tenantId={currentTenant.id} categoryId={category.id} isActive={category.is_active} />
+        )}
+        emptyState={
+          <EmptyState
+            icon={<FolderTree />}
+            title={t("emptyTitle")}
+            description={t("emptyDescription")}
+            action={
+              <div className="flex flex-wrap justify-center gap-2">
+                <Link href={appRoutes.posTemplates(locale) as Route} className={buttonVariants()}>
+                  <Wand2 />
+                  {t("fromTemplate")}
+                </Link>
+                <Link href={buildLocalePath(locale, "/catalog/categories/new") as Route} className={buttonVariants({ variant: "outline" })}>
+                  {t("create")}
+                </Link>
+              </div>
+            }
+          />
+        }
+        columns={[
+          {
+            key: "name",
+            header: t("columns.name"),
+            mobile: "title",
+            cell: (category) => (
+              <div>
+                <div className="font-medium">{category.name_translations[locale] || category.name_translations.en}</div>
+                {locale !== "en" && category.name_translations.en ? (
+                  <div className="text-sm text-muted-foreground">{category.name_translations.en}</div>
+                ) : null}
+              </div>
+            ),
+          },
+          { key: "level", header: t("columns.level"), cell: (category) => t(`levels.${category.level}`) },
+          {
+            key: "state",
+            header: t("columns.state"),
+            mobile: "badge",
+            cell: (category) => (
+              <StatusBadge status={category.is_active ? "active" : "warning"} label={category.is_active ? t("states.active") : t("states.inactive")} />
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

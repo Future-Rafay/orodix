@@ -50,7 +50,8 @@
       "edit": {
         "title": "Edit category",
         "description": "Update translated labels and category state."
-      }
+      },
+      "fromTemplate": "Start from business template"
     },
     "categoryForm": {
       "code": "Code",
@@ -106,7 +107,8 @@
         "sortPriceAsc": "Price low-high",
         "sortPriceDesc": "Price high-low",
         "apply": "Apply filters",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "Sort"
       },
       "summary": "{count} items",
       "imageFallback": "IMG",

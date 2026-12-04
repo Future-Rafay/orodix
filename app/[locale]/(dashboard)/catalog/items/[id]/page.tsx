@@ -2,9 +2,12 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { ImageOff } from "lucide-react";
 
-import { PageHeader } from "@/components/layout/page-header";
+import { PageShell } from "@/components/layout/page-shell";
+import { StatusBadge } from "@/components/layout/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCatalogLookups, getItemById, getSignedProductImageUrl } from "@/features/catalog/server/repository";
@@ -43,111 +46,113 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
     (item.subcategory_id ? categoryMap.get(item.subcategory_id)?.name_translations.en : null) ||
     "-";
   const taxProfile = taxProfileMap.get(item.tax_profile_id);
-  const sections = [
-    { id: "general", label: t("tabs.general") },
-    { id: "pricing", label: t("tabs.pricing") },
-    { id: "inventory", label: t("tabs.inventory") },
-    { id: "media", label: t("tabs.media") },
-    { id: "translations", label: t("tabs.translations") },
-  ];
+  const listT = await getTranslations("Catalog.items");
+  const taxLabel = taxProfile ? `${taxProfile.name} (${taxProfile.rate_percent}%)` : "-";
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title={item.name_translations[locale] || item.name_translations.en}
-        description={item.description_translations?.[locale] || item.description_translations?.en || t("descriptionFallback")}
-        action={
-          <Link href={buildLocalePath(locale, `/catalog/items/${item.id}/edit`) as Route} className={buttonVariants()}>
-            {t("edit")}
-          </Link>
-        }
-      />
-      <nav className="flex flex-wrap gap-2 rounded-lg border border-border bg-card p-3">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
-          >
-            {section.label}
-          </a>
-        ))}
-      </nav>
-      <div className="grid gap-6">
-        <Card id="general">
+    <PageShell
+      back={{ href: buildLocalePath(locale, "/catalog/items"), label: listT("title") }}
+      title={item.name_translations[locale] || item.name_translations.en}
+      meta={<StatusBadge status={item.is_active ? "active" : "warning"} label={item.is_active ? t("states.active") : t("states.inactive")} />}
+      description={item.description_translations?.[locale] || item.description_translations?.en || t("descriptionFallback")}
+      primaryAction={
+        <Link href={buildLocalePath(locale, `/catalog/items/${item.id}/edit`) as Route} className={buttonVariants()}>
+          {t("edit")}
+        </Link>
+      }
+      aside={
+        <Card>
           <CardHeader>
-            <CardTitle>{t("tabs.general")}</CardTitle>
-            <CardDescription>{t("generalDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.sku")}</div><div className="font-medium">{item.sku}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.barcode")}</div><div className="font-medium">{item.barcode || "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.itemType")}</div><div className="font-medium">{t(`itemTypes.${item.item_type}`)}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.category")}</div><div className="font-medium">{categoryLabel}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.subcategory")}</div><div className="font-medium">{subcategoryLabel}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.unitOfMeasure")}</div><div className="font-medium">{item.unit_of_measure}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.taxProfile")}</div><div className="font-medium">{taxProfile ? `${taxProfile.name} (${taxProfile.rate_percent}%)` : "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.active")}</div><div className="font-medium">{item.is_active ? t("states.active") : t("states.inactive")}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.updatedAt")}</div><div className="font-medium">{formatDate(item.updated_at, locale)}</div></div>
-          </CardContent>
-        </Card>
-        <Card id="pricing">
-          <CardHeader>
-            <CardTitle>{t("tabs.pricing")}</CardTitle>
-            <CardDescription>{t("pricingDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-3">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.basePrice")}</div><div className="font-medium">{formatCurrency(item.base_price, locale, "CHF")}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.costPrice")}</div><div className="font-medium">{item.cost_price ? formatCurrency(item.cost_price, locale, "CHF") : "-"}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.taxProfile")}</div><div className="font-medium">{taxProfile ? `${taxProfile.name} (${taxProfile.rate_percent}%)` : "-"}</div></div>
-          </CardContent>
-        </Card>
-        <Card id="inventory">
-          <CardHeader>
-            <CardTitle>{t("tabs.inventory")}</CardTitle>
-            <CardDescription>{t("inventoryDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-3">
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.trackInventory")}</div><div className="font-medium">{item.track_inventory ? t("inventory.tracked") : t("inventory.untracked")}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.allowNegativeStock")}</div><div className="font-medium">{item.allow_negative_stock ? t("yes") : t("no")}</div></div>
-            <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.reorderLevel")}</div><div className="font-medium">{item.reorder_level ?? "-"}</div></div>
-          </CardContent>
-        </Card>
-        <Card id="media">
-          <CardHeader>
-            <CardTitle>{t("tabs.media")}</CardTitle>
+            <CardTitle className="text-sm">{t("tabs.media")}</CardTitle>
             <CardDescription>{t("mediaDescription")}</CardDescription>
           </CardHeader>
           <CardContent>
             {imageUrl ? (
-              <div className="relative h-72 overflow-hidden rounded-2xl border bg-[var(--muted)]">
+              <div className="relative aspect-square overflow-hidden rounded-md border border-border bg-muted">
                 <Image src={imageUrl} alt={item.name_translations.en || item.sku} fill className="object-cover" unoptimized />
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-8 text-sm text-[var(--muted-foreground)]">
+              <div className="flex aspect-square flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-muted text-sm text-muted-foreground">
+                <ImageOff className="size-5" />
                 {t("noImage")}
               </div>
             )}
           </CardContent>
         </Card>
-        <Card id="translations">
+      }
+    >
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("tabs.general")}</CardTitle>
+          <CardDescription>{t("generalDescription")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <Field label={t("fields.sku")} value={item.sku} />
+            <Field label={t("fields.barcode")} value={item.barcode || "-"} />
+            <Field label={t("fields.itemType")} value={t(`itemTypes.${item.item_type}`)} />
+            <Field label={t("fields.category")} value={categoryLabel} />
+            <Field label={t("fields.subcategory")} value={subcategoryLabel} />
+            <Field label={t("fields.unitOfMeasure")} value={item.unit_of_measure} />
+            <Field label={t("fields.updatedAt")} value={formatDate(item.updated_at, locale)} />
+          </dl>
+        </CardContent>
+      </Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
           <CardHeader>
-            <CardTitle>{t("tabs.translations")}</CardTitle>
-            <CardDescription>{t("translationsDescription")}</CardDescription>
+            <CardTitle>{t("tabs.pricing")}</CardTitle>
+            <CardDescription>{t("pricingDescription")}</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-4 lg:grid-cols-3">
-            {(["en", "de", "fr"] as const).map((translationLocale) => (
-              <div key={translationLocale} className="rounded-2xl border bg-[var(--muted)] p-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">{t(`locales.${translationLocale}`)}</div>
-                <div className="mt-3 text-sm text-[var(--muted-foreground)]">{t("fields.name")}</div>
-                <div className="font-medium">{item.name_translations[translationLocale] || "-"}</div>
-                <div className="mt-3 text-sm text-[var(--muted-foreground)]">{t("fields.description")}</div>
-                <div className="whitespace-pre-wrap text-sm">{item.description_translations?.[translationLocale] || "-"}</div>
-              </div>
-            ))}
+          <CardContent>
+            <dl className="grid gap-4 sm:grid-cols-2">
+              <Field label={t("fields.basePrice")} value={formatCurrency(item.base_price, locale, "CHF")} numeric />
+              <Field label={t("fields.costPrice")} value={item.cost_price ? formatCurrency(item.cost_price, locale, "CHF") : "-"} numeric />
+              <Field label={t("fields.taxProfile")} value={taxLabel} />
+            </dl>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("tabs.inventory")}</CardTitle>
+            <CardDescription>{t("inventoryDescription")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <dl className="grid gap-4 sm:grid-cols-2">
+              <Field label={t("fields.trackInventory")} value={item.track_inventory ? t("inventory.tracked") : t("inventory.untracked")} />
+              <Field label={t("fields.allowNegativeStock")} value={item.allow_negative_stock ? t("yes") : t("no")} />
+              <Field label={t("fields.reorderLevel")} value={item.reorder_level ?? "-"} numeric />
+            </dl>
           </CardContent>
         </Card>
       </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("tabs.translations")}</CardTitle>
+          <CardDescription>{t("translationsDescription")}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 lg:grid-cols-3">
+          {(["en", "de", "fr"] as const).map((translationLocale) => (
+            <div key={translationLocale} className="space-y-3 rounded-md bg-muted/60 p-4">
+              <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t(`locales.${translationLocale}`)}</div>
+              <Field label={t("fields.name")} value={item.name_translations[translationLocale] || "-"} />
+              <div>
+                <div className="text-sm text-muted-foreground">{t("fields.description")}</div>
+                <div className="whitespace-pre-wrap text-sm">{item.description_translations?.[translationLocale] || "-"}</div>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </PageShell>
+  );
+}
+
+function Field({ label, value, numeric }: { label: string; value: ReactNode; numeric?: boolean }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className={numeric ? "font-medium tabular-nums" : "font-medium break-words"}>{value}</dd>
     </div>
   );
 }

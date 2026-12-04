@@ -136,10 +136,10 @@ export function ProductGroupManager({
           <CardContent className="space-y-3">
             {groups.length ? (
               groups.map((group) => (
-                <div key={group.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+                <div key={group.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                   <div>
                     <div className="font-medium">{group.name}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{group.code} · {group.group_type}</div>
+                    <div className="text-sm text-muted-foreground">{group.code} · {group.group_type}</div>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <StatusBadge
@@ -175,7 +175,7 @@ export function ProductGroupManager({
                 </div>
               ))
             ) : (
-              <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+              <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
                 {t("groups.empty")}
               </div>
             )}
@@ -204,7 +204,7 @@ export function ProductGroupManager({
                 <Input id="product-group-type" {...groupForm.register("groupType")} />
                 <FieldError message={groupForm.formState.errors.groupType?.message} />
               </div>
-              <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+              <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
                 <Checkbox
                   checked={isGroupActive}
                   onChange={(event) => groupForm.setValue("isActive", event.target.checked, { shouldDirty: true })}
@@ -212,10 +212,10 @@ export function ProductGroupManager({
                 {t("groups.fields.isActive")}
               </label>
               {actionResult && !actionResult.ok ? (
-                <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+                <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                   {actionResult.code === "validation" ? common("messages.validation") : actionResult.error}
                   {process.env.NODE_ENV === "development" ? (
-                    <span className="mt-2 block whitespace-pre-wrap text-xs text-slate-800">{JSON.stringify(actionResult, null, 2)}</span>
+                    <span className="mt-2 block whitespace-pre-wrap text-xs text-foreground">{JSON.stringify(actionResult, null, 2)}</span>
                   ) : null}
                 </p>
               ) : null}
@@ -256,13 +256,13 @@ export function ProductGroupManager({
               visibleAssignments.map((assignment) => {
                 const item = items.find((entry) => entry.id === assignment.item_id);
                 return (
-                  <div key={assignment.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3">
+                  <div key={assignment.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted px-4 py-3">
                     <div>
                       <div className="font-medium">{item ? getItemDisplayName(item, locale) : assignment.item_id}</div>
-                      <div className="text-sm text-[var(--muted-foreground)]">{item?.sku ?? "-"}</div>
+                      <div className="text-sm text-muted-foreground">{item?.sku ?? "-"}</div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm text-[var(--muted-foreground)]">{t("assignments.sortOrderLabel", { value: assignment.sort_order })}</span>
+                      <span className="text-sm text-muted-foreground">{t("assignments.sortOrderLabel", { value: assignment.sort_order })}</span>
                       <Button type="button" variant="ghost" onClick={() => setEditingAssignmentId(assignment.id)}>
                         {t("actions.edit")}
                       </Button>
@@ -290,7 +290,7 @@ export function ProductGroupManager({
                 );
               })
             ) : (
-              <div className="rounded-2xl border border-dashed bg-[var(--muted)] p-6 text-sm text-[var(--muted-foreground)]">
+              <div className="rounded-md border border-dashed bg-muted p-6 text-sm text-muted-foreground">
                 {t("assignments.empty")}
               </div>
             )}
@@ -321,10 +321,10 @@ export function ProductGroupManager({
                 <FieldError message={assignmentForm.formState.errors.sortOrder?.message} />
               </div>
               {actionResult && !actionResult.ok ? (
-                <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+                <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
                   {actionResult.code === "validation" ? common("messages.validation") : actionResult.error}
                   {process.env.NODE_ENV === "development" ? (
-                    <span className="mt-2 block whitespace-pre-wrap text-xs text-slate-800">{JSON.stringify(actionResult, null, 2)}</span>
+                    <span className="mt-2 block whitespace-pre-wrap text-xs text-foreground">{JSON.stringify(actionResult, null, 2)}</span>
                   ) : null}
                 </p>
               ) : null}

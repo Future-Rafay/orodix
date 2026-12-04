@@ -1,7 +1,4 @@
 {
-  "app/[locale]/(dashboard)/catalog/items/page.tsx": {
-    "rawPalette": 12
-  },
   "app/[locale]/(dashboard)/dev/db-smoke-test/page.tsx": {
     "rawPalette": 1
   },
@@ -29,20 +26,8 @@
   "app/[locale]/store/[storefrontCode]/product/[slug]/page.tsx": {
     "hexColor": 7
   },
-  "features/catalog/components/category-form.tsx": {
-    "rawPalette": 2
-  },
-  "features/catalog/components/item-form.tsx": {
-    "rawPalette": 2
-  },
-  "features/catalog/components/tax-profile-manager.tsx": {
-    "rawPalette": 1
-  },
   "features/customers/components/payment-term-manager.tsx": {
     "rawPalette": 1
-  },
-  "features/ecommerce/components/product-group-manager.tsx": {
-    "rawPalette": 2
   },
   "features/email-marketing/components/rich-email-editor.tsx": {
     "hexColor": 1

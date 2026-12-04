@@ -50,7 +50,8 @@
       "edit": {
         "title": "Modifier la categorie",
         "description": "Mettez a jour les traductions et l'etat."
-      }
+      },
+      "fromTemplate": "Partir d’un modèle métier"
     },
     "categoryForm": {
       "code": "Code",
@@ -106,7 +107,8 @@
         "sortPriceAsc": "Prix croissant",
         "sortPriceDesc": "Prix decroissant",
         "apply": "Appliquer",
-        "reset": "Reinitialiser"
+        "reset": "Reinitialiser",
+        "sort": "Tri"
       },
       "summary": "{count} articles",
       "imageFallback": "IMG",

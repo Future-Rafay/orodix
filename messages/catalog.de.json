@@ -50,7 +50,8 @@
       "edit": {
         "title": "Kategorie bearbeiten",
         "description": "Aktualisieren Sie Ubersetzungen und Status."
-      }
+      },
+      "fromTemplate": "Mit Branchenvorlage starten"
     },
     "categoryForm": {
       "code": "Code",
@@ -106,7 +107,8 @@
         "sortPriceAsc": "Preis aufsteigend",
         "sortPriceDesc": "Preis absteigend",
         "apply": "Filter anwenden",
-        "reset": "Zurucksetzen"
+        "reset": "Zurucksetzen",
+        "sort": "Sortierung"
       },
       "summary": "{count} Artikel",
       "imageFallback": "BILD",

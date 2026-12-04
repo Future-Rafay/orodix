@@ -7,6 +7,7 @@ import { useForm, useWatch } from "react-hook-form";
 
 import { FieldError } from "@/components/form/field-error";
 import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/layout/form-actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ImageUpload } from "@/components/ui/image-upload";
@@ -145,7 +146,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
     checked: boolean | undefined,
   ) {
     return (
-      <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+      <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
         <Checkbox
           checked={Boolean(checked)}
           onChange={(event) =>
@@ -159,10 +160,6 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
-        {isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}
-      </div>
-
       <Card>
         <CardHeader>
           <CardTitle>{t("sections.basic.title")}</CardTitle>
@@ -240,8 +237,8 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardHeader>
         <CardContent className="grid gap-4 xl:grid-cols-3">
           {translationLocales.map((translationLocale) => (
-            <div key={translationLocale} className="rounded-2xl border bg-[var(--muted)] p-4">
-              <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
+            <div key={translationLocale} className="rounded-md border bg-muted p-4">
+              <div className="mb-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t(`localeLabels.${translationLocale}`)}
               </div>
               <div className="space-y-2">
@@ -306,11 +303,11 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
             <FieldError message={form.formState.errors.reorderLevel?.message} />
           </div>
           <div className="space-y-3 lg:col-span-2">
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={trackInventoryValue} onChange={(event) => form.setValue("trackInventory", event.target.checked, { shouldDirty: true })} />
               {t("trackInventory")}
             </label>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox
                 checked={allowNegativeStockValue}
                 disabled={!trackInventoryValue}
@@ -318,7 +315,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
               />
               {t("allowNegativeStock")}
             </label>
-            <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm">
               <Checkbox checked={isActiveValue} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
               {t("isActive")}
             </label>
@@ -436,10 +433,10 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
       </Card>
 
       {actionResult && !actionResult.ok ? (
-        <div className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+        <div className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
           <div className="font-medium">{actionResult.code === "validation" ? common("messages.validation") : actionResult.error}</div>
           {process.env.NODE_ENV === "development" ? (
-            <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-card p-3 text-xs text-slate-800">
+            <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-danger/30 bg-card p-3 text-xs text-foreground">
               {JSON.stringify(actionResult, null, 2)}
             </pre>
           ) : null}
@@ -447,7 +444,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
       ) : null}
 
       {process.env.NODE_ENV === "development" ? (
-        <div className="rounded-2xl border border-dashed bg-[var(--muted)] px-4 py-3 text-xs text-[var(--muted-foreground)]">
+        <div className="rounded-md border border-dashed bg-muted px-4 py-3 text-xs text-muted-foreground">
           <div>tenantId: {tenantId || "missing"}</div>
           <div>user: {currentUserEmail ?? currentUserId ?? "unknown"}</div>
           <div>target table: catalog_items</div>
@@ -455,12 +452,11 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <FormActions status={isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}>
         <Button type="submit" disabled={isPending}>
           {isPending ? t("submitting") : t("submit")}
         </Button>
-        <span className="text-sm text-[var(--muted-foreground)]">{t("submitHint")}</span>
-      </div>
+      </FormActions>
     </form>
   );
 }

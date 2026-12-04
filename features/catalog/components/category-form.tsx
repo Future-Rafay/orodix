@@ -112,22 +112,22 @@ export function CategoryForm({ tenantId, currentUserId, currentUserEmail, catego
               <FieldError message={form.formState.errors.nameTranslations?.[lang]?.message ?? form.formState.errors.nameTranslations?.message} />
             </div>
           ))}
-          <label className="flex items-center gap-3 rounded-2xl border bg-[var(--muted)] px-4 py-3 text-sm md:col-span-2">
+          <label className="flex items-center gap-3 rounded-md border bg-muted px-4 py-3 text-sm md:col-span-2">
             <Checkbox checked={isActiveValue} onChange={(event) => form.setValue("isActive", event.target.checked, { shouldDirty: true })} />
             {t("isActive")}
           </label>
           {actionResult && !actionResult.ok ? (
-            <div className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)] md:col-span-2">
+            <div className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger md:col-span-2">
               <div className="font-medium">{actionResult.code === "validation" ? common("messages.validation") : actionResult.error}</div>
               {process.env.NODE_ENV === "development" ? (
-                <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-card p-3 text-xs text-slate-800">
+                <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-danger/30 bg-card p-3 text-xs text-foreground">
                   {JSON.stringify(actionResult, null, 2)}
                 </pre>
               ) : null}
             </div>
           ) : null}
           {process.env.NODE_ENV === "development" ? (
-            <div className="rounded-2xl border border-dashed bg-[var(--muted)] px-4 py-3 text-xs text-[var(--muted-foreground)] md:col-span-2">
+            <div className="rounded-md border border-dashed bg-muted px-4 py-3 text-xs text-muted-foreground md:col-span-2">
               <div>tenantId: {tenantId || "missing"}</div>
               <div>user: {currentUserEmail ?? currentUserId ?? "unknown"}</div>
               <div>target table: catalog_categories</div>
