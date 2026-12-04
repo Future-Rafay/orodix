@@ -67,6 +67,13 @@ export function isPublicationCurrentlyVisible(publication: Pick<StorefrontPublic
   return true;
 }
 
+// The same item can sit on more than one cart line: stock must cover the total, not each line alone.
+export function sumQuantityByItem(lines: Array<{ itemId: string; quantity: number }>) {
+  const totals = new Map<string, number>();
+  for (const line of lines) totals.set(line.itemId, (totals.get(line.itemId) ?? 0) + line.quantity);
+  return totals;
+}
+
 export function isStorefrontItemPurchasable(params: {
   publication: Pick<StorefrontPublicationRecord, "status" | "is_visible" | "available_from" | "available_to">;
   item: Pick<ItemRecord, "is_active"> & { allow_sales_ecommerce?: boolean | null };

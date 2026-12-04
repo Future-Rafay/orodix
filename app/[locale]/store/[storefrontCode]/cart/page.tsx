@@ -13,10 +13,12 @@ import { isLocale, type Locale } from "@/lib/i18n";
 
 type PublicCartPageProps = {
   params: Promise<{ locale: string; storefrontCode: string }>;
+  searchParams: Promise<{ error?: string }>;
 };
 
-export default async function PublicCartPage({ params }: PublicCartPageProps) {
+export default async function PublicCartPage({ params, searchParams }: PublicCartPageProps) {
   const { locale: localeParam, storefrontCode } = await params;
+  const { error } = await searchParams;
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const t = await getTranslations("Ecommerce.cart");
   const sessionKey = (await cookies()).get(`orodix-cart-${storefrontCode}`)?.value ?? "";
@@ -34,6 +36,12 @@ export default async function PublicCartPage({ params }: PublicCartPageProps) {
             {t("continueShopping")}
           </Link>
         </div>
+
+        {error === "unavailable" ? (
+          <p role="alert" className="mt-6 rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+            {t("unavailableError")}
+          </p>
+        ) : null}
 
         {!cart || cart.lines.length === 0 ? (
           <Card className="mt-8 border-white/70 bg-white/88">

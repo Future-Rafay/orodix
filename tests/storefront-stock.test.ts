@@ -9,7 +9,8 @@ vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: () => ({ rpc
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({}) }));
 
 const { getStorefrontAvailability, hasSellableStock } = await import("@/features/ecommerce/server/repository");
-const { isStorefrontItemPurchasable } = await import("@/features/ecommerce/server/engine");
+const { isStorefrontItemPurchasable, sumQuantityByItem } = await import("@/features/ecommerce/server/engine");
+const { readFileSync } = await import("node:fs");
 
 const publication = { status: "published", is_visible: true, available_from: null, available_to: null } as const;
 
@@ -50,5 +51,24 @@ describe("storefront stock", () => {
     const inStock = hasSellableStock(tracked, available, 3);
     expect(isStorefrontItemPurchasable({ publication, item: tracked, inStock, allowBackorder: false })).toBe(false);
     expect(isStorefrontItemPurchasable({ publication, item: tracked, inStock, allowBackorder: true })).toBe(true);
+  });
+
+  it("refuses the same item on two cart lines when stock only covers one", () => {
+    const requested = sumQuantityByItem([
+      { itemId: "a", quantity: 1 },
+      { itemId: "a", quantity: 1 },
+      { itemId: "b", quantity: 1 },
+    ]);
+    expect(requested.get("a")).toBe(2);
+    expect(hasSellableStock({ id: "a", track_inventory: true }, new Map([["a", 1]]), requested.get("a"))).toBe(false);
+  });
+
+  it("checkout re-checks stock per item in the database and sends the shopper to the cart with a message", () => {
+    const sql = readFileSync("sql/044_ecommerce_order_stock_check.sql", "utf8");
+    expect(sql).toContain("group by 1");
+    expect(sql).toContain("raise exception ''insufficient-stock''");
+    const action = readFileSync("features/ecommerce/actions.ts", "utf8");
+    expect(action).toContain('orderError?.message === "insufficient-stock"');
+    expect(action).toContain("/cart?error=unavailable");
   });
 });

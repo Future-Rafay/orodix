@@ -19,6 +19,7 @@ import {
   isStorefrontItemPurchasable,
   resolveEcommerceLine,
   summarizeResolvedLines,
+  sumQuantityByItem,
 } from "@/features/ecommerce/server/engine";
 import {
   getCheckoutSessionById,
@@ -540,13 +541,13 @@ export async function createEcommerceOrderAction(formData: FormData) {
   const resolvedLines = [] as ReturnType<typeof resolveEcommerceLine>[];
   // Checked again at order time: stock may have sold out since the item went into the cart.
   const available = await getStorefrontAvailability(storefront);
-  // Stock is checked against the total per item: the same item can sit on more than one cart line.
-  const requestedByItem = new Map<string, number>();
-  for (const line of cartLines as Array<Record<string, unknown>>) {
-    const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
-    const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
-    requestedByItem.set(item.id, (requestedByItem.get(item.id) ?? 0) + Number(line.quantity));
-  }
+  const requestedByItem = sumQuantityByItem(
+    (cartLines as Array<Record<string, unknown>>).map((line) => {
+      const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
+      const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
+      return { itemId: item.id, quantity: Number(line.quantity) };
+    }),
+  );
   for (const line of cartLines as Array<Record<string, unknown>>) {
     const publication = Array.isArray(line.publication) ? line.publication[0] : line.publication;
     const item = Array.isArray(publication.item) ? publication.item[0] : publication.item;
@@ -560,7 +561,7 @@ export async function createEcommerceOrderAction(formData: FormData) {
         allowBackorder: Boolean(item.allow_negative_stock),
       })
     ) {
-      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
+      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart?error=unavailable`));
     }
 
     const { data: taxProfile } = await admin
@@ -636,7 +637,7 @@ export async function createEcommerceOrderAction(formData: FormData) {
     logActionError({ action: "createEcommerceOrder", tenantId: storefront.tenant_id, error: orderError?.message ?? "no-order-id" });
     // The database re-checks stock under a lock: if another shopper took the last unit, show the cart again.
     if (orderError?.message === "insufficient-stock") {
-      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart`));
+      redirect(buildLocalePath(locale, `/store/${storefrontCode}/cart?error=unavailable`));
     }
     redirect(buildLocalePath(locale, `/store/${storefrontCode}/checkout`));
   }
