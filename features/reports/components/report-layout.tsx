@@ -105,7 +105,7 @@ export function ReportLayout({
 
       <div className="grid gap-4 xl:grid-cols-4">
         {report.cards.map((card) => (
-          <Card key={card.label} className="border-white/70 bg-white/88">
+          <Card key={card.label}>
             <CardHeader>
               <CardTitle>{card.label}</CardTitle>
             </CardHeader>

@@ -130,7 +130,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
         }
       />
 
-      <Card className="thermal-receipt mx-auto max-w-xl border-white/70 bg-white">
+      <Card className="thermal-receipt mx-auto max-w-xl border-border bg-white">
         <CardHeader>
           <CardTitle className="text-center text-2xl">
             {payload.labels?.receipt_title || t("title")}

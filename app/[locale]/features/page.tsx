@@ -34,7 +34,7 @@ export default async function FeaturesPage({ params }: FeaturesPageProps) {
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {content.pillars.map((pillar) => (
-              <Card key={pillar.title} className="border-white/70 bg-white/88">
+              <Card key={pillar.title}>
                 <CardHeader>
                   <CardTitle>{pillar.title}</CardTitle>
                   <CardDescription>{pillar.description}</CardDescription>
@@ -44,7 +44,7 @@ export default async function FeaturesPage({ params }: FeaturesPageProps) {
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {content.features.map((feature) => (
-              <div key={feature.title} className="rounded-[24px] border border-white/70 bg-white/80 p-6">
+              <div key={feature.title} className="rounded-lg border border-border bg-card p-6">
                 <h2 className="font-semibold">{feature.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">{feature.description}</p>
               </div>

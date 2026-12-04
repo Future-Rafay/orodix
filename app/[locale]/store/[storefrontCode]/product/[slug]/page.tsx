@@ -29,15 +29,15 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
           {t("back")}
         </Link>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardContent className="p-10">
-              <div className="rounded-[32px] bg-[linear-gradient(135deg,#e8f1e2_0%,#f8efda_100%)] p-20 text-center text-sm text-[#55675a]">
+              <div className="rounded-lg bg-[linear-gradient(135deg,#e8f1e2_0%,#f8efda_100%)] p-20 text-center text-sm text-[#55675a]">
                 {product.heroImagePath || product.title}
               </div>
             </CardContent>
           </Card>
           <div className="space-y-6">
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader>
                 <CardDescription>{product.categoryLabel || product.item.sku}</CardDescription>
                 <CardTitle className="text-4xl tracking-tight text-[#18321f]">{product.title}</CardTitle>
@@ -58,7 +58,7 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
                 </form>
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader>
                 <CardTitle>{t("details")}</CardTitle>
               </CardHeader>

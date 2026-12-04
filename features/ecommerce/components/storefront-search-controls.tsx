@@ -58,7 +58,7 @@ export function StorefrontSearchControls({
     <form
       ref={formRef}
       action={action}
-      className="mt-8 grid gap-3 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-sm md:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]"
+      className="mt-8 grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm md:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]"
       method="get"
       onSubmit={handleSubmit}
     >

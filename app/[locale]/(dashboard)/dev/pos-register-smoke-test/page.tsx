@@ -114,7 +114,7 @@ export default async function PosRegisterSmokeTestPage({
             }
           >
             <Card
-              className={`border-white/70 bg-white/88 transition hover:border-[var(--primary)] ${selectedTerminal?.id === terminal.id ? "ring-2 ring-[var(--primary)]" : ""}`}
+              className={`border-border bg-card transition hover:border-[var(--primary)] ${selectedTerminal?.id === terminal.id ? "ring-2 ring-[var(--primary)]" : ""}`}
             >
               <CardHeader>
                 <CardTitle>{terminal.name}</CardTitle>
@@ -132,7 +132,7 @@ export default async function PosRegisterSmokeTestPage({
         ))}
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Dry-run validation</CardTitle>
           <CardDescription>

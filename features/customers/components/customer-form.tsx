@@ -97,11 +97,11 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="rounded-[24px] border border-white/70 bg-white/88 px-5 py-4 text-sm text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
         {isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.profile.title")}</CardTitle>
           <CardDescription>{t("sections.profile.description")}</CardDescription>
@@ -140,7 +140,7 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.defaults.title")}</CardTitle>
           <CardDescription>{t("sections.defaults.description")}</CardDescription>
@@ -215,7 +215,7 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("billingAddress.title")}</CardTitle>
           <CardDescription>{t("billingAddress.description")}</CardDescription>
@@ -231,7 +231,7 @@ export function CustomerForm({ tenantId, customer, customerGroups, paymentTerms 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("shippingAddress.title")}</CardTitle>
           <CardDescription>{t("shippingAddress.description")}</CardDescription>

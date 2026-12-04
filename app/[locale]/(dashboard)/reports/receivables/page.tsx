@@ -44,15 +44,15 @@ export default async function ReceivablesReportsPage({ params, searchParams }: R
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.openInvoices")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{openCount}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.overdueInvoices")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{overdueCount}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.balance")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(openBalance, locale, "CHF")}</CardContent>
         </Card>

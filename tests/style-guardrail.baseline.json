@@ -1,16 +1,6 @@
 {
-  "app/[locale]/(auth)/layout.tsx": {
-    "arbitraryRadius": 1
-  },
   "app/[locale]/(dashboard)/catalog/items/page.tsx": {
-    "rawPalette": 12,
-    "arbitraryRadius": 1
-  },
-  "app/[locale]/(dashboard)/catalog/items/[id]/page.tsx": {
-    "arbitraryRadius": 1
-  },
-  "app/[locale]/(dashboard)/customers/[id]/page.tsx": {
-    "arbitraryRadius": 1
+    "rawPalette": 12
   },
   "app/[locale]/(dashboard)/dev/db-smoke-test/page.tsx": {
     "rawPalette": 1
@@ -21,30 +11,11 @@
   "app/[locale]/(dashboard)/dev/route-check/page.tsx": {
     "rawPalette": 1
   },
-  "app/[locale]/(dashboard)/settings/subscription/page.tsx": {
-    "arbitraryRadius": 1
-  },
   "app/[locale]/(dashboard)/storefronts/[id]/theme/page.tsx": {
     "hexColor": 2
   },
-  "app/[locale]/(dashboard)/subscription/usage/page.tsx": {
-    "arbitraryRadius": 1
-  },
-  "app/[locale]/features/page.tsx": {
-    "arbitraryRadius": 1
-  },
-  "app/[locale]/help/page.tsx": {
-    "arbitraryRadius": 2
-  },
-  "app/[locale]/help/[slug]/page.tsx": {
-    "arbitraryRadius": 1
-  },
-  "app/[locale]/not-found.tsx": {
-    "arbitraryRadius": 1
-  },
   "app/[locale]/page.tsx": {
-    "hexColor": 11,
-    "arbitraryRadius": 6
+    "hexColor": 11
   },
   "app/[locale]/store/[storefrontCode]/cart/page.tsx": {
     "hexColor": 2
@@ -53,25 +24,19 @@
     "hexColor": 2
   },
   "app/[locale]/store/[storefrontCode]/page.tsx": {
-    "hexColor": 21,
-    "arbitraryRadius": 1
+    "hexColor": 21
   },
   "app/[locale]/store/[storefrontCode]/product/[slug]/page.tsx": {
-    "hexColor": 7,
-    "arbitraryRadius": 1
+    "hexColor": 7
   },
   "features/catalog/components/category-form.tsx": {
     "rawPalette": 2
   },
   "features/catalog/components/item-form.tsx": {
-    "rawPalette": 2,
-    "arbitraryRadius": 1
+    "rawPalette": 2
   },
   "features/catalog/components/tax-profile-manager.tsx": {
     "rawPalette": 1
-  },
-  "features/customers/components/customer-form.tsx": {
-    "arbitraryRadius": 1
   },
   "features/customers/components/payment-term-manager.tsx": {
     "rawPalette": 1
@@ -82,9 +47,6 @@
   "features/email-marketing/components/rich-email-editor.tsx": {
     "hexColor": 1
   },
-  "features/invoices/components/invoice-editor.tsx": {
-    "arbitraryRadius": 1
-  },
   "features/pos/components/action-feedback.tsx": {
     "rawPalette": 18
   },
@@ -93,8 +55,7 @@
   },
   "features/pos/components/pos-register.tsx": {
     "hexColor": 19,
-    "rawPalette": 14,
-    "arbitraryRadius": 22
+    "rawPalette": 14
   },
   "features/pos/templates/template-selection.tsx": {
     "rawPalette": 1

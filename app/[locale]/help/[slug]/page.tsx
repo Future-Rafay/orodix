@@ -66,7 +66,7 @@ export default async function HelpArticlePage({ params }: HelpArticlePageProps) 
             <Link href={buildLocalePath(locale, "/help") as Route} className="text-sm font-medium text-[var(--primary)]">
               Help Center
             </Link>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader>
                 <CardTitle>Related</CardTitle>
               </CardHeader>
@@ -91,7 +91,7 @@ export default async function HelpArticlePage({ params }: HelpArticlePageProps) 
             </Card>
           </aside>
 
-          <div className="space-y-10 rounded-[30px] border border-white/70 bg-white/90 p-8 shadow-panel">
+          <div className="space-y-10 rounded-lg border border-border bg-card p-8 shadow-panel">
             <div className="space-y-4">
               <Badge variant="info">{labels[article.module]}</Badge>
               <h1 className="text-5xl font-semibold tracking-tight">{translation.title}</h1>

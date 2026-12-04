@@ -53,7 +53,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardContent className="space-y-5 p-6">
         <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <div className="space-y-2">

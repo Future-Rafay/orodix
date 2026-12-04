@@ -35,7 +35,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             {content.pricing.plans.map((plan) => (
-              <Card key={plan.name} className="border-white/70 bg-white/88">
+              <Card key={plan.name}>
                 <CardHeader>
                   <CardTitle>{plan.name}</CardTitle>
                   <p className="text-4xl font-semibold">{plan.price}</p>

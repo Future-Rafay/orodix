@@ -46,15 +46,15 @@ export default async function StockReportsPage({ params, searchParams }: StockRe
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.positions")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.quantity")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{totalQuantity}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.lowStock")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{lowStockCount}</CardContent>
         </Card>

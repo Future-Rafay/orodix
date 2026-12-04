@@ -16,7 +16,7 @@ export default async function NotFoundPage({ params }: NotFoundPageProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-lg rounded-[28px] border bg-white/92 p-8 text-center shadow-panel">
+      <div className="w-full max-w-lg rounded-lg border bg-card p-8 text-center shadow-panel">
         <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-[var(--muted)] text-xl font-semibold">
           404
         </div>

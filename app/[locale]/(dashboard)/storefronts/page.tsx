@@ -34,7 +34,7 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
       />
 
       <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("existingTitle")}</CardTitle>
             <CardDescription>{t("existingDescription")}</CardDescription>
@@ -72,7 +72,7 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("createTitle")}</CardTitle>
             <CardDescription>{t("createDescription")}</CardDescription>

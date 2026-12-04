@@ -21,7 +21,7 @@ export default async function AuthLayout({
 
   return (
     <div className="flex min-h-screen items-center justify-center px-6 py-10">
-      <div className="w-full max-w-5xl rounded-[28px] border border-white/70 bg-white/85 p-4 shadow-panel surface-blur md:grid md:grid-cols-[1.2fr_0.8fr] md:p-6">
+      <div className="w-full max-w-5xl rounded-lg border border-border bg-card p-4 shadow-panel surface-blur md:grid md:grid-cols-[1.2fr_0.8fr] md:p-6">
         <div className="hidden rounded-lg bg-foreground p-10 text-background md:flex md:flex-col md:justify-between">
           <div className="space-y-4">
             <h1 className="max-w-md text-4xl font-semibold tracking-tight">

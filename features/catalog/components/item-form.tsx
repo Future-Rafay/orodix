@@ -159,11 +159,11 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="rounded-[24px] border border-white/70 bg-white/88 px-5 py-4 text-sm text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
         {isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.basic.title")}</CardTitle>
           <CardDescription>{t("sections.basic.description")}</CardDescription>
@@ -233,7 +233,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.translations.title")}</CardTitle>
           <CardDescription>{t("sections.translations.description")}</CardDescription>
@@ -263,7 +263,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.pricing.title")}</CardTitle>
           <CardDescription>{t("sections.pricing.description")}</CardDescription>
@@ -294,7 +294,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.inventory.title")}</CardTitle>
           <CardDescription>{t("sections.inventory.description")}</CardDescription>
@@ -326,7 +326,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.behavior.title")}</CardTitle>
           <CardDescription>{t("sections.behavior.description")}</CardDescription>
@@ -420,7 +420,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("sections.media.title")}</CardTitle>
           <CardDescription>{t("sections.media.description")}</CardDescription>
@@ -439,7 +439,7 @@ export function ItemForm({ tenantId, currentUserId, currentUserEmail, item, cate
         <div className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
           <div className="font-medium">{actionResult.code === "validation" ? common("messages.validation") : actionResult.error}</div>
           {process.env.NODE_ENV === "development" ? (
-            <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-white/70 p-3 text-xs text-slate-800">
+            <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-card p-3 text-xs text-slate-800">
               {JSON.stringify(actionResult, null, 2)}
             </pre>
           ) : null}

@@ -40,7 +40,7 @@ export function ReminderSettingsForm({ tenantId, settings }: { tenantId: string;
   }
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader><CardTitle>{t("title")}</CardTitle></CardHeader>
       <CardContent>
         <form className="grid gap-4 md:grid-cols-2" onSubmit={form.handleSubmit(onSubmit)} noValidate>
@@ -78,7 +78,7 @@ export function ReminderSendForm({ tenantId, invoiceId }: { tenantId: string; in
   }
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader><CardTitle>{t("title")}</CardTitle></CardHeader>
       <CardContent>
         <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)} noValidate>

@@ -24,15 +24,15 @@ export default async function StorefrontOrderDetailPage({ params }: StorefrontOr
     <div className="space-y-6">
       <PageHeader title={order.documentNumber ?? order.invoiceId.slice(0, 8)} description={t("description")} />
       <div className="grid gap-6 md:grid-cols-3">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.customer")}</CardTitle></CardHeader>
           <CardContent>{order.customer?.display_name ?? order.metadata?.customer_email ?? "-"}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.financial")}</CardTitle></CardHeader>
           <CardContent>{order.status}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.fulfillment")}</CardTitle></CardHeader>
           <CardContent>{order.metadata?.fulfillment_status ?? "unfulfilled"}</CardContent>
         </Card>

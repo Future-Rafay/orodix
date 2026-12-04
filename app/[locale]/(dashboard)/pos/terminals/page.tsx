@@ -45,7 +45,7 @@ export default async function PosTerminalsPage({ params }: PosTerminalsPageProps
         }
       />
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardContent className="p-0">
           {terminals.length === 0 ? (
             <div className="space-y-4 p-6">

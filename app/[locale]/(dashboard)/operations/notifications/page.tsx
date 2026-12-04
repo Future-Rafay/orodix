@@ -31,7 +31,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("templateTitle")}</CardTitle>
             <CardDescription>{t("templateDescription")}</CardDescription>
@@ -59,7 +59,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("eventTitle")}</CardTitle>
             <CardDescription>{t("eventDescription")}</CardDescription>
@@ -76,7 +76,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
         </Card>
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("templatesTitle")}</CardTitle>
         </CardHeader>
@@ -110,7 +110,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("logTitle")}</CardTitle>
         </CardHeader>

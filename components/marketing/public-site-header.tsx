@@ -17,7 +17,7 @@ type PublicSiteHeaderProps = {
 
 export function PublicSiteHeader({ locale, nav, isAuthenticated }: PublicSiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-white/70 bg-white/86 px-4 py-4 surface-blur">
+    <header className="sticky top-0 z-30 border-b border-border bg-card px-4 py-4 surface-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         <Link href={buildLocalePath(locale, "/") as Route} aria-label="Orodix">
           <Logo />

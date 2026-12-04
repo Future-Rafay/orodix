@@ -163,10 +163,10 @@ export function TemplateSelection({
                   setSelectedKey(templateKey);
                   setSummary(null);
                 }}
-                className={`rounded-lg border bg-white/88 p-4 text-left transition-shadow hover:shadow-panel ${
+                className={`rounded-lg border bg-card p-4 text-left transition-shadow hover:shadow-panel ${
                     isSelected
                     ? "border-[var(--primary)]"
-                    : "border-white/70"
+                    : "border-border"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -189,7 +189,7 @@ export function TemplateSelection({
         </div>
 
         {selectedTemplate ? (
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Eye className="size-5" />
@@ -270,7 +270,7 @@ export function TemplateSelection({
       </div>
 
       <div className="space-y-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>Apply Options</CardTitle>
             <CardDescription>
@@ -328,7 +328,7 @@ export function TemplateSelection({
         </Card>
 
         {summary ? (
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>
                 {summary.status === "success"

@@ -42,15 +42,15 @@ export default async function TaxReportsPage({ params, searchParams }: TaxReport
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.taxProfiles")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.taxableBase")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(taxableBase, locale, "CHF")}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.taxAmount")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(taxAmount, locale, "CHF")}</CardContent>
         </Card>

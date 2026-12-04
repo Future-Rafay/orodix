@@ -58,7 +58,7 @@ export function OpenSessionForm({
   const isDev = process.env.NODE_ENV === "development";
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader>
         <CardTitle>{t("openTitle")}</CardTitle>
         <CardDescription>

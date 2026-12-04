@@ -48,7 +48,7 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
       <section className="px-4 py-16">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[280px_1fr]">
           <aside className="space-y-4">
-            <div className="rounded-[24px] border border-white/70 bg-white/88 p-4">
+            <div className="rounded-lg border border-border bg-card p-4">
               <h2 className="font-semibold">{content.nav.help}</h2>
               <div className="mt-4 space-y-1">
                 {helpModules.map((moduleKey) => (
@@ -65,7 +65,7 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
           </aside>
 
           <div className="space-y-8">
-            <div className="rounded-[30px] border border-white/70 bg-white/88 p-8 shadow-panel">
+            <div className="rounded-lg border border-border bg-card p-8 shadow-panel">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">Help Center</p>
               <h1 className="mt-3 text-5xl font-semibold tracking-tight">Operational documentation</h1>
               <p className="mt-4 max-w-3xl text-[var(--muted-foreground)]">
@@ -86,7 +86,7 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
 
                 return (
                   <Link key={article.slug} href={buildLocalePath(locale, `/help/${article.slug}`) as Route}>
-                    <Card className="h-full border-white/70 bg-white/88 transition-transform hover:-translate-y-0.5">
+                    <Card className="h-full border-border bg-card transition-transform hover:-translate-y-0.5">
                       <CardHeader>
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
                           {labels[article.module]}

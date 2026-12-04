@@ -44,7 +44,7 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
         ) : null}
 
         {!cart || cart.lines.length === 0 ? (
-          <Card className="mt-8 border-white/70 bg-white/88">
+          <Card className="mt-8">
             <CardHeader>
               <CardTitle>{t("emptyTitle")}</CardTitle>
               <CardDescription>{t("emptyDescription")}</CardDescription>
@@ -52,7 +52,7 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
           </Card>
         ) : (
           <div className="mt-8 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader>
                 <CardTitle>{t("linesTitle")}</CardTitle>
               </CardHeader>
@@ -75,7 +75,7 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
                 </form>
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader>
                 <CardTitle>{t("summaryTitle")}</CardTitle>
               </CardHeader>

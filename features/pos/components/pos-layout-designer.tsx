@@ -879,7 +879,7 @@ export function PosLayoutDesigner({
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-[280px_1fr_320px]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>Structure</CardTitle>
             <CardDescription>Tabs, screens, and tile groups.</CardDescription>
@@ -952,7 +952,7 @@ export function PosLayoutDesigner({
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>
               {activeScreen ? getLabel(activeScreen.label, locale) : "Canvas"}
@@ -1117,7 +1117,7 @@ export function PosLayoutDesigner({
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>Properties</CardTitle>
             <CardDescription>

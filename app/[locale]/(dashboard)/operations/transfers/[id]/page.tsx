@@ -30,10 +30,10 @@ export default async function TransferDetailPage({ params }: TransferDetailPageP
     <div className="space-y-6">
       <PageHeader title={t("detailTitle")} description={t("detailDescription", { id: transfer.id })} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader><CardContent>{transfer.status}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.from")}</CardTitle></CardHeader><CardContent>{transfer.from_branch_id}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.to")}</CardTitle></CardHeader><CardContent>{transfer.to_branch_id}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("notes")}</CardTitle></CardHeader><CardContent>{transfer.notes || "-"}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader><CardContent>{transfer.status}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.from")}</CardTitle></CardHeader><CardContent>{transfer.from_branch_id}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.to")}</CardTitle></CardHeader><CardContent>{transfer.to_branch_id}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("notes")}</CardTitle></CardHeader><CardContent>{transfer.notes || "-"}</CardContent></Card>
       </div>
 
       <TableWrapper>
@@ -60,7 +60,7 @@ export default async function TransferDetailPage({ params }: TransferDetailPageP
       </TableWrapper>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("sendTitle")}</CardTitle></CardHeader>
           <CardContent>
             <form action={sendTransferAction} className="flex gap-3">
@@ -72,7 +72,7 @@ export default async function TransferDetailPage({ params }: TransferDetailPageP
             </form>
           </CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("receiveTitle")}</CardTitle></CardHeader>
           <CardContent>
             <form action={receiveTransferAction} className="flex gap-3">

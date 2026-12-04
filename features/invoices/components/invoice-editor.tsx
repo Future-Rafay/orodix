@@ -302,7 +302,7 @@ export function InvoiceEditor({
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-white/70 bg-white/88 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-5 py-4">
         <div className="space-y-1">
           <div className="text-sm text-[var(--muted-foreground)]">{form.formState.isDirty ? t("dirtyState.dirty") : t("dirtyState.pristine")}</div>
           {selectedPaymentTerm ? (
@@ -322,7 +322,7 @@ export function InvoiceEditor({
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.65fr)_360px]">
         <div className="space-y-6">
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("sections.header.title")}</CardTitle>
               <CardDescription>{t("sections.header.description")}</CardDescription>
@@ -419,7 +419,7 @@ export function InvoiceEditor({
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <div>
                 <CardTitle>{t("linesTitle")}</CardTitle>
@@ -538,7 +538,7 @@ export function InvoiceEditor({
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("sections.notes.title")}</CardTitle>
               <CardDescription>{t("sections.notes.description")}</CardDescription>
@@ -559,7 +559,7 @@ export function InvoiceEditor({
         </div>
 
         <div className="space-y-6">
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("summaryTitle")}</CardTitle>
               <CardDescription>{t("provisionalTotals")}</CardDescription>
@@ -575,7 +575,7 @@ export function InvoiceEditor({
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("sidebar.paymentSummaryTitle")}</CardTitle>
             </CardHeader>
@@ -591,7 +591,7 @@ export function InvoiceEditor({
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("sidebar.metadataTitle")}</CardTitle>
             </CardHeader>
@@ -602,7 +602,7 @@ export function InvoiceEditor({
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("sidebar.localeTitle")}</CardTitle>
             </CardHeader>

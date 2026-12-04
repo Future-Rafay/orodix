@@ -40,7 +40,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Business Behaviors</CardTitle>
           <CardDescription>

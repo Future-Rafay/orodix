@@ -44,19 +44,19 @@ export default async function SalesReportsPage({ params, searchParams }: SalesRe
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-4 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.invoices")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{invoiceCount}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.grossTotal")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(grossTotal, locale, "CHF")}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.paidTotal")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(paidTotal, locale, "CHF")}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.outstanding")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{formatCurrency(outstandingTotal, locale, "CHF")}</CardContent>
         </Card>

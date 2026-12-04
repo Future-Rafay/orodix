@@ -82,7 +82,7 @@ export default async function PosPage({ params }: PosPageProps) {
         }
       />
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Start POS</CardTitle>
           <CardDescription>
@@ -113,7 +113,7 @@ export default async function PosPage({ params }: PosPageProps) {
           const Icon = card.icon;
           return (
             <Link key={card.href} href={buildLocalePath(locale, card.href) as Route} className="block">
-              <Card className="h-full border-white/70 bg-white/88 transition-shadow hover:shadow-panel">
+              <Card className="h-full border-border bg-card transition-shadow hover:shadow-panel">
                 <CardHeader>
                   <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-[var(--muted)]">
                     <Icon className="size-5" />

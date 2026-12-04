@@ -57,7 +57,7 @@ export default async function PosRegisterPage({
           }
         />
         {terminals.length === 0 ? (
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>Create a POS terminal before starting sales.</CardTitle>
               <CardDescription>
@@ -73,7 +73,7 @@ export default async function PosRegisterPage({
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {terminals.map((terminal) => (
-              <Card key={terminal.id} className="border-white/70 bg-white/88">
+              <Card key={terminal.id}>
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -158,7 +158,7 @@ export default async function PosRegisterPage({
             </Link>
           }
         />
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardContent className="space-y-4 p-6">
             <p className="text-sm text-[var(--muted-foreground)]">
               Activate the terminal from terminal management before opening the register.

@@ -31,7 +31,7 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
         </div>
 
         {order ? (
-          <Card className="mt-8 border-white/70 bg-white/88">
+          <Card className="mt-8">
             <CardHeader>
               <CardTitle>{t("successTitle")}</CardTitle>
               <CardDescription>{t("successDescription", { order })}</CardDescription>
@@ -40,7 +40,7 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
         ) : null}
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("customerTitle")}</CardTitle>
               <CardDescription>{t("customerDescription")}</CardDescription>
@@ -72,7 +72,7 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
             </CardContent>
           </Card>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("summaryTitle")}</CardTitle>
               <CardDescription>{t("summaryDescription")}</CardDescription>

@@ -43,7 +43,7 @@ export default async function PosSettingsPage({ params }: PosSettingsPageProps) 
 
       <div className="grid gap-5 xl:grid-cols-2">
         {terminalConfigs.map(({ terminal, devices }) => (
-          <Card key={terminal.id} className="border-white/70 bg-white/88">
+          <Card key={terminal.id}>
             <CardHeader>
               <CardTitle>{terminal.name}</CardTitle>
               <CardDescription>{terminal.code}</CardDescription>
@@ -72,7 +72,7 @@ export default async function PosSettingsPage({ params }: PosSettingsPageProps) 
         ))}
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("receiptConfig")}</CardTitle>
           <CardDescription>{t("receiptDescription")}</CardDescription>

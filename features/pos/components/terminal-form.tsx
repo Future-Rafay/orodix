@@ -54,7 +54,7 @@ export function TerminalForm({
   return (
     <form action={action} className="space-y-6">
       {terminal ? <input type="hidden" name="terminalId" value={terminal.id} /> : null}
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Terminal details</CardTitle>
           <CardDescription>Assign the selling branch, inventory source, and register layout.</CardDescription>
@@ -117,7 +117,7 @@ export function TerminalForm({
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Device config</CardTitle>
           <CardDescription>

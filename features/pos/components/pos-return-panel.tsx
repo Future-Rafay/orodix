@@ -127,7 +127,7 @@ export function PosReturnPanel({
 
   return (
     <div className="grid gap-5 xl:grid-cols-[1fr_360px]">
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>Return mode</CardTitle>
         </CardHeader>
@@ -218,7 +218,7 @@ export function PosReturnPanel({
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/92">
+      <Card>
         <CardHeader>
           <CardTitle>Refund</CardTitle>
         </CardHeader>

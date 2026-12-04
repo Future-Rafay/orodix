@@ -29,7 +29,7 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("createTitle")}</CardTitle>
             <CardDescription>{t("createDescription")}</CardDescription>
@@ -61,7 +61,7 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("couponTitle")}</CardTitle>
             <CardDescription>{t("couponDescription")}</CardDescription>
@@ -111,7 +111,7 @@ export default async function PromotionsPage({ params }: PromotionsPageProps) {
         </TableWrapper>
       )}
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader><CardTitle>{t("couponListTitle")}</CardTitle></CardHeader>
         <CardContent>
           {coupons.length === 0 ? (

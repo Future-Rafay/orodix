@@ -60,19 +60,19 @@ export default async function StockOverviewPage({ params, searchParams }: StockO
       />
 
       <div className="grid gap-4 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.rows")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.quantity")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{totalQuantity}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.lowStock")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{lowStockCount}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.locations")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{locationCount}</CardContent>
         </Card>

@@ -45,31 +45,31 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
         action={<StatusBadge status={tone} label={t(`statuses.${snapshot.subscription?.status ?? "active"}`)} />}
       />
 
-      <div className="rounded-[24px] border border-white/70 bg-white/88 px-5 py-4 text-sm text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
         {t(`notice.${noticeKey}`, { issued, quota })}
       </div>
 
       <div className="grid gap-4 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.issuedInvoices")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{issued}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.invoiceLimit")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{quota}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.users")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{snapshot.userCount}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.items")}</CardTitle></CardHeader>
           <CardContent className="text-2xl font-semibold">{snapshot.itemCount}</CardContent>
         </Card>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.currentPlan")}</CardTitle></CardHeader>
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("cards.usageSummary")}</CardTitle></CardHeader>
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
@@ -98,7 +98,7 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
         </Card>
       </div>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader><CardTitle>{t("branchBreakdown.title")}</CardTitle></CardHeader>
         <CardContent>
           <TableWrapper className="border-0 bg-transparent shadow-none">

@@ -62,7 +62,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
           </Link>
         }
       />
-      <nav className="flex flex-wrap gap-2 rounded-[24px] border border-white/70 bg-white/88 p-3">
+      <nav className="flex flex-wrap gap-2 rounded-lg border border-border bg-card p-3">
         {sections.map((section) => (
           <a
             key={section.id}
@@ -74,7 +74,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
         ))}
       </nav>
       <div className="grid gap-6">
-        <Card id="general" className="border-white/70 bg-white/88">
+        <Card id="general">
           <CardHeader>
             <CardTitle>{t("tabs.general")}</CardTitle>
             <CardDescription>{t("generalDescription")}</CardDescription>
@@ -91,7 +91,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.updatedAt")}</div><div className="font-medium">{formatDate(item.updated_at, locale)}</div></div>
           </CardContent>
         </Card>
-        <Card id="pricing" className="border-white/70 bg-white/88">
+        <Card id="pricing">
           <CardHeader>
             <CardTitle>{t("tabs.pricing")}</CardTitle>
             <CardDescription>{t("pricingDescription")}</CardDescription>
@@ -102,7 +102,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.taxProfile")}</div><div className="font-medium">{taxProfile ? `${taxProfile.name} (${taxProfile.rate_percent}%)` : "-"}</div></div>
           </CardContent>
         </Card>
-        <Card id="inventory" className="border-white/70 bg-white/88">
+        <Card id="inventory">
           <CardHeader>
             <CardTitle>{t("tabs.inventory")}</CardTitle>
             <CardDescription>{t("inventoryDescription")}</CardDescription>
@@ -113,7 +113,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.reorderLevel")}</div><div className="font-medium">{item.reorder_level ?? "-"}</div></div>
           </CardContent>
         </Card>
-        <Card id="media" className="border-white/70 bg-white/88">
+        <Card id="media">
           <CardHeader>
             <CardTitle>{t("tabs.media")}</CardTitle>
             <CardDescription>{t("mediaDescription")}</CardDescription>
@@ -130,7 +130,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             )}
           </CardContent>
         </Card>
-        <Card id="translations" className="border-white/70 bg-white/88">
+        <Card id="translations">
           <CardHeader>
             <CardTitle>{t("tabs.translations")}</CardTitle>
             <CardDescription>{t("translationsDescription")}</CardDescription>

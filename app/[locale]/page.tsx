@@ -61,15 +61,15 @@ export default async function LandingPage({ params }: LandingPageProps) {
             </div>
             <div className="flex flex-wrap gap-3">
               {content.hero.proof.map((item) => (
-                <span key={item} className="rounded-full border border-white/80 bg-white/78 px-4 py-2 text-sm font-medium shadow-sm">
+                <span key={item} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-sm">
                   {item}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="rounded-[36px] border border-white/80 bg-[#10263f] p-4 text-white shadow-panel">
-            <div className="rounded-[28px] bg-white/10 p-4">
+          <div className="rounded-lg border border-border bg-[#10263f] p-4 text-white shadow-panel">
+            <div className="rounded-lg bg-white/10 p-4">
               <div className="grid gap-3">
                 {["Invoice issued", "POS sale completed", "Online order reserved", "Transfer in transit"].map((item, index) => (
                   <div key={item} className="flex items-center justify-between rounded-2xl bg-white px-4 py-4 text-[#10263f]">
@@ -93,7 +93,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
       <section className="px-4 py-16">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
           {content.pillars.map((pillar) => (
-            <Card key={pillar.title} className="border-white/70 bg-white/88">
+            <Card key={pillar.title}>
               <CardHeader>
                 <CardTitle>{pillar.title}</CardTitle>
                 <CardDescription>{pillar.description}</CardDescription>
@@ -119,7 +119,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
           </div>
           <div className="grid gap-3 md:grid-cols-5">
             {content.workflow.steps.map((step, index) => (
-              <div key={step} className="rounded-[24px] border border-white/70 bg-white/88 p-5 shadow-sm">
+              <div key={step} className="rounded-lg border border-border bg-card p-5 shadow-sm">
                 <div className="mb-6 flex size-9 items-center justify-center rounded-full bg-[#10263f] text-sm font-semibold text-white">
                   {index + 1}
                 </div>
@@ -133,7 +133,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
       <section className="px-4 py-16">
         <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2 lg:grid-cols-3">
           {content.features.map((feature) => (
-            <div key={feature.title} className="rounded-[24px] border border-white/70 bg-white/80 p-6">
+            <div key={feature.title} className="rounded-lg border border-border bg-card p-6">
               <h3 className="font-semibold">{feature.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">{feature.description}</p>
             </div>
@@ -143,7 +143,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
 
       <section className="px-4 py-16">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="rounded-[30px] bg-[#10263f] p-8 text-white">
+          <div className="rounded-lg bg-[#10263f] p-8 text-white">
             <h2 className="text-3xl font-semibold">{content.trust.title}</h2>
             <div className="mt-8 space-y-4">
               {content.trust.points.map((point) => (
@@ -153,7 +153,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {content.useCases.map((useCase) => (
-              <Card key={useCase.title} className="border-white/70 bg-white/88">
+              <Card key={useCase.title}>
                 <CardHeader>
                   <CardTitle>{useCase.title}</CardTitle>
                   <CardDescription>{useCase.description}</CardDescription>
@@ -165,7 +165,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
       </section>
 
       <section className="px-4 py-16">
-        <div className="mx-auto max-w-5xl rounded-[36px] border border-white/70 bg-white/88 p-8 text-center shadow-panel">
+        <div className="mx-auto max-w-5xl rounded-lg border border-border bg-card p-8 text-center shadow-panel">
           <h2 className="text-4xl font-semibold tracking-tight">{content.cta.title}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-[var(--muted-foreground)]">{content.cta.description}</p>
           <Link href={primaryHref as Route} className={buttonVariants({ size: "lg", className: "mt-8" })}>

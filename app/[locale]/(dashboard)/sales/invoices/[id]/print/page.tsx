@@ -54,7 +54,7 @@ export default async function InvoicePrintPage({ params }: InvoicePrintPageProps
       <div className="no-print flex justify-end">
         <PrintButton label={model.labels.print} />
       </div>
-      <Card className="rounded-none border-white/70 bg-white">
+      <Card className="rounded-none border-border bg-white">
         <CardHeader>
           <CardTitle className="text-3xl">
             {model.labels.document_title} {model.documentNumberLabel}

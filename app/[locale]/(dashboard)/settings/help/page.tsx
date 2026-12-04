@@ -36,7 +36,7 @@ export default async function HelpEditorPage({ params }: HelpEditorPageProps) {
       />
 
       <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>Article inventory</CardTitle>
             <CardDescription>Seeded examples by module and locale.</CardDescription>
@@ -58,7 +58,7 @@ export default async function HelpEditorPage({ params }: HelpEditorPageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>Editor scaffold</CardTitle>
             <CardDescription>This non-mutating form documents the intended admin editor fields for the v9 content model.</CardDescription>

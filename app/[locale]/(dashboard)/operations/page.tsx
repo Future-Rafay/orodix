@@ -33,7 +33,7 @@ export default async function OperationsOverviewPage({ params }: OperationsOverv
       <PageHeader title={t("title")} description={t("description")} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((moduleKey) => (
-          <Card key={moduleKey} className="border-white/70 bg-white/88">
+          <Card key={moduleKey}>
             <CardHeader>
               <CardTitle>{t(`cards.${moduleKey}.title`)}</CardTitle>
               <CardDescription>{t(`cards.${moduleKey}.description`)}</CardDescription>

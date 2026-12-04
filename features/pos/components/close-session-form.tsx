@@ -49,7 +49,7 @@ export function CloseSessionForm({
     : null;
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader>
         <CardTitle>{t("closeTitle")}</CardTitle>
         <CardDescription>{t("closeDescription")}</CardDescription>

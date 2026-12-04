@@ -72,7 +72,7 @@ export function CustomerGroupManager({ tenantId, groups }: CustomerGroupManagerP
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("tableTitle")}</CardTitle>
           <CardDescription>{t("tableDescription")}</CardDescription>
@@ -121,7 +121,7 @@ export function CustomerGroupManager({ tenantId, groups }: CustomerGroupManagerP
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{editing ? t("editor.editTitle") : t("editor.createTitle")}</CardTitle>
           <CardDescription>{editing ? t("editor.editDescription") : t("editor.createDescription")}</CardDescription>

@@ -44,28 +44,28 @@ export default async function StorefrontDetailPage({ params }: StorefrontDetailP
       />
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("cards.locales")}</CardTitle>
             <CardDescription>{t("cards.localesDescription")}</CardDescription>
           </CardHeader>
           <CardContent>{storefront.active_locales.join(", ").toUpperCase()}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("cards.currency")}</CardTitle>
             <CardDescription>{t("cards.currencyDescription")}</CardDescription>
           </CardHeader>
           <CardContent>{storefront.currency_code}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("cards.stockPolicy")}</CardTitle>
             <CardDescription>{t("cards.stockPolicyDescription")}</CardDescription>
           </CardHeader>
           <CardContent>{storefront.stock_display_policy}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("cards.checkoutMode")}</CardTitle>
             <CardDescription>{t("cards.checkoutModeDescription")}</CardDescription>

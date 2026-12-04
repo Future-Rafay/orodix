@@ -20,7 +20,7 @@ export default async function UnsubscribePage({ params, searchParams }: Unsubscr
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[var(--background)] p-4">
-      <Card className="w-full max-w-md border-white/70 bg-white">
+      <Card className="w-full max-w-md border-border bg-white">
         <CardHeader>
           <CardTitle>{t(`${state}Title`)}</CardTitle>
           <CardDescription>{t(`${state}Description`)}</CardDescription>

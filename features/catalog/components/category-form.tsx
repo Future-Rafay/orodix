@@ -65,7 +65,7 @@ export function CategoryForm({ tenantId, currentUserId, currentUserEmail, catego
   const availableParents = categories.filter((entry) => entry.level === "category" && entry.id !== category?.id);
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardContent className="p-6">
         <form className="grid gap-5 md:grid-cols-2" onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <div className="space-y-2">
@@ -120,7 +120,7 @@ export function CategoryForm({ tenantId, currentUserId, currentUserEmail, catego
             <div className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)] md:col-span-2">
               <div className="font-medium">{actionResult.code === "validation" ? common("messages.validation") : actionResult.error}</div>
               {process.env.NODE_ENV === "development" ? (
-                <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-white/70 p-3 text-xs text-slate-800">
+                <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-red-200 bg-card p-3 text-xs text-slate-800">
                   {JSON.stringify(actionResult, null, 2)}
                 </pre>
               ) : null}

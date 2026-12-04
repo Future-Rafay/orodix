@@ -77,7 +77,7 @@ export function ActionErrorPanel({
               Code: {errorState.code}
             </div>
           ) : null}
-          <div className="rounded-xl border border-red-200 bg-white/80 p-3 text-xs text-red-900">
+          <div className="rounded-xl border border-red-200 bg-card p-3 text-xs text-red-900">
             <div className="mb-2 font-semibold">Technical details</div>
             <div className="grid gap-1">
               <div>Action: {actionName}</div>
@@ -106,7 +106,7 @@ export function ActionErrorPanel({
             </div>
           </div>
           {errorState.debug ? (
-            <div className="rounded-xl border border-red-200 bg-white/80 p-3 text-xs text-red-900">
+            <div className="rounded-xl border border-red-200 bg-card p-3 text-xs text-red-900">
               <div className="mb-2 font-semibold">Action debug</div>
               <pre className="overflow-x-auto whitespace-pre-wrap">
                 {JSON.stringify(errorState.debug, null, 2)}

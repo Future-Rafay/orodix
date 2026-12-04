@@ -118,7 +118,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
           </Link>
         }
       />
-      <nav className="flex flex-wrap gap-2 rounded-[24px] border border-white/70 bg-white/88 p-3">
+      <nav className="flex flex-wrap gap-2 rounded-lg border border-border bg-card p-3">
         {sections.map((section) => (
           <a
             key={section.id}
@@ -130,7 +130,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
         ))}
       </nav>
       <div className="grid gap-6">
-        <Card id="overview" className="border-white/70 bg-white/88">
+        <Card id="overview">
           <CardHeader>
             <CardTitle>{t("tabs.overview")}</CardTitle>
             <CardDescription>{t("overviewDescription")}</CardDescription>
@@ -149,7 +149,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.legalName")}</div><div className="font-medium">{customer.legal_name || "-"}</div></div>
           </CardContent>
         </Card>
-        <Card id="addresses" className="border-white/70 bg-white/88">
+        <Card id="addresses">
           <CardHeader>
             <CardTitle>{t("tabs.addresses")}</CardTitle>
             <CardDescription>{t("addressDescription")}</CardDescription>
@@ -159,7 +159,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             <div><div className="text-sm text-[var(--muted-foreground)]">{t("fields.shippingAddress")}</div><div className="font-medium">{renderAddress(customer.shipping_address as Record<string, string | undefined>)}</div></div>
           </CardContent>
         </Card>
-        <Card id="pricing-overrides" className="border-white/70 bg-white/88">
+        <Card id="pricing-overrides">
           <CardHeader>
             <CardTitle>{t("tabs.pricingOverrides")}</CardTitle>
             <CardDescription>{t("pricingOverridesDescription")}</CardDescription>
@@ -178,7 +178,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             </div>
           </CardContent>
         </Card>
-        <Card id="invoices" className="border-white/70 bg-white/88">
+        <Card id="invoices">
           <CardHeader>
             <CardTitle>{t("tabs.invoices")}</CardTitle>
             <CardDescription>{t("invoicesDescription")}</CardDescription>
@@ -203,7 +203,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             )}
           </CardContent>
         </Card>
-        <Card id="payments" className="border-white/70 bg-white/88">
+        <Card id="payments">
           <CardHeader>
             <CardTitle>{t("tabs.payments")}</CardTitle>
             <CardDescription>{t("paymentsDescription")}</CardDescription>
@@ -224,7 +224,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             )}
           </CardContent>
         </Card>
-        <Card id="settings" className="border-white/70 bg-white/88">
+        <Card id="settings">
           <CardHeader>
             <CardTitle>{t("tabs.settings")}</CardTitle>
             <CardDescription>{t("settingsDescription")}</CardDescription>

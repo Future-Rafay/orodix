@@ -57,7 +57,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
   return (
     <div className="min-h-screen bg-[linear-gradient(180deg,#f7faf4_0%,#f3efe3_45%,#ffffff_100%)] text-[var(--foreground)]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="rounded-[32px] border border-white/70 bg-white/85 p-6 shadow-panel">
+        <header className="rounded-lg border border-border bg-card p-6 shadow-panel">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-3">
               <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6b7b63]">{catalog.storefront.code}</div>
@@ -76,7 +76,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
             <Link
               key={node.id}
               href={node.type === "category" ? buildLocalePath(locale, `/store/${storefrontCode}/category/${node.targetRef}`) : buildLocalePath(locale, `/store/${storefrontCode}`)}
-              className="rounded-full border border-[#d9ddcf] bg-white/90 px-4 py-2 text-sm text-[#38463c] transition-colors hover:bg-[#eef3e6]"
+              className="rounded-full border border-[#d9ddcf] bg-card px-4 py-2 text-sm text-[#38463c] transition-colors hover:bg-[#eef3e6]"
             >
               {node.label}
             </Link>
@@ -114,14 +114,14 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
             <p className="font-medium text-[#18321f]">{t("currentSort", { sort: sortLabel })}</p>
           </div>
           {catalog.cards.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#c9d4c2] bg-white/80 p-8 text-center">
+            <div className="rounded-2xl border border-dashed border-[#c9d4c2] bg-card p-8 text-center">
               <h2 className="text-xl font-semibold text-[#18321f]">{t("emptyTitle")}</h2>
               <p className="mt-2 text-sm text-[#5a6d60]">{t("emptyDescription")}</p>
             </div>
           ) : null}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {catalog.cards.map((card) => (
-            <Card key={card.publicationId} className="overflow-hidden rounded-2xl border-white/70 bg-white/92">
+            <Card key={card.publicationId} className="overflow-hidden rounded-2xl">
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

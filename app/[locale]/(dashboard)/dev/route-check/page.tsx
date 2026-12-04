@@ -26,7 +26,7 @@ export default async function RouteCheckPage({ params }: RouteCheckPageProps) {
         <h1 className="text-2xl font-semibold">Route check</h1>
         <p className="text-sm text-[var(--muted-foreground)]">Development-only canonical route list based on current route constants.</p>
       </div>
-      <div className="overflow-hidden rounded-2xl border bg-white/88">
+      <div className="overflow-hidden rounded-2xl border bg-card">
         <table className="w-full text-left text-sm">
           <thead className="bg-[var(--muted)] text-xs uppercase text-[var(--muted-foreground)]">
             <tr>

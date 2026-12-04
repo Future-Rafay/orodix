@@ -29,7 +29,7 @@ export default async function ReservationPage({ params }: ReservationPageProps) 
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("createTitle")}</CardTitle>
           <CardDescription>{t("createDescription")}</CardDescription>

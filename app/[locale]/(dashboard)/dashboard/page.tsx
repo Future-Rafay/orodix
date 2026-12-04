@@ -57,7 +57,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
 
       <section className="grid gap-4 xl:grid-cols-4 md:grid-cols-2">
         {metrics.map((metric) => (
-          <Card key={metric.id} className="border-white/70 bg-white/88">
+          <Card key={metric.id}>
             <CardHeader className="pb-3">
               <CardDescription>{t(`metrics.${metric.id}.label`)}</CardDescription>
               <CardTitle className="text-3xl font-semibold tracking-tight">{metric.value}</CardTitle>
@@ -68,7 +68,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.25fr_0.75fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("pipeline.title")}</CardTitle>
             <CardDescription>{t("pipeline.description")}</CardDescription>
@@ -95,7 +95,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
             }
           />
         ) : (
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader>
               <CardTitle>{t("recentInvoices.title")}</CardTitle>
               <CardDescription>{t("recentInvoices.description")}</CardDescription>

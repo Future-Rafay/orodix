@@ -50,7 +50,7 @@ export function StockAdjustmentForm({
   );
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader>
         <CardTitle>{t("form.title")}</CardTitle>
         <CardDescription>{t("form.description")}</CardDescription>

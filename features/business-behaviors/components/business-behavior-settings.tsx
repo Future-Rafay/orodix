@@ -87,7 +87,7 @@ export function BusinessBehaviorSettings({
           const isEnabled = enabledByKey[module.key] ?? setting?.is_enabled ?? false;
 
           return (
-            <Card key={module.key} className="border-white/70 bg-white/88">
+            <Card key={module.key}>
               <CardHeader>
                 <div className="flex items-start justify-between gap-4">
                   <div>

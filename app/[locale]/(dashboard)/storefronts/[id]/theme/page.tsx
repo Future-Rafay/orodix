@@ -25,7 +25,7 @@ export default async function StorefrontThemePage({ params }: StorefrontThemePag
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description", { name: storefront.name })} />
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("formTitle")}</CardTitle>
           <CardDescription>{t("formDescription")}</CardDescription>

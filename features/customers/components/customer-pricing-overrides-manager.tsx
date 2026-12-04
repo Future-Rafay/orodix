@@ -84,7 +84,7 @@ export function CustomerPricingOverridesManager({
 
   return (
     <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("listTitle")}</CardTitle>
           <CardDescription>{t("listDescription")}</CardDescription>
@@ -136,7 +136,7 @@ export function CustomerPricingOverridesManager({
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{editing ? t("editor.editTitle") : t("editor.createTitle")}</CardTitle>
           <CardDescription>{editing ? t("editor.editDescription") : t("editor.createDescription")}</CardDescription>

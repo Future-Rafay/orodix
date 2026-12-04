@@ -15,7 +15,7 @@ type PublicSiteFooterProps = {
 
 export function PublicSiteFooter({ locale, footer, nav }: PublicSiteFooterProps) {
   return (
-    <footer className="border-t border-white/70 bg-white/70 px-4 py-10">
+    <footer className="border-t border-border bg-card px-4 py-10">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />

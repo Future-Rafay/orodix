@@ -89,7 +89,7 @@ export function CampaignEditor({ tenantId, campaignId, initialName = "", initial
   }
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader>
         <CardTitle>{t("editor.contentTitle")}</CardTitle>
         <CardDescription>{t("editor.mergeHint", { fields: "{{name}}, {{first_name}}, {{email}}" })}</CardDescription>

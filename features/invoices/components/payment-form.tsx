@@ -47,7 +47,7 @@ export function PaymentForm({ tenantId, invoiceId }: PaymentFormProps) {
   }
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader><CardTitle>{t("title")}</CardTitle></CardHeader>
       <CardContent>
         <form className="grid gap-4 md:grid-cols-2" onSubmit={form.handleSubmit(onSubmit)} noValidate>

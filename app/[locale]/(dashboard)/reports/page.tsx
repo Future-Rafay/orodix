@@ -35,7 +35,7 @@ export default async function ReportsPage({ params }: ReportsPageProps) {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {reportLinks.map(({ slug, key }) => (
           <Link key={slug} href={buildLocalePath(locale, `/reports/${slug}`) as Route}>
-            <Card className="h-full border-white/70 bg-white/88">
+            <Card className="h-full">
               <CardHeader>
                 <CardTitle>{content[key].title}</CardTitle>
                 <CardDescription>{content[key].description}</CardDescription>

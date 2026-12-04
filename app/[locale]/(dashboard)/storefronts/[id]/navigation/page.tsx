@@ -28,7 +28,7 @@ export default async function StorefrontNavigationPage({ params }: StorefrontNav
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description", { name: storefront.name })} />
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("existingTitle")}</CardTitle>
             <CardDescription>{t("existingDescription")}</CardDescription>
@@ -48,7 +48,7 @@ export default async function StorefrontNavigationPage({ params }: StorefrontNav
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("createTitle")}</CardTitle>
             <CardDescription>{t("createDescription")}</CardDescription>

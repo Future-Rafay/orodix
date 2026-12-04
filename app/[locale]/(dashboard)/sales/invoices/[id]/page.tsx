@@ -110,16 +110,16 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
       ) : (
         <>
           <div className="grid gap-4 xl:grid-cols-7">
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.subtotal")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.subtotal_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.discount")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.discount_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.tax")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.tax_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.fees")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.fee_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.total")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.total_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.paid")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.paid_amount), locale, invoice.currency_code)}</div></CardContent></Card>
-            <Card className="border-white/70 bg-white/88"><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.balance")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.subtotal")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.subtotal_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.discount")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.discount_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.tax")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.tax_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.fees")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.fee_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.total")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.total_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.paid")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.paid_amount), locale, invoice.currency_code)}</div></CardContent></Card>
+            <Card><CardContent className="p-5"><div className="text-sm text-[var(--muted-foreground)]">{t("summary.balance")}</div><div className="text-xl font-semibold">{formatCurrency(Number(invoice.balance_amount), locale, invoice.currency_code)}</div></CardContent></Card>
           </div>
 
-          <Card className="border-white/70 bg-white/88">
+          <Card>
             <CardHeader><CardTitle>{t("linesTitle")}</CardTitle></CardHeader>
             <CardContent>
               <TableWrapper className="border-0 bg-transparent">
@@ -159,7 +159,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
           </div>
 
           <div className="grid gap-6 xl:grid-cols-5">
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader><CardTitle>{t("paymentsTitle")}</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {payments.length === 0 ? <p className="text-sm text-[var(--muted-foreground)]">{t("emptyPayments")}</p> : payments.map((payment) => (
@@ -170,7 +170,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
                 ))}
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader><CardTitle>{t("remindersTitle")}</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {reminders.length === 0 ? <p className="text-sm text-[var(--muted-foreground)]">{t("emptyReminders")}</p> : reminders.map((reminder) => (
@@ -185,7 +185,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
                 ))}
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader><CardTitle>{t("historyTitle")}</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {history.map((entry) => (
@@ -196,7 +196,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
                 ))}
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader><CardTitle>{t("activityTitle")}</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {activity.length === 0 ? <p className="text-sm text-[var(--muted-foreground)]">{t("emptyActivity")}</p> : activity.map((entry) => (
@@ -210,7 +210,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
                 ))}
               </CardContent>
             </Card>
-            <Card className="border-white/70 bg-white/88">
+            <Card>
               <CardHeader><CardTitle>{t("deliveryTitle")}</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {deliveryLogs.length === 0 ? <p className="text-sm text-[var(--muted-foreground)]">{t("emptyDeliveries")}</p> : deliveryLogs.map((entry) => (

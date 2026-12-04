@@ -133,7 +133,7 @@ export default async function DbSmokeTestPage({ params }: DbSmokeTestPageProps) 
       </div>
       <div className="space-y-3">
         {steps.map((step) => (
-          <div key={step.step} className="rounded-2xl border bg-white/88 p-4">
+          <div key={step.step} className="rounded-2xl border bg-card p-4">
             <div className={step.ok ? "font-medium text-emerald-700" : "font-medium text-[var(--danger)]"}>
               {step.ok ? "OK" : "FAIL"}: {step.step}
             </div>

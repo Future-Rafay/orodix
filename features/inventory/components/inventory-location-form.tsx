@@ -31,7 +31,7 @@ export function InventoryLocationForm({ tenantId, branches, defaultBranchId }: I
   const [isDefault, setIsDefault] = useState(false);
 
   return (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader>
         <CardTitle>{t("form.title")}</CardTitle>
         <CardDescription>{t("form.description")}</CardDescription>

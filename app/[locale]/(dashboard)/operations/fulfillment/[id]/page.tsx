@@ -26,19 +26,19 @@ export default async function FulfillmentDetailPage({ params }: FulfillmentDetai
     <div className="space-y-6">
       <PageHeader title={t("detailTitle")} description={t("detailDescription", { id: fulfillment.id })} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("columns.document")}</CardTitle></CardHeader>
           <CardContent>{fulfillment.sales_document_id}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("columns.channel")}</CardTitle></CardHeader>
           <CardContent>{fulfillment.channel}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("columns.method")}</CardTitle></CardHeader>
           <CardContent>{fulfillment.fulfillment_method}</CardContent>
         </Card>
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader>
           <CardContent>{fulfillment.status}</CardContent>
         </Card>

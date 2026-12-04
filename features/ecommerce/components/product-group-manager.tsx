@@ -128,7 +128,7 @@ export function ProductGroupManager({
   return (
     <div className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("groups.tableTitle")}</CardTitle>
             <CardDescription>{t("groups.tableDescription")}</CardDescription>
@@ -182,7 +182,7 @@ export function ProductGroupManager({
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{groupEditing ? t("groups.editor.editTitle") : t("groups.editor.createTitle")}</CardTitle>
             <CardDescription>{groupEditing ? t("groups.editor.editDescription") : t("groups.editor.createDescription")}</CardDescription>
@@ -235,7 +235,7 @@ export function ProductGroupManager({
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("assignments.tableTitle")}</CardTitle>
             <CardDescription>{t("assignments.tableDescription")}</CardDescription>
@@ -297,7 +297,7 @@ export function ProductGroupManager({
           </CardContent>
         </Card>
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{assignmentEditing ? t("assignments.editor.editTitle") : t("assignments.editor.createTitle")}</CardTitle>
             <CardDescription>{assignmentEditing ? t("assignments.editor.editDescription") : t("assignments.editor.createDescription")}</CardDescription>

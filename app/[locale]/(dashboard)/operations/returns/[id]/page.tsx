@@ -30,10 +30,10 @@ export default async function ReturnDetailPage({ params }: ReturnDetailPageProps
     <div className="space-y-6">
       <PageHeader title={t("detailTitle")} description={t("detailDescription", { id: returnRow.id })} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.sourceDocument")}</CardTitle></CardHeader><CardContent>{returnRow.source_sales_document_id}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.channel")}</CardTitle></CardHeader><CardContent>{returnRow.source_channel}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.method")}</CardTitle></CardHeader><CardContent>{returnRow.return_method}</CardContent></Card>
-        <Card className="border-white/70 bg-white/88"><CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader><CardContent>{returnRow.status}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.sourceDocument")}</CardTitle></CardHeader><CardContent>{returnRow.source_sales_document_id}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.channel")}</CardTitle></CardHeader><CardContent>{returnRow.source_channel}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.method")}</CardTitle></CardHeader><CardContent>{returnRow.return_method}</CardContent></Card>
+        <Card><CardHeader><CardTitle>{t("columns.status")}</CardTitle></CardHeader><CardContent>{returnRow.status}</CardContent></Card>
       </div>
 
       <TableWrapper>
@@ -59,7 +59,7 @@ export default async function ReturnDetailPage({ params }: ReturnDetailPageProps
         </Table>
       </TableWrapper>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader><CardTitle>{t("completeTitle")}</CardTitle></CardHeader>
         <CardContent>
           <form action={completeReturnAction} className="grid gap-4 md:grid-cols-4">

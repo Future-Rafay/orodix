@@ -52,7 +52,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
       })
     : null;
   const previewCard = (
-    <Card className="border-white/70 bg-white/88">
+    <Card>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <CardTitle>{t("detail.preview")}</CardTitle>
@@ -97,7 +97,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
 
         {previewCard}
 
-        <Card className="border-white/70 bg-white/88">
+        <Card>
           <CardHeader>
             <CardTitle>{t("audience.title")}</CardTitle>
             <CardDescription>{t("audience.consentNote", { consented: audience.consentedTotal, active: audience.activeTotal })}</CardDescription>
@@ -136,7 +136,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
         </Card>
 
         {canManage ? (
-          <Card className="border-[var(--danger-soft)] bg-white/88">
+          <Card className="border-[var(--danger-soft)] bg-card">
             <CardHeader>
               <CardTitle>{t("danger.title")}</CardTitle>
               <CardDescription>{t("danger.description")}</CardDescription>
@@ -158,7 +158,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
       {header}
       <section className="grid gap-4 md:grid-cols-4">
         {countKeys.map((key) => (
-          <Card key={key} className="border-white/70 bg-white/88">
+          <Card key={key}>
             <CardHeader className="pb-3">
               <CardDescription>{t(`results.${key}`)}</CardDescription>
               <CardTitle className="text-3xl font-semibold tracking-tight">{formatNumber(counts[key], locale)}</CardTitle>
@@ -167,7 +167,7 @@ export default async function CampaignPage({ params, searchParams }: CampaignPag
         ))}
       </section>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("results.title")}</CardTitle>
           <CardDescription>

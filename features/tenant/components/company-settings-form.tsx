@@ -81,7 +81,7 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
 
   return (
     <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("identity.title")}</CardTitle>
           <CardDescription>{t("identity.description")}</CardDescription>
@@ -123,7 +123,7 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("address.title")}</CardTitle>
           <CardDescription>{t("address.description")}</CardDescription>
@@ -156,7 +156,7 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("localization.title")}</CardTitle>
           <CardDescription>{t("localization.description")}</CardDescription>
@@ -183,7 +183,7 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("invoiceDefaults.title")}</CardTitle>
           <CardDescription>{t("invoiceDefaults.description")}</CardDescription>
@@ -217,7 +217,7 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
         </CardContent>
       </Card>
 
-      <Card className="border-white/70 bg-white/88">
+      <Card>
         <CardHeader>
           <CardTitle>{t("branding.title")}</CardTitle>
           <CardDescription>{t("branding.description")}</CardDescription>
