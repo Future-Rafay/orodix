@@ -9,7 +9,7 @@ export function Table({ className, ...props }: TableHTMLAttributes<HTMLTableElem
 export function TableWrapper({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("overflow-x-auto rounded-lg border border-border bg-card shadow-xs", className)}
+      className={cn("relative overflow-x-auto rounded-lg border border-border bg-card shadow-xs", className)}
       {...props}
     />
   );

@@ -162,6 +162,15 @@ textarea {
   background: var(--accent);
 }
 
+/* Chevron for the native Select (components/ui/select.tsx), drawn with the muted token. */
+.select-chevron {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
 .numeric-cell {
   text-align: right;
   font-variant-numeric: tabular-nums;
