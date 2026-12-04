@@ -38,6 +38,17 @@
     "confirm": "Confirm",
     "actions": "Actions",
     "moreActions": "More actions",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "showing": "{from}–{to} of {total}",
+    "filters": "Filters",
+    "errorTitle": "This page could not be loaded",
+    "errorDescription": "Something went wrong while loading the data. Try again; if it keeps failing, contact support with the time it happened.",
+    "retry": "Try again",
+    "goToDashboard": "Go to dashboard",
+    "unsavedChanges": "Unsaved changes"
   }
 }

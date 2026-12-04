@@ -38,6 +38,17 @@
     "confirm": "Bestätigen",
     "actions": "Aktionen",
     "moreActions": "Weitere Aktionen",
-    "loading": "Wird geladen…"
+    "loading": "Wird geladen…",
+    "back": "Zurück",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {pages}",
+    "showing": "{from}–{to} von {total}",
+    "filters": "Filter",
+    "errorTitle": "Diese Seite konnte nicht geladen werden",
+    "errorDescription": "Beim Laden der Daten ist ein Fehler aufgetreten. Versuchen Sie es erneut; wenn es weiterhin fehlschlägt, melden Sie sich mit dem Zeitpunkt beim Support.",
+    "retry": "Erneut versuchen",
+    "goToDashboard": "Zum Dashboard",
+    "unsavedChanges": "Ungespeicherte Änderungen"
   }
 }

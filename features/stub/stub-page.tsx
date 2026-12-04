@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
-import { ListPageShell } from "@/components/layout/list-page-shell";
+import { PageShell } from "@/components/layout/page-shell";
 import { StatusBadge, type StatusTone } from "@/components/layout/status-badge";
 import { Button } from "@/components/ui/button";
 
@@ -29,11 +29,11 @@ export async function StubPage({
   const statusLabel = t(`Status.${status}`);
 
   return (
-    <ListPageShell
+    <PageShell
       title={t(titleKey)}
       description={t(descriptionKey)}
-      headerAction={<StatusBadge status={status} label={statusLabel} />}
-      toolbar={
+      meta={<StatusBadge status={status} label={statusLabel} />}
+      filtersSlot={
         <DataTableToolbar
           placeholder={t(searchPlaceholderKey)}
           actions={<Button>{t(actionLabelKey)}</Button>}
@@ -45,6 +45,6 @@ export async function StubPage({
         description={t(emptyDescriptionKey)}
         action={<Button variant="secondary">{t(actionLabelKey)}</Button>}
       />
-    </ListPageShell>
+    </PageShell>
   );
 }

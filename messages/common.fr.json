@@ -38,6 +38,17 @@
     "confirm": "Confirmer",
     "actions": "Actions",
     "moreActions": "Plus d’actions",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "back": "Retour",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pages}",
+    "showing": "{from}–{to} sur {total}",
+    "filters": "Filtres",
+    "errorTitle": "Cette page n’a pas pu être chargée",
+    "errorDescription": "Une erreur est survenue lors du chargement des données. Réessayez ; si le problème persiste, contactez le support en indiquant l’heure.",
+    "retry": "Réessayer",
+    "goToDashboard": "Aller au tableau de bord",
+    "unsavedChanges": "Modifications non enregistrées"
   }
 }

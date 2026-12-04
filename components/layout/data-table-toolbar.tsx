@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { SearchInput } from "@/components/layout/search-input";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type DataTableToolbarProps = {
   placeholder: string;
@@ -15,6 +15,7 @@ type DataTableToolbarProps = {
   resetLabel?: string;
 };
 
+/** List filter bar: a GET form, so filters live in the URL and survive reloads and shared links. */
 export function DataTableToolbar({
   placeholder,
   actions,
@@ -27,38 +28,47 @@ export function DataTableToolbar({
   resetLabel,
 }: DataTableToolbarProps) {
   return (
-    <div className="space-y-3 rounded-[24px] border border-white/70 bg-white/88 p-4">
-      {summary ? <div className="text-sm text-[var(--muted-foreground)]">{summary}</div> : null}
+    <div className="space-y-3 rounded-lg border border-border bg-card p-3 shadow-xs md:p-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-        <form className={filters ? "flex flex-1 flex-col gap-3" : "flex flex-1 flex-col gap-3 md:flex-row md:items-center"} method="get">
+        <form className="flex flex-1 flex-col gap-3" method="get">
           {hiddenFields
             ? Object.entries(hiddenFields).map(([key, value]) =>
                 value ? <input key={key} type="hidden" name={key} value={value} /> : null,
               )
             : null}
-          <SearchInput placeholder={placeholder} defaultValue={searchValue} />
-          {/* A grid keeps many filters compact on desktop and stacks them on phones. */}
-          {filters ? <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{filters}</div> : null}
-          {submitLabel || (resetHref && resetLabel) ? (
-            <div className="flex flex-wrap items-center gap-2">
-              {submitLabel ? (
-                <Button type="submit" variant="secondary">
-                  {submitLabel}
-                </Button>
-              ) : null}
-              {resetHref && resetLabel ? (
-                <a
-                  href={resetHref}
-                  className="inline-flex h-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
-                >
-                  {resetLabel}
-                </a>
-              ) : null}
-            </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <SearchInput placeholder={placeholder} defaultValue={searchValue} className="sm:max-w-sm" />
+            {!filters ? <ToolbarButtons submitLabel={submitLabel} resetHref={resetHref} resetLabel={resetLabel} /> : null}
+          </div>
+          {/* Two columns even on phones keeps a long filter set short; four on desktop. */}
+          {filters ? (
+            <>
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{filters}</div>
+              <ToolbarButtons submitLabel={submitLabel} resetHref={resetHref} resetLabel={resetLabel} />
+            </>
           ) : null}
         </form>
         {actions ? <div className="flex flex-wrap items-center gap-2 md:shrink-0">{actions}</div> : null}
       </div>
+      {summary ? <div className="border-t border-border pt-3 text-sm text-muted-foreground">{summary}</div> : null}
+    </div>
+  );
+}
+
+function ToolbarButtons({ submitLabel, resetHref, resetLabel }: Pick<DataTableToolbarProps, "submitLabel" | "resetHref" | "resetLabel">) {
+  if (!submitLabel && !(resetHref && resetLabel)) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {submitLabel ? (
+        <Button type="submit" variant="secondary">
+          {submitLabel}
+        </Button>
+      ) : null}
+      {resetHref && resetLabel ? (
+        <a href={resetHref} className={buttonVariants({ variant: "ghost" })}>
+          {resetLabel}
+        </a>
+      ) : null}
     </div>
   );
 }

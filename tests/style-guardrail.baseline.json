@@ -98,14 +98,5 @@
   },
   "features/pos/templates/template-selection.tsx": {
     "rawPalette": 1
-  },
-  "components/layout/data-table-toolbar.tsx": {
-    "arbitraryRadius": 1
-  },
-  "components/layout/page-header.tsx": {
-    "arbitraryRadius": 1
-  },
-  "components/layout/page-shell.tsx": {
-    "arbitraryRadius": 1
   }
 }

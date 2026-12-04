@@ -8,6 +8,8 @@ export type StatusTone =
   | "sent"
   | "paid"
   | "overdue"
+  | "void"
+  | "blocked"
   | "low-stock"
   | "warning"
   | "info"
@@ -26,6 +28,8 @@ const toneMap = {
   sent: "info",
   paid: "success",
   overdue: "warning",
+  void: "danger",
+  blocked: "danger",
   "low-stock": "warning",
   warning: "warning",
   info: "info",

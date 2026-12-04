@@ -1,21 +1,42 @@
+import type { Route } from "next";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
   title: string;
   description?: string;
+  /** Right-aligned actions; put the primary action last. */
   action?: ReactNode;
+  /** Shown next to the title: status badges, document numbers. */
+  meta?: ReactNode;
+  /** Back link for detail and editor pages. */
+  back?: { href: string; label: string };
 };
 
-export function PageHeader({ title, description, action }: PageHeaderProps) {
+/** The one page title block: same type scale, spacing and action placement on every page. */
+export function PageHeader({ title, description, action, meta, back }: PageHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] border border-white/70 bg-white/88 p-5 shadow-panel md:flex-row md:items-start md:justify-between md:p-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl text-[var(--foreground)]">{title}</h1>
-        {description ? (
-          <p className="max-w-3xl text-sm leading-6 text-[var(--muted-foreground)]">{description}</p>
-        ) : null}
+    <div className="space-y-3">
+      {back ? (
+        <Link
+          href={back.href as Route}
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ChevronLeft className="size-4" />
+          {back.label}
+        </Link>
+      ) : null}
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+            {meta}
+          </div>
+          {description ? <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{description}</p> : null}
+        </div>
+        {action ? <div className="flex flex-wrap items-center gap-2 md:shrink-0 md:justify-end">{action}</div> : null}
       </div>
-      {action ? <div className="flex flex-wrap items-center gap-2 md:shrink-0">{action}</div> : null}
     </div>
   );
 }
