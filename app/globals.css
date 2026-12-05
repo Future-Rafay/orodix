@@ -130,36 +130,39 @@
   --radius-4xl: 12px;
 }
 
-* {
-  border-color: var(--border);
-}
+/* Base styles stay in a layer so Tailwind utilities (text-primary-foreground, border-primary) can override them. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 
-html,
-body {
-  min-height: 100%;
-}
+  html,
+  body {
+    min-height: 100%;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
-}
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-::selection {
-  background: var(--accent);
+  ::selection {
+    background: var(--accent);
+  }
 }
 
 /* Chevron for the native Select (components/ui/select.tsx), drawn with the muted token. */
