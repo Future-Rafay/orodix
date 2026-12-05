@@ -1,6 +1,6 @@
 # Orodix UI Revamp Plan
 
-Status: Phases 0-7 implemented and browser-checked (2026-12-05). Phases 8-10 in progress.
+Status: Phases 0-10 implemented (2026-12-05). Open: after-screenshot set (needs a test login), help-article and business-template content in de/fr, print preview check.
 
 ## Decisions (agreed with Rafay)
 - Logo: Claude designs an SVG mark + wordmark; replaceable later.
@@ -95,14 +95,18 @@ Order by how much Mahmood sees it:
 
 ## Phase 8: Public marketing site
 - Home, features, pricing, help, unsubscribe on the same tokens and logo. A bit more expressive (larger type, real product screenshots from the new admin) but no second palette.
+- Done 2026-12-05: tokens, de/fr copy with real accents, localized page titles, phone nav row. Real product screenshots in the hero not added (still a coded preview).
 
 ## Phase 9: Storefront
 - Storefront pages built on the same primitives, themed per tenant: the tenant's brand color overrides the `primary` token through CSS variables on the storefront root. Check what storefront theme settings exist before building.
+- Done 2026-12-05: `app/[locale]/store/[storefrontCode]/layout.tsx` applies `getStorefrontThemeStyle(theme_config)`; strict `#rrggbb` only.
 
 ## Phase 10: QA and close-out
 - Responsive matrix (375 / 768 / 1024 / 1440), en/de/fr pass, keyboard + axe accessibility pass, print pages (invoice, reports).
 - Guardrail allow-list empty; old unused shells and CSS deleted.
 - Before/after screenshot set for Mahmood.
+- Done 2026-12-05: guardrail baseline empty; unused `.shadow-panel` removed; 12 admin pages + marketing + storefront fit 375 px without horizontal scroll; build passes.
+- Open: no "before" set was captured in Phase 0, so only an "after" set is possible (`SHOT_SET=after npx playwright test ui-screenshots` with a test login). Print pages and a full axe pass not yet run.
 
 ## Open items to settle during implementation
 - Brand accent color: decided in Phase 1 from 2-3 options shown on `/dev/ui`.
