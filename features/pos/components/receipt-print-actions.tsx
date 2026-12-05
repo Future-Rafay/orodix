@@ -65,7 +65,7 @@ export function ReceiptPrintActions({
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
-      <div className="inline-flex rounded-md border border-[var(--border)] bg-white p-1">
+      <div className="inline-flex rounded-md border border-border bg-card p-1">
         {(["58mm", "80mm"] as const).map((width) => (
           <Button
             key={width}
@@ -89,7 +89,7 @@ export function ReceiptPrintActions({
       >
         Reprint
       </Button>
-      {message ? <p className="text-sm text-[var(--danger)]">{message}</p> : null}
+      {message ? <p className="text-sm text-danger">{message}</p> : null}
     </div>
   );
 }

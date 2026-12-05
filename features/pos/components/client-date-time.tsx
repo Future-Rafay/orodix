@@ -29,7 +29,7 @@ export function ClientClock({ locale }: ClientClockProps) {
   }, [locale]);
 
   return (
-    <span className="rounded-full bg-[var(--muted)] px-3 py-1 font-medium">
+    <span className="rounded-full bg-muted px-3 py-1 font-medium">
       {time}
     </span>
   );

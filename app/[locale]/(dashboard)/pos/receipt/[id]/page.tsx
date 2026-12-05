@@ -102,7 +102,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
     0;
 
   return (
-    <div className="space-y-6 print:bg-white">
+    <div className="space-y-6 print:bg-card">
       <style>{`
         :root { --pos-receipt-width: 80mm; }
         @media print {
@@ -130,12 +130,12 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
         }
       />
 
-      <Card className="thermal-receipt mx-auto max-w-xl border-border bg-white">
+      <Card className="thermal-receipt mx-auto max-w-xl border-border bg-card">
         <CardHeader>
           <CardTitle className="text-center text-2xl">
             {payload.labels?.receipt_title || t("title")}
           </CardTitle>
-          <div className="space-y-0.5 text-center text-xs text-[var(--muted-foreground)]">
+          <div className="space-y-0.5 text-center text-xs text-muted-foreground">
             <div>{payload.company?.name || tenantContext.currentTenant.name}</div>
             <div>{payload.branch?.name}</div>
             {branchAddress.map((line) => (
@@ -170,7 +170,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
             >
               <div>
                 <div className="font-medium">{line.description}</div>
-                <div className="text-[var(--muted-foreground)]">
+                <div className="text-muted-foreground">
                   {line.quantity} x{" "}
                   {formatCurrency(
                     Number(line.unit_price),
@@ -179,7 +179,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
                   )}
                 </div>
                 {Number(line.line_discount_amount ?? 0) > 0 ? (
-                  <div className="text-xs text-[var(--muted-foreground)]">
+                  <div className="text-xs text-muted-foreground">
                     -{" "}
                     {formatCurrency(
                       Number(line.line_discount_amount),
@@ -232,7 +232,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
             {Object.entries(payload.taxSummary ?? {}).map(([rate, amount]) => (
               <div
                 key={rate}
-                className="flex items-center justify-between text-xs text-[var(--muted-foreground)]"
+                className="flex items-center justify-between text-xs text-muted-foreground"
               >
                 <span>{rate}</span>
                 <span>{formatCurrency(Number(amount), locale, invoice.currency_code)}</span>
@@ -277,7 +277,7 @@ export default async function PosReceiptPage({ params }: PosReceiptPageProps) {
                 )}
               </span>
             </div>
-            <div className="pt-4 text-center text-xs text-[var(--muted-foreground)]">
+            <div className="pt-4 text-center text-xs text-muted-foreground">
               {payload.footerText ?? ""}
             </div>
           </div>
