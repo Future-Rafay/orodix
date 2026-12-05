@@ -19,31 +19,31 @@ export function PublicSiteFooter({ locale, footer, nav }: PublicSiteFooterProps)
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
-          <p className="max-w-sm text-sm leading-6 text-[var(--muted-foreground)]">
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground">
             Unified commerce operations for invoicing, POS, ecommerce, inventory, and reporting.
           </p>
           <LocaleSwitcher />
         </div>
         <div className="space-y-3 text-sm">
           <h2 className="font-semibold">{footer.product}</h2>
-          <Link className="block text-[var(--muted-foreground)]" href={buildLocalePath(locale, "/features") as Route}>
+          <Link className="block text-muted-foreground" href={buildLocalePath(locale, "/features") as Route}>
             {nav.features}
           </Link>
-          <Link className="block text-[var(--muted-foreground)]" href={buildLocalePath(locale, "/pricing") as Route}>
+          <Link className="block text-muted-foreground" href={buildLocalePath(locale, "/pricing") as Route}>
             {nav.pricing}
           </Link>
-          <Link className="block text-[var(--muted-foreground)]" href={buildLocalePath(locale, "/help") as Route}>
+          <Link className="block text-muted-foreground" href={buildLocalePath(locale, "/help") as Route}>
             {nav.help}
           </Link>
         </div>
         <div className="space-y-3 text-sm">
           <h2 className="font-semibold">{footer.contact}</h2>
-          <p className="text-[var(--muted-foreground)]">hello@orodix.local</p>
+          <p className="text-muted-foreground">hello@orodix.local</p>
         </div>
         <div className="space-y-3 text-sm">
           <h2 className="font-semibold">{footer.legal}</h2>
-          <p className="text-[var(--muted-foreground)]">Privacy</p>
-          <p className="text-[var(--muted-foreground)]">Terms</p>
+          <p className="text-muted-foreground">{footer.privacy}</p>
+          <p className="text-muted-foreground">{footer.terms}</p>
         </div>
       </div>
     </footer>

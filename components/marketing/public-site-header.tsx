@@ -23,7 +23,7 @@ export function PublicSiteHeader({ locale, nav, isAuthenticated }: PublicSiteHea
           <Logo />
         </Link>
 
-        <div className="hidden items-center gap-6 text-sm font-medium text-[var(--muted-foreground)] md:flex">
+        <div className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
           <Link href={buildLocalePath(locale, "/features") as Route}>{nav.features}</Link>
           <Link href={buildLocalePath(locale, "/pricing") as Route}>{nav.pricing}</Link>
           <Link href={buildLocalePath(locale, "/help") as Route}>{nav.help}</Link>
@@ -35,11 +35,11 @@ export function PublicSiteHeader({ locale, nav, isAuthenticated }: PublicSiteHea
           </div>
           {isAuthenticated ? (
             <>
-              <Link href={buildLocalePath(locale, "/dashboard") as Route} className={buttonVariants({ variant: "ghost" })}>
+              <Link href={buildLocalePath(locale, "/dashboard") as Route} className={buttonVariants()}>
                 {nav.dashboard}
               </Link>
-              <form action={logoutAction}>
-                <button type="submit" className={buttonVariants()}>
+              <form action={logoutAction} className="hidden sm:block">
+                <button type="submit" className={buttonVariants({ variant: "ghost" })}>
                   {nav.logout}
                 </button>
               </form>
@@ -56,6 +56,14 @@ export function PublicSiteHeader({ locale, nav, isAuthenticated }: PublicSiteHea
           )}
         </div>
       </nav>
+      <div className="mx-auto mt-3 flex max-w-7xl items-center gap-4 overflow-x-auto text-sm font-medium text-muted-foreground md:hidden">
+        <Link href={buildLocalePath(locale, "/features") as Route} className="py-2">{nav.features}</Link>
+        <Link href={buildLocalePath(locale, "/pricing") as Route} className="py-2">{nav.pricing}</Link>
+        <Link href={buildLocalePath(locale, "/help") as Route} className="py-2">{nav.help}</Link>
+        <div className="ml-auto sm:hidden">
+          <LocaleSwitcher />
+        </div>
+      </div>
     </header>
   );
 }

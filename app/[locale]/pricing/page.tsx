@@ -14,10 +14,11 @@ type PricingPageProps = {
   params: Promise<{ locale: string }>;
 };
 
-export const metadata: Metadata = {
-  title: "Orodix Pricing | Start Free",
-  description: "Start with a free Orodix workspace and scale to paid tiers as your operations grow.",
-};
+export async function generateMetadata({ params }: PricingPageProps): Promise<Metadata> {
+  const localeParam = (await params).locale;
+  const content = marketingContent[(isLocale(localeParam) ? localeParam : "en") as Locale];
+  return { title: content.nav.pricing, description: content.pricing.description };
+}
 
 export default async function PricingPage({ params }: PricingPageProps) {
   const localeParam = (await params).locale;
@@ -29,9 +30,9 @@ export default async function PricingPage({ params }: PricingPageProps) {
       <section className="px-4 py-20">
         <div className="mx-auto max-w-7xl space-y-10">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">Pricing</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary">{content.nav.pricing}</p>
             <h1 className="text-5xl font-semibold tracking-tight">{content.pricing.title}</h1>
-            <p className="text-lg leading-8 text-[var(--muted-foreground)]">{content.pricing.description}</p>
+            <p className="text-lg leading-8 text-muted-foreground">{content.pricing.description}</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             {content.pricing.plans.map((plan) => (
@@ -45,7 +46,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
                   <div className="space-y-3">
                     {plan.features.map((feature) => (
                       <div key={feature} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="size-4 text-[var(--success)]" />
+                        <CheckCircle2 className="size-4 text-success" />
                         {feature}
                       </div>
                     ))}

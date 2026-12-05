@@ -11,9 +11,6 @@
   "app/[locale]/(dashboard)/storefronts/[id]/theme/page.tsx": {
     "hexColor": 2
   },
-  "app/[locale]/page.tsx": {
-    "hexColor": 11
-  },
   "app/[locale]/store/[storefrontCode]/cart/page.tsx": {
     "hexColor": 2
   },

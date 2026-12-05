@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { helpModuleLabels, searchHelpArticles, type HelpModule } from "@/features/help/content";
 import { marketingContent } from "@/features/marketing/content";
@@ -27,10 +28,11 @@ const helpModules: HelpModule[] = [
   "settings",
 ];
 
-export const metadata: Metadata = {
-  title: "Orodix Help Center",
-  description: "Search help articles for invoicing, POS, ecommerce, inventory, reports, and settings.",
-};
+export async function generateMetadata({ params }: HelpCenterPageProps): Promise<Metadata> {
+  const localeParam = (await params).locale;
+  const content = marketingContent[(isLocale(localeParam) ? localeParam : "en") as Locale];
+  return { title: content.help.eyebrow, description: content.help.description };
+}
 
 export default async function HelpCenterPage({ params, searchParams }: HelpCenterPageProps) {
   const localeParam = (await params).locale;
@@ -55,7 +57,7 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
                   <Link
                     key={moduleKey}
                     href={buildLocalePath(locale, `/help?module=${moduleKey}`) as Route}
-                    className="block rounded-xl px-3 py-2 text-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                    className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted"
                   >
                     {labels[moduleKey]}
                   </Link>
@@ -65,18 +67,16 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
           </aside>
 
           <div className="space-y-8">
-            <div className="rounded-lg border border-border bg-card p-8 shadow-panel">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">Help Center</p>
-              <h1 className="mt-3 text-5xl font-semibold tracking-tight">Operational documentation</h1>
-              <p className="mt-4 max-w-3xl text-[var(--muted-foreground)]">
-                Search product guidance, workflows, mandatory fields, best practices, and common mistakes.
+            <div className="rounded-lg border border-border bg-card p-8 shadow-xs">
+              <p className="text-sm font-semibold uppercase tracking-wide text-primary">{content.help.eyebrow}</p>
+              <h1 className="mt-3 text-5xl font-semibold tracking-tight">{content.help.title}</h1>
+              <p className="mt-4 max-w-3xl text-muted-foreground">
+                {content.help.description}
               </p>
               <form className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Input name="q" defaultValue={query} placeholder="Search documentation" />
+                <Input name="q" defaultValue={query} placeholder={content.help.searchPlaceholder} aria-label={content.help.searchPlaceholder} />
                 {selectedModule ? <input type="hidden" name="module" value={selectedModule} /> : null}
-                <button className="rounded-xl bg-[var(--primary)] px-5 py-2 text-sm font-medium text-white" type="submit">
-                  Search
-                </button>
+                <Button type="submit">{content.help.search}</Button>
               </form>
             </div>
 
@@ -86,9 +86,9 @@ export default async function HelpCenterPage({ params, searchParams }: HelpCente
 
                 return (
                   <Link key={article.slug} href={buildLocalePath(locale, `/help/${article.slug}`) as Route}>
-                    <Card className="h-full border-border bg-card transition-transform hover:-translate-y-0.5">
+                    <Card className="h-full border-border bg-card transition-transform hover:border-border-strong">
                       <CardHeader>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                           {labels[article.module]}
                         </p>
                         <CardTitle>{translation.title}</CardTitle>

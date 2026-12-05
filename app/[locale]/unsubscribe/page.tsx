@@ -19,8 +19,8 @@ export default async function UnsubscribePage({ params, searchParams }: Unsubscr
   const state = status === "done" ? "done" : status === "invalid" || !token ? "invalid" : "confirm";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[var(--background)] p-4">
-      <Card className="w-full max-w-md border-border bg-white">
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md border-border bg-card">
         <CardHeader>
           <CardTitle>{t(`${state}Title`)}</CardTitle>
           <CardDescription>{t(`${state}Description`)}</CardDescription>

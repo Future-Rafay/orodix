@@ -13,10 +13,11 @@ type FeaturesPageProps = {
   params: Promise<{ locale: string }>;
 };
 
-export const metadata: Metadata = {
-  title: "Orodix Features | Invoicing, POS, eCommerce, Inventory",
-  description: "Explore the shared commerce features across invoicing, POS, ecommerce, inventory, reporting, and operations.",
-};
+export async function generateMetadata({ params }: FeaturesPageProps): Promise<Metadata> {
+  const localeParam = (await params).locale;
+  const content = marketingContent[(isLocale(localeParam) ? localeParam : "en") as Locale];
+  return { title: content.nav.features, description: content.hero.description };
+}
 
 export default async function FeaturesPage({ params }: FeaturesPageProps) {
   const localeParam = (await params).locale;
@@ -28,9 +29,9 @@ export default async function FeaturesPage({ params }: FeaturesPageProps) {
       <section className="px-4 py-20">
         <div className="mx-auto max-w-7xl space-y-12">
           <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">Features</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary">{content.nav.features}</p>
             <h1 className="text-5xl font-semibold tracking-tight">{content.hero.title}</h1>
-            <p className="text-lg leading-8 text-[var(--muted-foreground)]">{content.hero.description}</p>
+            <p className="text-lg leading-8 text-muted-foreground">{content.hero.description}</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {content.pillars.map((pillar) => (
@@ -46,7 +47,7 @@ export default async function FeaturesPage({ params }: FeaturesPageProps) {
             {content.features.map((feature) => (
               <div key={feature.title} className="rounded-lg border border-border bg-card p-6">
                 <h2 className="font-semibold">{feature.title}</h2>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">{feature.description}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{feature.description}</p>
               </div>
             ))}
           </div>

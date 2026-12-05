@@ -16,12 +16,12 @@ export default async function NotFoundPage({ params }: NotFoundPageProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-lg rounded-lg border bg-card p-8 text-center shadow-panel">
-        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-[var(--muted)] text-xl font-semibold">
+      <div className="w-full max-w-lg rounded-lg border bg-card p-8 text-center shadow-xs">
+        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-md bg-muted text-xl font-semibold">
           404
         </div>
         <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-        <p className="mt-3 text-sm leading-6 text-[var(--muted-foreground)]">
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
           {t("description")}
         </p>
         <Link
