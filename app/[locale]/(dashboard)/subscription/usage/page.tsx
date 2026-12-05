@@ -7,7 +7,7 @@ import { StatusBadge } from "@/components/layout/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSubscriptionUsageDashboard } from "@/features/subscription/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatDate } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type SubscriptionUsagePageProps = {
@@ -67,7 +67,7 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
             </div>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">{t("labels.periodStart")}</span>
-              <span className="font-medium">{snapshot.subscription?.current_period_start ?? usageMonth}</span>
+              <span className="font-medium">{formatDate(snapshot.subscription?.current_period_start ?? usageMonth, locale)}</span>
             </div>
           </CardContent>
         </Card>
@@ -77,7 +77,7 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">{t("labels.usageMonth")}</span>
-              <span className="font-medium">{usageMonth}</span>
+              <span className="font-medium">{new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(usageMonth))}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">{t("labels.remainingInvoices")}</span>
