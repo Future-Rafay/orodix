@@ -8,7 +8,7 @@
       }
     },
     "categories": {
-      "title": "Categories",
+      "title": "Catégories",
       "description": "Organisez les articles avec des categories et sous-categories multilingues.",
       "create": "Creer une categorie",
       "searchPlaceholder": "Rechercher des categories",
