@@ -2,6 +2,14 @@ import type { CSSProperties } from "react";
 
 const HEX_COLOR = /^#([0-9a-f]{6})$/i;
 
+/** Theme a new storefront starts with; also the color-picker fallback. */
+export const STOREFRONT_THEME_DEFAULTS = {
+  primaryColor: "#14532d",
+  secondaryColor: "#f4a261",
+  surfaceStyle: "soft",
+  typography: "Aptos",
+} as const;
+
 /** WCAG relative luminance of a #rrggbb color. */
 function luminance(hex: string) {
   const channels = [1, 3, 5].map((start) => {

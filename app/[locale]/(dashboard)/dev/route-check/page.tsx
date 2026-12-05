@@ -44,7 +44,7 @@ export default async function RouteCheckPage({ params }: RouteCheckPageProps) {
                 <tr key={route.name} className="border-t">
                   <td className="px-4 py-3 font-medium">{route.name}</td>
                   <td className="px-4 py-3 font-mono text-xs">{href}</td>
-                  <td className={route.exists ? "px-4 py-3 text-emerald-700" : "px-4 py-3 text-[var(--danger)]"}>
+                  <td className={route.exists ? "px-4 py-3 text-success" : "px-4 py-3 text-[var(--danger)]"}>
                     {route.exists ? "exists" : "missing"}
                   </td>
                   <td className="px-4 py-3">

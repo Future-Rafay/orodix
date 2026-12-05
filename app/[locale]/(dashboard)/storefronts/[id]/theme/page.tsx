@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { STOREFRONT_THEME_DEFAULTS } from "@/features/ecommerce/storefront-theme";
 import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/layout/page-header";
@@ -41,19 +42,19 @@ export default async function StorefrontThemePage({ params }: StorefrontThemePag
             <input type="hidden" name="storefrontId" value={storefront.id} />
             <div className="space-y-2">
               <label htmlFor="theme-primaryColor" className="text-sm font-medium">{t("fields.primaryColor")}</label>
-              <Input id="theme-primaryColor" name="primaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.primaryColor ?? "#14532d")} />
+              <Input id="theme-primaryColor" name="primaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.primaryColor ?? STOREFRONT_THEME_DEFAULTS.primaryColor)} />
             </div>
             <div className="space-y-2">
               <label htmlFor="theme-secondaryColor" className="text-sm font-medium">{t("fields.secondaryColor")}</label>
-              <Input id="theme-secondaryColor" name="secondaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.secondaryColor ?? "#f4a261")} />
+              <Input id="theme-secondaryColor" name="secondaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.secondaryColor ?? STOREFRONT_THEME_DEFAULTS.secondaryColor)} />
             </div>
             <div className="space-y-2">
               <label htmlFor="theme-surfaceStyle" className="text-sm font-medium">{t("fields.surfaceStyle")}</label>
-              <Input id="theme-surfaceStyle" name="surfaceStyle" defaultValue={String(storefront.theme_config.surfaceStyle ?? "soft")} />
+              <Input id="theme-surfaceStyle" name="surfaceStyle" defaultValue={String(storefront.theme_config.surfaceStyle ?? STOREFRONT_THEME_DEFAULTS.surfaceStyle)} />
             </div>
             <div className="space-y-2">
               <label htmlFor="theme-typography" className="text-sm font-medium">{t("fields.typography")}</label>
-              <Input id="theme-typography" name="typography" defaultValue={String(storefront.theme_config.typography ?? "Aptos")} />
+              <Input id="theme-typography" name="typography" defaultValue={String(storefront.theme_config.typography ?? STOREFRONT_THEME_DEFAULTS.typography)} />
             </div>
             <div className="md:col-span-2">
               <Button type="submit">{t("save")}</Button>

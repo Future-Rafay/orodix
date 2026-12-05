@@ -144,7 +144,7 @@ export default async function PosRegisterSmokeTestPage({
           {checks.map((check) => (
             <div
               key={check.label}
-              className={`rounded-2xl border p-4 text-sm ${check.ok ? "border-emerald-200 bg-emerald-50 text-emerald-950" : "border-amber-200 bg-amber-50 text-amber-950"}`}
+              className={`rounded-2xl border p-4 text-sm ${check.ok ? "border-success/30 bg-success-soft text-success" : "border-warning/30 bg-warning-soft text-warning"}`}
             >
               <div className="text-xs uppercase tracking-wide opacity-70">
                 {check.label}

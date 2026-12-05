@@ -1,5 +1,6 @@
 "use client";
 
+import { TILE_COLOR_DEFAULTS } from "@/features/pos/tile-color-defaults";
 import { useMemo, useState, useTransition } from "react";
 import type { Route } from "next";
 import Link from "next/link";
@@ -1264,7 +1265,7 @@ export function PosLayoutDesigner({
                 <div className="grid grid-cols-3 gap-2">
                   <Input
                     type="color"
-                    value={selectedGroup.visual?.backgroundColor ?? "#ffffff"}
+                    value={selectedGroup.visual?.backgroundColor ?? TILE_COLOR_DEFAULTS.groupBackground}
                     onChange={(event) =>
                       updateSelectedGroup({
                         visual: {
@@ -1277,7 +1278,7 @@ export function PosLayoutDesigner({
                   />
                   <Input
                     type="color"
-                    value={selectedGroup.visual?.textColor ?? "#0f172a"}
+                    value={selectedGroup.visual?.textColor ?? TILE_COLOR_DEFAULTS.groupText}
                     onChange={(event) =>
                       updateSelectedGroup({
                         visual: {
@@ -1290,7 +1291,7 @@ export function PosLayoutDesigner({
                   />
                   <Input
                     type="color"
-                    value={selectedGroup.visual?.borderColor ?? "#d8e2ef"}
+                    value={selectedGroup.visual?.borderColor ?? TILE_COLOR_DEFAULTS.groupBorder}
                     onChange={(event) =>
                       updateSelectedGroup({
                         visual: {
@@ -1360,7 +1361,7 @@ export function PosLayoutDesigner({
                   />
                   <Input
                     type="color"
-                    value={selectedTile.visual?.textColor ?? "#ffffff"}
+                    value={selectedTile.visual?.textColor ?? TILE_COLOR_DEFAULTS.tileText}
                     onChange={(event) =>
                       updateSelectedTile({
                         visual: {

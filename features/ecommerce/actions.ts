@@ -1,5 +1,6 @@
 "use server";
 
+import { STOREFRONT_THEME_DEFAULTS } from "@/features/ecommerce/storefront-theme";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -82,12 +83,7 @@ export async function createStorefrontAction(formData: FormData) {
     active_locales: [parsed.data.defaultLocale, "de", "fr"],
     currency_code: parsed.data.currencyCode,
     stock_display_policy: parsed.data.stockDisplayPolicy,
-    theme_config: {
-      primaryColor: "#14532d",
-      secondaryColor: "#f4a261",
-      surfaceStyle: "soft",
-      typography: "Aptos",
-    },
+    theme_config: { ...STOREFRONT_THEME_DEFAULTS },
     checkout_config: {
       guestCheckout: true,
       customerAccountMode: "optional",

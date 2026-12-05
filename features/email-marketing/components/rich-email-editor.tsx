@@ -1,5 +1,6 @@
 "use client";
 
+import { EMAIL_TEXT_COLOR } from "@/features/email-marketing/email-colors";
 import Image from "@tiptap/extension-image";
 import { Color, TextStyle } from "@tiptap/extension-text-style";
 import { EditorContent, useEditor } from "@tiptap/react";
@@ -72,7 +73,7 @@ export function RichEmailEditor({ id, value, onChange, disabled }: { id: string;
         {button(t("redo"), false, () => editor?.chain().focus().redo().run(), <Redo2 className="size-4" />)}
         <label className="grid size-9 place-items-center border-r" title={t("color")}>
           <span className="sr-only">{t("color")}</span>
-          <input type="color" defaultValue="#0f2038" disabled={disabled || sourceMode} onChange={(event) => editor?.chain().focus().setColor(event.target.value).run()} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
+          <input type="color" defaultValue={EMAIL_TEXT_COLOR} disabled={disabled || sourceMode} onChange={(event) => editor?.chain().focus().setColor(event.target.value).run()} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
         </label>
         <label className="border-r px-2">
           <span className="sr-only">{t("insertField")}</span>

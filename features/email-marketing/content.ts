@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
+import { EMAIL_TEXT_COLOR } from "@/features/email-marketing/email-colors";
 import sanitizeHtml from "sanitize-html";
 
 import type { Locale } from "@/lib/i18n";
@@ -41,7 +42,7 @@ export function sanitizeCampaignHtml(html: string) {
 
 // Email clients ignore stylesheets, so the sanitized tags get inline styles.
 function inlineEmailStyles(html: string) {
-  const heading = (size: number) => `margin:24px 0 12px;font-size:${size}px;line-height:1.25;font-weight:700;color:#0f2038`;
+  const heading = (size: number) => `margin:24px 0 12px;font-size:${size}px;line-height:1.25;font-weight:700;color:${EMAIL_TEXT_COLOR}`;
   return html
     .replaceAll("<h1>", `<h1 style="${heading(26)}">`)
     .replaceAll("<h2>", `<h2 style="${heading(21)}">`)
