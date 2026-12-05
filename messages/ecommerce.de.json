@@ -147,7 +147,7 @@
         "title": "Theme",
         "description": "Passen Sie das Erscheinungsbild von {name} an.",
         "formTitle": "Theme-Einstellungen",
-        "formDescription": "Farben als Hex-Wert angeben, z. B. #14532d. Änderungen gelten nach dem Speichern für die öffentliche Storefront.",
+        "formDescription": "Die Primärfarbe färbt Buttons und Links der öffentlichen Storefront. Änderungen gelten nach dem Speichern.",
         "fields": {
           "primaryColor": "Primärfarbe",
           "secondaryColor": "Sekundärfarbe",

@@ -147,7 +147,7 @@
         "title": "Thème",
         "description": "Personnalisez l’apparence de {name}.",
         "formTitle": "Paramètres du thème",
-        "formDescription": "Les couleurs s’indiquent en valeur hexadécimale, par exemple #14532d. Les modifications s’appliquent à la vitrine publique après l’enregistrement.",
+        "formDescription": "La couleur principale s’applique aux boutons et aux liens de la vitrine publique. Les modifications s’appliquent après l’enregistrement.",
         "fields": {
           "primaryColor": "Couleur principale",
           "secondaryColor": "Couleur secondaire",

@@ -147,7 +147,7 @@
         "title": "Theme",
         "description": "Adjust the look of {name}.",
         "formTitle": "Theme settings",
-        "formDescription": "Colors use hex values such as #14532d. Changes apply to the public storefront after saving.",
+        "formDescription": "The primary color styles buttons and links on the public storefront. Changes apply after saving.",
         "fields": {
           "primaryColor": "Primary color",
           "secondaryColor": "Secondary color",

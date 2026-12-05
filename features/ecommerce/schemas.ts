@@ -17,8 +17,8 @@ export const storefrontSchema = z.object({
 });
 
 export const storefrontThemeSchema = z.object({
-  primaryColor: z.string().trim().min(3).max(32),
-  secondaryColor: z.string().trim().min(3).max(32),
+  primaryColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/),
+  secondaryColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/),
   surfaceStyle: z.string().trim().min(3).max(32),
   typography: z.string().trim().min(3).max(64),
 });

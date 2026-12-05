@@ -41,11 +41,11 @@ export default async function StorefrontThemePage({ params }: StorefrontThemePag
             <input type="hidden" name="storefrontId" value={storefront.id} />
             <div className="space-y-2">
               <label htmlFor="theme-primaryColor" className="text-sm font-medium">{t("fields.primaryColor")}</label>
-              <Input id="theme-primaryColor" name="primaryColor" defaultValue={String(storefront.theme_config.primaryColor ?? "#14532d")} />
+              <Input id="theme-primaryColor" name="primaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.primaryColor ?? "#14532d")} />
             </div>
             <div className="space-y-2">
               <label htmlFor="theme-secondaryColor" className="text-sm font-medium">{t("fields.secondaryColor")}</label>
-              <Input id="theme-secondaryColor" name="secondaryColor" defaultValue={String(storefront.theme_config.secondaryColor ?? "#f4a261")} />
+              <Input id="theme-secondaryColor" name="secondaryColor" type="color" className="h-11 w-24 cursor-pointer p-1" defaultValue={String(storefront.theme_config.secondaryColor ?? "#f4a261")} />
             </div>
             <div className="space-y-2">
               <label htmlFor="theme-surfaceStyle" className="text-sm font-medium">{t("fields.surfaceStyle")}</label>
