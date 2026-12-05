@@ -58,7 +58,7 @@ export function StorefrontSearchControls({
     <form
       ref={formRef}
       action={action}
-      className="mt-8 grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm md:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]"
+      className="mt-8 grid gap-3 rounded-md border border-border bg-card p-4 shadow-sm md:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]"
       method="get"
       onSubmit={handleSubmit}
     >
@@ -67,13 +67,13 @@ export function StorefrontSearchControls({
         name="q"
         defaultValue={query ?? ""}
         placeholder={labels.searchPlaceholder}
-        className="h-11 min-w-0 rounded-xl border border-[var(--border)] px-3 text-sm"
+        className="h-11 min-w-0 rounded-md border border-border px-3 text-sm"
       />
       <select
         name="sort"
         defaultValue={sort ?? "featured"}
         aria-label={labels.sortFeatured}
-        className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm"
+        className="h-11 rounded-md border border-border px-3 text-sm"
         onChange={submitFromFilterChange}
       >
         <option value="featured">{labels.sortFeatured}</option>
@@ -84,19 +84,19 @@ export function StorefrontSearchControls({
         name="stock"
         defaultValue={stock ?? ""}
         aria-label={labels.stockAll}
-        className="h-11 rounded-xl border border-[var(--border)] px-3 text-sm"
+        className="h-11 rounded-md border border-border px-3 text-sm"
         onChange={submitFromFilterChange}
       >
         <option value="">{labels.stockAll}</option>
         <option value="in-stock">{labels.stockInStock}</option>
       </select>
-      <label className="flex h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-white px-3 text-sm text-[var(--muted-foreground)]">
+      <label className="flex h-11 items-center gap-2 rounded-md border border-border bg-card px-3 text-sm text-muted-foreground">
         <span className="whitespace-nowrap">{labels.pageSize}</span>
         <select
           ref={pageSizeRef}
           name="limit"
           defaultValue={limit}
-          className="bg-transparent text-[var(--foreground)] outline-none"
+          className="bg-transparent text-foreground outline-none"
           onChange={(event) => {
             const nextPageSize = normalizePageSize(event.currentTarget.value, 20);
             window.sessionStorage.setItem(PAGE_SIZE_STORAGE_KEY, String(nextPageSize));

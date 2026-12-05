@@ -23,11 +23,11 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
   const cart = sessionKey ? await getCartSummary({ storefrontCode, sessionKey, locale }) : null;
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f7f2ea_0%,#ffffff_100%)]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-[#18321f]">{t("title")}</h1>
-          <p className="text-sm text-[#5a6d60]">{t("description")}</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("description")}</p>
         </div>
 
         {order ? (
@@ -91,7 +91,7 @@ export default async function PublicCheckoutPage({ params, searchParams }: Publi
                   <Button type="submit" size="lg">{t("placeOrder")}</Button>
                 </form>
               ) : (
-                <div className="rounded-2xl bg-[var(--muted)] p-4 text-sm text-[var(--muted-foreground)]">{t("sessionHint")}</div>
+                <div className="rounded-md bg-muted p-4 text-sm text-muted-foreground">{t("sessionHint")}</div>
               )}
             </CardContent>
           </Card>

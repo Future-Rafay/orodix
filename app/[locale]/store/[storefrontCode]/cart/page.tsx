@@ -25,12 +25,12 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
   const cart = sessionKey ? await getCartSummary({ storefrontCode, sessionKey, locale }) : null;
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f6f7f2_0%,#ffffff_100%)]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-[#18321f]">{t("title")}</h1>
-            <p className="mt-2 text-sm text-[#5a6d60]">{t("description")}</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">{t("title")}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{t("description")}</p>
           </div>
           <Link href={buildLocalePath(locale, `/store/${storefrontCode}`) as Route} className={buttonVariants({ variant: "secondary" })}>
             {t("continueShopping")}
@@ -38,7 +38,7 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
         </div>
 
         {error === "unavailable" ? (
-          <p role="alert" className="mt-6 rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+          <p role="alert" className="mt-6 rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
             {t("unavailableError")}
           </p>
         ) : null}
@@ -61,10 +61,10 @@ export default async function PublicCartPage({ params, searchParams }: PublicCar
                   <input type="hidden" name="locale" value={locale} />
                   <input type="hidden" name="storefrontCode" value={storefrontCode} />
                   {cart.lines.map((line) => (
-                    <div key={line.lineId} className="grid gap-3 rounded-2xl border border-[var(--border)] p-4 md:grid-cols-[1fr_auto_auto] md:items-center">
+                    <div key={line.lineId} className="grid gap-3 rounded-md border border-border p-4 md:grid-cols-[1fr_auto_auto] md:items-center">
                       <div>
                         <div className="font-medium">{line.title}</div>
-                        <div className="text-sm text-[var(--muted-foreground)]">{line.sku} · {line.availabilityLabel}</div>
+                        <div className="text-sm text-muted-foreground">{line.sku} · {line.availabilityLabel}</div>
                       </div>
                       <input type="hidden" name="lineId" value={line.lineId} />
                       <Input name="quantity" type="number" min="0" step="1" defaultValue={String(line.quantity)} className="max-w-24" />

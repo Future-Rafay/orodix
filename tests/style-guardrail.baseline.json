@@ -11,18 +11,6 @@
   "app/[locale]/(dashboard)/storefronts/[id]/theme/page.tsx": {
     "hexColor": 2
   },
-  "app/[locale]/store/[storefrontCode]/cart/page.tsx": {
-    "hexColor": 2
-  },
-  "app/[locale]/store/[storefrontCode]/checkout/page.tsx": {
-    "hexColor": 2
-  },
-  "app/[locale]/store/[storefrontCode]/page.tsx": {
-    "hexColor": 21
-  },
-  "app/[locale]/store/[storefrontCode]/product/[slug]/page.tsx": {
-    "hexColor": 7
-  },
   "features/email-marketing/components/rich-email-editor.tsx": {
     "hexColor": 1
   },

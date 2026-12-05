@@ -55,14 +55,14 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
   };
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f7faf4_0%,#f3efe3_45%,#ffffff_100%)] text-[var(--foreground)]">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="rounded-lg border border-border bg-card p-6 shadow-panel">
+        <header className="rounded-lg border border-border bg-card p-6 shadow-xs">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.28em] text-[#6b7b63]">{catalog.storefront.code}</div>
-              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-[#18321f]">{catalog.storefront.name}</h1>
-              <p className="max-w-2xl text-base leading-7 text-[#5a6d60]">{t("intro")}</p>
+              <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{catalog.storefront.code}</div>
+              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-foreground">{catalog.storefront.name}</h1>
+              <p className="max-w-2xl text-base leading-7 text-muted-foreground">{t("intro")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href={buildLocalePath(locale, `/store/${storefrontCode}/cart`) as Route} className={buttonVariants()}>{t("cart")}</Link>
@@ -76,7 +76,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
             <Link
               key={node.id}
               href={node.type === "category" ? buildLocalePath(locale, `/store/${storefrontCode}/category/${node.targetRef}`) : buildLocalePath(locale, `/store/${storefrontCode}`)}
-              className="rounded-full border border-[#d9ddcf] bg-card px-4 py-2 text-sm text-[#38463c] transition-colors hover:bg-[#eef3e6]"
+              className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent"
             >
               {node.label}
             </Link>
@@ -102,7 +102,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
         />
 
         <section id="results" className="mt-8 scroll-mt-6 space-y-5">
-          <div className="flex flex-col gap-2 text-sm text-[#5a6d60] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>
               {t("resultSummary", {
                 count: catalog.cards.length,
@@ -111,25 +111,25 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
                 totalPages: catalog.totalPages,
               })}
             </p>
-            <p className="font-medium text-[#18321f]">{t("currentSort", { sort: sortLabel })}</p>
+            <p className="font-medium text-foreground">{t("currentSort", { sort: sortLabel })}</p>
           </div>
           {catalog.cards.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#c9d4c2] bg-card p-8 text-center">
-              <h2 className="text-xl font-semibold text-[#18321f]">{t("emptyTitle")}</h2>
-              <p className="mt-2 text-sm text-[#5a6d60]">{t("emptyDescription")}</p>
+            <div className="rounded-md border border-dashed border-border-strong bg-card p-8 text-center">
+              <h2 className="text-xl font-semibold text-foreground">{t("emptyTitle")}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{t("emptyDescription")}</p>
             </div>
           ) : null}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {catalog.cards.map((card) => (
-            <Card key={card.publicationId} className="overflow-hidden rounded-2xl">
+            <Card key={card.publicationId} className="overflow-hidden rounded-md">
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <CardTitle className="text-lg leading-6 text-[#18321f]">
+                    <CardTitle className="text-lg leading-6 text-foreground">
                       <Link
                         href={buildLocalePath(locale, `/store/${storefrontCode}/product/${card.slug}`) as Route}
                         aria-label={t("viewProductNamed", { title: card.title })}
-                        className="hover:text-[#2f6f44]"
+                        className="hover:text-primary"
                       >
                         {card.title}
                       </Link>
@@ -137,9 +137,9 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
                     <CardDescription>{card.categoryLabel || card.sku}</CardDescription>
                   </div>
                   {card.featuredRank !== null ? (
-                    <span className="shrink-0 rounded-full bg-[#18321f] px-3 py-1 text-xs font-semibold text-white">{t("featuredBadge")}</span>
+                    <span className="shrink-0 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">{t("featuredBadge")}</span>
                   ) : card.badge ? (
-                    <span className="shrink-0 rounded-full bg-[#eef3e6] px-3 py-1 text-xs font-semibold text-[#335c45]">{card.badge}</span>
+                    <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{card.badge}</span>
                   ) : null}
                 </div>
               </CardHeader>
@@ -147,14 +147,14 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
                 <Link
                   href={buildLocalePath(locale, `/store/${storefrontCode}/product/${card.slug}`) as Route}
                   aria-label={t("viewProductNamed", { title: card.title })}
-                  className="block rounded-2xl bg-[linear-gradient(135deg,#eff4e9_0%,#f7f1df_100%)] p-6 text-sm leading-6 text-[#526155] transition-colors hover:bg-[#eef3e6]"
+                  className="block rounded-md bg-accent p-6 text-sm leading-6 text-muted-foreground transition-colors hover:bg-accent"
                 >
                   {card.shortDescription || t("productFallback")}
                 </Link>
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-2xl font-semibold text-[#18321f]">{card.price} {card.currencyCode}</div>
-                    <div className="text-sm text-[#6b7b63]">{card.availabilityLabel}</div>
+                    <div className="text-2xl font-semibold text-foreground">{card.price} {card.currencyCode}</div>
+                    <div className="text-sm text-muted-foreground">{card.availabilityLabel}</div>
                   </div>
                   <Link href={buildLocalePath(locale, `/store/${storefrontCode}/product/${card.slug}`) as Route} className={buttonVariants({ size: "sm" })}>
                     {t("viewProduct")}
@@ -179,7 +179,7 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
             >
               {t("pagination.previous")}
             </Link>
-            <span className="px-3 text-sm font-medium text-[#18321f]">
+            <span className="px-3 text-sm font-medium text-foreground">
               {t("pageIndicator", { page: catalog.page, totalPages: catalog.totalPages })}
             </span>
             <Link

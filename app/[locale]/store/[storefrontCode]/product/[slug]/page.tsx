@@ -23,15 +23,15 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
   if (!product) notFound();
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f7faf4_0%,#fff9ef_100%)]">
+    <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link href={buildLocalePath(locale, `/store/${storefrontCode}`) as Route} className="text-sm font-medium text-[#335c45]">
+        <Link href={buildLocalePath(locale, `/store/${storefrontCode}`) as Route} className="text-sm font-medium text-accent-foreground">
           {t("back")}
         </Link>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <Card>
             <CardContent className="p-10">
-              <div className="rounded-lg bg-[linear-gradient(135deg,#e8f1e2_0%,#f8efda_100%)] p-20 text-center text-sm text-[#55675a]">
+              <div className="rounded-lg bg-accent p-20 text-center text-sm text-muted-foreground">
                 {product.heroImagePath || product.title}
               </div>
             </CardContent>
@@ -40,12 +40,12 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
             <Card>
               <CardHeader>
                 <CardDescription>{product.categoryLabel || product.item.sku}</CardDescription>
-                <CardTitle className="text-4xl tracking-tight text-[#18321f]">{product.title}</CardTitle>
+                <CardTitle className="text-4xl tracking-tight text-foreground">{product.title}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-5">
-                <div className="text-3xl font-semibold text-[#18321f]">{product.price} {product.currencyCode}</div>
-                <div className="text-sm text-[#54685a]">{product.availabilityLabel}</div>
-                <p className="text-sm leading-7 text-[#586a5d]">{product.shortDescription || t("fallbackDescription")}</p>
+                <div className="text-3xl font-semibold text-foreground">{product.price} {product.currencyCode}</div>
+                <div className="text-sm text-muted-foreground">{product.availabilityLabel}</div>
+                <p className="text-sm leading-7 text-muted-foreground">{product.shortDescription || t("fallbackDescription")}</p>
                 <form action={addToCartAction} className="space-y-4">
                   <input type="hidden" name="locale" value={locale} />
                   <input type="hidden" name="storefrontCode" value={storefrontCode} />
@@ -62,7 +62,7 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
               <CardHeader>
                 <CardTitle>{t("details")}</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm leading-7 text-[#586a5d]">
+              <CardContent className="space-y-3 text-sm leading-7 text-muted-foreground">
                 <p>{product.longDescription || product.shortDescription || t("fallbackDescription")}</p>
                 <div>{t("sku")}: {product.item.sku}</div>
                 <div>{t("taxNote", { rate: product.taxRate })}</div>
