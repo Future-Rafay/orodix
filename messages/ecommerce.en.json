@@ -45,6 +45,10 @@
           "products": "Products",
           "navigation": "Navigation",
           "orders": "Orders"
+        },
+        "guestCheckout": {
+          "on": "Allowed",
+          "off": "Account required"
         }
       },
       "navigation": {
@@ -68,7 +72,9 @@
           "searchPreset": "Saved search",
           "externalLink": "External link"
         },
-        "save": "Save link"
+        "save": "Save link",
+        "emptyTitle": "No menu entries yet",
+        "emptyDescription": "Add the first entry with the form on this page."
       },
       "orders": {
         "title": "Online orders",
@@ -79,7 +85,21 @@
           "financialStatus": "Payment status",
           "fulfillmentStatus": "Fulfillment status",
           "total": "Total"
-        }
+        },
+        "statuses": {
+          "draft": "Draft",
+          "issued": "Issued",
+          "partially_paid": "Partially paid",
+          "paid": "Paid",
+          "overdue": "Overdue"
+        },
+        "fulfillmentStatuses": {
+          "unfulfilled": "Unfulfilled",
+          "partially_fulfilled": "Partially fulfilled",
+          "fulfilled": "Fulfilled"
+        },
+        "emptyTitle": "No online orders yet",
+        "emptyDescription": "Orders appear here once customers check out in this storefront."
       },
       "orderDetail": {
         "description": "Online order details with customer, payment, and fulfillment status.",
@@ -110,7 +130,18 @@
         },
         "draft": "Not published",
         "publish": "Publish",
-        "unpublish": "Unpublish"
+        "unpublish": "Unpublish",
+        "statuses": {
+          "draft": "Not published",
+          "published": "Published",
+          "unpublished": "Unpublished"
+        },
+        "fields": {
+          "seoSlug": "URL slug",
+          "categorySlug": "Storefront category slug"
+        },
+        "emptyTitle": "No catalog items found",
+        "emptyDescription": "Add items to the catalog or change the search to publish them here."
       },
       "theme": {
         "title": "Theme",

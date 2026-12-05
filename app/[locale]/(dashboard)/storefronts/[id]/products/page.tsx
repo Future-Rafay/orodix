@@ -1,15 +1,20 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Package } from "lucide-react";
 
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
+import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
-import { Input } from "@/components/ui/input";
+import { StatusBadge } from "@/components/layout/status-badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { publishStorefrontItemAction } from "@/features/ecommerce/actions";
 import { listItems } from "@/features/catalog/server/repository";
 import { listStorefrontPublications, getStorefrontById } from "@/features/ecommerce/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
+import { formatCurrency } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type StorefrontProductsPageProps = {
@@ -32,52 +37,91 @@ export default async function StorefrontProductsPage({ params, searchParams }: S
   ]);
 
   const publicationMap = new Map(publications.map((entry) => [entry.item_id, entry]));
+  const rows = items.map((item) => ({ item, publication: publicationMap.get(item.id) }));
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description", { name: storefront.name })} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, `/storefronts/${storefront.id}`), label: storefront.name }}
+        title={t("title")}
+        description={t("description", { name: storefront.name })}
+      />
       <DataTableToolbar placeholder={t("searchPlaceholder")} searchValue={q} submitLabel={t("apply")} />
-      <TableWrapper>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.price")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.slug")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.action")}</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {items.map((item) => {
-              const publication = publicationMap.get(item.id);
+      <DataTable
+        data={rows}
+        rowKey={({ item }) => item.id}
+        emptyState={<EmptyState icon={<Package />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "item",
+            header: t("columns.item"),
+            mobile: "title",
+            cell: ({ item }) => (
+              <div className="min-w-0">
+                <div className="font-medium">{item.name_translations[locale] ?? item.name_translations.en}</div>
+                <div className="text-sm font-normal text-muted-foreground">{item.sku}</div>
+              </div>
+            ),
+          },
+          {
+            key: "status",
+            header: t("columns.status"),
+            mobile: "badge",
+            cell: ({ publication }) => {
+              const status = publication?.status ?? "draft";
               return (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <div className="font-medium">{item.name_translations[locale] ?? item.name_translations.en}</div>
-                    <div className="text-sm text-[var(--muted-foreground)]">{item.sku}</div>
-                  </TableCell>
-                  <TableCell>{publication?.status ?? t("draft")}</TableCell>
-                  <TableCell>{item.base_price}</TableCell>
-                  <TableCell>{publication?.seo_slug ?? item.sku.toLowerCase()}</TableCell>
-                  <TableCell>
-                    <form action={publishStorefrontItemAction} className="flex flex-wrap items-center gap-2">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="tenantId" value={currentTenant.id} />
-                      <input type="hidden" name="storefrontId" value={storefront.id} />
-                      <input type="hidden" name="itemId" value={item.id} />
-                      <input type="hidden" name="status" value={publication?.status === "published" ? "unpublished" : "published"} />
-                      <Input name="seoSlug" defaultValue={publication?.seo_slug ?? item.sku.toLowerCase()} className="max-w-52" />
-                      <Input name="categorySlug" defaultValue={publication?.storefront_category_slug ?? ""} className="max-w-40" />
-                      <Button type="submit" size="sm">{publication?.status === "published" ? t("unpublish") : t("publish")}</Button>
-                    </form>
-                  </TableCell>
-                </TableRow>
+                <StatusBadge
+                  status={status === "published" ? "active" : "inactive"}
+                  label={t.has(`statuses.${status}`) ? t(`statuses.${status}`) : status}
+                />
               );
-            })}
-          </TableBody>
-        </Table>
-      </TableWrapper>
+            },
+          },
+          {
+            key: "price",
+            header: t("columns.price"),
+            align: "right",
+            className: "whitespace-nowrap",
+            cell: ({ item }) => formatCurrency(Number(item.base_price), locale, storefront.currency_code),
+          },
+          {
+            key: "slug",
+            header: t("columns.slug"),
+            className: "hidden xl:table-cell",
+            mobile: "hidden",
+            cell: ({ item, publication }) => publication?.seo_slug ?? item.sku.toLowerCase(),
+          },
+          {
+            key: "action",
+            header: t("columns.action"),
+            cell: ({ item, publication }) => (
+              <form action={publishStorefrontItemAction} className="flex flex-wrap items-center gap-2">
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="tenantId" value={currentTenant.id} />
+                <input type="hidden" name="storefrontId" value={storefront.id} />
+                <input type="hidden" name="itemId" value={item.id} />
+                <input type="hidden" name="status" value={publication?.status === "published" ? "unpublished" : "published"} />
+                <Input
+                  name="seoSlug"
+                  aria-label={t("fields.seoSlug")}
+                  defaultValue={publication?.seo_slug ?? item.sku.toLowerCase()}
+                  className="w-full sm:max-w-52"
+                />
+                <Input
+                  name="categorySlug"
+                  aria-label={t("fields.categorySlug")}
+                  placeholder={t("fields.categorySlug")}
+                  defaultValue={publication?.storefront_category_slug ?? ""}
+                  className="w-full sm:max-w-40"
+                />
+                <Button type="submit" size="sm" variant={publication?.status === "published" ? "outline" : "default"}>
+                  {publication?.status === "published" ? t("unpublish") : t("publish")}
+                </Button>
+              </form>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

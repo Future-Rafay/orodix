@@ -1,9 +1,11 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ExternalLink, Store } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/layout/empty-state";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -30,7 +32,6 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
       <PageHeader
         title={t("title")}
         description={t("description")}
-        action={<span className="rounded-full border bg-[var(--muted)] px-3 py-2 text-sm text-[var(--muted-foreground)]">{t("summary", { count: storefronts.length })}</span>}
       />
 
       <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
@@ -41,17 +42,15 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
           </CardHeader>
           <CardContent className="space-y-4">
             {storefronts.length === 0 ? (
-              <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
+              <EmptyState icon={<Store />} title={t("emptyTitle")} description={t("emptyDescription")} />
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
                 {storefronts.map((storefront) => (
-                  <Card key={storefront.id} className="border-[var(--border)] bg-[var(--muted)]/30">
+                  <div key={storefront.id} className="rounded-md border border-border bg-muted/40">
                     <CardHeader>
                       <CardTitle className="flex items-center justify-between gap-3">
-                        <span>{storefront.name}</span>
-                        <span className="rounded-full bg-white px-3 py-1 text-xs uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-                          {storefront.code}
-                        </span>
+                        <span className="min-w-0 truncate">{storefront.name}</span>
+                        <Badge>{storefront.code}</Badge>
                       </CardTitle>
                       <CardDescription>
                         {storefront.currency_code} · {storefront.default_locale.toUpperCase()}
@@ -61,11 +60,12 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
                       <Link href={buildLocalePath(locale, `/storefronts/${storefront.id}`) as Route} className={buttonVariants()}>
                         {t("open")}
                       </Link>
-                      <Link href={buildLocalePath(locale, `/store/${storefront.code}`) as Route} className={buttonVariants({ variant: "secondary" })}>
+                      <Link href={buildLocalePath(locale, `/store/${storefront.code}`) as Route} className={buttonVariants({ variant: "outline" })}>
+                        <ExternalLink />
                         {t("visit")}
                       </Link>
                     </CardContent>
-                  </Card>
+                  </div>
                 ))}
               </div>
             )}
@@ -82,12 +82,12 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="tenantId" value={currentTenant.id} />
               <div className="space-y-2">
-                <label className="text-sm font-medium">{t("fields.name")}</label>
-                <Input name="name" required />
+                <label className="text-sm font-medium" htmlFor="storefront-name">{t("fields.name")}</label>
+                <Input id="storefront-name" name="name" required />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">{t("fields.code")}</label>
-                <Input name="code" required />
+                <label className="text-sm font-medium" htmlFor="storefront-code">{t("fields.code")}</label>
+                <Input id="storefront-code" name="code" required />
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
@@ -95,7 +95,7 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
                   <Select name="defaultLocale" defaultValue="en">
                     <option value="en">English</option>
                     <option value="de">Deutsch</option>
-                    <option value="fr">Francais</option>
+                    <option value="fr">Français</option>
                   </Select>
                 </div>
                 <div className="space-y-2">

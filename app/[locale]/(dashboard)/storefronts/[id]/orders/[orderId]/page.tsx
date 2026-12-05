@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
+import { DataTable } from "@/components/layout/data-table";
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { StatCard } from "@/components/layout/stat-card";
 import { getEcommerceOrderDetail } from "@/features/ecommerce/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
+import { formatCurrency, formatNumber } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type StorefrontOrderDetailPageProps = {
@@ -13,54 +15,45 @@ type StorefrontOrderDetailPageProps = {
 };
 
 export default async function StorefrontOrderDetailPage({ params }: StorefrontOrderDetailPageProps) {
-  const { locale: localeParam, orderId } = await params;
+  const { locale: localeParam, id, orderId } = await params;
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const t = await getTranslations("Ecommerce.admin.orderDetail");
+  const ordersT = await getTranslations("Ecommerce.admin.orders");
   const { currentTenant } = await requireCurrentTenantContext(locale);
   const order = await getEcommerceOrderDetail(currentTenant.id, orderId);
   if (!order) notFound();
+  const money = (value: number | string) => formatCurrency(Number(value), locale, order.currencyCode);
+  const fulfillment = order.metadata?.fulfillment_status ?? "unfulfilled";
 
   return (
     <div className="space-y-6">
-      <PageHeader title={order.documentNumber ?? order.invoiceId.slice(0, 8)} description={t("description")} />
-      <div className="grid gap-6 md:grid-cols-3">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.customer")}</CardTitle></CardHeader>
-          <CardContent>{order.customer?.display_name ?? order.metadata?.customer_email ?? "-"}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.financial")}</CardTitle></CardHeader>
-          <CardContent>{order.status}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.fulfillment")}</CardTitle></CardHeader>
-          <CardContent>{order.metadata?.fulfillment_status ?? "unfulfilled"}</CardContent>
-        </Card>
+      <PageHeader
+        back={{ href: buildLocalePath(locale, `/storefronts/${id}/orders`), label: ordersT("title") }}
+        title={order.documentNumber ?? order.invoiceId.slice(0, 8)}
+        description={t("description")}
+      />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard label={t("cards.customer")} value={order.customer?.display_name ?? order.metadata?.customer_email ?? "-"} />
+        <StatCard
+          label={t("cards.financial")}
+          value={ordersT.has(`statuses.${order.status}`) ? ordersT(`statuses.${order.status}`) : order.status}
+        />
+        <StatCard
+          label={t("cards.fulfillment")}
+          value={ordersT.has(`fulfillmentStatuses.${fulfillment}`) ? ordersT(`fulfillmentStatuses.${fulfillment}`) : fulfillment}
+        />
       </div>
-      <TableWrapper>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>{t("columns.description")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.quantity")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.unitPrice")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.tax")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.total")}</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {order.lines.map((line) => (
-              <TableRow key={line.id}>
-                <TableCell>{line.description}</TableCell>
-                <TableCell>{line.quantity}</TableCell>
-                <TableCell>{line.unit_price}</TableCell>
-                <TableCell>{line.line_tax_amount}</TableCell>
-                <TableCell>{line.line_total}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableWrapper>
+      <DataTable
+        data={order.lines}
+        rowKey={(line) => line.id}
+        columns={[
+          { key: "description", header: t("columns.description"), mobile: "title", cell: (line) => line.description },
+          { key: "quantity", header: t("columns.quantity"), align: "right", cell: (line) => formatNumber(Number(line.quantity), locale) },
+          { key: "unitPrice", header: t("columns.unitPrice"), align: "right", className: "whitespace-nowrap", cell: (line) => money(line.unit_price) },
+          { key: "tax", header: t("columns.tax"), align: "right", className: "whitespace-nowrap", cell: (line) => money(line.line_tax_amount) },
+          { key: "total", header: t("columns.total"), align: "right", className: "whitespace-nowrap", cell: (line) => money(line.line_total) },
+        ]}
+      />
     </div>
   );
 }

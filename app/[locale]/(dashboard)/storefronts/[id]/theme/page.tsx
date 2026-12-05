@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { updateStorefrontThemeAction } from "@/features/ecommerce/actions";
 import { getStorefrontById } from "@/features/ecommerce/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
+import { buildLocalePath } from "@/lib/auth/paths";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type StorefrontThemePageProps = {
@@ -24,7 +25,11 @@ export default async function StorefrontThemePage({ params }: StorefrontThemePag
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description", { name: storefront.name })} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, `/storefronts/${storefront.id}`), label: storefront.name }}
+        title={t("title")}
+        description={t("description", { name: storefront.name })}
+      />
       <Card>
         <CardHeader>
           <CardTitle>{t("formTitle")}</CardTitle>
@@ -35,20 +40,20 @@ export default async function StorefrontThemePage({ params }: StorefrontThemePag
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="storefrontId" value={storefront.id} />
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t("fields.primaryColor")}</label>
-              <Input name="primaryColor" defaultValue={String(storefront.theme_config.primaryColor ?? "#14532d")} />
+              <label htmlFor="theme-primaryColor" className="text-sm font-medium">{t("fields.primaryColor")}</label>
+              <Input id="theme-primaryColor" name="primaryColor" defaultValue={String(storefront.theme_config.primaryColor ?? "#14532d")} />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t("fields.secondaryColor")}</label>
-              <Input name="secondaryColor" defaultValue={String(storefront.theme_config.secondaryColor ?? "#f4a261")} />
+              <label htmlFor="theme-secondaryColor" className="text-sm font-medium">{t("fields.secondaryColor")}</label>
+              <Input id="theme-secondaryColor" name="secondaryColor" defaultValue={String(storefront.theme_config.secondaryColor ?? "#f4a261")} />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t("fields.surfaceStyle")}</label>
-              <Input name="surfaceStyle" defaultValue={String(storefront.theme_config.surfaceStyle ?? "soft")} />
+              <label htmlFor="theme-surfaceStyle" className="text-sm font-medium">{t("fields.surfaceStyle")}</label>
+              <Input id="theme-surfaceStyle" name="surfaceStyle" defaultValue={String(storefront.theme_config.surfaceStyle ?? "soft")} />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t("fields.typography")}</label>
-              <Input name="typography" defaultValue={String(storefront.theme_config.typography ?? "Aptos")} />
+              <label htmlFor="theme-typography" className="text-sm font-medium">{t("fields.typography")}</label>
+              <Input id="theme-typography" name="typography" defaultValue={String(storefront.theme_config.typography ?? "Aptos")} />
             </div>
             <div className="md:col-span-2">
               <Button type="submit">{t("save")}</Button>

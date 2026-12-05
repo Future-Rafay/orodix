@@ -2,12 +2,16 @@ import type { Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ShoppingBag } from "lucide-react";
 
+import { DataTable } from "@/components/layout/data-table";
+import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
+import { StatusBadge } from "@/components/layout/status-badge";
 import { getStorefrontById, listEcommerceOrders } from "@/features/ecommerce/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
+import { formatCurrency } from "@/lib/format";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 type StorefrontOrdersPageProps = {
@@ -22,41 +26,74 @@ export default async function StorefrontOrdersPage({ params }: StorefrontOrdersP
   const storefront = await getStorefrontById(currentTenant.id, id);
   if (!storefront) notFound();
   const orders = await listEcommerceOrders({ tenantId: currentTenant.id, storefrontId: storefront.id });
+  const label = (group: "statuses" | "fulfillmentStatuses", value: string) =>
+    t.has(`${group}.${value}`) ? t(`${group}.${value}`) : value;
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description", { name: storefront.name })} />
-      <TableWrapper>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>{t("columns.order")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.customer")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.financialStatus")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.fulfillmentStatus")}</TableHeaderCell>
-              <TableHeaderCell>{t("columns.total")}</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order.invoiceId}>
-                <TableCell>
-                  <Link href={buildLocalePath(locale, `/storefronts/${storefront.id}/orders/${order.invoiceId}`) as Route} className="font-medium text-[var(--primary)]">
-                    {order.documentNumber ?? order.invoiceId.slice(0, 8)}
-                  </Link>
-                </TableCell>
-                <TableCell>
-                  <div>{order.customerName || order.customerEmail}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">{order.customerEmail}</div>
-                </TableCell>
-                <TableCell>{order.status}</TableCell>
-                <TableCell>{order.fulfillmentStatus}</TableCell>
-                <TableCell>{order.totalAmount}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableWrapper>
+      <PageHeader
+        back={{ href: buildLocalePath(locale, `/storefronts/${storefront.id}`), label: storefront.name }}
+        title={t("title")}
+        description={t("description", { name: storefront.name })}
+      />
+      <DataTable
+        data={orders}
+        rowKey={(order) => order.invoiceId}
+        emptyState={<EmptyState icon={<ShoppingBag />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "order",
+            header: t("columns.order"),
+            mobile: "title",
+            cell: (order) => (
+              <Link
+                href={buildLocalePath(locale, `/storefronts/${storefront.id}/orders/${order.invoiceId}`) as Route}
+                className="font-medium text-primary hover:underline"
+              >
+                {order.documentNumber ?? order.invoiceId.slice(0, 8)}
+              </Link>
+            ),
+          },
+          {
+            key: "customer",
+            header: t("columns.customer"),
+            cell: (order) => (
+              <div className="min-w-0">
+                <div className="truncate">{order.customerName || order.customerEmail}</div>
+                {order.customerName ? <div className="truncate text-sm text-muted-foreground">{order.customerEmail}</div> : null}
+              </div>
+            ),
+          },
+          {
+            key: "financialStatus",
+            header: t("columns.financialStatus"),
+            mobile: "badge",
+            cell: (order) => (
+              <StatusBadge
+                status={order.status === "paid" ? "paid" : order.status === "draft" ? "draft" : order.status === "overdue" ? "overdue" : "issued"}
+                label={label("statuses", order.status)}
+              />
+            ),
+          },
+          {
+            key: "fulfillmentStatus",
+            header: t("columns.fulfillmentStatus"),
+            cell: (order) => (
+              <StatusBadge
+                status={order.fulfillmentStatus === "fulfilled" ? "active" : "inactive"}
+                label={label("fulfillmentStatuses", order.fulfillmentStatus)}
+              />
+            ),
+          },
+          {
+            key: "total",
+            header: t("columns.total"),
+            align: "right",
+            className: "whitespace-nowrap",
+            cell: (order) => formatCurrency(Number(order.totalAmount), locale, storefront.currency_code),
+          },
+        ]}
+      />
     </div>
   );
 }

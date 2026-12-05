@@ -45,6 +45,10 @@
           "products": "Produkte",
           "navigation": "Navigation",
           "orders": "Bestellungen"
+        },
+        "guestCheckout": {
+          "on": "Erlaubt",
+          "off": "Konto erforderlich"
         }
       },
       "navigation": {
@@ -68,7 +72,9 @@
           "searchPreset": "Gespeicherte Suche",
           "externalLink": "Externer Link"
         },
-        "save": "Link speichern"
+        "save": "Link speichern",
+        "emptyTitle": "Noch keine Menüeinträge",
+        "emptyDescription": "Fügen Sie den ersten Eintrag mit dem Formular auf dieser Seite hinzu."
       },
       "orders": {
         "title": "Onlinebestellungen",
@@ -79,7 +85,21 @@
           "financialStatus": "Zahlungsstatus",
           "fulfillmentStatus": "Versandstatus",
           "total": "Total"
-        }
+        },
+        "statuses": {
+          "draft": "Entwurf",
+          "issued": "Ausgestellt",
+          "partially_paid": "Teilweise bezahlt",
+          "paid": "Bezahlt",
+          "overdue": "Überfällig"
+        },
+        "fulfillmentStatuses": {
+          "unfulfilled": "Nicht erfüllt",
+          "partially_fulfilled": "Teilweise erfüllt",
+          "fulfilled": "Erfüllt"
+        },
+        "emptyTitle": "Noch keine Online-Bestellungen",
+        "emptyDescription": "Bestellungen erscheinen hier, sobald Kunden in diesem Shop bestellen."
       },
       "orderDetail": {
         "description": "Details der Onlinebestellung mit Kunde, Zahlungs- und Versandstatus.",
@@ -110,7 +130,18 @@
         },
         "draft": "Nicht veröffentlicht",
         "publish": "Veröffentlichen",
-        "unpublish": "Zurückziehen"
+        "unpublish": "Zurückziehen",
+        "statuses": {
+          "draft": "Nicht veröffentlicht",
+          "published": "Veröffentlicht",
+          "unpublished": "Zurückgezogen"
+        },
+        "fields": {
+          "seoSlug": "URL-Slug",
+          "categorySlug": "Shop-Kategorie-Slug"
+        },
+        "emptyTitle": "Keine Katalogartikel gefunden",
+        "emptyDescription": "Legen Sie Artikel im Katalog an oder ändern Sie die Suche, um sie hier zu veröffentlichen."
       },
       "theme": {
         "title": "Theme",

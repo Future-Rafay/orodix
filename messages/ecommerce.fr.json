@@ -45,6 +45,10 @@
           "products": "Produits",
           "navigation": "Navigation",
           "orders": "Commandes"
+        },
+        "guestCheckout": {
+          "on": "Autorisé",
+          "off": "Compte requis"
         }
       },
       "navigation": {
@@ -68,7 +72,9 @@
           "searchPreset": "Recherche enregistrée",
           "externalLink": "Lien externe"
         },
-        "save": "Enregistrer le lien"
+        "save": "Enregistrer le lien",
+        "emptyTitle": "Aucune entrée de menu",
+        "emptyDescription": "Ajoutez la première entrée avec le formulaire de cette page."
       },
       "orders": {
         "title": "Commandes en ligne",
@@ -79,7 +85,21 @@
           "financialStatus": "Statut du paiement",
           "fulfillmentStatus": "Statut de l’expédition",
           "total": "Total"
-        }
+        },
+        "statuses": {
+          "draft": "Brouillon",
+          "issued": "Émise",
+          "partially_paid": "Partiellement payée",
+          "paid": "Payée",
+          "overdue": "En retard"
+        },
+        "fulfillmentStatuses": {
+          "unfulfilled": "Non traitée",
+          "partially_fulfilled": "Partiellement traitée",
+          "fulfilled": "Traitée"
+        },
+        "emptyTitle": "Aucune commande en ligne",
+        "emptyDescription": "Les commandes apparaissent ici dès que des clients passent commande dans cette boutique."
       },
       "orderDetail": {
         "description": "Détails de la commande en ligne avec le client, le paiement et l’expédition.",
@@ -110,7 +130,18 @@
         },
         "draft": "Non publié",
         "publish": "Publier",
-        "unpublish": "Dépublier"
+        "unpublish": "Dépublier",
+        "statuses": {
+          "draft": "Non publié",
+          "published": "Publié",
+          "unpublished": "Dépublié"
+        },
+        "fields": {
+          "seoSlug": "Slug d'URL",
+          "categorySlug": "Slug de catégorie de la boutique"
+        },
+        "emptyTitle": "Aucun article trouvé",
+        "emptyDescription": "Ajoutez des articles au catalogue ou modifiez la recherche pour les publier ici."
       },
       "theme": {
         "title": "Thème",
