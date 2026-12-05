@@ -17,6 +17,11 @@ type MarketingContent = {
     primaryCta: string;
     secondaryCta: string;
     proof: string[];
+    preview: {
+      rows: Array<{ label: string; status: string }>;
+      stockLabel: string;
+      stockHint: string;
+    };
   };
   pillars: Array<{
     title: string;
@@ -56,10 +61,28 @@ type MarketingContent = {
     description: string;
     action: string;
   };
+  help: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    searchPlaceholder: string;
+    search: string;
+    related: string;
+    overview: string;
+    concepts: string;
+    features: string;
+    dataModel: string;
+    mandatoryFields: string;
+    optionalFields: string;
+    bestPractices: string;
+    commonMistakes: string;
+  };
   footer: {
     product: string;
     contact: string;
     legal: string;
+    privacy: string;
+    terms: string;
   };
 };
 
@@ -82,6 +105,11 @@ export const marketingContent: Record<Locale, MarketingContent> = {
       primaryCta: "Start Free",
       secondaryCta: "See Demo",
       proof: ["Invoice + POS + eCommerce", "Shared stock truth", "EN / DE / FR ready"],
+      preview: {
+        rows: [{ label: "Invoice issued", status: "Paid" }, { label: "POS sale completed", status: "Completed" }, { label: "Online order reserved", status: "Reserved" }, { label: "Transfer in transit", status: "Tracked" }],
+        stockLabel: "Available to sell",
+        stockHint: "On hand minus active reservations across channels.",
+      },
     },
     pillars: [
       {
@@ -147,10 +175,28 @@ export const marketingContent: Record<Locale, MarketingContent> = {
       description: "Create a workspace, add your first products, and connect invoicing, POS, and ecommerce workflows when you are ready.",
       action: "Start Free",
     },
+    help: {
+      eyebrow: "Help Center",
+      title: "Operational documentation",
+      description: "Search product guidance, workflows, mandatory fields, best practices and common mistakes.",
+      searchPlaceholder: "Search documentation",
+      search: "Search",
+      related: "Related",
+      overview: "Overview",
+      concepts: "Key concepts",
+      features: "Main features",
+      dataModel: "Data model explanation",
+      mandatoryFields: "Mandatory fields",
+      optionalFields: "Optional fields",
+      bestPractices: "Best practices",
+      commonMistakes: "Common mistakes",
+    },
     footer: {
       product: "Product",
       contact: "Contact",
       legal: "Legal",
+      privacy: "Privacy",
+      terms: "Terms",
     },
   },
   de: {
@@ -158,19 +204,24 @@ export const marketingContent: Record<Locale, MarketingContent> = {
       features: "Funktionen",
       pricing: "Preise",
       help: "Hilfe / Doku",
-      login: "Login",
+      login: "Anmelden",
       signup: "Registrieren",
       dashboard: "Dashboard",
-      logout: "Logout",
+      logout: "Abmelden",
     },
     hero: {
-      eyebrow: "Unified Commerce fuer wachsende Teams",
-      title: "Ein System fuer Rechnungen, POS und Online-Verkauf",
+      eyebrow: "Unified Commerce für wachsende Teams",
+      title: "Ein System für Rechnungen, POS und Online-Verkauf",
       description:
-        "Fuehren Sie Rechnungen, Ladenverkauf, Ecommerce-Bestellungen, Bestand, Kunden, Steuern, Zahlungen und Filialprozesse in einer Plattform.",
+        "Führen Sie Rechnungen, Ladenverkauf, Ecommerce-Bestellungen, Bestand, Kunden, Steuern, Zahlungen und Filialprozesse in einer Plattform.",
       primaryCta: "Kostenlos starten",
       secondaryCta: "Demo ansehen",
       proof: ["Rechnung + POS + Ecommerce", "Gemeinsame Bestandssicht", "EN / DE / FR bereit"],
+      preview: {
+        rows: [{ label: "Rechnung ausgestellt", status: "Bezahlt" }, { label: "POS-Verkauf abgeschlossen", status: "Erledigt" }, { label: "Onlinebestellung reserviert", status: "Reserviert" }, { label: "Transfer unterwegs", status: "Verfolgt" }],
+        stockLabel: "Verfügbar zum Verkauf",
+        stockHint: "Bestand minus aktive Reservierungen über alle Kanäle.",
+      },
     },
     pillars: [
       {
@@ -181,25 +232,25 @@ export const marketingContent: Record<Locale, MarketingContent> = {
       {
         title: "POS",
         description: "Verkaufen Sie an Filialterminals mit Kassensitzungen, Barcode-Workflows, Belegen und gemeinsamem Katalog.",
-        features: ["Sitzungen oeffnen und schliessen", "Schnelle Produktsuche", "Belegfaehige Verkaeufe"],
+        features: ["Sitzungen öffnen und schliessen", "Schnelle Produktsuche", "Belegfähige Verkäufe"],
       },
       {
         title: "eCommerce",
-        description: "Veroeffentlichen Sie Produkte online und koordinieren Sie Bestellungen mit demselben Backend wie POS und Rechnungen.",
+        description: "Veröffentlichen Sie Produkte online und koordinieren Sie Bestellungen mit demselben Backend wie POS und Rechnungen.",
         features: ["Storefront-Katalog", "Checkout-Grundlagen", "Bestelllebenszyklus"],
       },
     ],
     features: [
-      { title: "Gemeinsamer Bestand", description: "Ein Ledger steuert Bestand, Reservierungen, Transfers, Retouren und verfuegbaren Verkauf." },
-      { title: "Mehrsprachig", description: "Admin, Dokumente, Storefronts und Hilfe unterstuetzen Englisch, Deutsch und Franzoesisch." },
-      { title: "Anpassbare Vorlagen", description: "Dokumente und Belege sind fuer Marke und Sprache des Tenants vorbereitet." },
+      { title: "Gemeinsamer Bestand", description: "Ein Ledger steuert Bestand, Reservierungen, Transfers, Retouren und verfügbaren Verkauf." },
+      { title: "Mehrsprachig", description: "Admin, Dokumente, Storefronts und Hilfe unterstützen Englisch, Deutsch und Französisch." },
+      { title: "Anpassbare Vorlagen", description: "Dokumente und Belege sind für Marke und Sprache des Tenants vorbereitet." },
       { title: "Starke Auswertungen", description: "Verfolgen Sie Umsatz, Forderungen, Bestand, Steuern, Filialen und Omnichannel-Prozesse." },
       { title: "Flexible Preise und Steuern", description: "Nutzen Sie Preise, Rabatte, Kundenregeln, Steuerprofile und Aktionen." },
       { title: "Omnichannel-Operationen", description: "Fulfillment, Reservierungen, Transfers, Retouren, Freigaben und Benachrichtigungen bleiben verbunden." },
     ],
     workflow: {
       title: "Ein operativer Ablauf",
-      description: "Produkte einmal anlegen, ueber jeden Kanal verkaufen und Kontext fuer Bestand, Kunden, Zahlungen und Reporting erhalten.",
+      description: "Produkte einmal anlegen, über jeden Kanal verkaufen und Kontext für Bestand, Kunden, Zahlungen und Reporting erhalten.",
       steps: ["Produkte anlegen", "Online oder im Laden verkaufen", "Bestand verfolgen", "Kunden verwalten", "Berichte erzeugen"],
     },
     useCases: [
@@ -209,26 +260,26 @@ export const marketingContent: Record<Locale, MarketingContent> = {
     ],
     pricing: {
       title: "Einfache Preise beim Wachstum",
-      description: "Starten Sie kostenlos und upgraden Sie spaeter fuer mehr Volumen, Filialen, Benutzer und Automatisierung.",
+      description: "Starten Sie kostenlos und upgraden Sie später für mehr Volumen, Filialen, Benutzer und Automatisierung.",
       plans: [
         {
           name: "Free",
           price: "CHF 0",
-          description: "Fuer fruehe Einrichtung und kleine Teams.",
+          description: "Für frühe Einrichtung und kleine Teams.",
           features: ["Limitierte Rechnungen pro Monat", "Katalog und Kunden", "Basisbestand", "EN / DE / FR Workspace"],
           cta: "Kostenlos starten",
         },
         {
           name: "Professional",
-          price: "Spaeter",
-          description: "Fuer Teams mit POS, Ecommerce und mehreren Filialen.",
-          features: ["Hoehere Limits", "POS und Ecommerce", "Erweiterte Berichte", "Freigaben und Automatisierung"],
+          price: "Später",
+          description: "Für Teams mit POS, Ecommerce und mehreren Filialen.",
+          features: ["Höhere Limits", "POS und Ecommerce", "Erweiterte Berichte", "Freigaben und Automatisierung"],
           cta: "Kontakt",
         },
       ],
     },
     trust: {
-      title: "Fuer operative Sicherheit gebaut",
+      title: "Für operative Sicherheit gebaut",
       points: ["Tenant-Isolation mit Supabase RLS", "Ledger-basierte Bestandshistorie", "Snapshot-basierte Dokumente", "Serverseitige Workflows"],
     },
     cta: {
@@ -236,65 +287,88 @@ export const marketingContent: Record<Locale, MarketingContent> = {
       description: "Workspace erstellen, erste Produkte anlegen und Rechnungen, POS und Ecommerce verbinden, wenn Sie bereit sind.",
       action: "Kostenlos starten",
     },
+    help: {
+      eyebrow: "Hilfecenter",
+      title: "Betriebsdokumentation",
+      description: "Durchsuchen Sie Produkthilfe, Abläufe, Pflichtfelder, Best Practices und häufige Fehler.",
+      searchPlaceholder: "Dokumentation durchsuchen",
+      search: "Suchen",
+      related: "Verwandt",
+      overview: "Überblick",
+      concepts: "Wichtige Begriffe",
+      features: "Hauptfunktionen",
+      dataModel: "Erklärung des Datenmodells",
+      mandatoryFields: "Pflichtfelder",
+      optionalFields: "Optionale Felder",
+      bestPractices: "Best Practices",
+      commonMistakes: "Häufige Fehler",
+    },
     footer: {
       product: "Produkt",
       contact: "Kontakt",
       legal: "Rechtliches",
+      privacy: "Datenschutz",
+      terms: "AGB",
     },
   },
   fr: {
     nav: {
-      features: "Fonctionnalites",
+      features: "Fonctionnalités",
       pricing: "Tarifs",
       help: "Aide / Docs",
       login: "Connexion",
       signup: "S'inscrire",
-      dashboard: "Dashboard",
-      logout: "Logout",
+      dashboard: "Tableau de bord",
+      logout: "Déconnexion",
     },
     hero: {
-      eyebrow: "Commerce unifie pour equipes en croissance",
-      title: "Un seul systeme pour factures, POS et ventes en ligne",
+      eyebrow: "Commerce unifié pour équipes en croissance",
+      title: "Un seul système pour factures, POS et ventes en ligne",
       description:
-        "Gerez factures, ventes en magasin, commandes ecommerce, stock, clients, taxes, paiements et operations de succursales depuis une plateforme.",
+        "Gérez factures, ventes en magasin, commandes ecommerce, stock, clients, taxes, paiements et opérations de succursales depuis une plateforme.",
       primaryCta: "Commencer gratuitement",
-      secondaryCta: "Voir la demo",
-      proof: ["Facture + POS + Ecommerce", "Stock partage", "EN / DE / FR pret"],
+      secondaryCta: "Voir la démo",
+      proof: ["Facture + POS + Ecommerce", "Stock partagé", "EN / DE / FR prêt"],
+      preview: {
+        rows: [{ label: "Facture émise", status: "Payée" }, { label: "Vente POS terminée", status: "Terminée" }, { label: "Commande en ligne réservée", status: "Réservée" }, { label: "Transfert en cours", status: "Suivi" }],
+        stockLabel: "Disponible à la vente",
+        stockHint: "Stock disponible moins les réservations actives sur tous les canaux.",
+      },
     },
     pillars: [
       {
         title: "Facturation",
-        description: "Creez des factures multilingues, emettez les documents, suivez les paiements et gardez les snapshots.",
-        features: ["Brouillon et emission", "Suivi des paiements", "Modeles et relances"],
+        description: "Créez des factures multilingues, émettez les documents, suivez les paiements et gardez les snapshots.",
+        features: ["Brouillon et émission", "Suivi des paiements", "Modèles et relances"],
       },
       {
         title: "POS",
-        description: "Vendez en succursale avec sessions de caisse, workflows code-barres, recus et catalogue partage.",
-        features: ["Ouvrir et fermer les sessions", "Recherche rapide", "Ventes avec recu"],
+        description: "Vendez en succursale avec sessions de caisse, workflows code-barres, reçus et catalogue partagé.",
+        features: ["Ouvrir et fermer les sessions", "Recherche rapide", "Ventes avec reçu"],
       },
       {
         title: "eCommerce",
-        description: "Publiez les produits en ligne et coordonnez les commandes avec le meme backend que POS et factures.",
+        description: "Publiez les produits en ligne et coordonnez les commandes avec le même backend que POS et factures.",
         features: ["Catalogue storefront", "Fondations checkout", "Cycle de commande"],
       },
     ],
     features: [
-      { title: "Stock partage", description: "Un ledger pilote stock, reservations, transferts, retours et disponible a la vente." },
-      { title: "Multilingue", description: "Admin, documents, storefronts et aide prennent en charge anglais, allemand et francais." },
-      { title: "Modeles personnalisables", description: "Documents et recus sont prepares pour la marque et la langue du tenant." },
-      { title: "Reporting puissant", description: "Suivez ventes, creances, stock, taxes, succursales et operations omnicanales." },
-      { title: "Prix et taxes flexibles", description: "Utilisez prix catalogue, remises, regles client, profils fiscaux et promotions." },
-      { title: "Operations omnicanales", description: "Fulfillment, reservations, transferts, retours, validations et notifications restent connectes." },
+      { title: "Stock partagé", description: "Un ledger pilote stock, reservations, transferts, retours et disponible à la vente." },
+      { title: "Multilingue", description: "Admin, documents, storefronts et aide prennent en charge anglais, allemand et français." },
+      { title: "Modèles personnalisables", description: "Documents et reçus sont préparés pour la marque et la langue du tenant." },
+      { title: "Reporting puissant", description: "Suivez ventes, créances, stock, taxes, succursales et opérations omnicanales." },
+      { title: "Prix et taxes flexibles", description: "Utilisez prix catalogue, remises, règles client, profils fiscaux et promotions." },
+      { title: "Opérations omnicanales", description: "Fulfillment, reservations, transferts, retours, validations et notifications restent connectes." },
     ],
     workflow: {
-      title: "Un flux operationnel unique",
+      title: "Un flux opérationnel unique",
       description: "Ajoutez les produits une fois, vendez sur chaque canal et conservez le contexte stock, client, paiement et reporting.",
-      steps: ["Ajouter les produits", "Vendre en ligne ou en magasin", "Suivre le stock", "Gerer les clients", "Generer les rapports"],
+      steps: ["Ajouter les produits", "Vendre en ligne ou en magasin", "Suivre le stock", "Gérer les clients", "Générer les rapports"],
     },
     useCases: [
-      { title: "Magasin retail avec POS", description: "Pilotez terminaux, recus, sessions journalieres et stock depuis un workspace." },
-      { title: "Service avec facturation", description: "Emettez des factures multilingues, suivez les paiements et organisez les clients." },
-      { title: "Boutique hybride", description: "Vendez en ligne et physiquement avec catalogue, stock, prix, taxes et clients partages." },
+      { title: "Magasin retail avec POS", description: "Pilotez terminaux, reçus, sessions journalières et stock depuis un workspace." },
+      { title: "Service avec facturation", description: "Émettez des factures multilingues, suivez les paiements et organisez les clients." },
+      { title: "Boutique hybride", description: "Vendez en ligne et physiquement avec catalogue, stock, prix, taxes et clients partagés." },
     ],
     pricing: {
       title: "Tarifs simples pendant la croissance",
@@ -303,32 +377,50 @@ export const marketingContent: Record<Locale, MarketingContent> = {
         {
           name: "Free",
           price: "CHF 0",
-          description: "Pour configuration initiale et petites equipes.",
-          features: ["Factures limitees par mois", "Catalogue et clients", "Stock de base", "Workspace EN / DE / FR"],
+          description: "Pour configuration initiale et petites équipes.",
+          features: ["Factures limitées par mois", "Catalogue et clients", "Stock de base", "Workspace EN / DE / FR"],
           cta: "Commencer gratuitement",
         },
         {
           name: "Professional",
           price: "Plus tard",
-          description: "Pour equipes avec POS, ecommerce et operations multi-succursales.",
-          features: ["Limites plus elevees", "POS et ecommerce", "Rapports avances", "Validations et automatisation"],
+          description: "Pour équipes avec POS, ecommerce et opérations multi-succursales.",
+          features: ["Limites plus élevées", "POS et ecommerce", "Rapports avancés", "Validations et automatisation"],
           cta: "Contact",
         },
       ],
     },
     trust: {
-      title: "Construit pour la confiance operationnelle",
-      points: ["Isolation tenant avec Supabase RLS", "Historique stock par ledger", "Documents emis par snapshot", "Workflows cote serveur"],
+      title: "Construit pour la confiance opérationnelle",
+      points: ["Isolation tenant avec Supabase RLS", "Historique stock par ledger", "Documents émis par snapshot", "Workflows côté serveur"],
     },
     cta: {
-      title: "Creez votre compte gratuit",
-      description: "Creez un workspace, ajoutez vos premiers produits et connectez factures, POS et ecommerce quand vous etes pret.",
+      title: "Créez votre compte gratuit",
+      description: "Créez un workspace, ajoutez vos premiers produits et connectez factures, POS et ecommerce quand vous êtes prêt.",
       action: "Commencer gratuitement",
+    },
+    help: {
+      eyebrow: "Centre d'aide",
+      title: "Documentation opérationnelle",
+      description: "Recherchez l'aide produit, les processus, les champs obligatoires, les bonnes pratiques et les erreurs fréquentes.",
+      searchPlaceholder: "Rechercher dans la documentation",
+      search: "Rechercher",
+      related: "Associés",
+      overview: "Vue d'ensemble",
+      concepts: "Concepts clés",
+      features: "Fonctionnalités principales",
+      dataModel: "Explication du modèle de données",
+      mandatoryFields: "Champs obligatoires",
+      optionalFields: "Champs facultatifs",
+      bestPractices: "Bonnes pratiques",
+      commonMistakes: "Erreurs fréquentes",
     },
     footer: {
       product: "Produit",
       contact: "Contact",
-      legal: "Legal",
+      legal: "Légal",
+      privacy: "Confidentialité",
+      terms: "Conditions",
     },
   },
 };
