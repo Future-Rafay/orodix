@@ -1,6 +1,6 @@
 # Orodix UI Revamp Plan
 
-Status: draft for review (2026-12-05). Nothing implemented yet.
+Status: Phases 0-5 implemented (2026-12-05). Phase 5 browser check pending for Reports, Settings and Storefronts. Phases 6-10 not started.
 
 ## Decisions (agreed with Rafay)
 - Logo: Claude designs an SVG mark + wordmark; replaceable later.
