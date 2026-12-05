@@ -64,20 +64,20 @@ export function ActionErrorPanel({
     hasSupabaseDetails;
 
   return (
-    <div className="space-y-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
+    <div role="alert" className="space-y-2 rounded-md border border-danger/30 bg-danger-soft p-4 text-sm text-danger">
       <div className="font-medium">{title}</div>
       {!isDev && !hasSupabaseDetails ? (
-        <div className="text-sm text-red-900">{errorState.error}</div>
+        <div className="text-sm text-danger">{errorState.error}</div>
       ) : null}
       {isDev ? (
         <div className="space-y-2">
-          <div className="text-sm text-red-900">Reason: {errorState.error}</div>
+          <div className="text-sm text-danger">Reason: {errorState.error}</div>
           {errorState.code ? (
-            <div className="text-xs uppercase tracking-wide text-red-700">
+            <div className="text-xs uppercase tracking-wide text-danger">
               Code: {errorState.code}
             </div>
           ) : null}
-          <div className="rounded-xl border border-red-200 bg-card p-3 text-xs text-red-900">
+          <div className="rounded-md border border-danger/30 bg-card p-3 text-xs text-danger">
             <div className="mb-2 font-semibold">Technical details</div>
             <div className="grid gap-1">
               <div>Action: {actionName}</div>
@@ -86,7 +86,7 @@ export function ActionErrorPanel({
                 <div>Operation: {String(details.operation)}</div>
               ) : null}
               {details?.payloadSummary ? (
-                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-red-50 p-2 text-[11px]">
+                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-danger-soft p-2 text-[11px]">
                   {JSON.stringify(details.payloadSummary, null, 2)}
                 </pre>
               ) : null}
@@ -99,14 +99,14 @@ export function ActionErrorPanel({
                 </div>
               ) : null}
               {details && !hasStructuredDetails ? (
-                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-red-50 p-2 text-[11px]">
+                <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-danger-soft p-2 text-[11px]">
                   {JSON.stringify(details, null, 2)}
                 </pre>
               ) : null}
             </div>
           </div>
           {errorState.debug ? (
-            <div className="rounded-xl border border-red-200 bg-card p-3 text-xs text-red-900">
+            <div className="rounded-md border border-danger/30 bg-card p-3 text-xs text-danger">
               <div className="mb-2 font-semibold">Action debug</div>
               <pre className="overflow-x-auto whitespace-pre-wrap">
                 {JSON.stringify(errorState.debug, null, 2)}
@@ -125,13 +125,13 @@ export function DebugPanel({ title, rows }: DebugPanelProps) {
   }
 
   return (
-    <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-900">
+    <div className="space-y-2 rounded-md border border-border bg-muted p-4 text-xs text-foreground">
       <div className="font-medium">{title}</div>
       <div className="grid gap-2 md:grid-cols-2">
         {rows.map((row) => (
-          <div key={row.label} className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="text-[11px] uppercase tracking-wide text-slate-600">{row.label}</div>
-            <div className="mt-1 whitespace-pre-wrap font-medium text-slate-900">{formatValue(row.value)}</div>
+          <div key={row.label} className="rounded-md border border-border bg-card p-3">
+            <div className="text-[11px] uppercase tracking-wide text-muted-foreground">{row.label}</div>
+            <div className="mt-1 whitespace-pre-wrap font-medium text-foreground">{formatValue(row.value)}</div>
           </div>
         ))}
       </div>
