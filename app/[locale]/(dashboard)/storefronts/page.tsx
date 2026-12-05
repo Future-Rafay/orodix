@@ -35,7 +35,7 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
       />
 
       <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <CardTitle>{t("existingTitle")}</CardTitle>
             <CardDescription>{t("existingDescription")}</CardDescription>
@@ -46,11 +46,11 @@ export default async function StorefrontsPage({ params }: StorefrontsPageProps) 
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
                 {storefronts.map((storefront) => (
-                  <div key={storefront.id} className="rounded-md border border-border bg-muted/40">
+                  <div key={storefront.id} className="min-w-0 rounded-md border border-border bg-muted/40">
                     <CardHeader>
                       <CardTitle className="flex items-center justify-between gap-3">
                         <span className="min-w-0 truncate">{storefront.name}</span>
-                        <Badge>{storefront.code}</Badge>
+                        <Badge className="shrink-0">{storefront.code}</Badge>
                       </CardTitle>
                       <CardDescription>
                         {storefront.currency_code} · {storefront.default_locale.toUpperCase()}
