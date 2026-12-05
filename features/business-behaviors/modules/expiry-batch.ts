@@ -8,8 +8,8 @@ export const expiryBatchBehaviorModule = {
   labels: behaviorLabel("Batch / Expiry", "Charge / Verfall", "Lot / Expiration"),
   descriptions: behaviorLabel(
     "Tracks batch, lot, and expiry data for regulated or perishable stock.",
-    "Verfolgt Chargen-, Los- und Verfallsdaten fuer regulierte oder verderbliche Ware.",
-    "Suit les lots et dates d'expiration pour les stocks reglementes ou perissables.",
+    "Verfolgt Chargen-, Los- und Verfallsdaten für regulierte oder verderbliche Ware.",
+    "Suit les lots et dates d'expiration pour les stocks réglementés ou périssables.",
   ),
   supportedIndustries: ["pharmacy", "grocery-supermarket", "beauty", "pet-shop", "warehouse"],
   itemBehaviorFields: [
@@ -39,7 +39,7 @@ export const expiryBatchBehaviorModule = {
     fields: [
       {
         key: "blockExpiredSale",
-        label: behaviorLabel("Block expired sale", "Abgelaufene Ware blockieren", "Bloquer vente expiree"),
+        label: behaviorLabel("Block expired sale", "Abgelaufene Ware blockieren", "Bloquer vente expirée"),
         fieldType: "boolean",
         defaultValue: true,
       },

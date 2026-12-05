@@ -8,8 +8,8 @@ export const appointmentsBehaviorModule = {
   labels: behaviorLabel("Appointments", "Termine", "Rendez-vous"),
   descriptions: behaviorLabel(
     "Prompts for appointment, staff member, service duration, and future calendar allocation.",
-    "Fragt Termin, Mitarbeitende, Servicedauer und kuenftige Kalenderzuordnung ab.",
-    "Demande rendez-vous, membre du personnel, duree de service et future allocation calendrier.",
+    "Fragt Termin, Mitarbeitende, Servicedauer und künftige Kalenderzuordnung ab.",
+    "Demande rendez-vous, membre du personnel, durée de service et future allocation calendrier.",
   ),
   supportedIndustries: ["salon", "beauty", "clinic", "laundry", "gym", "service-business"],
   itemBehaviorFields: [
@@ -20,7 +20,7 @@ export const appointmentsBehaviorModule = {
     },
     {
       key: "service_duration_minutes",
-      label: behaviorLabel("Service duration", "Servicedauer", "Duree du service"),
+      label: behaviorLabel("Service duration", "Servicedauer", "Durée du service"),
       fieldType: "duration",
     },
     {

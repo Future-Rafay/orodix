@@ -8,8 +8,8 @@ export const warrantyBehaviorModule = {
   labels: behaviorLabel("Warranty", "Garantie", "Garantie"),
   descriptions: behaviorLabel(
     "Captures warranty period, registration data, and future claim reporting for eligible products.",
-    "Erfasst Garantiedauer, Registrierungsdaten und kuenftige Schadensfallberichte fuer passende Produkte.",
-    "Capture la duree de garantie, les donnees d'enregistrement et les futurs rapports de reclamation.",
+    "Erfasst Garantiedauer, Registrierungsdaten und künftige Schadensfallberichte für passende Produkte.",
+    "Capture la durée de garantie, les données d'enregistrement et les futurs rapports de réclamation.",
   ),
   supportedIndustries: ["electronics", "mobile-shop", "hardware", "pet-shop"],
   itemBehaviorFields: [
@@ -34,7 +34,7 @@ export const warrantyBehaviorModule = {
     fields: [
       {
         key: "defaultWarrantyMonths",
-        label: behaviorLabel("Default months", "Standardmonate", "Mois par defaut"),
+        label: behaviorLabel("Default months", "Standardmonate", "Mois par défaut"),
         fieldType: "number",
         defaultValue: 24,
       },

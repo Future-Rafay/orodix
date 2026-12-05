@@ -5,11 +5,11 @@ import {
 
 export const weightedItemsBehaviorModule = {
   key: "weighted-items",
-  labels: behaviorLabel("Weighted Items", "Wiegeartikel", "Articles peses"),
+  labels: behaviorLabel("Weighted Items", "Wiegeartikel", "Articles pesés"),
   descriptions: behaviorLabel(
     "Prompts for weight or quantity and prepares barcode scale integration for sold-by-weight products.",
-    "Fragt Gewicht oder Menge ab und bereitet Waagen-Barcode-Integration fuer Wiegeware vor.",
-    "Demande le poids ou la quantite et prepare l'integration balance pour les articles au poids.",
+    "Fragt Gewicht oder Menge ab und bereitet Waagen-Barcode-Integration für Wiegeware vor.",
+    "Demande le poids ou la quantité et prépare l'intégration balance pour les articles au poids.",
   ),
   supportedIndustries: ["grocery-supermarket", "convenience-store", "bakery", "hardware"],
   itemBehaviorFields: [
@@ -39,7 +39,7 @@ export const weightedItemsBehaviorModule = {
     fields: [
       {
         key: "defaultWeightUnit",
-        label: behaviorLabel("Default weight unit", "Standard-Gewichtseinheit", "Unite de poids par defaut"),
+        label: behaviorLabel("Default weight unit", "Standard-Gewichtseinheit", "Unité de poids par défaut"),
         fieldType: "select",
         defaultValue: "kg",
         options: [

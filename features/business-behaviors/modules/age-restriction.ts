@@ -5,27 +5,27 @@ import {
 
 export const ageRestrictionBehaviorModule = {
   key: "age-restriction",
-  labels: behaviorLabel("Age Restriction", "Altersbeschraenkung", "Restriction d'age"),
+  labels: behaviorLabel("Age Restriction", "Altersbeschränkung", "Restriction d'âge"),
   descriptions: behaviorLabel(
     "Prompts age checks and manager override workflows for restricted products.",
-    "Fragt Alterspruefungen und Managerfreigaben fuer beschraenkte Produkte ab.",
-    "Demande controle d'age et validation responsable pour les produits restreints.",
+    "Fragt Altersprüfungen und Managerfreigaben für beschränkte Produkte ab.",
+    "Demande contrôle d'âge et validation responsable pour les produits restreints.",
   ),
   supportedIndustries: ["grocery-supermarket", "convenience-store", "pharmacy", "restaurant-cafe"],
   itemBehaviorFields: [
     {
       key: "age_check_required",
-      label: behaviorLabel("Age check required", "Alterspruefung erforderlich", "Controle d'age requis"),
+      label: behaviorLabel("Age check required", "Altersprüfung erforderlich", "Contrôle d'âge requis"),
       fieldType: "boolean",
     },
     {
       key: "minimum_age",
-      label: behaviorLabel("Minimum age", "Mindestalter", "Age minimum"),
+      label: behaviorLabel("Minimum age", "Mindestalter", "Âge minimum"),
       fieldType: "number",
     },
     {
       key: "restricted_sale_reason",
-      label: behaviorLabel("Restriction reason", "Beschraenkungsgrund", "Motif de restriction"),
+      label: behaviorLabel("Restriction reason", "Beschränkungsgrund", "Motif de restriction"),
       fieldType: "text",
     },
   ],

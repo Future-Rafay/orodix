@@ -8,8 +8,8 @@ export const modifiersBehaviorModule = {
   labels: behaviorLabel("Modifiers", "Optionen", "Options"),
   descriptions: behaviorLabel(
     "Prompts for item modifiers such as size, toppings, extras, removals, and preparation notes.",
-    "Fragt Artikeloptionen wie Groesse, Toppings, Extras, Entfernungen und Zubereitungsnotizen ab.",
-    "Demande les options d'article comme taille, garnitures, extras, retraits et notes de preparation.",
+    "Fragt Artikeloptionen wie Grösse, Toppings, Extras, Entfernungen und Zubereitungsnotizen ab.",
+    "Demande les options d'article comme taille, garnitures, extras, retraits et notes de préparation.",
   ),
   supportedIndustries: ["restaurant-cafe", "cafe", "bakery", "fashion", "beauty"],
   itemBehaviorFields: [
@@ -25,7 +25,7 @@ export const modifiersBehaviorModule = {
     },
     {
       key: "modifier_required",
-      label: behaviorLabel("Require selection", "Auswahl erforderlich", "Selection obligatoire"),
+      label: behaviorLabel("Require selection", "Auswahl erforderlich", "Sélection obligatoire"),
       fieldType: "boolean",
     },
   ],
