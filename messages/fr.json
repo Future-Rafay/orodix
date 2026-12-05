@@ -1188,7 +1188,20 @@
         "save-failed": "Les reglages de l'entreprise n'ont pas pu etre enregistres.",
         "forbidden": "Seuls les propriétaires et les admins peuvent modifier les réglages de l'entreprise.",
         "saved": "Reglages de l'entreprise enregistres."
+      },
+      "behaviors": {
+        "title": "Fonctions métier",
+        "description": "Activez des modules de caisse réutilisables pour cette entreprise.",
+        "open": "Ouvrir les fonctions métier"
       }
+    },
+    "businessBehaviors": {
+      "title": "Fonctions métier",
+      "description": "Activez les modules sectoriels qui ajoutent des fonctions de caisse et des champs article.",
+      "enabled": "Activé",
+      "itemFields": "Champs article",
+      "noItemFields": "Aucun champ article supplémentaire",
+      "saved": "Paramètres enregistrés."
     }
   },
   "NotFound": {

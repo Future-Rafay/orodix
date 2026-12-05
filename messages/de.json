@@ -1188,7 +1188,20 @@
         "save-failed": "Die Firmeneinstellungen konnten nicht gespeichert werden.",
         "forbidden": "Nur Inhaber und Admins können die Firmeneinstellungen ändern.",
         "saved": "Firmeneinstellungen gespeichert."
+      },
+      "behaviors": {
+        "title": "Branchenfunktionen",
+        "description": "Aktivieren Sie wiederverwendbare Kassenmodule für dieses Unternehmen.",
+        "open": "Branchenfunktionen öffnen"
       }
+    },
+    "businessBehaviors": {
+      "title": "Branchenfunktionen",
+      "description": "Aktivieren Sie Branchenmodule, die Kassenfunktionen und Artikelfelder ergänzen.",
+      "enabled": "Aktiviert",
+      "itemFields": "Artikelfelder",
+      "noItemFields": "Keine zusätzlichen Artikelfelder",
+      "saved": "Einstellungen gespeichert."
     }
   },
   "NotFound": {

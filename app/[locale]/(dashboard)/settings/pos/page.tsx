@@ -49,18 +49,18 @@ export default async function PosSettingsPage({ params }: PosSettingsPageProps) 
               <CardDescription>{terminal.code}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="rounded-2xl bg-[var(--muted)] p-4 text-sm">
+              <div className="rounded-md bg-muted p-4 text-sm">
                 <div>{t("requireSession")}: {terminal.require_open_session ? t("yes") : t("no")}</div>
                 <div>{t("defaultLocation")}: {terminal.defaultLocation?.name || t("unassigned")}</div>
               </div>
               <div className="space-y-3">
                 {devices.length === 0 ? (
-                  <p className="text-sm text-[var(--muted-foreground)]">{t("noDevices")}</p>
+                  <p className="text-sm text-muted-foreground">{t("noDevices")}</p>
                 ) : (
                   devices.map((device) => (
-                    <div key={device.id} className="rounded-2xl border border-[var(--border)] p-4">
+                    <div key={device.id} className="rounded-md border border-border p-4">
                       <div className="font-medium">{device.device_type}</div>
-                      <pre className="mt-2 overflow-x-auto text-xs text-[var(--muted-foreground)]">
+                      <pre className="mt-2 overflow-x-auto text-xs text-muted-foreground">
                         {JSON.stringify(device.config, null, 2)}
                       </pre>
                     </div>
@@ -78,7 +78,7 @@ export default async function PosSettingsPage({ params }: PosSettingsPageProps) 
           <CardDescription>{t("receiptDescription")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <pre className="overflow-x-auto rounded-2xl bg-[var(--muted)] p-4 text-xs">
+          <pre className="overflow-x-auto rounded-md bg-muted p-4 text-xs">
             {JSON.stringify(receiptConfig?.config ?? { mode: "thermal_html", showTaxBreakdown: true }, null, 2)}
           </pre>
         </CardContent>

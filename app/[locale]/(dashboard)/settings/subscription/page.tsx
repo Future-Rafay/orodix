@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
+import { StatCard } from "@/components/layout/stat-card";
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSubscriptionSnapshot } from "@/features/invoices/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -33,30 +33,15 @@ export default async function SubscriptionPage({ params }: SubscriptionPageProps
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
       {noticeKey ? (
-        <div className="rounded-lg border border-[var(--warning-soft)] bg-[var(--warning-soft)] px-5 py-4 text-sm text-[var(--foreground)]">
+        <div role="status" className="rounded-md bg-warning-soft px-4 py-3 text-sm text-warning">
           {t(`notices.${noticeKey}`, { issued, quota })}
         </div>
       ) : null}
-      <div className="grid gap-4 xl:grid-cols-4">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.plan")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{t(`plans.${snapshot.subscription?.status ?? "active"}`)}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.invoiceUsage")}</CardTitle></CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-2xl font-semibold">{issued} / {quota}</div>
-            <div className="text-sm text-[var(--muted-foreground)]">{snapshot.usageMonth}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.users")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{snapshot.userCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.items")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{snapshot.itemCount}</CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard label={t("cards.plan")} value={t(`plans.${snapshot.subscription?.status ?? "active"}`)} />
+        <StatCard label={t("cards.invoiceUsage")} value={`${issued} / ${quota}`} hint={snapshot.usageMonth} tone={noticeKey ? "warning" : "default"} />
+        <StatCard label={t("cards.users")} value={snapshot.userCount} />
+        <StatCard label={t("cards.items")} value={snapshot.itemCount} />
       </div>
     </div>
   );

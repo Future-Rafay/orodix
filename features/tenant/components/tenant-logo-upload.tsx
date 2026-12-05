@@ -64,7 +64,7 @@ export function TenantLogoUpload({ value, signedUrl, onChange }: TenantLogoUploa
           <UploadCloud className="size-4" />
           {isPending ? t("uploading") : t("action")}
         </Button>
-        <span className="text-sm text-[var(--muted-foreground)]">{value ? t("uploaded") : t("helper")}</span>
+        <span className="text-sm text-muted-foreground">{value ? t("uploaded") : t("helper")}</span>
       </div>
       <Input
         ref={fileInputRef}
@@ -84,11 +84,11 @@ export function TenantLogoUpload({ value, signedUrl, onChange }: TenantLogoUploa
         }}
       />
       {previewUrl ? (
-        <div className="relative h-28 w-28 overflow-hidden rounded-2xl border bg-[var(--muted)]">
+        <div className="relative h-28 w-28 overflow-hidden rounded-md border bg-muted">
           <Image src={previewUrl} alt={t("previewAlt")} fill className="object-cover" unoptimized />
         </div>
       ) : null}
-      {errorMessage ? <p className="text-sm text-[var(--danger)]">{errorMessage}</p> : null}
+      {errorMessage ? <p className="text-sm text-danger">{errorMessage}</p> : null}
     </div>
   );
 }

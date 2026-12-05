@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { FieldError } from "@/components/form/field-error";
+import { FormActions } from "@/components/layout/form-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -233,21 +234,21 @@ export function CompanySettingsForm({ tenantId, settings, paymentTerms, logoUrl 
       </Card>
 
       {serverMessage ? (
-        <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+        <p className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
           {t(`messages.${serverMessage}`)}
         </p>
       ) : null}
       {saveState === "saved" ? (
-        <p className="rounded-2xl border border-[var(--success-soft)] bg-[var(--success-soft)] px-4 py-3 text-sm text-[var(--success)]">
+        <p className="rounded-md border border-success-soft bg-success-soft px-4 py-3 text-sm text-success">
           {t("messages.saved")}
         </p>
       ) : null}
 
-      <div className="flex items-center gap-3">
+      <FormActions>
         <Button type="submit" disabled={isPending}>
           {isPending ? t("actions.saving") : t("actions.save")}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

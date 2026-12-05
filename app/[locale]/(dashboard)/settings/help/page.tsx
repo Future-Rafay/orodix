@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,7 +30,7 @@ export default async function HelpEditorPage({ params }: HelpEditorPageProps) {
         title="Help editor"
         description="Review the documentation structure that can be moved into database-backed help_articles and help_article_translations."
         action={
-          <Link href={buildLocalePath(locale, "/help") as Route} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white">
+          <Link href={buildLocalePath(locale, "/help") as Route} className={buttonVariants({ variant: "outline" })}>
             Open public help
           </Link>
         }
@@ -46,13 +47,13 @@ export default async function HelpEditorPage({ params }: HelpEditorPageProps) {
               <Link
                 key={article.slug}
                 href={buildLocalePath(locale, `/help/${article.slug}`) as Route}
-                className="block rounded-2xl border border-[var(--border)] bg-white px-4 py-3"
+                className="block rounded-md border border-border bg-card px-4 py-3 transition-colors hover:border-primary/40"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-medium">{article.translations[locale].title}</span>
                   <Badge variant="soft">{labels[article.module]}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-[var(--muted-foreground)]">{article.translations[locale].summary}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{article.translations[locale].summary}</p>
               </Link>
             ))}
           </CardContent>
@@ -71,7 +72,7 @@ export default async function HelpEditorPage({ params }: HelpEditorPageProps) {
               <Textarea defaultValue={firstTranslation.overview} aria-label="Overview" />
               <Textarea defaultValue={firstTranslation.workflow.join("\n")} aria-label="Workflow" />
               <Textarea defaultValue={firstTranslation.bestPractices.join("\n")} aria-label="Best practices" />
-              <p className="rounded-2xl bg-[var(--muted)] p-4 text-sm text-[var(--muted-foreground)]">
+              <p className="rounded-md bg-muted p-4 text-sm text-muted-foreground">
                 Persistence is intentionally reserved for the database-backed help editor workflow. The SQL schema is included in migration 014.
               </p>
             </form>

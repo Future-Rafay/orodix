@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 
 import { updateTenantBusinessBehaviorAction } from "@/features/business-behaviors/actions";
 import type { TenantBusinessBehaviorRecord } from "@/features/business-behaviors/server";
 import type { BusinessBehaviorModule } from "@/features/business-behaviors/types";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { Locale } from "@/lib/i18n";
 
@@ -36,7 +37,8 @@ export function BusinessBehaviorSettings({
   modules,
   settings,
 }: BusinessBehaviorSettingsProps) {
-  const [message, setMessage] = useState<string | null>(null);
+  const t = useTranslations("Settings.businessBehaviors");
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [enabledByKey, setEnabledByKey] = useState(() =>
     Object.fromEntries(
       modules.map((module) => [
@@ -66,20 +68,16 @@ export function BusinessBehaviorSettings({
       if (result.status !== "success") {
         setEnabledByKey((current) => ({ ...current, [behaviorKey]: previous }));
       }
-      setMessage(
-        result.status === "success"
-          ? "Behavior settings updated."
-          : result.message,
-      );
+      setMessage(result.status === "success" ? { ok: true, text: t("saved") } : { ok: false, text: result.message });
     });
   }
 
   return (
     <div className="space-y-4">
       {message ? (
-        <div className="rounded-lg border border-[var(--border)] bg-white px-4 py-3 text-sm">
-          {message}
-        </div>
+        <p role="status" className={message.ok ? "rounded-md bg-success-soft px-4 py-3 text-sm text-success" : "rounded-md bg-danger-soft px-4 py-3 text-sm text-danger"}>
+          {message.text}
+        </p>
       ) : null}
       <div className="grid gap-4 lg:grid-cols-2">
         {modules.map((module) => {
@@ -96,7 +94,7 @@ export function BusinessBehaviorSettings({
                       {getLabel(module.descriptions, locale)}
                     </CardDescription>
                   </div>
-                  <label className="flex items-center gap-2 text-sm font-medium">
+                  <label className="flex shrink-0 items-center gap-2 text-sm font-medium">
                     <Checkbox
                       checked={isEnabled}
                       disabled={isPending}
@@ -104,38 +102,19 @@ export function BusinessBehaviorSettings({
                         updateBehavior(module.key, event.target.checked)
                       }
                     />
-                    Enabled
+                    {t("enabled")}
                   </label>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <div className="text-xs font-medium uppercase text-[var(--muted-foreground)]">
-                    Item fields
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {(module.itemBehaviorFields ?? []).map((field) => (
-                      <span
-                        key={field.key}
-                        className="rounded-md border border-[var(--border)] bg-[var(--muted)] px-2.5 py-1 text-xs"
-                      >
-                        {getLabel(field.label, locale)}
-                      </span>
-                    ))}
-                  </div>
+              <CardContent>
+                <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("itemFields")}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {(module.itemBehaviorFields ?? []).length > 0 ? (
+                    (module.itemBehaviorFields ?? []).map((field) => <Badge key={field.key}>{getLabel(field.label, locale)}</Badge>)
+                  ) : (
+                    <span className="text-sm text-muted-foreground">{t("noItemFields")}</span>
+                  )}
                 </div>
-                <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
-                  Config placeholder: schema registered, editable controls will
-                  be added in later phases.
-                </div>
-                <Button
-                  type="button"
-                  variant={isEnabled ? "outline" : "secondary"}
-                  disabled={isPending}
-                  onClick={() => updateBehavior(module.key, !isEnabled)}
-                >
-                  {isEnabled ? "Disable Module" : "Enable Module"}
-                </Button>
               </CardContent>
             </Card>
           );

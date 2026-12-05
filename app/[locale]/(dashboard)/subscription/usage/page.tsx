@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
 
+import { StatCard } from "@/components/layout/stat-card";
+import { DataTable } from "@/components/layout/data-table";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getSubscriptionUsageDashboard } from "@/features/subscription/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { formatCurrency } from "@/lib/format";
@@ -45,27 +46,15 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
         action={<StatusBadge status={tone} label={t(`statuses.${snapshot.subscription?.status ?? "active"}`)} />}
       />
 
-      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-border bg-card px-5 py-4 text-sm text-muted-foreground">
         {t(`notice.${noticeKey}`, { issued, quota })}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-4">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.issuedInvoices")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{issued}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.invoiceLimit")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{quota}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.users")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{snapshot.userCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.items")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{snapshot.itemCount}</CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard label={t("cards.issuedInvoices")} value={issued} />
+        <StatCard label={t("cards.invoiceLimit")} value={quota} />
+        <StatCard label={t("cards.users")} value={snapshot.userCount} />
+        <StatCard label={t("cards.items")} value={snapshot.itemCount} />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -73,11 +62,11 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
           <CardHeader><CardTitle>{t("cards.currentPlan")}</CardTitle></CardHeader>
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">{t("labels.planStatus")}</span>
+              <span className="text-muted-foreground">{t("labels.planStatus")}</span>
               <span className="font-medium">{t(`statuses.${snapshot.subscription?.status ?? "active"}`)}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">{t("labels.periodStart")}</span>
+              <span className="text-muted-foreground">{t("labels.periodStart")}</span>
               <span className="font-medium">{snapshot.subscription?.current_period_start ?? usageMonth}</span>
             </div>
           </CardContent>
@@ -87,46 +76,31 @@ export default async function SubscriptionUsagePage({ params }: SubscriptionUsag
           <CardHeader><CardTitle>{t("cards.usageSummary")}</CardTitle></CardHeader>
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">{t("labels.usageMonth")}</span>
+              <span className="text-muted-foreground">{t("labels.usageMonth")}</span>
               <span className="font-medium">{usageMonth}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--muted-foreground)]">{t("labels.remainingInvoices")}</span>
+              <span className="text-muted-foreground">{t("labels.remainingInvoices")}</span>
               <span className="font-medium">{Math.max(quota - issued, 0)}</span>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
-        <CardHeader><CardTitle>{t("branchBreakdown.title")}</CardTitle></CardHeader>
-        <CardContent>
-          <TableWrapper className="border-0 bg-transparent shadow-none">
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>{t("branchBreakdown.columns.branch")}</TableHeaderCell>
-                  <TableHeaderCell className="numeric-cell">{t("branchBreakdown.columns.issued")}</TableHeaderCell>
-                  <TableHeaderCell className="numeric-cell">{t("branchBreakdown.columns.total")}</TableHeaderCell>
-                  <TableHeaderCell className="numeric-cell">{t("branchBreakdown.columns.paid")}</TableHeaderCell>
-                  <TableHeaderCell className="numeric-cell">{t("branchBreakdown.columns.balance")}</TableHeaderCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {snapshot.branches.map(({ branch, invoiceCount, total, paid, balance }) => (
-                  <TableRow key={branch.id}>
-                    <TableCell>{branch.name}</TableCell>
-                    <TableCell className="numeric-cell">{invoiceCount}</TableCell>
-                    <TableCell className="numeric-cell">{formatCurrency(total, locale, "CHF")}</TableCell>
-                    <TableCell className="numeric-cell">{formatCurrency(paid, locale, "CHF")}</TableCell>
-                    <TableCell className="numeric-cell">{formatCurrency(balance, locale, "CHF")}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableWrapper>
-        </CardContent>
-      </Card>
+      <section className="space-y-3">
+        <h2 className="text-base font-semibold">{t("branchBreakdown.title")}</h2>
+        <DataTable
+          data={snapshot.branches}
+          rowKey={(row) => row.branch.id}
+          columns={[
+            { key: "branch", header: t("branchBreakdown.columns.branch"), mobile: "title", cell: (row) => row.branch.name },
+            { key: "issued", header: t("branchBreakdown.columns.issued"), align: "right", cell: (row) => row.invoiceCount },
+            { key: "total", header: t("branchBreakdown.columns.total"), align: "right", cell: (row) => formatCurrency(row.total, locale, "CHF") },
+            { key: "paid", header: t("branchBreakdown.columns.paid"), align: "right", cell: (row) => formatCurrency(row.paid, locale, "CHF") },
+            { key: "balance", header: t("branchBreakdown.columns.balance"), align: "right", cell: (row) => formatCurrency(row.balance, locale, "CHF") },
+          ]}
+        />
+      </section>
     </div>
   );
 }

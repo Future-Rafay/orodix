@@ -42,17 +42,15 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
       <PageHeader title={t("title")} description={t("description")} />
       <Card>
         <CardHeader>
-          <CardTitle>Business Behaviors</CardTitle>
-          <CardDescription>
-            Enable reusable POS behavior modules for this tenant.
-          </CardDescription>
+          <CardTitle>{t("behaviors.title")}</CardTitle>
+          <CardDescription>{t("behaviors.description")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Link
             href={appRoutes.businessBehaviors(locale) as Route}
             className={buttonVariants({ variant: "outline" })}
           >
-            Open Business Behaviors
+            {t("behaviors.open")}
           </Link>
         </CardContent>
       </Card>

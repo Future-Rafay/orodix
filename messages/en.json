@@ -1222,7 +1222,20 @@
         "save-failed": "The company settings could not be saved.",
         "forbidden": "Only owners and admins can change company settings.",
         "saved": "Company settings saved."
+      },
+      "behaviors": {
+        "title": "Business behaviors",
+        "description": "Enable reusable POS behavior modules for this business.",
+        "open": "Open business behaviors"
       }
+    },
+    "businessBehaviors": {
+      "title": "Business behaviors",
+      "description": "Turn on industry modules that add POS behavior and item fields.",
+      "enabled": "Enabled",
+      "itemFields": "Item fields",
+      "noItemFields": "No extra item fields",
+      "saved": "Behavior settings updated."
     }
   },
   "NotFound": {
