@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { addToCartAction } from "@/features/ecommerce/actions";
-import { getStorefrontProduct } from "@/features/ecommerce/server/repository";
+import { getStorefrontImageUrl, getStorefrontProduct } from "@/features/ecommerce/server/repository";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { isLocale, type Locale } from "@/lib/i18n";
 
@@ -21,6 +21,7 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
   const t = await getTranslations("Ecommerce.product");
   const product = await getStorefrontProduct({ storefrontCode, locale, slug });
   if (!product) notFound();
+  const imageUrl = await getStorefrontImageUrl(product.heroImagePath, product.storefront.tenant_id);
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,10 +31,15 @@ export default async function PublicProductPage({ params }: PublicProductPagePro
         </Link>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <Card>
-            <CardContent className="p-10">
-              <div className="rounded-lg bg-accent p-20 text-center text-sm text-muted-foreground">
-                {product.heroImagePath || product.title}
-              </div>
+            <CardContent className="p-4 sm:p-6">
+              {imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- signed storage URL, expires hourly
+                <img src={imageUrl} alt={product.title} className="aspect-square w-full rounded-lg object-cover" />
+              ) : (
+                <div className="flex aspect-square items-center justify-center rounded-lg bg-accent p-6 text-center text-sm text-muted-foreground">
+                  {product.title}
+                </div>
+              )}
             </CardContent>
           </Card>
           <div className="space-y-6">

@@ -446,6 +446,21 @@ export async function getStorefrontCatalog(params: {
   };
 }
 
+/**
+ * Public image URL for a published storefront product. Product media sits in the private
+ * `product-media` bucket, so anonymous shoppers get a short-lived signed URL. Only paths inside
+ * the storefront's own tenant folder are signed; full URLs and site paths pass through.
+ */
+export async function getStorefrontImageUrl(path: string | null | undefined, tenantId: string) {
+  if (!path) return null;
+  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path;
+  if (!path.startsWith(`${tenantId}/`) || path.includes("..")) return null;
+
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin.storage.from("product-media").createSignedUrl(path, 3600);
+  return error ? null : data.signedUrl;
+}
+
 export async function getStorefrontProduct(params: { storefrontCode: string; locale: Locale; slug: string }) {
   const catalog = await getStorefrontCatalog({
     storefrontCode: params.storefrontCode,
