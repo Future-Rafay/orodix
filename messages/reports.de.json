@@ -33,7 +33,8 @@
         "sent": "Gesendet",
         "partially_paid": "Teilweise bezahlt",
         "paid": "Bezahlt",
-        "overdue": "Überfällig"
+        "overdue": "Überfällig",
+        "draft": "Entwurf"
       },
       "channels": {
         "invoice": "Rechnung",
@@ -44,7 +45,8 @@
         "bank_transfer": "Banküberweisung",
         "cash": "Bar",
         "card": "Karte"
-      }
+      },
+      "methodTotal": "{method} gesamt"
     },
     "labels": {
       "amount": "Betrag",
@@ -100,7 +102,8 @@
       "total": "Total",
       "unpaidInvoices": "Unbezahlte Rechnungen",
       "unpaidTotal": "Unbezahlt gesamt",
-      "unpaid": "Unbezahlt"
+      "unpaid": "Unbezahlt",
+      "topMethod": "Häufigste Zahlungsart"
     }
   }
 }

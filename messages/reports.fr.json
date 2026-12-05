@@ -33,7 +33,8 @@
         "sent": "Envoyée",
         "partially_paid": "Partiellement payée",
         "paid": "Payée",
-        "overdue": "En retard"
+        "overdue": "En retard",
+        "draft": "Brouillon"
       },
       "channels": {
         "invoice": "Facture",
@@ -44,7 +45,8 @@
         "bank_transfer": "Virement bancaire",
         "cash": "Espèces",
         "card": "Carte"
-      }
+      },
+      "methodTotal": "Total {method}"
     },
     "labels": {
       "amount": "Montant",
@@ -100,7 +102,8 @@
       "total": "Total",
       "unpaidInvoices": "Factures impayées",
       "unpaidTotal": "Total impayé",
-      "unpaid": "Impayé"
+      "unpaid": "Impayé",
+      "topMethod": "Mode principal"
     }
   }
 }

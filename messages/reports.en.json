@@ -33,7 +33,8 @@
         "sent": "Sent",
         "partially_paid": "Partially paid",
         "paid": "Paid",
-        "overdue": "Overdue"
+        "overdue": "Overdue",
+        "draft": "Draft"
       },
       "channels": {
         "invoice": "Invoice",
@@ -44,7 +45,8 @@
         "bank_transfer": "Bank transfer",
         "cash": "Cash",
         "card": "Card"
-      }
+      },
+      "methodTotal": "{method} total"
     },
     "labels": {
       "amount": "Amount",
@@ -100,7 +102,8 @@
       "total": "Total",
       "unpaidInvoices": "Unpaid invoices",
       "unpaidTotal": "Unpaid total",
-      "unpaid": "Unpaid"
+      "unpaid": "Unpaid",
+      "topMethod": "Top method"
     }
   }
 }
