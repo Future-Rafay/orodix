@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import type { BusinessReportKey } from "@/features/reports/content";
@@ -26,24 +28,23 @@ export function DateRangeFilters({
 }: {
   filters: BusinessReportFilters;
 }) {
+  const t = useTranslations("Reports.business.filters");
   return (
     <>
-      <Input
-        name="dateFrom"
-        type="date"
-        defaultValue={filters.dateFrom ?? ""}
-      />
-      <Input name="dateTo" type="date" defaultValue={filters.dateTo ?? ""} />
+      <Input name="dateFrom" type="date" aria-label={t("dateFrom")} defaultValue={filters.dateFrom ?? ""} />
+      <Input name="dateTo" type="date" aria-label={t("dateTo")} defaultValue={filters.dateTo ?? ""} />
     </>
   );
 }
 
 export function DateSelector({ filters }: { filters: BusinessReportFilters }) {
-  return <Input name="date" type="date" defaultValue={filters.date ?? ""} />;
+  const t = useTranslations("Reports.business.filters");
+  return <Input name="date" type="date" aria-label={t("date")} defaultValue={filters.date ?? ""} />;
 }
 
 export function MonthSelector({ filters }: { filters: BusinessReportFilters }) {
-  return <Input name="month" type="month" defaultValue={filters.month ?? ""} />;
+  const t = useTranslations("Reports.business.filters");
+  return <Input name="month" type="month" aria-label={t("month")} defaultValue={filters.month ?? ""} />;
 }
 
 export function BranchSelector({
@@ -53,9 +54,10 @@ export function BranchSelector({
   branches: BranchSummary[];
   value?: string;
 }) {
+  const t = useTranslations("Reports.business.filters");
   return (
     <Select name="branch" defaultValue={value ?? ""}>
-      <option value="">All branches</option>
+      <option value="">{t("allBranches")}</option>
       {branches.map((entry) => (
         <option key={entry.id} value={entry.id}>
           {entry.name}
@@ -72,9 +74,10 @@ export function CustomerSelector({
   customers: CustomerRecord[];
   value?: string;
 }) {
+  const t = useTranslations("Reports.business.filters");
   return (
     <Select name="customer" defaultValue={value ?? ""}>
-      <option value="">All customers</option>
+      <option value="">{t("allCustomers")}</option>
       {customers.map((entry) => (
         <option key={entry.id} value={entry.id}>
           {entry.display_name}
@@ -91,9 +94,10 @@ export function CustomerGroupSelector({
   groups: CustomerGroupRecord[];
   value?: string;
 }) {
+  const t = useTranslations("Reports.business.filters");
   return (
     <Select name="customerGroup" defaultValue={value ?? ""}>
-      <option value="">All customer groups</option>
+      <option value="">{t("allCustomerGroups")}</option>
       {groups.map((entry) => (
         <option key={entry.id} value={entry.id}>
           {entry.name}
@@ -120,9 +124,10 @@ export function CategorySelector({
   value?: string;
   locale?: Locale;
 }) {
+  const t = useTranslations("Reports.business.filters");
   return (
     <Select name="category" defaultValue={value ?? ""}>
-      <option value="">All categories</option>
+      <option value="">{t("allCategories")}</option>
       {categories.map((entry) => (
         <option key={entry.id} value={entry.id}>
           {getCategoryLabel(entry, locale)}
@@ -133,25 +138,29 @@ export function CategorySelector({
 }
 
 export function StatusSelector({ value }: { value?: string }) {
+  const t = useTranslations("Reports.business.filters");
+  const b = useTranslations("Reports.business");
   return (
     <Select name="status" defaultValue={value ?? ""}>
-      <option value="">All statuses</option>
-      <option value="issued">Issued</option>
-      <option value="sent">Sent</option>
-      <option value="partially_paid">Partially paid</option>
-      <option value="paid">Paid</option>
-      <option value="overdue">Overdue</option>
+      <option value="">{t("allStatuses")}</option>
+      <option value="issued">{b("statuses.issued")}</option>
+      <option value="sent">{b("statuses.sent")}</option>
+      <option value="partially_paid">{b("statuses.partially_paid")}</option>
+      <option value="paid">{b("statuses.paid")}</option>
+      <option value="overdue">{b("statuses.overdue")}</option>
     </Select>
   );
 }
 
 export function ChannelSelector({ value }: { value?: string }) {
+  const t = useTranslations("Reports.business.filters");
+  const b = useTranslations("Reports.business");
   return (
     <Select name="channel" defaultValue={value ?? ""}>
-      <option value="">All channels</option>
-      <option value="invoice">Invoice</option>
-      <option value="ecommerce">eCommerce</option>
-      <option value="pos">POS</option>
+      <option value="">{t("allChannels")}</option>
+      <option value="invoice">{b("channels.invoice")}</option>
+      <option value="ecommerce">{b("channels.ecommerce")}</option>
+      <option value="pos">{b("channels.pos")}</option>
     </Select>
   );
 }
@@ -161,6 +170,8 @@ export function ReportFilters({
   filters,
   lookups,
 }: ReportFiltersProps) {
+  const t = useTranslations("Reports.business.filters");
+  const b = useTranslations("Reports.business");
   const usesMonth =
     reportKey === "monthly-sales-summary" || reportKey === "monthly-invoices";
   const usesChannel =
@@ -210,10 +221,10 @@ export function ReportFilters({
       ) : null}
       {reportKey === "payments-received" ? (
         <Select name="paymentMethod" defaultValue={filters.paymentMethod ?? ""}>
-          <option value="">All methods</option>
-          <option value="bank_transfer">Bank transfer</option>
-          <option value="cash">Cash</option>
-          <option value="card">Card</option>
+          <option value="">{t("allMethods")}</option>
+          <option value="bank_transfer">{b("methods.bank_transfer")}</option>
+          <option value="cash">{b("methods.cash")}</option>
+          <option value="card">{b("methods.card")}</option>
         </Select>
       ) : null}
       {reportKey === "unpaid-overdue-invoices" ? (
@@ -221,8 +232,8 @@ export function ReportFilters({
           name="overdueOnly"
           defaultValue={filters.overdueOnly ? "true" : ""}
         >
-          <option value="">Unpaid and overdue</option>
-          <option value="true">Overdue only</option>
+          <option value="">{t("unpaidAndOverdue")}</option>
+          <option value="true">{t("overdueOnly")}</option>
         </Select>
       ) : null}
     </>

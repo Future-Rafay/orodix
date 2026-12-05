@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
+import { StatCard } from "@/components/layout/stat-card";
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ReportPrintButton } from "@/components/reports/report-print-button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getInventoryLookups, getTaxReport } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -23,6 +24,7 @@ export default async function TaxReportsPage({ params, searchParams }: TaxReport
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const { branch, dateFrom, dateTo } = (await searchParams) ?? {};
   const t = await getTranslations("Reports.tax");
+  const reportT = await getTranslations("Reports.business");
   const { currentTenant } = await requireCurrentTenantContext(locale);
   const [lookups, rows] = await Promise.all([
     getInventoryLookups(currentTenant.id),
@@ -39,21 +41,17 @@ export default async function TaxReportsPage({ params, searchParams }: TaxReport
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/reports"), label: reportT("backToReports") }}
+        title={t("title")}
+        description={t("description")}
+        action={<ReportPrintButton />}
+      />
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.taxProfiles")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.taxableBase")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{formatCurrency(taxableBase, locale, "CHF")}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.taxAmount")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{formatCurrency(taxAmount, locale, "CHF")}</CardContent>
-        </Card>
+        <StatCard label={t("cards.taxProfiles")} value={rows.length} />
+        <StatCard label={t("cards.taxableBase")} value={formatCurrency(taxableBase, locale, "CHF")} />
+        <StatCard label={t("cards.taxAmount")} value={formatCurrency(taxAmount, locale, "CHF")} />
       </div>
 
       <DataTableToolbar
@@ -72,40 +70,24 @@ export default async function TaxReportsPage({ params, searchParams }: TaxReport
                 </option>
               ))}
             </Select>
-            <Input name="dateFrom" type="date" defaultValue={dateFrom ?? ""} />
-            <Input name="dateTo" type="date" defaultValue={dateTo ?? ""} />
+            <Input name="dateFrom" type="date" aria-label={reportT("filters.dateFrom")} defaultValue={dateFrom ?? ""} />
+            <Input name="dateTo" type="date" aria-label={reportT("filters.dateTo")} defaultValue={dateTo ?? ""} />
           </>
         }
       />
 
-      {rows.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.taxProfile")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.rate")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.taxableBase")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.taxAmount")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.invoices")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row) => (
-                <TableRow key={row.tax_profile_id}>
-                  <TableCell>{row.tax_profile_name}</TableCell>
-                  <TableCell className="numeric-cell">{row.tax_rate}%</TableCell>
-                  <TableCell className="numeric-cell">{formatCurrency(row.taxable_base, locale, "CHF")}</TableCell>
-                  <TableCell className="numeric-cell">{formatCurrency(row.tax_amount, locale, "CHF")}</TableCell>
-                  <TableCell className="numeric-cell">{row.invoice_count}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={rows}
+        rowKey={(row) => row.tax_profile_id}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "taxProfile", header: t("columns.taxProfile"), mobile: "title", cell: (row) => row.tax_profile_name },
+          { key: "rate", header: t("columns.rate"), align: "right", cell: (row) => `${row.tax_rate}%` },
+          { key: "taxableBase", header: t("columns.taxableBase"), align: "right", cell: (row) => formatCurrency(row.taxable_base, locale, "CHF") },
+          { key: "taxAmount", header: t("columns.taxAmount"), align: "right", cell: (row) => formatCurrency(row.tax_amount, locale, "CHF") },
+          { key: "invoices", header: t("columns.invoices"), align: "right", cell: (row) => row.invoice_count },
+        ]}
+      />
     </div>
   );
 }

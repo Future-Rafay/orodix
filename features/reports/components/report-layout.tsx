@@ -1,23 +1,19 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { BarChart3, Download } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { ReportPrintButton } from "@/components/reports/report-print-button";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-  TableWrapper,
-} from "@/components/ui/table";
+import { DataTable } from "@/components/layout/data-table";
+import { StatCard } from "@/components/layout/stat-card";
+import { buttonVariants } from "@/components/ui/button";
 import type { BusinessReportResult } from "@/features/reports/server/service";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { formatCurrency } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 type ReportLayoutProps = {
   locale: Locale;
@@ -26,7 +22,6 @@ type ReportLayoutProps = {
   description: string;
   report: BusinessReportResult;
   searchValue?: string;
-  resetLabel?: string;
   filters: ReactNode;
   exportHref: string;
 };
@@ -64,6 +59,12 @@ function formatReportValue(
   return value ?? "-";
 }
 
+/** Service labels are English source text; show them translated when a key exists (CSV export keeps English). */
+function labelKey(label: string) {
+  const [first = "", ...rest] = label.trim().split(/\s+/);
+  return first.toLowerCase() + rest.map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join("");
+}
+
 export function ReportLayout({
   locale,
   reportSlug,
@@ -71,91 +72,70 @@ export function ReportLayout({
   description,
   report,
   searchValue,
-  resetLabel = "Reset",
   filters,
   exportHref,
 }: ReportLayoutProps) {
+  const t = useTranslations("Reports.business");
+  const labels = useTranslations("Reports.labels");
+  const label = (text: string) => (labels.has(labelKey(text)) ? labels(labelKey(text)) : text);
+
   return (
     <div className="report-print-surface space-y-6 print:space-y-4">
       <PageHeader
+        back={{ href: buildLocalePath(locale, "/reports"), label: t("backToReports") }}
         title={title}
         description={description}
         action={
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={exportHref}
-              className="no-print inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-white px-3 text-sm font-medium"
-            >
-              Export CSV
+          <>
+            <a href={exportHref} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "no-print")}>
+              <Download />
+              {t("exportCsv")}
             </a>
             <ReportPrintButton />
-          </div>
+          </>
         }
       />
 
-      <DataTableToolbar
-        placeholder="Search report rows"
-        searchValue={searchValue}
-        submitLabel="Apply filters"
-        summary={`${report.rows.length} rows`}
-        resetHref={buildLocalePath(locale, `/reports/${reportSlug}`)}
-        resetLabel={resetLabel}
-        filters={filters}
-      />
-
-      <div className="grid gap-4 xl:grid-cols-4">
-        {report.cards.map((card) => (
-          <Card key={card.label}>
-            <CardHeader>
-              <CardTitle>{card.label}</CardTitle>
-            </CardHeader>
-            <CardContent className="text-2xl font-semibold">
-              {typeof card.value === "number" &&
-              !countCardLabels.has(card.label)
-                ? formatCurrency(card.value, locale, "CHF")
-                : card.value}
-            </CardContent>
-          </Card>
-        ))}
+      <div className="no-print">
+        <DataTableToolbar
+          placeholder={t("searchRows")}
+          searchValue={searchValue}
+          submitLabel={t("apply")}
+          summary={t("rows", { count: report.rows.length })}
+          resetHref={buildLocalePath(locale, `/reports/${reportSlug}`)}
+          resetLabel={t("reset")}
+          filters={filters}
+        />
       </div>
 
-      {report.rows.length === 0 ? (
-        <EmptyState
-          title="No report rows"
-          description="Adjust the filters and try again."
-        />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                {report.columns.map((column) => (
-                  <TableHeaderCell
-                    key={column.key}
-                    className={column.numeric ? "numeric-cell" : undefined}
-                  >
-                    {column.label}
-                  </TableHeaderCell>
-                ))}
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {report.rows.map((row, index) => (
-                <TableRow key={`${report.key}-${index}`}>
-                  {report.columns.map((column) => (
-                    <TableCell
-                      key={column.key}
-                      className={column.numeric ? "numeric-cell" : undefined}
-                    >
-                      {formatReportValue(row[column.key], column.key, locale)}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      {report.cards.length > 0 ? (
+        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          {report.cards.map((card) => (
+            <StatCard
+              key={card.label}
+              label={label(card.label)}
+              value={
+                typeof card.value === "number" && !countCardLabels.has(card.label)
+                  ? formatCurrency(card.value, locale, "CHF")
+                  : String(card.value ?? "-")
+              }
+            />
+          ))}
+        </div>
+      ) : null}
+
+      <DataTable
+        data={report.rows}
+        rowKey={(_, index) => `${report.key}-${index}`}
+        emptyState={<EmptyState icon={<BarChart3 />} title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={report.columns.map((column, index) => ({
+          key: column.key,
+          header: label(column.label),
+          align: column.numeric ? ("right" as const) : undefined,
+          mobile: index === 0 ? ("title" as const) : undefined,
+          cell: (row: (typeof report.rows)[number]) => formatReportValue(row[column.key], column.key, locale),
+        }))}
+      />
     </div>
   );
 }

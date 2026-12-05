@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
+import { StatCard } from "@/components/layout/stat-card";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
+import { DataTable } from "@/components/layout/data-table";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
+import { ReportPrintButton } from "@/components/reports/report-print-button";
 import { StatusBadge } from "@/components/layout/status-badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getInventoryLookups, getStockOnHand } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -26,6 +27,7 @@ export default async function StockReportsPage({ params, searchParams }: StockRe
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const { q, branch } = (await searchParams) ?? {};
   const t = await getTranslations("Reports.stock");
+  const reportT = await getTranslations("Reports.business");
   const { currentTenant } = await requireCurrentTenantContext(locale);
   const [lookups, rows] = await Promise.all([
     getInventoryLookups(currentTenant.id),
@@ -43,21 +45,17 @@ export default async function StockReportsPage({ params, searchParams }: StockRe
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/reports"), label: reportT("backToReports") }}
+        title={t("title")}
+        description={t("description")}
+        action={<ReportPrintButton />}
+      />
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.positions")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{rows.length}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.quantity")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{totalQuantity}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.lowStock")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{lowStockCount}</CardContent>
-        </Card>
+        <StatCard label={t("cards.positions")} value={rows.length} />
+        <StatCard label={t("cards.quantity")} value={totalQuantity} />
+        <StatCard label={t("cards.lowStock")} value={lowStockCount} />
       </div>
 
       <DataTableToolbar
@@ -79,48 +77,37 @@ export default async function StockReportsPage({ params, searchParams }: StockRe
         }
       />
 
-      {rows.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.item")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.location")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.quantity")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.reorderLevel")}</TableHeaderCell>
-                <TableHeaderCell>{t("columns.status")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row) => {
-                const lowStock = Number(row.reorder_level ?? 0) > 0 && Number(row.quantity_on_hand ?? 0) <= Number(row.reorder_level ?? 0);
-
-                return (
-                  <TableRow key={`${row.item_id}-${row.branch_id}-${row.location_id ?? "none"}`}>
-                    <TableCell>
-                      <div className="font-medium">{getItemLabel(row, locale)}</div>
-                      <div className="text-sm text-[var(--muted-foreground)]">{row.sku}</div>
-                    </TableCell>
-                    <TableCell>{row.branch_name}</TableCell>
-                    <TableCell>{row.location_name}</TableCell>
-                    <TableCell className="numeric-cell">{Number(row.quantity_on_hand ?? 0)}</TableCell>
-                    <TableCell className="numeric-cell">{Number(row.reorder_level ?? 0)}</TableCell>
-                    <TableCell>
-                      <StatusBadge
-                        status={lowStock ? "low-stock" : "active"}
-                        label={lowStock ? t("statuses.lowStock") : t("statuses.healthy")}
-                      />
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={rows}
+        rowKey={(row) => `${row.item_id}-${row.branch_id}-${row.location_id ?? "none"}`}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          {
+            key: "item",
+            header: t("columns.item"),
+            mobile: "title",
+            cell: (row) => (
+              <div className="min-w-0">
+                <div className="font-medium">{getItemLabel(row, locale)}</div>
+                <div className="text-sm font-normal text-muted-foreground">{row.sku}</div>
+              </div>
+            ),
+          },
+          { key: "branch", header: t("columns.branch"), cell: (row) => row.branch_name },
+          { key: "location", header: t("columns.location"), cell: (row) => row.location_name },
+          { key: "quantity", header: t("columns.quantity"), align: "right", cell: (row) => Number(row.quantity_on_hand ?? 0) },
+          { key: "reorderLevel", header: t("columns.reorderLevel"), align: "right", cell: (row) => Number(row.reorder_level ?? 0) },
+          {
+            key: "status",
+            header: t("columns.status"),
+            mobile: "badge",
+            cell: (row) => {
+              const lowStock = Number(row.reorder_level ?? 0) > 0 && Number(row.quantity_on_hand ?? 0) <= Number(row.reorder_level ?? 0);
+              return <StatusBadge status={lowStock ? "low-stock" : "active"} label={lowStock ? t("statuses.lowStock") : t("statuses.healthy")} />;
+            },
+          },
+        ]}
+      />
     </div>
   );
 }

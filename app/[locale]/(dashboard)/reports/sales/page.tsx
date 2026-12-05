@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
+import { StatCard } from "@/components/layout/stat-card";
+import { DataTable } from "@/components/layout/data-table";
 import { DataTableToolbar } from "@/components/layout/data-table-toolbar";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ReportPrintButton } from "@/components/reports/report-print-button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableWrapper } from "@/components/ui/table";
 import { getInventoryLookups, getSalesReport } from "@/features/inventory/server/repository";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
@@ -23,6 +24,7 @@ export default async function SalesReportsPage({ params, searchParams }: SalesRe
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const { branch, dateFrom, dateTo } = (await searchParams) ?? {};
   const t = await getTranslations("Reports.sales");
+  const reportT = await getTranslations("Reports.business");
   const { currentTenant } = await requireCurrentTenantContext(locale);
   const [lookups, rows] = await Promise.all([
     getInventoryLookups(currentTenant.id),
@@ -41,25 +43,18 @@ export default async function SalesReportsPage({ params, searchParams }: SalesRe
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader
+        back={{ href: buildLocalePath(locale, "/reports"), label: reportT("backToReports") }}
+        title={t("title")}
+        description={t("description")}
+        action={<ReportPrintButton />}
+      />
 
-      <div className="grid gap-4 xl:grid-cols-4">
-        <Card>
-          <CardHeader><CardTitle>{t("cards.invoices")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{invoiceCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.grossTotal")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{formatCurrency(grossTotal, locale, "CHF")}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.paidTotal")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{formatCurrency(paidTotal, locale, "CHF")}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader><CardTitle>{t("cards.outstanding")}</CardTitle></CardHeader>
-          <CardContent className="text-2xl font-semibold">{formatCurrency(outstandingTotal, locale, "CHF")}</CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard label={t("cards.invoices")} value={invoiceCount} />
+        <StatCard label={t("cards.grossTotal")} value={formatCurrency(grossTotal, locale, "CHF")} />
+        <StatCard label={t("cards.paidTotal")} value={formatCurrency(paidTotal, locale, "CHF")} />
+        <StatCard label={t("cards.outstanding")} value={formatCurrency(outstandingTotal, locale, "CHF")} />
       </div>
 
       <DataTableToolbar
@@ -78,44 +73,26 @@ export default async function SalesReportsPage({ params, searchParams }: SalesRe
                 </option>
               ))}
             </Select>
-            <Input name="dateFrom" type="date" defaultValue={dateFrom ?? ""} />
-            <Input name="dateTo" type="date" defaultValue={dateTo ?? ""} />
+            <Input name="dateFrom" type="date" aria-label={reportT("filters.dateFrom")} defaultValue={dateFrom ?? ""} />
+            <Input name="dateTo" type="date" aria-label={reportT("filters.dateTo")} defaultValue={dateTo ?? ""} />
           </>
         }
       />
 
-      {rows.length === 0 ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
-      ) : (
-        <TableWrapper>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>{t("columns.branch")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.invoices")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.paid")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.overdue")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.gross")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.collected")}</TableHeaderCell>
-                <TableHeaderCell className="numeric-cell">{t("columns.outstanding")}</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row) => (
-                <TableRow key={row.branch_id}>
-                  <TableCell>{row.branch_name}</TableCell>
-                  <TableCell className="numeric-cell">{row.invoice_count}</TableCell>
-                  <TableCell className="numeric-cell">{row.paid_count}</TableCell>
-                  <TableCell className="numeric-cell">{row.overdue_count}</TableCell>
-                  <TableCell className="numeric-cell">{formatCurrency(row.gross_total, locale, "CHF")}</TableCell>
-                  <TableCell className="numeric-cell">{formatCurrency(row.paid_total, locale, "CHF")}</TableCell>
-                  <TableCell className="numeric-cell">{formatCurrency(row.outstanding_total, locale, "CHF")}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableWrapper>
-      )}
+      <DataTable
+        data={rows}
+        rowKey={(row) => row.branch_id}
+        emptyState={<EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />}
+        columns={[
+          { key: "branch", header: t("columns.branch"), mobile: "title", cell: (row) => row.branch_name },
+          { key: "invoices", header: t("columns.invoices"), align: "right", cell: (row) => row.invoice_count },
+          { key: "paid", header: t("columns.paid"), align: "right", cell: (row) => row.paid_count },
+          { key: "overdue", header: t("columns.overdue"), align: "right", cell: (row) => row.overdue_count },
+          { key: "gross", header: t("columns.gross"), align: "right", cell: (row) => formatCurrency(row.gross_total, locale, "CHF") },
+          { key: "collected", header: t("columns.collected"), align: "right", cell: (row) => formatCurrency(row.paid_total, locale, "CHF") },
+          { key: "outstanding", header: t("columns.outstanding"), align: "right", cell: (row) => formatCurrency(row.outstanding_total, locale, "CHF") },
+        ]}
+      />
     </div>
   );
 }
