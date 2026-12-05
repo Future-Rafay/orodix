@@ -140,11 +140,13 @@ describe("POS layout designer regressions", () => {
       "utf8",
     );
 
-    expect(source).toContain("Tile background color");
-    expect(source).toContain("Show image");
-    expect(source).toContain("Remove Tile");
-    expect(source).toContain("Remove Screen");
-    expect(source).toContain("Remove tabs or navigation tiles that reference this screen first.");
+    // Labels are translated (POS.designer); removals confirm through AlertDialog.
+    expect(source).toContain('t("tileBackground")');
+    expect(source).toContain('"showImage"');
+    expect(source).toContain('t("removeTile")');
+    expect(source).toContain('t("removeScreen")');
+    expect(source).toContain('t("screenInUse")');
+    expect(source).not.toContain("window.confirm");
     expect(source).toContain("isPosTileVisible(tile) ? \"\" : \"opacity-45");
   });
 });

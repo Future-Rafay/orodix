@@ -5,6 +5,16 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   ArrowDown,
   ArrowUp,
   Copy,
@@ -256,6 +266,11 @@ export function PosLayoutDesigner({
 }: PosLayoutDesignerProps) {
   const locale = useLocale() as Locale;
   const t = useTranslations("POS.designer");
+  const [pendingRemoval, setPendingRemoval] = useState<{ message: string; run: () => void } | null>(null);
+
+  function requestRemoval(message: string, run: () => void) {
+    setPendingRemoval({ message, run });
+  }
   const [name, setName] = useState("Default POS Layout");
   const [branchId, setBranchId] = useState<string>("");
   const [terminalId, setTerminalId] = useState<string>("");
@@ -626,7 +641,7 @@ export function PosLayoutDesigner({
 
   function removeSelectedTile() {
     if (selection.type !== "tile") return;
-    if (!window.confirm("Remove this tile from the layout?")) return;
+    requestRemoval(t("confirmRemoveTile"), () => {
     setLayout((current) => ({
       ...current,
       screens: current.screens.map((screen) =>
@@ -654,11 +669,12 @@ export function PosLayoutDesigner({
       ),
     }));
     setSelection({ type: "screen", screenId: selection.screenId });
+    });
   }
 
   function removeSelectedGroup() {
     if (selection.type !== "group") return;
-    if (!window.confirm("Remove this tile group?")) return;
+    requestRemoval(t("confirmRemoveGroup"), () => {
     setLayout((current) => ({
       ...current,
       screens: current.screens.map((screen) =>
@@ -677,15 +693,16 @@ export function PosLayoutDesigner({
       ),
     }));
     setSelection({ type: "screen", screenId: selection.screenId });
+    });
   }
 
   function removeSelectedTab() {
     if (selection.type !== "tab") return;
     if ((layout.tabs?.length ?? 0) <= 1) {
-      setMessage("At least one tab is required.");
+      setMessage(t("needOneTab"));
       return;
     }
-    if (!window.confirm("Remove this tab?")) return;
+    requestRemoval(t("confirmRemoveTab"), () => {
     setLayout((current) => ({
       ...current,
       tabs: current.tabs
@@ -693,12 +710,13 @@ export function PosLayoutDesigner({
         .map((tab, index) => ({ ...tab, sortOrder: index + 1 })),
     }));
     setSelection({ type: "screen", screenId: activeScreenId });
+    });
   }
 
   function removeSelectedScreen() {
     if (selection.type !== "screen") return;
     if (layout.screens.length <= 1) {
-      setMessage("At least one screen is required.");
+      setMessage(t("needOneScreen"));
       return;
     }
     const referenced = (layout.tabs ?? []).some(
@@ -716,10 +734,10 @@ export function PosLayoutDesigner({
       ),
     );
     if (referenced || navigationReferenced) {
-      setMessage("Remove tabs or navigation tiles that reference this screen first.");
+      setMessage(t("screenInUse"));
       return;
     }
-    if (!window.confirm("Remove this screen?")) return;
+    requestRemoval(t("confirmRemoveScreen"), () => {
     const fallbackScreen = layout.screens.find(
       (screen) => screen.id !== selection.screenId,
     );
@@ -740,6 +758,7 @@ export function PosLayoutDesigner({
       setActiveScreenId(fallbackScreen.id);
       setSelection({ type: "screen", screenId: fallbackScreen.id });
     }
+    });
   }
 
   function saveLayout(publish: boolean) {
@@ -761,7 +780,7 @@ export function PosLayoutDesigner({
       if (result?.status === "error") {
         setMessage(result.message);
       } else {
-        setMessage(publish ? "Published" : t("saved"));
+        setMessage(publish ? t("published") : t("saved"));
       }
     });
   }
@@ -770,25 +789,21 @@ export function PosLayoutDesigner({
     type: PosDashboardTile["tileType"];
     label: string;
   }> = [
-    { type: "product", label: "Product" },
-    { type: "category", label: "Category" },
-    { type: "collection", label: "Collection" },
-    { type: "navigation", label: "Navigation" },
-    { type: "action", label: "Action" },
-    { type: "payment", label: "Payment" },
+    { type: "product", label: t("tileTypes.product") },
+    { type: "category", label: t("tileTypes.category") },
+    { type: "collection", label: t("tileTypes.collection") },
+    { type: "navigation", label: t("tileTypes.navigation") },
+    { type: "action", label: t("tileTypes.action") },
+    { type: "payment", label: t("tileTypes.payment") },
   ];
 
   return (
     <div className="space-y-4">
       {showWelcome ? (
-        <Card className="border-[#b7d7ff] bg-[#f7fbff]">
+        <Card className="border-info/30 bg-info-soft">
           <CardHeader>
-            <CardTitle>Start with a ready POS layout</CardTitle>
-            <CardDescription>
-              You can use this starter screen immediately, then customize tabs,
-              product shortcuts, categories, collections, and actions as your
-              shop grows.
-            </CardDescription>
+            <CardTitle>{t("welcomeTitle")}</CardTitle>
+            <CardDescription>{t("welcomeDescription")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             <Link
@@ -796,7 +811,7 @@ export function PosLayoutDesigner({
               className={buttonVariants()}
             >
               <Wand2 className="size-4" />
-              Start from business template
+              {t("fromTemplate")}
             </Link>
             <Button
               variant="secondary"
@@ -805,7 +820,7 @@ export function PosLayoutDesigner({
                 setShowWelcome(false);
               }}
             >
-              Use Starter Layout
+              {t("useStarter")}
             </Button>
             <Button
               variant="secondary"
@@ -814,13 +829,13 @@ export function PosLayoutDesigner({
                 setShowWelcome(false);
               }}
             >
-              Create Blank Layout
+              {t("createBlank")}
             </Button>
           </CardContent>
         </Card>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-white p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3">
         <div className="grid min-w-0 flex-1 gap-2 md:grid-cols-3">
           <Input
             value={name}
@@ -832,7 +847,7 @@ export function PosLayoutDesigner({
             onChange={(event) => setBranchId(event.target.value)}
             disabled={Boolean(terminalId)}
           >
-            <option value="">Tenant default</option>
+            <option value="">{t("tenantDefault")}</option>
             {branches.map((branch) => (
               <option key={branch.id} value={branch.id}>
                 {branch.name}
@@ -843,7 +858,7 @@ export function PosLayoutDesigner({
             value={terminalId}
             onChange={(event) => setTerminalId(event.target.value)}
           >
-            <option value="">No terminal override</option>
+            <option value="">{t("noTerminalOverride")}</option>
             {terminals.map((terminal) => (
               <option key={terminal.id} value={terminal.id}>
                 {terminal.name}
@@ -857,7 +872,7 @@ export function PosLayoutDesigner({
             onClick={() => applyLayout(createStarterPosLayoutSchema())}
           >
             <Copy className="size-4" />
-            Create from starter layout
+            {t("createFromStarter")}
           </Button>
           <Button
             variant="outline"
@@ -865,39 +880,39 @@ export function PosLayoutDesigner({
             onClick={() => saveLayout(false)}
           >
             <Save className="size-4" />
-            {isPending ? t("saving") : "Save draft"}
+            {isPending ? t("saving") : t("saveDraft")}
           </Button>
           <Button disabled={isPending} onClick={() => saveLayout(true)}>
             <Send className="size-4" />
-            Publish
+            {t("publish")}
           </Button>
         </div>
       </div>
 
       {message ? (
-        <p className="text-sm text-[var(--danger)]">{message}</p>
+        <p className="text-sm text-danger">{message}</p>
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-[280px_1fr_320px]">
         <Card>
           <CardHeader>
-            <CardTitle>Structure</CardTitle>
-            <CardDescription>Tabs, screens, and tile groups.</CardDescription>
+            <CardTitle>{t("structure")}</CardTitle>
+            <CardDescription>{t("structureDescription")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex gap-2">
               <Button size="sm" onClick={addTab}>
                 <Plus className="size-4" />
-                Tab
+                {t("addTab")}
               </Button>
               <Button size="sm" variant="secondary" onClick={addScreen}>
                 <Plus className="size-4" />
-                Screen
+                {t("addScreen")}
               </Button>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-semibold uppercase text-[var(--muted-foreground)]">
-                Tabs
+              <div className="text-xs font-semibold uppercase text-muted-foreground">
+                {t("tabs")}
               </div>
               {(layout.tabs ?? [])
                 .sort((left, right) => left.sortOrder - right.sortOrder)
@@ -905,7 +920,7 @@ export function PosLayoutDesigner({
                   <div key={tab.id} className="flex items-center gap-1">
                     <button
                       type="button"
-                      className="flex-1 rounded-lg border border-[var(--border)] px-3 py-2 text-left text-sm"
+                      className="flex-1 rounded-lg border border-border px-3 py-2 text-left text-sm"
                       onClick={() => {
                         setActiveScreenId(tab.targetScreenId);
                         setSelection({ type: "tab", tabId: tab.id });
@@ -931,14 +946,14 @@ export function PosLayoutDesigner({
                 ))}
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-semibold uppercase text-[var(--muted-foreground)]">
-                Screens
+              <div className="text-xs font-semibold uppercase text-muted-foreground">
+                {t("screens")}
               </div>
               {layout.screens.map((screen) => (
                 <button
                   key={screen.id}
                   type="button"
-                  className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm ${screen.id === activeScreenId ? "border-[var(--primary)] bg-[var(--muted)]" : "border-[var(--border)]"}`}
+                  className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm ${screen.id === activeScreenId ? "border-primary bg-muted" : "border-border"}`}
                   onClick={() => {
                     setActiveScreenId(screen.id);
                     setSelection({ type: "screen", screenId: screen.id });
@@ -958,8 +973,7 @@ export function PosLayoutDesigner({
               {activeScreen ? getLabel(activeScreen.label, locale) : "Canvas"}
             </CardTitle>
             <CardDescription>
-              Cashier preview with touch tiles. Search and barcode stay
-              available in runtime.
+              {t("cashierPreview")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -977,17 +991,17 @@ export function PosLayoutDesigner({
               ))}
               <Button variant="outline" size="sm" onClick={addGroup}>
                 <Folder className="size-4" />
-                Group
+                {t("addGroup")}
               </Button>
             </div>
 
-            <div className="rounded-xl border border-dashed border-[var(--border)] p-3">
+            <div className="rounded-md border border-dashed border-border p-3">
               <div className="mb-3 grid gap-3 md:grid-cols-[1fr_220px]">
-                <div className="rounded-lg bg-[var(--muted)] px-3 py-2 text-sm">
-                  Search products
+                <div className="rounded-lg bg-muted px-3 py-2 text-sm">
+                  {t("searchProducts")}
                 </div>
-                <div className="rounded-lg bg-[var(--muted)] px-3 py-2 text-sm">
-                  Barcode input
+                <div className="rounded-lg bg-muted px-3 py-2 text-sm">
+                  {t("barcodeInput")}
                 </div>
               </div>
               {activeScreen?.regions.map((region) => (
@@ -995,7 +1009,7 @@ export function PosLayoutDesigner({
                   {(region.tileGroups ?? []).map((group) => (
                     <div
                       key={group.id}
-                      className={`rounded-xl border p-3 ${isPosTileGroupVisible(group) ? "" : "opacity-55"}`}
+                      className={`rounded-md border p-3 ${isPosTileGroupVisible(group) ? "" : "opacity-55"}`}
                       style={{
                         backgroundColor: group.visual?.backgroundColor,
                         color: group.visual?.textColor,
@@ -1025,7 +1039,7 @@ export function PosLayoutDesigner({
                           onClick={() => addTile("product", group.id)}
                         >
                           <Grid3X3 className="size-4" />
-                          Tile
+                          {t("addTile")}
                         </Button>
                       </div>
                       <div
@@ -1066,7 +1080,7 @@ export function PosLayoutDesigner({
                                   tileId: tile.id,
                                 })
                               }
-                              className={`relative min-h-24 overflow-hidden rounded-lg border border-[#d8e2ef] p-3 text-left shadow-sm ${isPosTileVisible(tile) ? "" : "opacity-45 ring-2 ring-dashed ring-[var(--border)]"}`}
+                              className={`relative min-h-24 overflow-hidden rounded-lg border border-border p-3 text-left shadow-sm ${isPosTileVisible(tile) ? "" : "opacity-45 ring-2 ring-dashed ring-border"}`}
                               style={{
                                 backgroundColor: getTileBackgroundColor(tile),
                                 color: getTileTextColor(tile),
@@ -1090,7 +1104,7 @@ export function PosLayoutDesigner({
                                   ) : (
                                     <MousePointer2 className="size-3" />
                                   )}
-                                  {tile.tileType}
+                                  {t(`tileTypes.${tile.tileType}`)}
                                   {!isPosTileVisible(tile) ? " hidden" : ""}
                                 </div>
                                 {tile.visual?.showLabel === false ? null : (
@@ -1103,9 +1117,8 @@ export function PosLayoutDesigner({
                           );
                         })}
                         {group.tiles.length === 0 ? (
-                          <div className="col-span-full rounded-lg border border-dashed border-[var(--border)] bg-[var(--muted)] px-4 py-6 text-sm text-[var(--muted-foreground)]">
-                            Add product, category, collection, or action tiles to
-                            this group.
+                          <div className="col-span-full rounded-lg border border-dashed border-border bg-muted px-4 py-6 text-sm text-muted-foreground">
+                            {t("emptyGroup")}
                           </div>
                         ) : null}
                       </div>
@@ -1119,15 +1132,15 @@ export function PosLayoutDesigner({
 
         <Card>
           <CardHeader>
-            <CardTitle>Properties</CardTitle>
+            <CardTitle>{t("properties")}</CardTitle>
             <CardDescription>
-              Edit the selected tab, screen, or tile.
+              {t("propertiesDescription")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {selection.type === "screen" ? (
               <>
-                <div className="text-sm font-medium">Screen labels</div>
+                <div className="text-sm font-medium">{t("screenLabels")}</div>
                 {(["en", "de", "fr"] as Locale[]).map((key) => {
                   const screen = layout.screens.find(
                     (entry) => entry.id === selection.screenId,
@@ -1161,22 +1174,22 @@ export function PosLayoutDesigner({
                     }))
                   }
                 >
-                  Set as default screen
+                  {t("setDefaultScreen")}
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-[var(--danger)] text-[var(--danger)]"
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
                   onClick={removeSelectedScreen}
                 >
                   <Trash2 className="size-4" />
-                  Remove Screen
+                  {t("removeScreen")}
                 </Button>
               </>
             ) : null}
 
             {selection.type === "tab" ? (
               <>
-                <div className="text-sm font-medium">Tab labels</div>
+                <div className="text-sm font-medium">{t("tabLabels")}</div>
                 {(["en", "de", "fr"] as Locale[]).map((key) => {
                   const tab = layout.tabs?.find(
                     (entry) => entry.id === selection.tabId,
@@ -1221,18 +1234,18 @@ export function PosLayoutDesigner({
                 </Select>
                 <Button
                   variant="outline"
-                  className="border-[var(--danger)] text-[var(--danger)]"
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
                   onClick={removeSelectedTab}
                 >
                   <Trash2 className="size-4" />
-                  Remove Tab
+                  {t("removeTab")}
                 </Button>
               </>
             ) : null}
 
             {selection.type === "group" && selectedGroup ? (
               <>
-                <div className="text-sm font-medium">Group labels</div>
+                <div className="text-sm font-medium">{t("groupLabels")}</div>
                 {(["en", "de", "fr"] as Locale[]).map((key) => (
                   <Input
                     key={key}
@@ -1260,7 +1273,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    aria-label="Group background color"
+                    aria-label={t("groupBackground")}
                   />
                   <Input
                     type="color"
@@ -1273,7 +1286,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    aria-label="Group text color"
+                    aria-label={t("groupText")}
                   />
                   <Input
                     type="color"
@@ -1286,7 +1299,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    aria-label="Group border color"
+                    aria-label={t("groupBorder")}
                   />
                 </div>
                 <label className="flex items-center gap-2 text-sm">
@@ -1297,22 +1310,22 @@ export function PosLayoutDesigner({
                       updateSelectedGroup({ isVisible: event.target.checked })
                     }
                   />
-                  Group visible in runtime
+                  {t("groupVisible")}
                 </label>
                 <Button
                   variant="outline"
-                  className="border-[var(--danger)] text-[var(--danger)]"
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
                   onClick={removeSelectedGroup}
                 >
                   <Trash2 className="size-4" />
-                  Remove Group
+                  {t("removeGroup")}
                 </Button>
               </>
             ) : null}
 
             {selection.type === "tile" && selectedTile ? (
               <>
-                <div className="text-sm font-medium">Tile labels</div>
+                <div className="text-sm font-medium">{t("tileLabels")}</div>
                 {(["en", "de", "fr"] as Locale[]).map((key) => (
                   <Input
                     key={key}
@@ -1343,7 +1356,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    aria-label="Tile background color"
+                    aria-label={t("tileBackground")}
                   />
                   <Input
                     type="color"
@@ -1356,7 +1369,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    aria-label="Tile text color"
+                    aria-label={t("tileText")}
                   />
                 </div>
                 <Input
@@ -1369,7 +1382,7 @@ export function PosLayoutDesigner({
                       },
                     })
                   }
-                  placeholder="Image URL"
+                  placeholder={t("imageUrl")}
                 />
                 <Input
                   value={selectedTile.visual?.icon ?? selectedTile.icon ?? ""}
@@ -1382,7 +1395,7 @@ export function PosLayoutDesigner({
                       },
                     })
                   }
-                  placeholder="Icon name"
+                  placeholder={t("iconName")}
                 />
                 <Select
                   value={selectedTile.visual?.imageMode ?? "cover"}
@@ -1399,25 +1412,25 @@ export function PosLayoutDesigner({
                     })
                   }
                 >
-                  <option value="cover">Image cover</option>
-                  <option value="contain">Image contain</option>
-                  <option value="icon">Icon image</option>
-                  <option value="none">No image</option>
+                  <option value="cover">{t("imageCover")}</option>
+                  <option value="contain">{t("imageContain")}</option>
+                  <option value="icon">{t("iconImage")}</option>
+                  <option value="none">{t("noImage")}</option>
                 </Select>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   {[
-                    ["Visible", selectedTile.visibility?.isVisible !== false],
-                    ["Show label", selectedTile.visual?.showLabel !== false],
-                    ["Show image", selectedTile.visual?.showImage !== false],
-                    ["Show price", selectedTile.visual?.showPrice !== false],
-                    ["Show stock", Boolean(selectedTile.visual?.showStock)],
+                    ["visible", selectedTile.visibility?.isVisible !== false],
+                    ["showLabel", selectedTile.visual?.showLabel !== false],
+                    ["showImage", selectedTile.visual?.showImage !== false],
+                    ["showPrice", selectedTile.visual?.showPrice !== false],
+                    ["showStock", Boolean(selectedTile.visual?.showStock)],
                   ].map(([label, checked]) => (
                     <label key={String(label)} className="flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={Boolean(checked)}
                         onChange={(event) => {
-                          if (label === "Visible") {
+                          if (label === "visible") {
                             updateSelectedTile({
                               visibility: {
                                 ...selectedTile.visibility,
@@ -1425,14 +1438,7 @@ export function PosLayoutDesigner({
                               },
                             });
                           } else {
-                            const key =
-                              label === "Show label"
-                                ? "showLabel"
-                                : label === "Show image"
-                                  ? "showImage"
-                                  : label === "Show price"
-                                    ? "showPrice"
-                                    : "showStock";
+                            const key = label as "showLabel" | "showImage" | "showPrice" | "showStock";
                             updateSelectedTile({
                               visual: {
                                 ...selectedTile.visual,
@@ -1446,7 +1452,7 @@ export function PosLayoutDesigner({
                           }
                         }}
                       />
-                      {label}
+                      {t(`toggles.${String(label)}`)}
                     </label>
                   ))}
                 </div>
@@ -1462,7 +1468,7 @@ export function PosLayoutDesigner({
                         },
                       })
                     }
-                    placeholder="Hidden reason"
+                    placeholder={t("hiddenReason")}
                   />
                 ) : null}
                 <Select
@@ -1473,10 +1479,10 @@ export function PosLayoutDesigner({
                     })
                   }
                 >
-                  <option value="small">Small</option>
-                  <option value="medium">Medium</option>
-                  <option value="large">Large</option>
-                  <option value="wide">Wide</option>
+                  <option value="small">{t("sizes.small")}</option>
+                  <option value="medium">{t("sizes.medium")}</option>
+                  <option value="large">{t("sizes.large")}</option>
+                  <option value="wide">{t("sizes.wide")}</option>
                 </Select>
                 {selectedTile.tileType === "product" ? (
                   <Select
@@ -1555,17 +1561,29 @@ export function PosLayoutDesigner({
                 ) : null}
                 <Button
                   variant="outline"
-                  className="border-[var(--danger)] text-[var(--danger)]"
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
                   onClick={removeSelectedTile}
                 >
                   <Trash2 className="size-4" />
-                  Remove Tile
+                  {t("removeTile")}
                 </Button>
               </>
             ) : null}
           </CardContent>
         </Card>
       </div>
+      <AlertDialog open={pendingRemoval !== null} onOpenChange={(open) => { if (!open) setPendingRemoval(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("confirmTitle")}</AlertDialogTitle>
+            <AlertDialogDescription>{pendingRemoval?.message}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { pendingRemoval?.run(); setPendingRemoval(null); }}>{t("remove")}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -29,11 +29,8 @@
   "features/email-marketing/components/rich-email-editor.tsx": {
     "hexColor": 1
   },
-  "features/pos/components/action-feedback.tsx": {
-    "rawPalette": 18
-  },
   "features/pos/components/pos-layout-designer.tsx": {
-    "hexColor": 7
+    "hexColor": 4
   },
   "features/pos/templates/template-selection.tsx": {
     "rawPalette": 1
