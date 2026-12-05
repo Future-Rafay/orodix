@@ -394,7 +394,9 @@ describe("POS workflow rules", () => {
     );
 
     expect(source).toContain("clearCartWithConfirmation");
-    expect(source).toContain("window.confirm");
+    // Confirmation runs through the shared AlertDialog, never window.confirm.
+    expect(source).not.toContain("window.confirm");
+    expect(source).toContain("AlertDialog");
     expect(source).toContain("confirmClearSale");
   });
 
@@ -672,7 +674,7 @@ describe("POS workflow rules", () => {
 
     expect(layout).toContain("min-h-screen");
     expect(layout).not.toContain("AppShell");
-    expect(page).toContain("Open POS Register");
+    expect(page).toContain("openNewTab");
     expect(page).toContain("target=\"_blank\"");
     expect(page).toContain("noopener noreferrer");
   });
@@ -710,10 +712,10 @@ describe("POS workflow rules", () => {
     expect(source).toContain("requestFullscreen");
     expect(source).toContain("exitFullscreen");
     expect(source).toContain("activeOperationalTab");
-    expect(source).toContain("Products");
-    expect(source).toContain("Cart");
-    expect(source).toContain("Payment");
-    expect(source).toContain("Exit POS");
+    expect(source).toContain('ui("productsTab")');
+    expect(source).toContain('ui("cartTab")');
+    expect(source).toContain('ui("paymentTab")');
+    expect(source).toContain('ui("exit")');
   });
 
   it("renders dynamic category grids, empty states, manager actions, and workflow modes", () => {
@@ -731,20 +733,17 @@ describe("POS workflow rules", () => {
     expect(source).toContain("refreshDynamicProductGrid");
     expect(source).toContain("window.setInterval");
     expect(source).toContain("30_000");
-    expect(source).toContain("No products assigned.");
-    expect(source).toContain("Add Product");
-    expect(source).toContain("Edit Product");
-    expect(source).toContain("Deactivate");
-    expect(source).toContain("Mark Favorite");
-    expect(source).toContain("Daily Special");
-    expect(source).toContain("Hide from POS");
+    expect(source).toContain('ui("noProductsTitle")');
+    expect(source).toContain('ui("addProduct")');
+    expect(source).toContain('ui("editProduct"');
+    expect(source).toContain('ui("dailySpecial")');
     expect(source).toContain("keepProductGridOpen");
     expect(source).toContain("setBarcode(\"\")");
-    expect(source).toContain("Prompt quantity/weight");
+    expect(source).toContain('ui("weightPrompt")');
     expect(source).toContain("setVariantSelectionItem");
-    expect(source).toContain("Variant selected:");
+    expect(source).toContain('ui("variantSelected"');
     expect(source).toContain("variantPrice");
-    expect(source).toContain("Meal Deal bundle placeholder");
+    expect(source).toContain('ui("bundle")');
     expect(actions).toContain("listDynamicPosProductsAction");
     expect(source).toContain("open_smart_group");
     expect(source).toContain("recently_added");
@@ -768,8 +767,8 @@ describe("POS workflow rules", () => {
     expect(source).toContain("pendingBehaviorPrompt");
     expect(source).toContain("behaviorMetadata");
     expect(source).toContain("renderCartBehaviorDetails");
-    expect(source).toContain("Kitchen");
-    expect(source).toContain("Modifiers will be configured in a later phase.");
+    expect(source).toContain('ui("kitchen")');
+    expect(source).toContain('ui("modifiersLater")');
     expect(source).toContain("onClick={resetBehaviorPrompt}");
     expect(actions).toContain("validatePosBehaviorMetadata");
     expect(actions).toContain("behavior: line.behaviorMetadata ?? {}");

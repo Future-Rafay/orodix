@@ -62,7 +62,7 @@ describe("Restaurant module v1", () => {
     expect(register).toContain("restaurantServiceMode");
     expect(register).toContain("selectedRestaurantTableId");
     expect(register).toContain("activeRestaurantOrderId");
-    expect(register).toContain("Open table orders");
+    expect(register).toContain('ui("openTableOrders")');
     expect(register).toContain("restaurantContext");
     expect(actions).toContain("export async function saveRestaurantOrderAction");
     expect(actions).toContain("createKitchenTicketPlaceholder");

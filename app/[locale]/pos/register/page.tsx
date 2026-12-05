@@ -1,8 +1,12 @@
 import type { Route } from "next";
 import Link from "next/link";
 
+import { MonitorCog, SquareArrowOutUpRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+
+import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/layout/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { OpenSessionForm } from "@/features/pos/components/open-session-form";
@@ -35,6 +39,10 @@ export default async function PosRegisterPage({
   const terminalId = (await searchParams)?.terminalId ?? "";
   const tenantContext = await requireCurrentTenantContext(locale);
 
+  const t = await getTranslations({ locale, namespace: "POS.registerPage" });
+  const hub = await getTranslations({ locale, namespace: "POS.hub" });
+  const terminalsT = await getTranslations({ locale, namespace: "POS.terminals" });
+
   if (!terminalId) {
     const terminals = await getPosTerminalManagementEntries(
       tenantContext.currentTenant.id,
@@ -43,67 +51,56 @@ export default async function PosRegisterPage({
     return (
       <div className="space-y-6 p-4 md:p-6">
         <PageHeader
-          title="Start POS Register"
-          description="Select the terminal for this browser before selling."
-          action={
-            <Link
-              href={buildLocalePath(locale, "/pos/register") as Route}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Open POS Register
-            </Link>
-          }
+          back={{ href: buildLocalePath(locale, "/pos"), label: hub("title") }}
+          title={t("title")}
+          description={t("selectDescription")}
         />
         {terminals.length === 0 ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>Create a POS terminal before starting sales.</CardTitle>
-              <CardDescription>
-                A terminal assigns the branch, layout, session requirement, and browser hardware placeholders.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+          <EmptyState
+            icon={<MonitorCog />}
+            title={hub("noTerminalTitle")}
+            description={hub("noTerminalDescription")}
+            action={
               <Link href={buildLocalePath(locale, "/pos/terminals/new") as Route} className={buttonVariants()}>
-                Create Terminal
+                {hub("createTerminal")}
               </Link>
-            </CardContent>
-          </Card>
+            }
+          />
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {terminals.map((terminal) => (
               <Card key={terminal.id}>
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
-                    <div>
+                    <div className="min-w-0">
                       <CardTitle>{terminal.name}</CardTitle>
                       <CardDescription>
-                        {terminal.code} - {terminal.branch?.name ?? terminal.branch_id}
+                        {terminal.code} - {terminal.branch?.name ?? hub("unassignedBranch")}
                       </CardDescription>
                     </div>
-                    <Badge variant={terminal.is_active ? "soft" : "danger"}>
-                      {terminal.is_active ? "Active" : "Inactive"}
-                    </Badge>
+                    <StatusBadge
+                      status={terminal.is_active ? "active" : "inactive"}
+                      label={terminal.is_active ? terminalsT("active") : terminalsT("inactive")}
+                    />
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="rounded-2xl bg-[var(--muted)] p-4 text-sm text-[var(--muted-foreground)]">
-                    {terminal.require_open_session
-                      ? "Open session required"
-                      : "Session optional"}
-                  </div>
-                  <div className="grid gap-2">
-                    <Link href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route} className={`${buttonVariants()} w-full`}>
-                      Open Register
+                  <p className="text-sm text-muted-foreground">
+                    {terminal.require_open_session ? t("sessionRequired") : t("sessionOptional")}
+                  </p>
+                  <div className="flex gap-2">
+                    <Link href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route} className={`${buttonVariants()} flex-1`}>
+                      {hub("openRegister")}
                     </Link>
                     <Link
                       href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${buttonVariants({ variant: "secondary" })} w-full`}
+                      aria-label={hub("openNewTab")}
+                      title={hub("openNewTab")}
+                      className={buttonVariants({ variant: "outline", size: "icon" })}
                     >
-                      Open POS Register
+                      <SquareArrowOutUpRight className="size-4" />
                     </Link>
                   </div>
                 </CardContent>
@@ -126,14 +123,16 @@ export default async function PosRegisterPage({
     return (
       <div className="space-y-6 p-4 md:p-6">
         <PageHeader
-          title="Start POS Register"
-          description="The selected terminal could not be found."
+          back={{ href: buildLocalePath(locale, "/pos"), label: hub("title") }}
+          title={t("title")}
+        />
+        <EmptyState
+          icon={<MonitorCog />}
+          title={t("notFound")}
+          description={t("selectDescription")}
           action={
-            <Link
-              href={buildLocalePath(locale, "/pos/register") as Route}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Select Terminal
+            <Link href={buildLocalePath(locale, "/pos/register") as Route} className={buttonVariants()}>
+              {t("selectTerminal")}
             </Link>
           }
         />
@@ -145,29 +144,19 @@ export default async function PosRegisterPage({
     return (
       <div className="space-y-6 p-4 md:p-6">
         <PageHeader
+          back={{ href: buildLocalePath(locale, "/pos/register"), label: t("selectTerminal") }}
           title={terminal.name}
-          description="This terminal is inactive and cannot start sales."
+        />
+        <EmptyState
+          icon={<MonitorCog />}
+          title={t("inactive")}
+          description={t("activateHint")}
           action={
-            <Link
-              href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Open POS Register
+            <Link href={buildLocalePath(locale, "/pos/terminals") as Route} className={buttonVariants()}>
+              {t("manageTerminals")}
             </Link>
           }
         />
-        <Card>
-          <CardContent className="space-y-4 p-6">
-            <p className="text-sm text-[var(--muted-foreground)]">
-              Activate the terminal from terminal management before opening the register.
-            </p>
-            <Link href={buildLocalePath(locale, "/pos/terminals") as Route} className={buttonVariants()}>
-              Manage Terminals
-            </Link>
-          </CardContent>
-        </Card>
       </div>
     );
   }
@@ -203,22 +192,13 @@ export default async function PosRegisterPage({
 
   return (
     <div className="space-y-6 p-3 md:p-4">
-      <PageHeader
-        title={terminal.require_open_session && !session ? "Open Register" : "POS Register"}
-        description="Browser-based cashier mode for the selected terminal."
-        action={
-          <Link
-            href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ variant: "secondary" })}
-          >
-            Open POS Register
-          </Link>
-        }
-      />
       {terminal.require_open_session && !session ? (
         <>
+          <PageHeader
+            back={{ href: buildLocalePath(locale, "/pos/register"), label: t("selectTerminal") }}
+            title={t("openSessionTitle")}
+            description={terminal.name}
+          />
           <OpenSessionForm
             locale={locale}
             tenantId={tenantContext.currentTenant.id}

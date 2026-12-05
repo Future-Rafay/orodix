@@ -35,10 +35,6 @@
   "features/pos/components/pos-layout-designer.tsx": {
     "hexColor": 7
   },
-  "features/pos/components/pos-register.tsx": {
-    "hexColor": 19,
-    "rawPalette": 14
-  },
   "features/pos/templates/template-selection.tsx": {
     "rawPalette": 1
   }
