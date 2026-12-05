@@ -659,7 +659,7 @@ describe("POS workflow rules", () => {
 
     expect(page).toContain("activeSessions={launchContext.activeSessions}");
     expect(panel).toContain("selectedSession?.id");
-    expect(panel).toContain("Basic exchange placeholder");
+    expect(panel).toContain('t("exchangeHint")');
   });
 
   it("keeps the standalone POS register shell outside the dashboard layout", () => {

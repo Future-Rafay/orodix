@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 import type { Route } from "next";
 import Link from "next/link";
@@ -39,7 +40,7 @@ const blankTemplate = {
   description: {
     en: "Start without seeded categories, layouts, groups, or tables.",
     de: "Ohne vorbereitete Kategorien, Layouts, Gruppen oder Tische starten.",
-    fr: "Demarrer sans categories, dispositions, groupes ni tables.",
+    fr: "Démarrer sans catégories, dispositions, groupes ni tables.",
   },
 };
 
@@ -65,11 +66,12 @@ function SummaryRow({
   created: number;
   skipped: number;
 }) {
+  const t = useTranslations("POS.templatesPage");
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--muted)] px-3 py-2 text-sm">
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2 text-sm">
       <span>{label}</span>
       <span className="font-medium">
-        {created} created, {skipped} skipped
+        {t("counts", { created, skipped })}
       </span>
     </div>
   );
@@ -80,6 +82,7 @@ export function TemplateSelection({
   branch,
   locale,
 }: TemplateSelectionProps) {
+  const t = useTranslations("POS.templatesPage");
   const templates = useMemo(
     () => [...BUSINESS_TEMPLATES, blankTemplate],
     [],
@@ -163,24 +166,24 @@ export function TemplateSelection({
                   setSelectedKey(templateKey);
                   setSummary(null);
                 }}
-                className={`rounded-lg border bg-card p-4 text-left transition-shadow hover:shadow-panel ${
+                className={`rounded-lg border bg-card p-4 text-left transition-shadow hover:border-border-strong ${
                     isSelected
-                    ? "border-[var(--primary)]"
+                    ? "border-primary"
                     : "border-border"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-lg bg-[var(--muted)]">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
                     <Icon className="size-5" />
                   </div>
                   {isSelected ? (
-                    <CheckCircle2 className="size-5 text-[var(--primary)]" />
+                    <CheckCircle2 className="size-5 text-primary" />
                   ) : null}
                 </div>
                 <div className="mt-4 font-semibold">
                   {getTemplateLabel(template.name, locale)}
                 </div>
-                <div className="mt-2 text-sm text-[var(--muted-foreground)]">
+                <div className="mt-2 text-sm text-muted-foreground">
                   {getTemplateLabel(template.description, locale)}
                 </div>
               </button>
@@ -193,16 +196,15 @@ export function TemplateSelection({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Eye className="size-5" />
-                Template Preview
+                {t("preview")}
               </CardTitle>
               <CardDescription>
-                The template creates editable setup data only. It does not create
-                fake products.
+                {t("previewDescription")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
               <div>
-                <div className="mb-2 text-sm font-medium">Categories</div>
+                <div className="mb-2 text-sm font-medium">{t("categories")}</div>
                 <div className="flex flex-wrap gap-2">
                   {selectedTemplate.categories.map((category) => (
                     <span
@@ -219,12 +221,12 @@ export function TemplateSelection({
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-sm font-medium">POS tabs</div>
+                <div className="mb-2 text-sm font-medium">{t("posTabs")}</div>
                 <div className="flex flex-wrap gap-2">
                   {selectedTemplate.posLayout.tabs.map((tab) => (
                     <span
                       key={tab.id}
-                      className="rounded-md border border-[var(--border)] bg-[var(--muted)] px-2.5 py-1 text-xs font-medium"
+                      className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium"
                     >
                       {getTemplateLabel(tab.label, locale)}
                     </span>
@@ -232,12 +234,12 @@ export function TemplateSelection({
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-sm font-medium">Product groups</div>
+                <div className="mb-2 text-sm font-medium">{t("productGroups")}</div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {selectedTemplate.productGroups.map((group) => (
                     <div
                       key={group.code}
-                      className="rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm"
+                      className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
                     >
                       {group.name}
                     </div>
@@ -247,17 +249,17 @@ export function TemplateSelection({
               {selectedTemplate.restaurantHalls?.length ? (
                 <div>
                   <div className="mb-2 text-sm font-medium">
-                    Restaurant halls and tables
+                    {t("hallsAndTables")}
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {selectedTemplate.restaurantHalls.map((hall) => (
                       <div
                         key={hall.code}
-                        className="rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm"
+                        className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
                       >
                         <div className="font-medium">{hall.name}</div>
-                        <div className="text-[var(--muted-foreground)]">
-                          {hall.tables.length} tables
+                        <div className="text-muted-foreground">
+                          {t("tableCount", { count: hall.tables.length })}
                         </div>
                       </div>
                     ))}
@@ -272,10 +274,9 @@ export function TemplateSelection({
       <div className="space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle>Apply Options</CardTitle>
+            <CardTitle>{t("applyOptions")}</CardTitle>
             <CardDescription>
-              Apply only the parts you want. Running the same template again
-              skips existing records.
+              {t("applyDescription")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -284,7 +285,7 @@ export function TemplateSelection({
                 checked={createCategories}
                 onChange={(event) => setCreateCategories(event.target.checked)}
               />
-              Create categories
+              {t("createCategories")}
             </label>
             <label className="flex items-center gap-3 text-sm">
               <Checkbox
@@ -293,14 +294,14 @@ export function TemplateSelection({
                   setCreateProductGroups(event.target.checked)
                 }
               />
-              Create product groups
+              {t("createProductGroups")}
             </label>
             <label className="flex items-center gap-3 text-sm">
               <Checkbox
                 checked={createPosLayout}
                 onChange={(event) => setCreatePosLayout(event.target.checked)}
               />
-              Create POS layout
+              {t("createPosLayout")}
             </label>
             {selectedTemplate?.supportsRestaurantTables ? (
               <label className="flex items-center gap-3 text-sm">
@@ -310,7 +311,7 @@ export function TemplateSelection({
                     setCreateRestaurantTables(event.target.checked)
                   }
                 />
-                Create halls and tables
+                {t("createTables")}
               </label>
             ) : null}
             <Button
@@ -319,10 +320,10 @@ export function TemplateSelection({
               disabled={isPending}
               className="w-full"
             >
-              {isPending ? "Applying..." : "Apply Template"}
+              {isPending ? t("applying") : t("apply")}
             </Button>
-            <div className="text-xs text-[var(--muted-foreground)]">
-              Applying to {branch?.name ?? "tenant default scope"}.
+            <div className="text-xs text-muted-foreground">
+              {t("applyingTo", { scope: branch?.name ?? t("tenantScope") })}
             </div>
           </CardContent>
         </Card>
@@ -331,47 +332,45 @@ export function TemplateSelection({
           <Card>
             <CardHeader>
               <CardTitle>
-                {summary.status === "success"
-                  ? "Template Applied"
-                  : "Template Result"}
+                {summary.status === "success" ? t("applied") : t("result")}
               </CardTitle>
               <CardDescription>
-                Created and skipped counts from the latest run.
+                {t("resultDescription")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
               <SummaryRow
-                label="Categories"
+                label={t("categories")}
                 created={summary.created.categories}
                 skipped={summary.skipped.categories}
               />
               <SummaryRow
-                label="Subcategories"
+                label={t("subcategories")}
                 created={summary.created.subcategories}
                 skipped={summary.skipped.subcategories}
               />
               <SummaryRow
-                label="Product groups"
+                label={t("productGroups")}
                 created={summary.created.productGroups}
                 skipped={summary.skipped.productGroups}
               />
               <SummaryRow
-                label="POS layouts"
+                label={t("posLayouts")}
                 created={summary.created.posLayouts}
                 skipped={summary.skipped.posLayouts}
               />
               <SummaryRow
-                label="Restaurant halls"
+                label={t("restaurantHalls")}
                 created={summary.created.restaurantHalls}
                 skipped={summary.skipped.restaurantHalls}
               />
               <SummaryRow
-                label="Restaurant tables"
+                label={t("restaurantTables")}
                 created={summary.created.restaurantTables}
                 skipped={summary.skipped.restaurantTables}
               />
               <SummaryRow
-                label="Business behaviors"
+                label={t("businessBehaviors")}
                 created={summary.created.businessBehaviors}
                 skipped={summary.skipped.businessBehaviors}
               />
@@ -382,10 +381,10 @@ export function TemplateSelection({
                   className: "w-full",
                 })}
               >
-                Review Business Behaviors
+                {t("reviewBehaviors")}
               </Link>
               {summary.errors.length ? (
-                <div className="rounded-lg border border-[var(--danger)]/30 bg-red-50 px-3 py-2 text-sm text-[var(--danger)]">
+                <div className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger" role="alert">
                   {summary.errors.join(" ")}
                 </div>
               ) : null}

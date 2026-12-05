@@ -50,6 +50,7 @@ export function OpenSessionForm({
   debugInfo,
 }: OpenSessionFormProps) {
   const t = useTranslations("POS.session");
+  const errorsT = useTranslations("POS.sessionErrors");
   const router = useRouter();
   const [openingCashAmount, setOpeningCashAmount] = useState("0");
   const [note, setNote] = useState("");
@@ -66,19 +67,19 @@ export function OpenSessionForm({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid gap-3 rounded-2xl bg-[var(--muted)] p-4 text-sm md:grid-cols-3">
+        <div className="grid gap-3 rounded-md bg-muted p-4 text-sm md:grid-cols-3">
           <div>
-            <div className="text-[var(--muted-foreground)]">Terminal</div>
+            <div className="text-muted-foreground">Terminal</div>
             <div className="font-medium">
               {terminal.name} ({terminal.code})
             </div>
           </div>
           <div>
-            <div className="text-[var(--muted-foreground)]">Branch</div>
+            <div className="text-muted-foreground">Branch</div>
             <div className="font-medium">{branchLabel}</div>
           </div>
           <div>
-            <div className="text-[var(--muted-foreground)]">Cashier</div>
+            <div className="text-muted-foreground">Cashier</div>
             <div className="font-medium">{cashierLabel}</div>
           </div>
         </div>
@@ -159,7 +160,7 @@ export function OpenSessionForm({
         </Button>
 
         <ActionErrorPanel
-          title="Could not open register session."
+          title={errorsT("open")}
           actionName="openRegisterSessionAction"
           errorState={errorState}
         />

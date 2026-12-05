@@ -1,3 +1,6 @@
+import { getTranslations } from "next-intl/server";
+
+import { buildLocalePath } from "@/lib/auth/paths";
 import { PageHeader } from "@/components/layout/page-header";
 import { TemplateSelection } from "@/features/pos/templates/template-selection";
 import { requireCurrentTenantContext } from "@/features/tenant/server/current-tenant";
@@ -13,12 +16,15 @@ export default async function PosTemplatesPage({
   const localeParam = (await params)?.locale ?? "en";
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const tenantContext = await requireCurrentTenantContext(locale);
+  const tp = await getTranslations({ locale, namespace: "POS.templatesPage" });
+  const t = await getTranslations({ locale, namespace: "POS.hub" });
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="POS Business Templates"
-        description="Create editable starter categories, product groups, POS layouts, and restaurant tables from a business template."
+        back={{ href: buildLocalePath(locale, "/pos"), label: t("title") }}
+        title={tp("pageTitle")}
+        description={tp("pageDescription")}
       />
       <TemplateSelection
         tenantId={tenantContext.currentTenant.id}

@@ -282,6 +282,75 @@
       "screens": "Bildschirme",
       "addGroup": "Gruppe",
       "addTile": "Kachel"
+    },
+    "returnPanel": {
+      "title": "Retourmodus",
+      "queryPlaceholder": "Belegnummer oder Verkaufs-ID",
+      "terminal": "Terminal",
+      "lookup": "Suchen",
+      "sessionRequired": "Für Retouren braucht dieses Terminal eine offene Kassensitzung.",
+      "maxReturnable": "Max. retournierbar {count}",
+      "stock": "Lager",
+      "service": "Dienstleistung",
+      "quantity": "Retourmenge",
+      "condition": "Zustand",
+      "conditions": {
+        "sellable": "Verkaufsfähig",
+        "damaged": "Beschädigt",
+        "open_box": "Geöffnete Verpackung",
+        "quarantine": "Quarantäne"
+      },
+      "refund": "Erstattung",
+      "refundMethod": "Erstattungsart",
+      "methods": {
+        "cash": "Bar",
+        "card_manual": "Karte (manuell)",
+        "store_credit": "Gutschrift",
+        "exchange": "Umtausch",
+        "no_refund": "Keine Erstattung"
+      },
+      "exchangeHint": "Schliessen Sie diese Retoure ab und starten Sie dann einen neuen Verkauf für den Ersatzartikel.",
+      "reason": "Grund",
+      "complete": "Retoure abschliessen",
+      "completed": "Retoure abgeschlossen.",
+      "original": "Original: {number}",
+      "refundAmount": "Erstattung: {amount}",
+      "print": "Drucken"
+    },
+    "templatesPage": {
+      "pageTitle": "POS-Branchenvorlagen",
+      "pageDescription": "Erstellen Sie aus einer Branchenvorlage bearbeitbare Kategorien, Produktgruppen, POS-Layouts und Restauranttische.",
+      "preview": "Vorschau der Vorlage",
+      "previewDescription": "Die Vorlage erstellt nur bearbeitbare Einrichtungsdaten, keine Beispielprodukte.",
+      "categories": "Kategorien",
+      "subcategories": "Unterkategorien",
+      "posTabs": "POS-Tabs",
+      "productGroups": "Produktgruppen",
+      "hallsAndTables": "Restaurantsäle und Tische",
+      "tableCount": "{count, plural, one {# Tisch} other {# Tische}}",
+      "applyOptions": "Optionen anwenden",
+      "applyDescription": "Wenden Sie nur die gewünschten Teile an. Ein erneuter Lauf überspringt bestehende Einträge.",
+      "createCategories": "Kategorien erstellen",
+      "createProductGroups": "Produktgruppen erstellen",
+      "createPosLayout": "POS-Layout erstellen",
+      "createTables": "Säle und Tische erstellen",
+      "applying": "Wird angewendet...",
+      "apply": "Vorlage anwenden",
+      "applyingTo": "Wird angewendet auf {scope}.",
+      "tenantScope": "das ganze Konto",
+      "applied": "Vorlage angewendet",
+      "result": "Ergebnis der Vorlage",
+      "resultDescription": "Erstellte und übersprungene Einträge des letzten Laufs.",
+      "posLayouts": "POS-Layouts",
+      "restaurantHalls": "Restaurantsäle",
+      "restaurantTables": "Restauranttische",
+      "businessBehaviors": "Geschäftsverhalten",
+      "counts": "{created} erstellt, {skipped} übersprungen",
+      "reviewBehaviors": "Geschäftsverhalten prüfen"
+    },
+    "sessionErrors": {
+      "open": "Kassensitzung konnte nicht geöffnet werden.",
+      "close": "Kassensitzung konnte nicht geschlossen werden."
     }
   }
 }

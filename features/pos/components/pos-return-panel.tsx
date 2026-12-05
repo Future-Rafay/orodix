@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   completePosReturnAction,
@@ -53,6 +54,7 @@ export function PosReturnPanel({
   const [message, setMessage] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<PosReturnReceiptPayload | null>(null);
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations("POS.returnPanel");
   const selectedTerminal =
     terminals.find((terminal) => terminal.id === terminalId) ?? null;
   const selectedSession =
@@ -83,7 +85,7 @@ export function PosReturnPanel({
   function completeReturn() {
     if (!sale || !terminalId) return;
     if (selectedTerminal?.require_open_session && !selectedSession) {
-      setMessage("Open register session required for this terminal.");
+      setMessage(t("sessionRequired"));
       return;
     }
     const selectedLines = lines
@@ -121,7 +123,7 @@ export function PosReturnPanel({
         return;
       }
       setReceipt(result.receipt);
-      setMessage("Return completed.");
+      setMessage(t("completed"));
     });
   }
 
@@ -129,16 +131,18 @@ export function PosReturnPanel({
     <div className="grid gap-5 xl:grid-cols-[1fr_360px]">
       <Card>
         <CardHeader>
-          <CardTitle>Return mode</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-3 md:grid-cols-[1fr_220px_auto]">
             <Input
-              placeholder="Receipt number or sale id"
+              placeholder={t("queryPlaceholder")}
+              aria-label={t("queryPlaceholder")}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
             <Select
+              aria-label={t("terminal")}
               value={terminalId}
               onChange={(event) => setTerminalId(event.target.value)}
             >
@@ -149,23 +153,23 @@ export function PosReturnPanel({
               ))}
             </Select>
             <Button type="button" disabled={isPending} onClick={lookupSale}>
-              Lookup
+              {t("lookup")}
             </Button>
           </div>
 
           {sale ? (
-            <div className="rounded-xl bg-[var(--muted)] p-3 text-sm">
+            <div className="rounded-md bg-muted p-3 text-sm">
               <div className="font-medium">
                 {sale.document_number ?? sale.id}
               </div>
-              <div className="text-[var(--muted-foreground)]">
+              <div className="text-muted-foreground">
                 {formatCurrency(Number(sale.total_amount), locale, "CHF")}
               </div>
             </div>
           ) : null}
           {selectedTerminal?.require_open_session && !selectedSession ? (
-            <div className="rounded-xl border border-[var(--danger)] bg-white p-3 text-sm text-[var(--danger)]">
-              Open register session required for returns on this terminal.
+            <div className="rounded-md border border-danger/30 bg-danger-soft p-3 text-sm text-danger" role="alert">
+              {t("sessionRequired")}
             </div>
           ) : null}
 
@@ -173,19 +177,20 @@ export function PosReturnPanel({
             {lines.map((line) => (
               <div
                 key={line.sourceLineId}
-                className="grid gap-3 rounded-xl border border-[var(--border)] p-3 md:grid-cols-[1fr_120px_160px]"
+                className="grid gap-3 rounded-md border border-border p-3 md:grid-cols-[1fr_120px_160px]"
               >
                 <div>
                   <div className="font-medium">{line.description}</div>
-                  <div className="text-sm text-[var(--muted-foreground)]">
-                    Max returnable {line.maxReturnable}
+                  <div className="text-sm text-muted-foreground">
+                    {t("maxReturnable", { count: line.maxReturnable })}
                   </div>
-                  <div className="text-sm text-[var(--muted-foreground)]">
+                  <div className="text-sm text-muted-foreground">
                     {formatCurrency(line.unitPrice, locale, "CHF")} /{" "}
-                    {line.trackInventory ? "stock" : "service"}
+                    {line.trackInventory ? t("stock") : t("service")}
                   </div>
                 </div>
                 <Input
+                  aria-label={t("quantity")}
                   type="number"
                   min="0"
                   max={line.maxReturnable}
@@ -199,6 +204,7 @@ export function PosReturnPanel({
                   }
                 />
                 <Select
+                  aria-label={t("condition")}
                   value={conditions[line.sourceLineId] ?? "sellable"}
                   onChange={(event) =>
                     setConditions((current) => ({
@@ -207,10 +213,10 @@ export function PosReturnPanel({
                     }))
                   }
                 >
-                  <option value="sellable">Sellable</option>
-                  <option value="damaged">Damaged</option>
-                  <option value="open_box">Open box</option>
-                  <option value="quarantine">Quarantine</option>
+                  <option value="sellable">{t("conditions.sellable")}</option>
+                  <option value="damaged">{t("conditions.damaged")}</option>
+                  <option value="open_box">{t("conditions.open_box")}</option>
+                  <option value="quarantine">{t("conditions.quarantine")}</option>
                 </Select>
               </div>
             ))}
@@ -220,29 +226,30 @@ export function PosReturnPanel({
 
       <Card>
         <CardHeader>
-          <CardTitle>Refund</CardTitle>
+          <CardTitle>{t("refund")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Select
+            aria-label={t("refundMethod")}
             value={refundMethod}
             onChange={(event) =>
               setRefundMethod(event.target.value as typeof refundMethod)
             }
           >
-            <option value="cash">Cash</option>
-            <option value="card_manual">Card manual</option>
-            <option value="store_credit">Store credit</option>
-            <option value="exchange">Exchange</option>
-            <option value="no_refund">No refund</option>
+            <option value="cash">{t("methods.cash")}</option>
+            <option value="card_manual">{t("methods.card_manual")}</option>
+            <option value="store_credit">{t("methods.store_credit")}</option>
+            <option value="exchange">{t("methods.exchange")}</option>
+            <option value="no_refund">{t("methods.no_refund")}</option>
           </Select>
           {refundMethod === "exchange" ? (
-            <div className="rounded-xl bg-[var(--muted)] p-3 text-sm text-[var(--muted-foreground)]">
-              Basic exchange placeholder: complete this return, then start a new
-              sale for the replacement item.
+            <div className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
+              {t("exchangeHint")}
             </div>
           ) : null}
           <Input
-            placeholder="Reason"
+            placeholder={t("reason")}
+            aria-label={t("reason")}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
           />
@@ -252,16 +259,16 @@ export function PosReturnPanel({
             disabled={isPending || !sale}
             onClick={completeReturn}
           >
-            Complete return
+            {t("complete")}
           </Button>
-          {message ? <p className="text-sm">{message}</p> : null}
+          {message ? <p className="text-sm" role="status">{message}</p> : null}
           {receipt ? (
-            <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
+            <div className="rounded-md border border-border p-3 text-sm">
               <div className="font-semibold">{receipt.returnNumber}</div>
-              <div>Original: {receipt.originalReceiptNumber}</div>
-              <div>Refund: {formatCurrency(receipt.refundAmount, locale, "CHF")}</div>
+              <div>{t("original", { number: receipt.originalReceiptNumber ?? "" })}</div>
+              <div>{t("refundAmount", { amount: formatCurrency(receipt.refundAmount, locale, "CHF") })}</div>
               <Button type="button" className="mt-3" onClick={() => window.print()}>
-                Print
+                {t("print")}
               </Button>
             </div>
           ) : null}

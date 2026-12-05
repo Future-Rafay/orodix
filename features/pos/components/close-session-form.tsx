@@ -38,6 +38,7 @@ export function CloseSessionForm({
   summary,
 }: CloseSessionFormProps) {
   const t = useTranslations("POS.session");
+  const errorsT = useTranslations("POS.sessionErrors");
   const router = useRouter();
   const [countedCashAmount, setCountedCashAmount] = useState("");
   const [note, setNote] = useState("");
@@ -70,7 +71,7 @@ export function CloseSessionForm({
             <Input value={note} onChange={(event) => setNote(event.target.value)} />
           </div>
         </div>
-        <div className="grid gap-3 rounded-2xl bg-[var(--muted)] p-4 text-sm md:grid-cols-3">
+        <div className="grid gap-3 rounded-md bg-muted p-4 text-sm md:grid-cols-3">
           <div>
             {t("openedAt")}:{" "}
             <ClientFormattedDateTime
@@ -162,7 +163,7 @@ export function CloseSessionForm({
         </Button>
 
         <ActionErrorPanel
-          title="Could not close register session."
+          title={errorsT("close")}
           actionName="closeRegisterSessionAction"
           errorState={errorState}
         />

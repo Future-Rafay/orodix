@@ -282,6 +282,75 @@
       "screens": "Écrans",
       "addGroup": "Groupe",
       "addTile": "Tuile"
+    },
+    "returnPanel": {
+      "title": "Mode retour",
+      "queryPlaceholder": "Numéro de reçu ou ID de vente",
+      "terminal": "Terminal",
+      "lookup": "Rechercher",
+      "sessionRequired": "Ce terminal exige une session de caisse ouverte pour les retours.",
+      "maxReturnable": "Retour max. {count}",
+      "stock": "stock",
+      "service": "service",
+      "quantity": "Quantité retournée",
+      "condition": "État",
+      "conditions": {
+        "sellable": "Revendable",
+        "damaged": "Endommagé",
+        "open_box": "Emballage ouvert",
+        "quarantine": "Quarantaine"
+      },
+      "refund": "Remboursement",
+      "refundMethod": "Mode de remboursement",
+      "methods": {
+        "cash": "Espèces",
+        "card_manual": "Carte (manuel)",
+        "store_credit": "Avoir",
+        "exchange": "Échange",
+        "no_refund": "Aucun remboursement"
+      },
+      "exchangeHint": "Terminez ce retour, puis commencez une nouvelle vente pour l'article de remplacement.",
+      "reason": "Motif",
+      "complete": "Terminer le retour",
+      "completed": "Retour terminé.",
+      "original": "Original : {number}",
+      "refundAmount": "Remboursement : {amount}",
+      "print": "Imprimer"
+    },
+    "templatesPage": {
+      "pageTitle": "Modèles métier POS",
+      "pageDescription": "Créez des catégories, groupes de produits, dispositions POS et tables de restaurant modifiables à partir d'un modèle métier.",
+      "preview": "Aperçu du modèle",
+      "previewDescription": "Le modèle crée uniquement des données de configuration modifiables, sans produits d'exemple.",
+      "categories": "Catégories",
+      "subcategories": "Sous-catégories",
+      "posTabs": "Onglets POS",
+      "productGroups": "Groupes de produits",
+      "hallsAndTables": "Salles et tables du restaurant",
+      "tableCount": "{count, plural, one {# table} other {# tables}}",
+      "applyOptions": "Options d'application",
+      "applyDescription": "Appliquez uniquement les parties souhaitées. Relancer le même modèle ignore les éléments existants.",
+      "createCategories": "Créer les catégories",
+      "createProductGroups": "Créer les groupes de produits",
+      "createPosLayout": "Créer la disposition POS",
+      "createTables": "Créer salles et tables",
+      "applying": "Application...",
+      "apply": "Appliquer le modèle",
+      "applyingTo": "Appliqué à {scope}.",
+      "tenantScope": "l'ensemble du compte",
+      "applied": "Modèle appliqué",
+      "result": "Résultat du modèle",
+      "resultDescription": "Éléments créés et ignorés lors de la dernière exécution.",
+      "posLayouts": "Dispositions POS",
+      "restaurantHalls": "Salles du restaurant",
+      "restaurantTables": "Tables du restaurant",
+      "businessBehaviors": "Comportements métier",
+      "counts": "{created} créés, {skipped} ignorés",
+      "reviewBehaviors": "Vérifier les comportements métier"
+    },
+    "sessionErrors": {
+      "open": "Impossible d'ouvrir la session de caisse.",
+      "close": "Impossible de fermer la session de caisse."
     }
   }
 }

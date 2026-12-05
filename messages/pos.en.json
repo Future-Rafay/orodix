@@ -282,6 +282,75 @@
       "screens": "Screens",
       "addGroup": "Group",
       "addTile": "Tile"
+    },
+    "returnPanel": {
+      "title": "Return mode",
+      "queryPlaceholder": "Receipt number or sale ID",
+      "terminal": "Terminal",
+      "lookup": "Look up",
+      "sessionRequired": "This terminal needs an open register session for returns.",
+      "maxReturnable": "Max returnable {count}",
+      "stock": "stock",
+      "service": "service",
+      "quantity": "Return quantity",
+      "condition": "Condition",
+      "conditions": {
+        "sellable": "Sellable",
+        "damaged": "Damaged",
+        "open_box": "Open box",
+        "quarantine": "Quarantine"
+      },
+      "refund": "Refund",
+      "refundMethod": "Refund method",
+      "methods": {
+        "cash": "Cash",
+        "card_manual": "Card (manual)",
+        "store_credit": "Store credit",
+        "exchange": "Exchange",
+        "no_refund": "No refund"
+      },
+      "exchangeHint": "Complete this return, then start a new sale for the replacement item.",
+      "reason": "Reason",
+      "complete": "Complete return",
+      "completed": "Return completed.",
+      "original": "Original: {number}",
+      "refundAmount": "Refund: {amount}",
+      "print": "Print"
+    },
+    "templatesPage": {
+      "pageTitle": "POS business templates",
+      "pageDescription": "Create editable starter categories, product groups, POS layouts and restaurant tables from a business template.",
+      "preview": "Template preview",
+      "previewDescription": "The template only creates editable setup data. It does not create sample products.",
+      "categories": "Categories",
+      "subcategories": "Subcategories",
+      "posTabs": "POS tabs",
+      "productGroups": "Product groups",
+      "hallsAndTables": "Restaurant halls and tables",
+      "tableCount": "{count, plural, one {# table} other {# tables}}",
+      "applyOptions": "Apply options",
+      "applyDescription": "Apply only the parts you want. Running the same template again skips existing records.",
+      "createCategories": "Create categories",
+      "createProductGroups": "Create product groups",
+      "createPosLayout": "Create POS layout",
+      "createTables": "Create halls and tables",
+      "applying": "Applying...",
+      "apply": "Apply template",
+      "applyingTo": "Applying to {scope}.",
+      "tenantScope": "the whole account",
+      "applied": "Template applied",
+      "result": "Template result",
+      "resultDescription": "Created and skipped counts from the latest run.",
+      "posLayouts": "POS layouts",
+      "restaurantHalls": "Restaurant halls",
+      "restaurantTables": "Restaurant tables",
+      "businessBehaviors": "Business behaviors",
+      "counts": "{created} created, {skipped} skipped",
+      "reviewBehaviors": "Review business behaviors"
+    },
+    "sessionErrors": {
+      "open": "Could not open the register session.",
+      "close": "Could not close the register session."
     }
   }
 }
