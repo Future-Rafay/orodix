@@ -691,11 +691,13 @@ describe("POS workflow rules", () => {
       "utf8",
     );
 
+    // Labels are translated (POS.hub.openNewTab); the new-tab link itself must stay.
     expect(launcher).toContain("target=\"_blank\"");
-    expect(launcher).toContain("Open POS Register");
-    expect(terminalsPage).toContain("Open POS Register");
+    expect(launcher).toContain("openNewTab");
+    expect(terminalsPage).toContain("target=\"_blank\"");
+    expect(terminalsPage).toContain("openNewTab");
     expect(terminalsPage).toContain("noopener noreferrer");
-    expect(terminalDetail).toContain("Open POS Register");
+    expect(terminalDetail).toContain("openNewTab");
     expect(terminalDetail).toContain("noopener noreferrer");
   });
 
