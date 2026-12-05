@@ -1,0 +1,99 @@
+{
+  "POS": {
+    "hub": {
+      "title": "Point de vente",
+      "description": "Configurez un terminal navigateur, attribuez sa succursale et sa mise en page, ouvrez la session de caisse si nécessaire et commencez à vendre.",
+      "templateButton": "Partir d'un modèle métier",
+      "startButton": "Démarrer la caisse",
+      "startTitle": "Démarrer la caisse",
+      "startDescription": "La caisse fonctionne dans le navigateur sur ordinateur, tablette et écran tactile. Choisissez un terminal et ouvrez sa caisse.",
+      "noTerminalTitle": "Créez un terminal de caisse avant la première vente.",
+      "noTerminalDescription": "Un terminal définit la succursale, la mise en page, les règles de session et les réglages de l'appareil.",
+      "createTerminal": "Créer un terminal",
+      "terminalLabel": "Terminal",
+      "unassignedBranch": "Aucune succursale",
+      "openRegister": "Ouvrir la caisse",
+      "openNewTab": "Ouvrir dans un nouvel onglet",
+      "cards": {
+        "register": {
+          "title": "Démarrer la caisse",
+          "description": "Choisissez un terminal, ouvrez la session si nécessaire et vendez."
+        },
+        "terminals": {
+          "title": "Gérer les terminaux",
+          "description": "Configurez succursale, mise en page, sessions et appareils."
+        },
+        "layouts": {
+          "title": "Concevoir les mises en page",
+          "description": "Gérez onglets tactiles, tuiles produits, catégories, collections et actions."
+        },
+        "templates": {
+          "title": "Partir d'un modèle métier",
+          "description": "Créez catégories, groupes, mises en page de caisse et tables de restaurant prêts à modifier."
+        },
+        "settings": {
+          "title": "Réglages de caisse",
+          "description": "Vérifiez la configuration des terminaux et la compatibilité matérielle du navigateur."
+        },
+        "history": {
+          "title": "Historique des ventes",
+          "description": "Consultez les ventes en caisse et les tickets du système de ventes commun."
+        }
+      }
+    },
+    "terminals": {
+      "title": "Terminaux de caisse",
+      "description": "Configurez les caisses navigateur, les succursales, les règles de session et les appareils.",
+      "create": "Créer un terminal",
+      "emptyTitle": "Aucun terminal de caisse",
+      "emptyDescription": "Un terminal relie l'écran de vente à une succursale, un emplacement de stock, des règles de session et une mise en page.",
+      "columns": {
+        "name": "Terminal",
+        "code": "Code",
+        "branch": "Succursale",
+        "layout": "Mise en page",
+        "state": "Statut",
+        "requireSession": "Session requise"
+      },
+      "starterLayout": "Mise en page de départ",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "yes": "Oui",
+      "no": "Non",
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "terminalForm": {
+      "detailsTitle": "Détails du terminal",
+      "detailsDescription": "Attribuez la succursale, la source de stock et la mise en page de caisse.",
+      "name": "Nom du terminal",
+      "code": "Code du terminal",
+      "branch": "Succursale",
+      "location": "Emplacement de stock par défaut",
+      "locationDefault": "Utiliser le défaut de la succursale",
+      "layout": "Mise en page attribuée",
+      "layoutDefault": "Utiliser la mise en page publiée de départ ou par défaut",
+      "layoutStatus": {
+        "draft": "brouillon",
+        "published": "publiée",
+        "archived": "archivée"
+      },
+      "requireOpenSession": "Session ouverte requise",
+      "active": "Actif",
+      "deviceTitle": "Appareils",
+      "deviceDescription": "Matériel utilisé par la caisse dans ce navigateur.",
+      "receiptPrinter": "Imprimante de tickets activée",
+      "paperWidth": "Largeur du papier",
+      "cashDrawer": "Tiroir-caisse activé",
+      "drawerOnCash": "Ouvrir le tiroir lors d'une vente en espèces",
+      "scanner": "Lecteur de codes-barres activé",
+      "scannerMode": "Mode du lecteur",
+      "keyboardInput": "Saisie clavier",
+      "save": "Enregistrer le terminal",
+      "createTitle": "Créer un terminal de caisse",
+      "createDescription": "Créez une caisse navigateur et attribuez sa succursale, sa mise en page, ses règles de session et ses appareils.",
+      "editDescription": "Modifiez la succursale, la mise en page, les règles de session et les appareils du terminal."
+    }
+  }
+}

@@ -3,6 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { SquareArrowOutUpRight } from "lucide-react";
 
+import { getTranslations } from "next-intl/server";
+
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { TerminalForm } from "@/features/pos/components/terminal-form";
@@ -24,6 +26,9 @@ export default async function EditPosTerminalPage({ params }: EditPosTerminalPag
   const { locale: localeParam = "en", id } = (await params) ?? {};
   const locale = (isLocale(localeParam) ? localeParam : "en") as Locale;
   const tenantContext = await requireCurrentTenantContext(locale);
+  const t = await getTranslations("POS.terminalForm");
+  const hub = await getTranslations("POS.hub");
+  const terminalsT = await getTranslations("POS.terminals");
   const [terminal, launchContext, layouts] = await Promise.all([
     getPosTerminalById(tenantContext.currentTenant.id, id),
     getPosLaunchContext(tenantContext.currentTenant.id, tenantContext.currentUserId),
@@ -44,8 +49,9 @@ export default async function EditPosTerminalPage({ params }: EditPosTerminalPag
   return (
     <div className="space-y-6">
       <PageHeader
+        back={{ href: buildLocalePath(locale, "/pos/terminals"), label: terminalsT("title") }}
         title={terminal.name}
-        description="Edit the POS terminal branch, layout, session policy, and browser hardware placeholders."
+        description={t("editDescription")}
         action={
           <Link
             href={buildLocalePath(locale, `/pos/register?terminalId=${terminal.id}`) as Route}
@@ -54,7 +60,7 @@ export default async function EditPosTerminalPage({ params }: EditPosTerminalPag
             className={buttonVariants()}
           >
             <SquareArrowOutUpRight className="size-4" />
-            Open POS Register
+            {hub("openNewTab")}
           </Link>
         }
       />

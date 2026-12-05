@@ -1,0 +1,99 @@
+{
+  "POS": {
+    "hub": {
+      "title": "Point of Sale",
+      "description": "Configure a browser terminal, assign its branch and layout, open the register session if required, and begin selling.",
+      "templateButton": "Start from business template",
+      "startButton": "Start POS",
+      "startTitle": "Start POS",
+      "startDescription": "POS runs in the browser on desktop, tablet and touchscreen. Pick a terminal and open its register.",
+      "noTerminalTitle": "Create a POS terminal before starting sales.",
+      "noTerminalDescription": "A terminal defines the branch, layout, session policy and browser device settings.",
+      "createTerminal": "Create terminal",
+      "terminalLabel": "Terminal",
+      "unassignedBranch": "No branch assigned",
+      "openRegister": "Open register",
+      "openNewTab": "Open in new tab",
+      "cards": {
+        "register": {
+          "title": "Start POS register",
+          "description": "Choose a terminal, open the session if required, and start selling."
+        },
+        "terminals": {
+          "title": "Manage terminals",
+          "description": "Configure branch assignment, layout assignment, sessions and devices."
+        },
+        "layouts": {
+          "title": "Design POS layouts",
+          "description": "Maintain touch-friendly tabs, product tiles, categories, collections and actions."
+        },
+        "templates": {
+          "title": "Start from business template",
+          "description": "Create ready-to-edit categories, groups, POS layouts and restaurant tables."
+        },
+        "settings": {
+          "title": "POS settings",
+          "description": "Review terminal configuration and browser-based hardware readiness."
+        },
+        "history": {
+          "title": "Sales history",
+          "description": "Review POS sales reporting and receipts from the shared sales backend."
+        }
+      }
+    },
+    "terminals": {
+      "title": "POS terminals",
+      "description": "Configure browser-based registers, branch assignment, session policy and devices.",
+      "create": "Create terminal",
+      "emptyTitle": "No POS terminals yet",
+      "emptyDescription": "A terminal connects the selling screen to a branch, inventory location, session rules and layout.",
+      "columns": {
+        "name": "Terminal",
+        "code": "Code",
+        "branch": "Branch",
+        "layout": "Layout",
+        "state": "State",
+        "requireSession": "Session required"
+      },
+      "starterLayout": "Starter layout",
+      "active": "Active",
+      "inactive": "Inactive",
+      "yes": "Yes",
+      "no": "No",
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "terminalForm": {
+      "detailsTitle": "Terminal details",
+      "detailsDescription": "Assign the selling branch, inventory source and register layout.",
+      "name": "Terminal name",
+      "code": "Terminal code",
+      "branch": "Branch",
+      "location": "Default inventory location",
+      "locationDefault": "Use branch default",
+      "layout": "Assigned POS layout",
+      "layoutDefault": "Use the published starter or default layout",
+      "layoutStatus": {
+        "draft": "draft",
+        "published": "published",
+        "archived": "archived"
+      },
+      "requireOpenSession": "Require open session",
+      "active": "Active",
+      "deviceTitle": "Devices",
+      "deviceDescription": "Hardware the register uses in this browser.",
+      "receiptPrinter": "Receipt printer enabled",
+      "paperWidth": "Receipt paper width",
+      "cashDrawer": "Cash drawer enabled",
+      "drawerOnCash": "Open drawer on cash sale",
+      "scanner": "Barcode scanner enabled",
+      "scannerMode": "Scanner mode",
+      "keyboardInput": "Keyboard input",
+      "save": "Save terminal",
+      "createTitle": "Create POS terminal",
+      "createDescription": "Create a browser register and assign its branch, layout, session policy and devices.",
+      "editDescription": "Edit the terminal's branch, layout, session policy and devices."
+    }
+  }
+}

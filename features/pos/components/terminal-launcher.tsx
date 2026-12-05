@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import type { Route } from "next";
 import Link from "next/link";
+import { SquareArrowOutUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -16,6 +18,7 @@ type TerminalLauncherProps = {
 };
 
 export function TerminalLauncher({ locale, terminals }: TerminalLauncherProps) {
+  const t = useTranslations("POS.hub");
   const [terminalId, setTerminalId] = useState(terminals[0]?.id ?? "");
   const launchHref = useMemo(() => {
     if (!terminalId) {
@@ -27,23 +30,24 @@ export function TerminalLauncher({ locale, terminals }: TerminalLauncherProps) {
 
   return (
     <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_auto]">
-      <Select value={terminalId} onChange={(event) => setTerminalId(event.target.value)}>
+      <Select aria-label={t("terminalLabel")} value={terminalId} onChange={(event) => setTerminalId(event.target.value)}>
         {terminals.map((terminal) => (
           <option key={terminal.id} value={terminal.id}>
-            {terminal.name} - {terminal.code} - {terminal.branch?.name ?? "Unassigned branch"}
+            {terminal.name} - {terminal.code} - {terminal.branch?.name ?? t("unassignedBranch")}
           </option>
         ))}
       </Select>
-      <Link href={launchHref as Route} className={buttonVariants({ variant: "secondary" })}>
-        Open Register
+      <Link href={launchHref as Route} className={buttonVariants()}>
+        {t("openRegister")}
       </Link>
       <Link
         href={launchHref as Route}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants()}
+        className={buttonVariants({ variant: "outline" })}
       >
-        Open POS Register
+        <SquareArrowOutUpRight />
+        {t("openNewTab")}
       </Link>
     </div>
   );

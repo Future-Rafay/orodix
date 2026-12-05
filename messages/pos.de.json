@@ -1,0 +1,99 @@
+{
+  "POS": {
+    "hub": {
+      "title": "Kasse (POS)",
+      "description": "Richten Sie ein Browser-Terminal ein, weisen Sie Filiale und Layout zu, öffnen Sie bei Bedarf die Kassensitzung und starten Sie den Verkauf.",
+      "templateButton": "Mit Branchenvorlage starten",
+      "startButton": "Kasse starten",
+      "startTitle": "Kasse starten",
+      "startDescription": "Die Kasse läuft im Browser auf Desktop, Tablet und Touchscreen. Wählen Sie ein Terminal und öffnen Sie die Kasse.",
+      "noTerminalTitle": "Legen Sie vor dem ersten Verkauf ein Kassenterminal an.",
+      "noTerminalDescription": "Ein Terminal legt Filiale, Layout, Sitzungsregeln und Geräteeinstellungen fest.",
+      "createTerminal": "Terminal anlegen",
+      "terminalLabel": "Terminal",
+      "unassignedBranch": "Keine Filiale zugewiesen",
+      "openRegister": "Kasse öffnen",
+      "openNewTab": "In neuem Tab öffnen",
+      "cards": {
+        "register": {
+          "title": "Kasse starten",
+          "description": "Terminal wählen, bei Bedarf Sitzung öffnen und verkaufen."
+        },
+        "terminals": {
+          "title": "Terminals verwalten",
+          "description": "Filiale, Layout, Sitzungen und Geräte der Terminals einrichten."
+        },
+        "layouts": {
+          "title": "Kassenlayouts gestalten",
+          "description": "Touch-freundliche Tabs, Produktkacheln, Kategorien, Sammlungen und Aktionen pflegen."
+        },
+        "templates": {
+          "title": "Mit Branchenvorlage starten",
+          "description": "Fertige Kategorien, Gruppen, Kassenlayouts und Restauranttische anlegen."
+        },
+        "settings": {
+          "title": "Kasseneinstellungen",
+          "description": "Terminalkonfiguration und Hardware-Bereitschaft im Browser prüfen."
+        },
+        "history": {
+          "title": "Verkaufshistorie",
+          "description": "Kassenverkäufe und Belege aus dem gemeinsamen Verkaufssystem prüfen."
+        }
+      }
+    },
+    "terminals": {
+      "title": "Kassenterminals",
+      "description": "Browser-Kassen, Filialzuordnung, Sitzungsregeln und Geräte einrichten.",
+      "create": "Terminal anlegen",
+      "emptyTitle": "Noch keine Kassenterminals",
+      "emptyDescription": "Ein Terminal verbindet die Kasse mit Filiale, Lagerort, Sitzungsregeln und Layout.",
+      "columns": {
+        "name": "Terminal",
+        "code": "Code",
+        "branch": "Filiale",
+        "layout": "Layout",
+        "state": "Status",
+        "requireSession": "Sitzung erforderlich"
+      },
+      "starterLayout": "Startlayout",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "yes": "Ja",
+      "no": "Nein",
+      "edit": "Bearbeiten",
+      "activate": "Aktivieren",
+      "deactivate": "Deaktivieren"
+    },
+    "terminalForm": {
+      "detailsTitle": "Terminaldetails",
+      "detailsDescription": "Filiale, Lagerquelle und Kassenlayout zuweisen.",
+      "name": "Terminalname",
+      "code": "Terminalcode",
+      "branch": "Filiale",
+      "location": "Standard-Lagerort",
+      "locationDefault": "Standard der Filiale verwenden",
+      "layout": "Zugewiesenes Kassenlayout",
+      "layoutDefault": "Veröffentlichtes Start- oder Standardlayout verwenden",
+      "layoutStatus": {
+        "draft": "Entwurf",
+        "published": "veröffentlicht",
+        "archived": "archiviert"
+      },
+      "requireOpenSession": "Offene Kassensitzung erforderlich",
+      "active": "Aktiv",
+      "deviceTitle": "Geräte",
+      "deviceDescription": "Hardware, die die Kasse in diesem Browser verwendet.",
+      "receiptPrinter": "Belegdrucker aktiviert",
+      "paperWidth": "Papierbreite Beleg",
+      "cashDrawer": "Kassenschublade aktiviert",
+      "drawerOnCash": "Schublade bei Barverkauf öffnen",
+      "scanner": "Barcodescanner aktiviert",
+      "scannerMode": "Scannermodus",
+      "keyboardInput": "Tastatureingabe",
+      "save": "Terminal speichern",
+      "createTitle": "Kassenterminal anlegen",
+      "createDescription": "Browser-Kasse anlegen und Filiale, Layout, Sitzungsregeln und Geräte zuweisen.",
+      "editDescription": "Filiale, Layout, Sitzungsregeln und Geräte des Terminals bearbeiten."
+    }
+  }
+}
