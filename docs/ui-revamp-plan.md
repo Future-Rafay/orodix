@@ -1,6 +1,6 @@
 # Orodix UI Revamp Plan
 
-Status: Phases 0-5 implemented (2026-12-05). Phase 5 browser check pending for Reports, Settings and Storefronts. Phases 6-10 not started.
+Status: Phases 0-7 implemented and browser-checked (2026-12-05). Phases 8-10 in progress.
 
 ## Decisions (agreed with Rafay)
 - Logo: Claude designs an SVG mark + wordmark; replaceable later.
@@ -90,6 +90,8 @@ Order by how much Mahmood sees it:
 ## Phase 7: POS register
 - Same tokens, its own touch-first layout: large hit targets (min 44px), tablet landscape as the main target, phone fallback.
 - Move the `.pos-*` CSS in `globals.css` into the component layer; remove the separate green palette.
+- Done 2026-12-05: register, layout designer, returns, templates and session forms translated (en/de/fr) and on tokens; `window.confirm` replaced by `AlertDialog`; the dark cart panel is now a light card with Pay/Complete above a separate Clear sale.
+- Kept on purpose: the `.pos-*` rules stay unlayered. Inside `@layer components` the register's `overflow-hidden` utility would beat the phone override and stop the page scrolling on phones.
 
 ## Phase 8: Public marketing site
 - Home, features, pricing, help, unsubscribe on the same tokens and logo. A bit more expressive (larger type, real product screenshots from the new admin) but no second palette.
