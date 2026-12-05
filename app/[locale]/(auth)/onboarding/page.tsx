@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OnboardingForm } from "@/features/tenant/components/onboarding-form";
 import { loadCurrentTenantContext } from "@/features/tenant/server/current-tenant";
 import { buildLocalePath } from "@/lib/auth/paths";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { isLocale } from "@/lib/i18n";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -45,15 +46,7 @@ export default async function OnboardingPage({ params }: OnboardingPageProps) {
 
   return (
     <div className="w-full max-w-xl space-y-6">
-      <div className="space-y-2">
-        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          {t("eyebrow")}
-        </span>
-        <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-          {t("title")}
-        </h2>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">{t("description")}</p>
-      </div>
+      <AuthHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
       <OnboardingForm initialValues={initialValues} />
     </div>
   );

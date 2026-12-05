@@ -66,7 +66,7 @@ export function ResetPasswordForm() {
               {...form.register("password")}
             />
             {form.formState.errors.password ? (
-              <p className="text-sm text-[var(--danger)]">{t("passwordError")}</p>
+              <p className="text-sm text-danger">{t("passwordError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -81,11 +81,11 @@ export function ResetPasswordForm() {
               {...form.register("confirmPassword")}
             />
             {form.formState.errors.confirmPassword ? (
-              <p className="text-sm text-[var(--danger)]">{t("confirmPasswordError")}</p>
+              <p className="text-sm text-danger">{t("confirmPasswordError")}</p>
             ) : null}
           </div>
           {serverMessage ? (
-            <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+            <p role="alert" className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
               {resolveMessage(serverMessage)}
             </p>
           ) : null}

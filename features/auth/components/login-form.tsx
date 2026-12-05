@@ -74,7 +74,7 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
               {...form.register("email")}
             />
             {form.formState.errors.email ? (
-              <p className="text-sm text-[var(--danger)]">{t("emailError")}</p>
+              <p className="text-sm text-danger">{t("emailError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -84,7 +84,7 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
               </label>
               <Link
                 href={buildLocalePath(locale, "/forgot-password") as Route}
-                className="text-sm font-medium text-[var(--primary)]"
+                className="text-sm font-medium text-primary hover:underline"
               >
                 {t("forgotLink")}
               </Link>
@@ -97,11 +97,11 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
               {...form.register("password")}
             />
             {form.formState.errors.password ? (
-              <p className="text-sm text-[var(--danger)]">{t("passwordError")}</p>
+              <p className="text-sm text-danger">{t("passwordError")}</p>
             ) : null}
           </div>
           {serverMessage ? (
-            <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+            <p role="alert" className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
               {resolveMessage(serverMessage)}
             </p>
           ) : null}
@@ -109,11 +109,11 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
             {isPending ? t("submitting") : t("submit")}
           </Button>
         </form>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">
+        <p className="text-sm leading-6 text-muted-foreground">
           {t("footer")}{" "}
           <Link
             href={buildLocalePath(locale, "/register") as Route}
-            className="font-medium text-[var(--primary)]"
+            className="font-medium text-primary hover:underline"
           >
             {t("registerLink")}
           </Link>

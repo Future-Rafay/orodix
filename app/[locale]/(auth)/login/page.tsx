@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { getServerAuthSession } from "@/lib/auth/session";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { isLocale } from "@/lib/i18n";
 
 type LoginPageProps = {
@@ -30,17 +31,7 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
 
   return (
     <div className="w-full max-w-md space-y-6">
-      <div className="space-y-2">
-        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          {t("eyebrow")}
-        </span>
-        <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-          {t("title")}
-        </h2>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-          {t("description")}
-        </p>
-      </div>
+      <AuthHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
       <LoginForm redirectTo={redirectTo} />
     </div>
   );

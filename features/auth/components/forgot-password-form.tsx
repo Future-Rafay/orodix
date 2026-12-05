@@ -68,15 +68,16 @@ export function ForgotPasswordForm() {
               {...form.register("email")}
             />
             {form.formState.errors.email ? (
-              <p className="text-sm text-[var(--danger)]">{t("emailError")}</p>
+              <p className="text-sm text-danger">{t("emailError")}</p>
             ) : null}
           </div>
           {serverMessage ? (
             <p
-              className={`rounded-2xl border px-4 py-3 text-sm ${
+              role="status"
+              className={`rounded-md border px-4 py-3 text-sm ${
                 serverMessage === "recovery-sent"
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
-                  : "border-[var(--danger-soft)] bg-[var(--danger-soft)] text-[var(--danger)]"
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-danger-soft bg-danger-soft text-danger"
               }`}
             >
               {resolveMessage(serverMessage)}
@@ -86,10 +87,10 @@ export function ForgotPasswordForm() {
             {isPending ? t("submitting") : t("submit")}
           </Button>
         </form>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">
+        <p className="text-sm leading-6 text-muted-foreground">
           <Link
             href={buildLocalePath(locale, "/login") as Route}
-            className="font-medium text-[var(--primary)]"
+            className="font-medium text-primary hover:underline"
           >
             {t("backToLogin")}
           </Link>

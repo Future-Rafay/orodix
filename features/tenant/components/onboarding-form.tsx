@@ -100,7 +100,7 @@ export function OnboardingForm({ initialValues }: OnboardingFormProps) {
             </div>
           </div>
           {serverMessage ? (
-            <p className="rounded-2xl border border-[var(--danger-soft)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]">
+            <p role="alert" className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
               {resolveMessage(serverMessage)}
             </p>
           ) : null}

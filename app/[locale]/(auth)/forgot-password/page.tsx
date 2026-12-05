@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { isLocale } from "@/lib/i18n";
 
 type ForgotPasswordPageProps = {
@@ -18,17 +19,7 @@ export default async function ForgotPasswordPage({ params }: ForgotPasswordPageP
 
   return (
     <div className="w-full max-w-md space-y-6">
-      <div className="space-y-2">
-        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          {t("eyebrow")}
-        </span>
-        <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-          {t("title")}
-        </h2>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-          {t("description")}
-        </p>
-      </div>
+      <AuthHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
       <ForgotPasswordForm />
     </div>
   );

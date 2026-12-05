@@ -71,7 +71,7 @@ export function RegisterForm() {
               {...form.register("fullName")}
             />
             {form.formState.errors.fullName ? (
-              <p className="text-sm text-[var(--danger)]">{t("fullNameError")}</p>
+              <p className="text-sm text-danger">{t("fullNameError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -85,7 +85,7 @@ export function RegisterForm() {
               {...form.register("companyName")}
             />
             {form.formState.errors.companyName ? (
-              <p className="text-sm text-[var(--danger)]">{t("companyNameError")}</p>
+              <p className="text-sm text-danger">{t("companyNameError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -100,7 +100,7 @@ export function RegisterForm() {
               {...form.register("email")}
             />
             {form.formState.errors.email ? (
-              <p className="text-sm text-[var(--danger)]">{t("emailError")}</p>
+              <p className="text-sm text-danger">{t("emailError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -115,7 +115,7 @@ export function RegisterForm() {
               {...form.register("password")}
             />
             {form.formState.errors.password ? (
-              <p className="text-sm text-[var(--danger)]">{t("passwordError")}</p>
+              <p className="text-sm text-danger">{t("passwordError")}</p>
             ) : null}
           </div>
           <div className="space-y-2">
@@ -130,15 +130,16 @@ export function RegisterForm() {
               {...form.register("confirmPassword")}
             />
             {form.formState.errors.confirmPassword ? (
-              <p className="text-sm text-[var(--danger)]">{t("confirmPasswordError")}</p>
+              <p className="text-sm text-danger">{t("confirmPasswordError")}</p>
             ) : null}
           </div>
           {serverMessage ? (
             <p
-              className={`rounded-2xl border px-4 py-3 text-sm ${
+              role="status"
+              className={`rounded-md border px-4 py-3 text-sm ${
                 serverMessage === "confirmation-required"
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
-                  : "border-[var(--danger-soft)] bg-[var(--danger-soft)] text-[var(--danger)]"
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-danger-soft bg-danger-soft text-danger"
               }`}
             >
               {resolveMessage(serverMessage)}
@@ -148,11 +149,11 @@ export function RegisterForm() {
             {isPending ? t("submitting") : t("submit")}
           </Button>
         </form>
-        <p className="text-sm leading-6 text-[var(--muted-foreground)]">
+        <p className="text-sm leading-6 text-muted-foreground">
           {t("footer")}{" "}
           <Link
             href={buildLocalePath(locale, "/login") as Route}
-            className="font-medium text-[var(--primary)]"
+            className="font-medium text-primary hover:underline"
           >
             {t("loginLink")}
           </Link>
