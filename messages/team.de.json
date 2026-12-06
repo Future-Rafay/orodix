@@ -1,0 +1,111 @@
+{
+  "Team": {
+    "title": "Benutzer & Rollen",
+    "description": "Laden Sie Personen in diesen Arbeitsbereich ein und legen Sie fest, was sie tun dürfen.",
+    "readOnly": "Nur Inhaber und Admins können Personen einladen oder Rollen ändern.",
+    "roles": {
+      "owner": "Inhaber",
+      "admin": "Admin",
+      "manager": "Manager/in",
+      "staff": "Mitarbeiter/in"
+    },
+    "states": {
+      "active": "Aktiv",
+      "inactive": "Deaktiviert",
+      "pending": "Ausstehend",
+      "expired": "Abgelaufen"
+    },
+    "members": {
+      "title": "Mitglieder",
+      "description": "{count, plural, one {# Person hat} other {# Personen haben}} Zugriff auf diesen Arbeitsbereich.",
+      "you": "(Sie)",
+      "unknown": "Unbekannter Benutzer",
+      "joined": "Beigetreten am {date}"
+    },
+    "invitations": {
+      "title": "Offene Einladungen",
+      "description": "Noch nicht angenommene Einladungen. Ein Link funktioniert einmal und läuft nach 7 Tagen ab.",
+      "expires": "Läuft ab am {date}",
+      "expired": "Link abgelaufen, erneut senden für einen neuen Link",
+      "empty": "Keine offenen Einladungen. Laden Sie jemanden über das Formular ein.",
+      "emptyReadOnly": "Keine offenen Einladungen."
+    },
+    "invite": {
+      "title": "Person einladen",
+      "description": "Die Person erhält eine E-Mail mit einem Link zum Beitreten.",
+      "email": "E-Mail",
+      "emailError": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "role": "Rolle",
+      "roleHint": "Admins verwalten Benutzer und Einstellungen. Manager/innen führen das Tagesgeschäft. Mitarbeitende verkaufen und erfassen.",
+      "submit": "Einladung senden",
+      "sending": "Wird gesendet…"
+    },
+    "actions": {
+      "makeRole": "Zu {role} machen",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "resend": "Erneut senden",
+      "revoke": "Einladung widerrufen"
+    },
+    "confirm": {
+      "deactivateTitle": "Mitglied deaktivieren?",
+      "deactivateDescription": "{name} verliert sofort den Zugriff auf diesen Arbeitsbereich. Bisherige Arbeit bleibt erhalten. Sie können die Person später reaktivieren.",
+      "revokeTitle": "Einladung widerrufen?",
+      "revokeDescription": "Der an {email} gesendete Link funktioniert nicht mehr. Sie können die Person später erneut einladen."
+    },
+    "notices": {
+      "invited": "Einladung gesendet.",
+      "emailFailed": "Einladung gespeichert, aber die E-Mail konnte nicht gesendet werden. Versuchen Sie «Erneut senden».",
+      "resent": "Einladung mit neuem Link erneut gesendet.",
+      "revoked": "Einladung widerrufen.",
+      "roleChanged": "Rolle aktualisiert.",
+      "deactivated": "Mitglied deaktiviert.",
+      "reactivated": "Mitglied reaktiviert."
+    },
+    "errors": {
+      "forbidden": "Sie haben keine Berechtigung dafür.",
+      "validation": "Prüfen Sie die markierten Felder.",
+      "role-not-allowed": "Sie können diese Rolle nicht vergeben oder verwalten.",
+      "already-member": "Diese Person ist bereits Mitglied des Arbeitsbereichs.",
+      "invitation-not-found": "Diese Einladung existiert nicht.",
+      "invitation-accepted": "Diese Einladung wurde bereits verwendet.",
+      "invitation-revoked": "Diese Einladung wurde widerrufen.",
+      "invitation-expired": "Diese Einladung ist abgelaufen. Bitten Sie um eine neue.",
+      "member-not-found": "Dieses Mitglied existiert nicht mehr.",
+      "cannot-change-self": "Sie können Ihren eigenen Zugriff nicht ändern.",
+      "email-mismatch": "Sie sind mit einer anderen E-Mail-Adresse angemeldet als der eingeladenen.",
+      "other-workspace": "Ihr Konto gehört bereits zu einem anderen Arbeitsbereich. Verwenden Sie für diese Einladung eine andere E-Mail-Adresse.",
+      "not-signed-in": "Melden Sie sich zuerst an.",
+      "email-in-use": "Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Melden Sie sich stattdessen an.",
+      "signup-failed": "Das Konto konnte nicht erstellt werden. Versuchen Sie es erneut.",
+      "unexpected": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    },
+    "accept": {
+      "eyebrow": "Einladung",
+      "title": "{tenant} beitreten",
+      "description": "Sie wurden als {role} eingeladen. Die Einladung gilt für {email}.",
+      "submit": "Annehmen und Arbeitsbereich öffnen",
+      "accepting": "Beitritt läuft…",
+      "email": "E-Mail",
+      "fullName": "Vollständiger Name",
+      "fullNameError": "Geben Sie Ihren Namen ein (mindestens 2 Zeichen).",
+      "password": "Passwort",
+      "passwordError": "Mindestens 8 Zeichen verwenden.",
+      "confirmPassword": "Passwort bestätigen",
+      "confirmPasswordError": "Die Passwörter stimmen nicht überein.",
+      "createAndJoin": "Konto erstellen und beitreten",
+      "creating": "Konto wird erstellt…",
+      "confirmEmail": "Prüfen Sie Ihren Posteingang und bestätigen Sie Ihre E-Mail-Adresse. Der Link bringt Sie zum Beitreten hierher zurück.",
+      "haveAccount": "Sie haben bereits ein Konto?",
+      "signIn": "Anmelden",
+      "wrongAccount": "Sie sind als {current} angemeldet, aber diese Einladung gilt für {invited}. Melden Sie sich ab und öffnen Sie den Link erneut.",
+      "unavailableHint": "Bitten Sie die einladende Person um eine neue Einladung.",
+      "unavailable": {
+        "not-found": "Dieser Einladungslink ist ungültig",
+        "accepted": "Diese Einladung wurde bereits verwendet",
+        "revoked": "Diese Einladung wurde widerrufen",
+        "expired": "Diese Einladung ist abgelaufen"
+      }
+    }
+  }
+}

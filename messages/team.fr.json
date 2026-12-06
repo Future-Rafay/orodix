@@ -1,0 +1,111 @@
+{
+  "Team": {
+    "title": "Utilisateurs et rôles",
+    "description": "Invitez des personnes dans cet espace de travail et définissez ce qu'elles peuvent faire.",
+    "readOnly": "Seuls les propriétaires et les admins peuvent inviter des personnes ou changer les rôles.",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Admin",
+      "manager": "Responsable",
+      "staff": "Collaborateur"
+    },
+    "states": {
+      "active": "Actif",
+      "inactive": "Désactivé",
+      "pending": "En attente",
+      "expired": "Expirée"
+    },
+    "members": {
+      "title": "Membres",
+      "description": "{count, plural, one {# personne a} other {# personnes ont}} accès à cet espace de travail.",
+      "you": "(vous)",
+      "unknown": "Utilisateur inconnu",
+      "joined": "Membre depuis le {date}"
+    },
+    "invitations": {
+      "title": "Invitations en cours",
+      "description": "Invitations pas encore acceptées. Un lien fonctionne une fois et expire après 7 jours.",
+      "expires": "Expire le {date}",
+      "expired": "Lien expiré, renvoyez pour en créer un nouveau",
+      "empty": "Aucune invitation en cours. Invitez quelqu'un avec le formulaire.",
+      "emptyReadOnly": "Aucune invitation en cours."
+    },
+    "invite": {
+      "title": "Inviter une personne",
+      "description": "Elle reçoit un e-mail avec un lien pour rejoindre cet espace de travail.",
+      "email": "E-mail",
+      "emailError": "Saisissez une adresse e-mail valide.",
+      "role": "Rôle",
+      "roleHint": "Les admins gèrent les utilisateurs et les paramètres. Les responsables gèrent le quotidien. Les collaborateurs vendent et saisissent.",
+      "submit": "Envoyer l'invitation",
+      "sending": "Envoi…"
+    },
+    "actions": {
+      "makeRole": "Passer en {role}",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "resend": "Renvoyer",
+      "revoke": "Révoquer l'invitation"
+    },
+    "confirm": {
+      "deactivateTitle": "Désactiver ce membre ?",
+      "deactivateDescription": "{name} perd immédiatement l'accès à cet espace de travail. Son travail passé est conservé. Vous pourrez le réactiver plus tard.",
+      "revokeTitle": "Révoquer cette invitation ?",
+      "revokeDescription": "Le lien envoyé à {email} ne fonctionnera plus. Vous pourrez l'inviter à nouveau plus tard."
+    },
+    "notices": {
+      "invited": "Invitation envoyée.",
+      "emailFailed": "Invitation enregistrée, mais l'e-mail n'a pas pu être envoyé. Essayez « Renvoyer ».",
+      "resent": "Invitation renvoyée avec un nouveau lien.",
+      "revoked": "Invitation révoquée.",
+      "roleChanged": "Rôle mis à jour.",
+      "deactivated": "Membre désactivé.",
+      "reactivated": "Membre réactivé."
+    },
+    "errors": {
+      "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
+      "validation": "Vérifiez les champs signalés.",
+      "role-not-allowed": "Vous ne pouvez pas attribuer ou gérer ce rôle.",
+      "already-member": "Cette personne est déjà membre de l'espace de travail.",
+      "invitation-not-found": "Cette invitation n'existe pas.",
+      "invitation-accepted": "Cette invitation a déjà été utilisée.",
+      "invitation-revoked": "Cette invitation a été révoquée.",
+      "invitation-expired": "Cette invitation a expiré. Demandez-en une nouvelle.",
+      "member-not-found": "Ce membre n'existe plus.",
+      "cannot-change-self": "Vous ne pouvez pas modifier votre propre accès.",
+      "email-mismatch": "Vous êtes connecté avec une autre adresse e-mail que celle invitée.",
+      "other-workspace": "Votre compte appartient déjà à un autre espace de travail. Utilisez une autre adresse e-mail pour cette invitation.",
+      "not-signed-in": "Connectez-vous d'abord.",
+      "email-in-use": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous plutôt.",
+      "signup-failed": "Le compte n'a pas pu être créé. Réessayez.",
+      "unexpected": "Une erreur s'est produite. Réessayez."
+    },
+    "accept": {
+      "eyebrow": "Invitation",
+      "title": "Rejoindre {tenant}",
+      "description": "Vous êtes invité en tant que {role}. L'invitation concerne {email}.",
+      "submit": "Accepter et ouvrir l'espace",
+      "accepting": "Connexion à l'espace…",
+      "email": "E-mail",
+      "fullName": "Nom complet",
+      "fullNameError": "Saisissez votre nom (au moins 2 caractères).",
+      "password": "Mot de passe",
+      "passwordError": "Utilisez au moins 8 caractères.",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordError": "Les mots de passe ne correspondent pas.",
+      "createAndJoin": "Créer le compte et rejoindre",
+      "creating": "Création du compte…",
+      "confirmEmail": "Consultez votre boîte de réception et confirmez votre e-mail. Le lien vous ramène ici pour rejoindre l'espace.",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter",
+      "wrongAccount": "Vous êtes connecté en tant que {current}, mais cette invitation concerne {invited}. Déconnectez-vous et rouvrez le lien.",
+      "unavailableHint": "Demandez à la personne qui vous a invité d'envoyer une nouvelle invitation.",
+      "unavailable": {
+        "not-found": "Ce lien d'invitation n'est pas valide",
+        "accepted": "Cette invitation a déjà été utilisée",
+        "revoked": "Cette invitation a été révoquée",
+        "expired": "Cette invitation a expiré"
+      }
+    }
+  }
+}

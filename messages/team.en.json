@@ -1,0 +1,111 @@
+{
+  "Team": {
+    "title": "Users & roles",
+    "description": "Invite people to this workspace and control what they can do.",
+    "readOnly": "Only owners and admins can invite people or change roles.",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "manager": "Manager",
+      "staff": "Staff"
+    },
+    "states": {
+      "active": "Active",
+      "inactive": "Deactivated",
+      "pending": "Pending",
+      "expired": "Expired"
+    },
+    "members": {
+      "title": "Members",
+      "description": "{count, plural, one {# person has access} other {# people have access}} to this workspace.",
+      "you": "(you)",
+      "unknown": "Unknown user",
+      "joined": "Joined {date}"
+    },
+    "invitations": {
+      "title": "Open invitations",
+      "description": "Invitations not yet accepted. A link works once and expires after 7 days.",
+      "expires": "Expires {date}",
+      "expired": "Link expired, resend to send a new one",
+      "empty": "No open invitations. Invite someone with the form.",
+      "emptyReadOnly": "No open invitations."
+    },
+    "invite": {
+      "title": "Invite someone",
+      "description": "They get an email with a link to join this workspace.",
+      "email": "Email",
+      "emailError": "Enter a valid email address.",
+      "role": "Role",
+      "roleHint": "Admins manage users and settings. Managers run daily work. Staff sell and record.",
+      "submit": "Send invitation",
+      "sending": "Sending…"
+    },
+    "actions": {
+      "makeRole": "Make {role}",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "resend": "Resend",
+      "revoke": "Revoke invitation"
+    },
+    "confirm": {
+      "deactivateTitle": "Deactivate this member?",
+      "deactivateDescription": "{name} loses access to this workspace right away. Their past work stays. You can reactivate them later.",
+      "revokeTitle": "Revoke this invitation?",
+      "revokeDescription": "The link sent to {email} stops working. You can invite them again later."
+    },
+    "notices": {
+      "invited": "Invitation sent.",
+      "emailFailed": "Invitation saved, but the email could not be sent. Try Resend.",
+      "resent": "Invitation sent again with a new link.",
+      "revoked": "Invitation revoked.",
+      "roleChanged": "Role updated.",
+      "deactivated": "Member deactivated.",
+      "reactivated": "Member reactivated."
+    },
+    "errors": {
+      "forbidden": "You do not have permission to do this.",
+      "validation": "Check the highlighted fields.",
+      "role-not-allowed": "You cannot give or manage this role.",
+      "already-member": "This person is already a member of the workspace.",
+      "invitation-not-found": "This invitation does not exist.",
+      "invitation-accepted": "This invitation was already used.",
+      "invitation-revoked": "This invitation was revoked.",
+      "invitation-expired": "This invitation has expired. Ask for a new one.",
+      "member-not-found": "This member no longer exists.",
+      "cannot-change-self": "You cannot change your own access.",
+      "email-mismatch": "You are signed in with a different email than the one invited.",
+      "other-workspace": "Your account already belongs to another workspace. Use a different email for this invitation.",
+      "not-signed-in": "Sign in first.",
+      "email-in-use": "An account with this email already exists. Sign in instead.",
+      "signup-failed": "The account could not be created. Try again.",
+      "unexpected": "Something went wrong. Try again."
+    },
+    "accept": {
+      "eyebrow": "Invitation",
+      "title": "Join {tenant}",
+      "description": "You were invited as {role}. The invitation is for {email}.",
+      "submit": "Accept and open workspace",
+      "accepting": "Joining…",
+      "email": "Email",
+      "fullName": "Full name",
+      "fullNameError": "Enter your name (at least 2 characters).",
+      "password": "Password",
+      "passwordError": "Use at least 8 characters.",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordError": "The passwords do not match.",
+      "createAndJoin": "Create account and join",
+      "creating": "Creating account…",
+      "confirmEmail": "Check your inbox and confirm your email. The link brings you back here to join.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "wrongAccount": "You are signed in as {current}, but this invitation is for {invited}. Sign out and open the link again.",
+      "unavailableHint": "Ask the person who invited you to send a new invitation.",
+      "unavailable": {
+        "not-found": "This invitation link is not valid",
+        "accepted": "This invitation was already used",
+        "revoked": "This invitation was revoked",
+        "expired": "This invitation has expired"
+      }
+    }
+  }
+}

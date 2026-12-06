@@ -43,6 +43,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     import(`../messages/email-marketing.${locale}.json`),
     import(`../messages/ecommerce.${locale}.json`),
     import(`../messages/pos.${locale}.json`),
+    import(`../messages/team.${locale}.json`),
   ]);
 
   return {

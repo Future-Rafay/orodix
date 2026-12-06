@@ -9,7 +9,7 @@ export type CampaignTranslation = { locale: Locale; subject: string; body: strin
 export type MergeRecipient = { name: string | null; email: string };
 export type SenderInfo = { tenantName: string; postalAddress: string | null };
 
-const escapeHtml = (value: string) =>
+export const escapeHtml = (value: string) =>
   value.replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]!);
 
 const fallbackName: Record<Locale, string> = { en: "customer", de: "Kundin, Kunde", fr: "client" };

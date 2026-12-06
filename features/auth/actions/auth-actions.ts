@@ -53,6 +53,11 @@ function normalizeAuthErrorMessage(message: string) {
 }
 
 async function getPostAuthPath(locale: Locale, redirectTo?: string) {
+  // An invite link must survive sign-in even for users who have no workspace yet.
+  if (redirectTo?.startsWith(`/${locale}/invite/`)) {
+    return redirectTo as Route;
+  }
+
   const membership = await loadCurrentUserMembership();
 
   if (!membership?.tenant_id) {
