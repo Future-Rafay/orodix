@@ -116,6 +116,20 @@ Every implemented feature must include:
 - Storefront: sellability uses `getStorefrontAvailability()` + `hasSellableStock()` (stock on hand minus reservations); checkout re-checks stock at order time.
 - Invoices: a typed unit price sets `manualUnitPrice`; issuing pins the saved draft prices and discounts instead of recalculating them. Invoice-level discount is disabled (only 0 accepted) until VAT is applied after it.
 - Vitest does not typecheck: run `npx.cmd tsc --noEmit -p .` as well before calling work done.
+- Never run `npm run build` while `npm run dev` is running: both write `.next` and the dev server breaks.
+
+## Current Status
+- What works, what is unfinished and the agreed next steps: `docs/project-status.md`. Read it before picking new work, and update it when a feature lands.
+- Email delivery through Resend is the open blocker: test email features only after a verified sending domain is set up. Claude may not send real emails itself; the owner clicks send.
+
+## Feature Conventions (2026-12-06)
+- Team: role rules live in `features/team/roles.ts` (`assignableRoles`, `canManageMember`). Owners manage admins and below, admins manage managers and staff, nobody changes their own access or an owner. Team server actions require `owner`/`admin` via `requireTenantRole`.
+- Invitations (`tenant_invitations`): only a SHA-256 hash of the link token is stored; links work once and expire after 7 days. The table has RLS on with no policies: read and write it only from server code with the admin client.
+- A user has one workspace: the app uses the first active membership. Do not add a second active membership for a user until a workspace switcher exists.
+- Login keeps a `/{locale}/invite/...` redirect even for users without a workspace (`getPostAuthPath`).
+- Storefront images live in the private `product-media` bucket: sign them with `getStorefrontImageUrls()` / `getStorefrontImageUrl()` (`features/ecommerce/server/repository.ts`), which sign only paths under the storefront's own tenant folder.
+- PostgREST embeds need a real foreign key: the item's tax profile is reached through `catalog_items(tax:tax_profiles(...))`, not from a publication.
+- Email templates are plain TS modules in `emails/` with en/de/fr copy. Escape user text with `escapeHtml` from `features/email-marketing/content.ts`.
 
 ## Production Database
 - Local `.env.local` uses the production Supabase project: test data created locally is real.
@@ -125,3 +139,6 @@ Every implemented feature must include:
 - SECURITY DEFINER functions called with the service-role client must check the server-passed `p_actor_id`, never `auth.uid()` (it is null there).
 - Dates inside SQL use `public.tenant_today(p_tenant_id)` (tenant time zone, default `Europe/Zurich`), not `timezone('utc', now())::date`.
 - Run new migrations as a single transaction with smoke tests in a savepoint, commit only when they pass, and keep them additive unless the owner approves a structural change.
+- Applied on production: everything through `048` (043-048 checked live 2026-12-06). A commit message saying "not yet applied" can be out of date: check the live schema.
+- Since `048`, `is_tenant_member`, `has_tenant_role` and `has_any_tenant_role` require `tenant_memberships.is_active = true`: a deactivated member loses RLS access.
+- Running psql: the password comes from the owner's `pgpass.conf`. The sandboxed shell cannot read it, so run psql in the user's terminal (`run_in_terminal`). First do a dry run (`-c 'begin;' -f <file> -c 'rollback;'`), then apply with `--single-transaction` after the owner approves.
