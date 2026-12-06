@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { StorefrontSearchControls } from "@/features/ecommerce/components/storefront-search-controls";
-import { getStorefrontCatalog, listStorefrontNavPublic } from "@/features/ecommerce/server/repository";
+import { getStorefrontCatalog, getStorefrontImageUrls, listStorefrontNavPublic } from "@/features/ecommerce/server/repository";
 import { buildLocalePath } from "@/lib/auth/paths";
 import { isLocale, type Locale } from "@/lib/i18n";
 
@@ -34,7 +34,10 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
     notFound();
   }
 
-  const navigation = await listStorefrontNavPublic(storefrontCode, locale);
+  const [navigation, imageUrls] = await Promise.all([
+    listStorefrontNavPublic(storefrontCode, locale),
+    getStorefrontImageUrls(catalog.cards.map((card) => card.imagePath), catalog.storefront.tenant_id),
+  ]);
   const basePath = buildLocalePath(locale, `/store/${storefrontCode}`);
   const searchAction = `${basePath}#results`;
   const currentSort = sort ?? "featured";
@@ -122,6 +125,12 @@ export default async function PublicStorefrontPage({ params, searchParams }: Pub
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {catalog.cards.map((card) => (
             <Card key={card.publicationId} className="overflow-hidden rounded-md">
+              {card.imagePath && imageUrls.get(card.imagePath) ? (
+                <Link href={buildLocalePath(locale, `/store/${storefrontCode}/product/${card.slug}`) as Route} tabIndex={-1} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- signed storage URL, expires hourly */}
+                  <img src={imageUrls.get(card.imagePath)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                </Link>
+              ) : null}
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

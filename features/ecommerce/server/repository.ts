@@ -447,18 +447,33 @@ export async function getStorefrontCatalog(params: {
 }
 
 /**
- * Public image URL for a published storefront product. Product media sits in the private
- * `product-media` bucket, so anonymous shoppers get a short-lived signed URL. Only paths inside
- * the storefront's own tenant folder are signed; full URLs and site paths pass through.
+ * Public image URLs for published storefront products. Product media sits in the private
+ * `product-media` bucket, so anonymous shoppers get short-lived signed URLs (one storage call).
+ * Only paths inside the storefront's own tenant folder are signed; full URLs and site paths pass
+ * through. Returns path -> URL; refused or failed paths are left out.
  */
-export async function getStorefrontImageUrl(path: string | null | undefined, tenantId: string) {
-  if (!path) return null;
-  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path;
-  if (!path.startsWith(`${tenantId}/`) || path.includes("..")) return null;
+export async function getStorefrontImageUrls(paths: Array<string | null | undefined>, tenantId: string) {
+  const urls = new Map<string, string>();
+  const toSign: string[] = [];
+  for (const path of new Set(paths)) {
+    if (!path) continue;
+    if (/^https?:\/\//.test(path) || path.startsWith("/")) urls.set(path, path);
+    else if (path.startsWith(`${tenantId}/`) && !path.includes("..")) toSign.push(path);
+  }
+  if (toSign.length === 0) return urls;
 
   const admin = createSupabaseAdminClient();
-  const { data, error } = await admin.storage.from("product-media").createSignedUrl(path, 3600);
-  return error ? null : data.signedUrl;
+  const { data, error } = await admin.storage.from("product-media").createSignedUrls(toSign, 3600);
+  if (error) return urls;
+  for (const entry of data ?? []) {
+    if (entry.path && entry.signedUrl) urls.set(entry.path, entry.signedUrl);
+  }
+  return urls;
+}
+
+export async function getStorefrontImageUrl(path: string | null | undefined, tenantId: string) {
+  if (!path) return null;
+  return (await getStorefrontImageUrls([path], tenantId)).get(path) ?? null;
 }
 
 export async function getStorefrontProduct(params: { storefrontCode: string; locale: Locale; slug: string }) {
