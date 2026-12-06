@@ -480,7 +480,7 @@ export async function getStorefrontProduct(params: { storefrontCode: string; loc
   const { data: publication, error: publicationError } = await admin
     .from("storefront_item_publications")
     .select(
-      "id, tenant_id, storefront_id, item_id, status, is_visible, available_from, available_to, featured_rank, storefront_category_slug, seo_slug, sort_order, metadata, created_at, updated_at, item:catalog_items(id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at), storefront:storefronts(id, tenant_id, code, name, default_locale, active_locales, currency_code, is_active, theme_config, checkout_config, seo_defaults, legal_config, stock_display_policy, created_at, updated_at), tax:tax_profiles(id, rate_percent)",
+      "id, tenant_id, storefront_id, item_id, status, is_visible, available_from, available_to, featured_rank, storefront_category_slug, seo_slug, sort_order, metadata, created_at, updated_at, item:catalog_items(id, tenant_id, sku, barcode, item_type, name_translations, description_translations, category_id, subcategory_id, unit_of_measure, tax_profile_id, base_price, cost_price, track_inventory, allow_negative_stock, reorder_level, is_active, image_path, created_at, updated_at, tax:tax_profiles(id, rate_percent)), storefront:storefronts(id, tenant_id, code, name, default_locale, active_locales, currency_code, is_active, theme_config, checkout_config, seo_defaults, legal_config, stock_display_policy, created_at, updated_at)",
     )
     .eq("id", card.publicationId)
     .maybeSingle();
@@ -493,9 +493,10 @@ export async function getStorefrontProduct(params: { storefrontCode: string; loc
     return null;
   }
 
-  const item = takeSingle(publication.item as ItemRecord[] | null);
+  // The tax profile hangs off the catalog item, not the publication.
+  const item = takeSingle(publication.item as Array<ItemRecord & { tax: { id: string; rate_percent: number } | Array<{ id: string; rate_percent: number }> | null }> | null);
   const storefront = takeSingle(publication.storefront as StorefrontRecord[] | null);
-  const tax = takeSingle(publication.tax as Array<{ id: string; rate_percent: number }> | null);
+  const tax = takeSingle(item?.tax ?? null);
   if (!item || !storefront) {
     return null;
   }
